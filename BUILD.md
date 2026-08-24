@@ -276,7 +276,7 @@ Three workflows build this tree; each covers different ground:
   implicitly runs the project's `meson test` suite (under a virtual display, so the GTK4 tests
   that need one still run headless) as part of that same build step — excluding only the
   vendored blueprint-compiler subproject's own tests. A green "Build binary package" step means
-  the build compiled *and* the test suite passed; a test failure fails that step. Neither
+  the build compiled _and_ the test suite passed; a test failure fails that step. Neither
   workflow currently breaks the test result out into its own labeled step, so it isn't
   independently visible in the Actions UI the way the checks below are — worth adding as an
   explicit step if that visibility matters.

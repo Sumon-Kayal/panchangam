@@ -28,15 +28,15 @@ stack, and packaged to install alongside Mint's original `gnome-calendar`.
 
 ### Identity
 
-| Component | Linux Mint's `gnome-calendar` | Mint Calendar CE |
-|---|---|---|
-| Binary | `gnome-calendar` | `mint-calendar-ce` |
-| Application ID | `org.gnome.Calendar` | `org.mint.calendar.ce` |
-| D-Bus service | `org.gnome.Calendar.service` | `org.mint.calendar.ce.service` |
-| GSettings schema | `org.gnome.Calendar` | `org.mint.calendar.ce` |
-| Search provider | `org.gnome.Calendar.search-provider.ini` | `org.mint.calendar.ce.search-provider.ini` |
-| Data directory | `gnome-calendar` | `mint-calendar-ce` |
-| Versioning | Tracks upstream/Mint (`48.1+mint1`-style) | Independent, starting at `1.0` |
+| Component        | Linux Mint's `gnome-calendar`             | Mint Calendar CE                           |
+| ---------------- | ----------------------------------------- | ------------------------------------------ |
+| Binary           | `gnome-calendar`                          | `mint-calendar-ce`                         |
+| Application ID   | `org.gnome.Calendar`                      | `org.mint.calendar.ce`                     |
+| D-Bus service    | `org.gnome.Calendar.service`              | `org.mint.calendar.ce.service`             |
+| GSettings schema | `org.gnome.Calendar`                      | `org.mint.calendar.ce`                     |
+| Search provider  | `org.gnome.Calendar.search-provider.ini`  | `org.mint.calendar.ce.search-provider.ini` |
+| Data directory   | `gnome-calendar`                          | `mint-calendar-ce`                         |
+| Versioning       | Tracks upstream/Mint (`48.1+mint1`-style) | Independent, starting at `1.0`             |
 
 ---
 

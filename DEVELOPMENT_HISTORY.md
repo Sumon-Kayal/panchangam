@@ -23,7 +23,7 @@ v50.0 expects GTK4 `>= 4.21.2` and libadwaita `>= 1.8~alpha` — newer than Mint
 24.04 ship. Two alternatives were tried and ruled out before porting the code itself:
 
 - `ppa:savoury1/gtk4` doesn't provide a newer GTK4 for Noble — confirmed via a real CI run, it
-  404s for the Noble suite. That PPA's actual purpose is backporting an *old* GTK4 to ancient
+  404s for the Noble suite. That PPA's actual purpose is backporting an _old_ GTK4 to ancient
   LTS releases, not providing a current one here.
 - Building directly on **Ubuntu 26.04** worked — it proved the v50.0 code could build — but the
   resulting `.deb` couldn't install on an actual Mint 22 system, because it linked against
@@ -53,7 +53,7 @@ blueprint-compiler 0.16.0, with every `find_program('blueprint-compiler', ...)` 
 
 That surfaced two more packaging-only issues once CI actually reached the packaging step:
 `dpkg-buildpackage` runs meson with `--wrap-mode=nodownload`, which blocks the wrap from being
-fetched *mid-build* (fixed with an explicit `meson subprojects download` step in
+fetched _mid-build_ (fixed with an explicit `meson subprojects download` step in
 `release-deb.yml`, run earlier while the job still has network access); and `debhelper`'s meson
 support installs via plain `ninja install` rather than `meson install` (a still-open debhelper
 limitation, Debian bug #1006805), which doesn't understand the `--skip-subprojects` flag needed
@@ -74,7 +74,7 @@ system-visible identity was made independent rather than shared: binary name, ap
 desktop entry, D-Bus service, GSettings schema and path, search-provider identity, AppStream
 ID, gettext domain, and private data directory. The full before/after table is in
 [BUILD.md](BUILD.md#independent-package-identity-and-coexistence). Internal `gcal_*` C symbols
-and embedded `/org/gnome/calendar/...` resource-path strings were deliberately *not* mechanically
+and embedded `/org/gnome/calendar/...` resource-path strings were deliberately _not_ mechanically
 renamed — they're internal implementation detail, not installed filesystem paths, so they don't
 create package-ownership conflicts either way.
 
