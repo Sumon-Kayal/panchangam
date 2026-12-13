@@ -18,7 +18,7 @@ A community-maintained, Linux Mint-flavored fork of [GNOME Calendar](https://app
 distributed independently — not an official Linux Mint or GNOME project.
 
 > **Status:** v1.0 — unreleased
-> **Target:** Linux Mint 22 / Ubuntu 24.04
+> **Target:** Linux Mint 22.x (Ubuntu 24.04 Noble base)
 > **Package:** Native `.deb`
 
 ## How this compares
@@ -51,7 +51,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete history.
 ## Requirements
 
 - Linux Mint 22.x
-- Ubuntu 24.04 / compatible Ubuntu 24.04-based systems
+- Ubuntu 24.04 (Noble) base; standalone Ubuntu and other distributions are not supported release targets.
 - GTK4 and libadwaita versions provided by Linux Mint 22 / Ubuntu 24.04
 
 ## Installing
@@ -72,7 +72,7 @@ Mint Calendar CE uses its own executable, application ID, desktop entry, D-Bus s
 GSettings schema, AppStream metadata, gettext domain, and private data directory, so it
 does not intentionally replace or claim the original package's installed files.
 
-GitHub Actions builds and tests the `.deb` on Ubuntu 24.04, checks installation alongside the distro calendar, and publishes validated tagged releases with SHA-256 checksums. CodeQL and memory-sanitizer workflows provide additional analysis.
+All GitHub Actions jobs, including publishing, are pinned to Ubuntu 24.04 (Noble), the build base for Linux Mint 22.x. They verify the runner release before proceeding. CI checks co-installation with the Ubuntu distro calendar as a baseline; real Mint desktop testing is still required. Tagged releases include SHA-256 checksums. CodeQL and memory-sanitizer workflows provide additional analysis.
 
 ## Uninstalling
 

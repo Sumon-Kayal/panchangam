@@ -4,6 +4,8 @@
 
 ### Release hardening
 
+- Target Linux Mint 22.x exclusively; pin every CI and publishing job to Ubuntu 24.04 Noble and enforce the runner OS/version.
+
 - Set the main window icon explicitly, normalize embedded UI resource paths, and identify HTTP requests as Mint Calendar CE.
 - Retain GTK expression watches and the backing model safely; add a regression test.
 - Correct the test schema directory and run CodeQL with manual compilation tracing.

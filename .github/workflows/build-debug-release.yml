@@ -7,7 +7,7 @@
 # distro GNOME Calendar package so package ownership/path conflicts are caught
 # before a release is published.
 
-name: Build, Debug & Release (.deb)
+name: Linux Mint 22.x — Build, Debug & Release (.deb)
 
 on:
   push:
@@ -23,10 +23,19 @@ permissions:
 
 jobs:
   build-debug:
-    name: Build & debug .deb (Ubuntu 24.04 / Noble)
+    name: Build & validate Mint 22.x .deb (Noble)
     runs-on: ubuntu-24.04
 
     steps:
+      - name: Verify Linux Mint 22 build base (Ubuntu Noble)
+        shell: bash
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "${VERSION_CODENAME:-}" = noble
+
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -232,16 +241,16 @@ jobs:
       - name: Upload debug package artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: mint-calendar-ce-deb-debug
+          name: mint-calendar-ce-mint22-noble-deb
           path: dist/*.deb
           if-no-files-found: error
           retention-days: 14
 
   release:
-    name: Publish GitHub Release
+    name: Publish Linux Mint 22.x release
     needs: build-debug
     if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     concurrency:
       group: release-${{ github.ref }}
       cancel-in-progress: false
@@ -249,6 +258,15 @@ jobs:
       contents: write
 
     steps:
+      - name: Verify Linux Mint 22 build base (Ubuntu Noble)
+        shell: bash
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "${VERSION_CODENAME:-}" = noble
+
       - name: Download .deb
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
@@ -290,6 +308,6 @@ jobs:
         run: |
           gh release create "$RELEASE_TAG" dist/*.deb dist/SHA256SUMS --verify-tag \
             --repo "${{ github.repository }}" \
-            --title "$RELEASE_TAG" \
+            --title "Mint Calendar CE $RELEASE_TAG (Linux Mint 22.x)" \
             --generate-notes
             

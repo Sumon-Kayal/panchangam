@@ -27,6 +27,15 @@ jobs:
       issues: write
 
     steps:
+      - name: Verify Linux Mint 22 build base (Ubuntu Noble)
+        shell: bash
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "${VERSION_CODENAME:-}" = noble
+
       # Step 1: Checkout the code
       - name: Checkout Code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0

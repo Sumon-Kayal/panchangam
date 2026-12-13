@@ -264,6 +264,10 @@ v50.0 checkout to confirm the compatibility fixes above are complete and nothing
 dropped in the process. The GTK4/libadwaita version floor is now confirmed satisfiable on
 Mint 22 / Ubuntu 24.04 directly (table above, checked against Ubuntu's package archive).
 
+### Supported target and CI base
+
+Linux Mint 22.x (Ubuntu 24.04 Noble base) is the sole supported release target. All jobs, including publishing, use the explicit `ubuntu-24.04` runner and verify `/etc/os-release` before performing work. There is no rolling runner, alternate Ubuntu base, PPA, or cross-distribution build matrix. Ubuntu Noble is the CI build environment, not a claim of standalone Ubuntu desktop support.
+
 ### What CI verifies
 
 - `build-debug-release.yml` builds the package, runs the Meson tests under Xvfb, checks exact non-directory ownership paths, verifies CE identity, installs both packages, smoke-tests CE startup in a private D-Bus session, removes CE, and runs Lintian. It alone publishes tagged releases after checking the package version and generating SHA-256 checksums.
@@ -274,4 +278,4 @@ Mint 22 / Ubuntu 24.04 directly (table above, checked against Ubuntu's package a
 
 ### What's still manual
 
-CI uses Ubuntu 24.04 rather than Linux Mint 22. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search and clean uninstall on a real Mint installation. CI success does not replace that release gate.
+CI uses Ubuntu 24.04 rather than Linux Mint 22; its installed GNOME Calendar package is the Ubuntu version, not Mint's patched package. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search and clean uninstall on a real Mint installation. CI success does not replace that release gate.
