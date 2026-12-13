@@ -17,7 +17,9 @@
     <p>
       Mint Calendar CE is a community-maintained, Linux Mint-flavored fork of
       GNOME Calendar, rebased on upstream GNOME Calendar's stable v50 release and packaged
-      independently for distribution outside the GNOME and Linux Mint release channels. All
+      independently for the Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus
+      on stability and compatible maintenance backports. Newer Mint releases, LMDE and
+      other distributions are outside the support scope. All
       credit for the underlying application goes to the GNOME Calendar authors and the Linux
       Mint team.
     </p>
@@ -127,6 +129,7 @@
           <li>Reapplied Linux Mint's desktop-environment-aware Settings launcher patch on top of the new base</li>
           <li>Rebranded application ID, icons, and launcher entry with Mint-Y-Dark-styled branding</li>
           <li>Added AI-assisted-contribution policy and build documentation</li>
+          <li>Defined the Mint 22.x LTS maintenance scope and hardened the Noble release pipeline</li>
         </ul>
       </description>
     </release>

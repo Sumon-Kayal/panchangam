@@ -9,8 +9,7 @@
 [![CodeQL](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml)
 <img src="https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/month-view.png" width="922" alt="Mint Calendar CE">
 
-Using the latest stable GNOME release as a base, with patches from Linux Mint's version of
-GNOME Calendar applied on top.
+Based on GNOME Calendar 50.0, with Linux Mint's compatibility patch and a maintenance focus on the Mint 22 LTS family.
 
 </div>
 
@@ -20,6 +19,10 @@ distributed independently — not an official Linux Mint or GNOME project.
 > **Status:** v1.0 — unreleased
 > **Target:** Linux Mint 22.x (Ubuntu 24.04 Noble base)
 > **Package:** Native `.deb`
+
+## Project scope and maintenance
+
+Mint Calendar CE serves users remaining on Linux Mint 22.x as the Mint team develops its newer calendar, Clockenstein. The project focuses on security, stability and compatible backports rather than chasing each new GNOME release. Mint 22.x is supported upstream until April 2029; CE maintenance is best-effort, not a guaranteed support contract. See [SUPPORT.md](SUPPORT.md) for the supported releases, exclusions and lifecycle policy.
 
 ## How this compares
 
@@ -116,14 +119,14 @@ The development search-provider path is `/org/mint/calendar/ce/Devel/SearchProvi
 release builds use `/org/mint/calendar/ce/SearchProvider`.
 
 This separation is intended to allow CE and the original GNOME Calendar package to remain
-installed at the same time. Final releases are validated by installing the generated `.deb`
-alongside the distro package and checking for overlapping installed paths.
+installed at the same time. Before a stable release, the generated `.deb` must be tested alongside Mint's distro package on a real Mint 22.x desktop. CI checks the Ubuntu Noble baseline but does not certify real Mint integration.
 
 ## Links
 
 - Homepage: <https://github.com/Sumon-Kayal/mint-calendar-ce>
 - Releases: <https://github.com/Sumon-Kayal/mint-calendar-ce/releases>
 - Build guide: [BUILD.md](BUILD.md)
+- Support and maintenance: [SUPPORT.md](SUPPORT.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Development history: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
@@ -146,7 +149,7 @@ contributions.
 
 **What is Mint Calendar CE?**
 A community-maintained fork of GNOME Calendar for Linux Mint. It's based on GNOME Calendar's
-latest stable release, carries forward Linux Mint's own compatibility patch, and has
+v50.0 release, carries forward Linux Mint's own compatibility patch, and has
 independent Mint-Y-Dark branding.
 
 **Is this an official Linux Mint project?**
@@ -170,7 +173,7 @@ That's the target platform. The compatibility work targets the GTK4 and libadwai
 provided by Mint 22 / Ubuntu 24.04. See [BUILD.md](BUILD.md) if you're building it yourself.
 
 **Has this actually been built and tested?**
-Yes. The project builds successfully, the automated test suite passes, and CodeQL is passing.
+Earlier commits built successfully and passed automated tests and CodeQL. Fresh CI results must be checked for the current candidate.
 The v1.0 release should also be tested on a real Linux Mint 22 installation with the original
 `gnome-calendar` package installed, including validation that the generated `.deb` has no
 filesystem conflicts, before publication.
@@ -181,8 +184,10 @@ rebuild of upstream. The GNOME Calendar version it's based on is documented in "
 compares" instead.
 
 **Will it get updated when a new GNOME Calendar version comes out?**
-Check the [Releases page](https://github.com/Sumon-Kayal/mint-calendar-ce/releases)
-for the current version — there's no fixed schedule to point to yet.
+Compatible fixes may be backported selectively. A newer GNOME release does not automatically trigger a rebase; the Noble dependency floor takes priority. See [SUPPORT.md](SUPPORT.md).
+
+**Does CE support newer Mint releases or LMDE?**
+No. The supported target is the Mint 22.x family on Noble. Mint 21.x and older, newer major releases, LMDE and standalone Ubuntu are outside the support scope.
 
 **Can I contribute?**
 Yes — see [CONTRIBUTING.md](CONTRIBUTING.md).

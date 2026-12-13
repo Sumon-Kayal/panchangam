@@ -5,6 +5,8 @@ a `.deb` for Linux Mint Cinnamon. For coding style, see [HACKING.md](HACKING.md)
 contribution process, including how AI-assisted contributions are handled, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+The supported release and maintenance scope is defined in [SUPPORT.md](SUPPORT.md). Cinnamon on Mint 22.x is the primary desktop target; Ubuntu 24.04 is the CI base only.
+
 ## Version requirements
 
 This tree is rebased onto upstream GNOME Calendar's tagged **v50.0 stable** release (it
@@ -186,7 +188,7 @@ For local development or testing, without producing a `.deb`:
 ```sh
 meson setup builddir
 ninja -C builddir
-meson test -C builddir
+xvfb-run -a meson test -C builddir --no-suite blueprint-compiler --print-errorlogs
 ```
 
 Install into a prefix with `ninja -C builddir install`, or run uninstalled via
@@ -274,8 +276,10 @@ Linux Mint 22.x (Ubuntu 24.04 Noble base) is the sole supported release target. 
 - `codeql.yml` traces the manual Meson/Ninja compilation on Ubuntu 24.04.
 - `memory-sanitizers.yml` runs the test suite with ASan and UBSan (leak detection disabled for external library noise).
 - `reproducibility.yml` is manually dispatched and compares two clean builds on the same runner.
+- `weekly-sanitizer.yml` formats tracked C source; it is not a runtime memory sanitizer.
+- The package artifact is `mint-calendar-ce-mint22-noble-deb`. Tagged releases use the package version as the tag (for example `v1.0`) and include `SHA256SUMS`. Verify downloaded assets with `sha256sum -c SHA256SUMS` from the download directory.
 - Blueprint compiler v0.16.0 is pinned to its commit in the wrap.
 
 ### What's still manual
 
-CI uses Ubuntu 24.04 rather than Linux Mint 22; its installed GNOME Calendar package is the Ubuntu version, not Mint's patched package. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search and clean uninstall on a real Mint installation. CI success does not replace that release gate.
+CI uses Ubuntu 24.04 rather than Linux Mint 22; its installed GNOME Calendar package is the Ubuntu version, not Mint's patched package. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search and clean uninstall on a real Mint installation. CI success does not replace that release gate. Record the exact Mint point release, desktop and architecture tested; do not claim coverage of untested variants.

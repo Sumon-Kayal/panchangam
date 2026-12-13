@@ -2,6 +2,11 @@
 
 ## [1.0] — Unreleased
 
+### Maintenance scope
+
+- Position CE as a community-maintained calendar for the older Mint 22 LTS family while newer Mint versions move toward the official calendar.
+- Define the best-effort maintenance policy and April 2029 upstream lifecycle in [SUPPORT.md](SUPPORT.md); no automatic GNOME rebases or support for LMDE/newer Mint bases.
+
 ### Release hardening
 
 - Target Linux Mint 22.x exclusively; pin every CI and publishing job to Ubuntu 24.04 Noble and enforce the runner OS/version.
@@ -24,9 +29,9 @@ stack, and packaged to install alongside Mint's original `gnome-calendar`.
   attendee/organizer details in the event editor
 - **Refreshed interface** — newer calendar sidebar, toolbar, and shared date/calendar-picker
   widgets
-- **Runs on Mint 22 / Ubuntu 24.04 as-is** — no PPA, container, or newer Ubuntu base needed; the
+- **Targets Mint 22.x on Ubuntu 24.04 Noble** — no PPA, container, or newer Ubuntu base needed; the
   newer feature set was ported down to Mint 22 / Ubuntu 24.04's own GTK4/libadwaita versions
-  (not yet manually validated on real Mint 22, validated on Ubuntu 24.04 CI runners)
+  (earlier builds validated on Noble CI; fresh checks and real Mint desktop validation remain required)
 - **Installs alongside the original package** — separate binary, application ID, D-Bus
   service, GSettings schema, search provider, and data directory (see table below)
 - **Mint Calendar CE branding** — new name, new Mint-Y-Dark-inspired icon

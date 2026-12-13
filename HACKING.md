@@ -3,6 +3,10 @@
 GNOME Calendar has a coding style based on GTK Coding Style, but with a few more
 rules. Please read them carefully and, if in doubt, ask a maintainer for directions.
 
+## Compatibility requirements
+
+Preserve the Linux Mint 22.x / Ubuntu 24.04 Noble dependency floor and follow [SUPPORT.md](SUPPORT.md). Use [BUILD.md](BUILD.md) to verify changes. Keep upstream attribution and style intact.
+
 ## General
 
 The most important rule is: **see the surrounding code, and copy its style**.

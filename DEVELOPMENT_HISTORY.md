@@ -5,6 +5,10 @@ what's still open. For "what's different from Linux Mint's own Calendar," see
 [CHANGELOG.md](CHANGELOG.md). For build instructions and the technical reference for every
 compatibility fix, see [BUILD.md](BUILD.md).
 
+## Long-term scope
+
+The project now deliberately serves Linux Mint 22.x on Noble as an older-LTS maintenance edition, rather than pursuing newer Mint releases or LMDE. The official calendar's development motivates this narrower scope; see [SUPPORT.md](SUPPORT.md). Maintenance is best-effort through the upstream April 2029 lifecycle, with no guaranteed schedule.
+
 ## Rebasing onto GNOME Calendar 50
 
 Linux Mint's own `gnome-calendar` package (`48.1+mint1`) is GNOME Calendar 48 plus one Mint
@@ -38,8 +42,7 @@ a couple of removed GTK properties and one manually-backported API
 (`gtk_filter_list_model_set_watch_items()`). The full list, file by file, is in BUILD.md's
 [Compatibility fixes](BUILD.md#compatibility-fixes-from-the-v500-base) section — it was checked
 against a clean upstream v50.0 checkout to confirm every file that differs maps to one of those
-fixes, so nothing else was silently dropped porting it down. CI has since built the result
-clean: 350/350 targets, all 10 tests passing.
+fixes, so nothing else was silently dropped porting it down. An earlier CI build completed 350/350 targets with all 10 tests passing; the current candidate needs fresh validation.
 
 ## The blueprint-compiler gap
 
@@ -54,7 +57,7 @@ blueprint-compiler 0.16.0, with every `find_program('blueprint-compiler', ...)` 
 That surfaced two more packaging-only issues once CI actually reached the packaging step:
 `dpkg-buildpackage` runs meson with `--wrap-mode=nodownload`, which blocks the wrap from being
 fetched *mid-build* (fixed with an explicit `meson subprojects download` step in
-`release-deb.yml`, run earlier while the job still has network access); and `debhelper`'s meson
+the former `release-deb.yml` (now consolidated into `build-debug-release.yml`), run earlier while the job still has network access); and `debhelper`'s meson
 support installs via plain `ninja install` rather than `meson install` (a still-open debhelper
 limitation, Debian bug #1006805), which doesn't understand the `--skip-subprojects` flag needed
 to keep the wrap's own files out of the package — fixed by having `debian/rules`'
@@ -84,8 +87,8 @@ of sync (a `DevelDevel`/`ceDevel` mismatch). Both now consistently use
 `/org/mint/calendar/ce/SearchProvider` (release) and `/org/mint/calendar/ce/Devel/SearchProvider`
 (development).
 
-CI includes an automated `dpkg-query -L` file-list comparison against an installed
-`gnome-calendar` package, verifying zero overlapping paths (see BUILD.md's
+CI includes a normalized non-directory file-list comparison against an installed
+`gnome-calendar` package, intended to detect overlapping paths (see BUILD.md's
 [coexistence test](BUILD.md#coexistence-test)). However, this CI validation runs on Ubuntu 24.04
 runners — runtime validation on a real Linux Mint 22 system is still planned for release
 validation.
@@ -104,12 +107,11 @@ validation.
   hardcoded value never accounted for. `StartupWMClass` is now generated from the same
   `application_id` meson variable used everywhere else, and `main.c` calls
   `g_set_prgname(APPLICATION_ID)` on startup.
-- **Partial namespace isolation** — six `.gresource.xml` files (`event-editor`, `views`,
+- **Historical partial namespace isolation** — six `.gresource.xml` files (`event-editor`, `views`,
   `common`, `calendar-management`, `importer`, `theme`) plus their matching `.c`
-  template-loader strings still reference `/org/gnome/calendar/...` internally. These are
+  template-loader strings previously referenced `/org/gnome/calendar/...` internally. These are
   self-consistent — each file's declared prefix matches exactly what the corresponding C code
-  requests — so nothing is broken, but it's incomplete against the goal of no leftover
-  `gnome-calendar` namespace anywhere in the tree.
+  requests — so those paths did not themselves cause package conflicts. PR #13 migrated matching private UI prefixes and lookups; see the follow-up below.
 - **`debian/rules` execute bit** — has shown up as `0664` rather than `0755` in at least one
   source snapshot reviewed. `dpkg-buildpackage` needs it executable; likely just that snapshot
   losing the bit in transit, but worth confirming directly in the repository before a release
@@ -120,7 +122,7 @@ validation.
   absent.
 - **`gtk_filter_list_model_set_watch_items()` backport** — new code written for this port
   (`gcal_create_writable_calendars_model()` in `gcal-utils.c`), not carried over from anywhere.
-  Flagged in BUILD.md as needing real lifecycle/leak scrutiny once it's been exercised.
+  PR #13 added retained ownership and regression coverage; fresh sanitizer and desktop results are still required.
 
 ## Translations
 

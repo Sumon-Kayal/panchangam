@@ -8,3 +8,5 @@ Now, right after that:
   was going this ways
 - The guys on Evolution Data Server project for being a great help
   making me understand the internals of EDS
+
+Mint Calendar CE also thanks the Linux Mint team for its desktop integration work and the GNOME Calendar and Evolution Data Server communities for the upstream foundation. CE is independent of these projects.
