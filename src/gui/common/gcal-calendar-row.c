@@ -172,7 +172,7 @@ gcal_calendar_row_class_init (GcalCalendarRowClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/common/gcal-calendar-row.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/common/gcal-calendar-row.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalCalendarRow, suffix);
   gtk_widget_class_bind_template_child (widget_class, GcalCalendarRow, header_box);

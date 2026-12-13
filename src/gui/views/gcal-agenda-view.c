@@ -787,7 +787,7 @@ gcal_agenda_view_class_init (GcalAgendaViewClass *klass)
   g_object_class_override_property (object_class, PROP_CONTEXT, "context");
   g_object_class_override_property (object_class, PROP_TIME_DIRECTION, "time-direction");
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/views/gcal-agenda-view.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/views/gcal-agenda-view.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalAgendaView, list_box);
   gtk_widget_class_bind_template_child (widget_class, GcalAgendaView, no_events_row);

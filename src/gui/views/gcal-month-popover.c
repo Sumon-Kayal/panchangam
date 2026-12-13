@@ -463,7 +463,7 @@ gcal_month_popover_class_init (GcalMonthPopoverClass *klass)
                                   G_TYPE_NONE,
                                   0, NULL);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/views/gcal-month-popover.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/views/gcal-month-popover.ui");
 
   gtk_widget_class_bind_template_callback (widget_class, close_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, new_event_button_clicked_cb);
