@@ -48,15 +48,15 @@ struct _GcalAttendeeDetailsPage
   GtkCustomFilter          *not_responded_filter;
 
   GtkWidget                *group_accepted;
-  GtkListBox *list_accepted;
+  GtkListBox               *list_accepted;
   GtkWidget                *group_tentative;
-  GtkListBox *list_tentative;
+  GtkListBox               *list_tentative;
   GtkWidget                *group_declined;
-  GtkListBox *list_declined;
+  GtkListBox               *list_declined;
   GtkWidget                *group_delegated;
-  GtkListBox *list_delegated;
+  GtkListBox               *list_delegated;
   GtkWidget                *group_not_responded;
-  GtkListBox *list_not_responded;
+  GtkListBox               *list_not_responded;
 
   GcalEventAttendeeTypeFilterFlags attendee_type_filter_flags;
 };
@@ -92,10 +92,30 @@ create_attendee_row_widget (void *attendee,
 }
 
 static void
-gcal_attendee_details_page_finalize (GObject *object)
+gcal_attendee_details_page_dispose (GObject *object)
 {
   GcalAttendeeDetailsPage *page = (GcalAttendeeDetailsPage *) object;
 
+  if (page->list_accepted)
+    gtk_list_box_bind_model (page->list_accepted, NULL, NULL, NULL, NULL);
+  if (page->list_tentative)
+    gtk_list_box_bind_model (page->list_tentative, NULL, NULL, NULL, NULL);
+  if (page->list_declined)
+    gtk_list_box_bind_model (page->list_declined, NULL, NULL, NULL, NULL);
+  if (page->list_delegated)
+    gtk_list_box_bind_model (page->list_delegated, NULL, NULL, NULL, NULL);
+  if (page->list_not_responded)
+    gtk_list_box_bind_model (page->list_not_responded, NULL, NULL, NULL, NULL);
+
+  g_clear_object (&page->filter_list_accepted);
+  g_clear_object (&page->filter_list_tentative);
+  g_clear_object (&page->filter_list_declined);
+  g_clear_object (&page->filter_list_delegated);
+  g_clear_object (&page->filter_list_not_responded);
+  if (page->base_filtered_list)
+    gtk_filter_list_model_set_model (page->base_filtered_list, NULL);
+  g_clear_object (&page->base_filtered_list);
+  g_clear_object (&page->attendees);
   g_clear_object (&page->base_filter);
   g_clear_object (&page->accepted_filter);
   g_clear_object (&page->tentative_filter);
@@ -103,15 +123,13 @@ gcal_attendee_details_page_finalize (GObject *object)
   g_clear_object (&page->delegated_filter);
   g_clear_object (&page->not_responded_filter);
 
-  /* g_clear_pointer on these would try to free self->attendees again */
-  page->base_filtered_list = NULL;
-  page->filter_list_accepted = NULL;
-  page->filter_list_tentative = NULL;
-  page->filter_list_declined = NULL;
-  page->filter_list_delegated = NULL;
-  page->filter_list_not_responded = NULL;
-
-  G_OBJECT_CLASS (gcal_attendee_details_page_parent_class)->finalize (object);
+  gtk_widget_dispose_template (GTK_WIDGET (page), GCAL_TYPE_ATTENDEE_DETAILS_PAGE);
+  page->list_accepted = NULL;
+  page->list_tentative = NULL;
+  page->list_declined = NULL;
+  page->list_delegated = NULL;
+  page->list_not_responded = NULL;
+  G_OBJECT_CLASS (gcal_attendee_details_page_parent_class)->dispose (object);
 }
 
 static gboolean
@@ -190,28 +208,28 @@ static void
 gcal_attendee_details_page_init_filter_models (GcalAttendeeDetailsPage *self)
 {
   self->base_filtered_list =
-    gtk_filter_list_model_new (self->attendees,
-                               GTK_FILTER (self->base_filter));
+    gtk_filter_list_model_new (NULL,
+                               GTK_FILTER (g_object_ref (self->base_filter)));
 
   self->filter_list_accepted =
-    gtk_filter_list_model_new (G_LIST_MODEL (self->base_filtered_list),
-                               GTK_FILTER (self->accepted_filter));
+    gtk_filter_list_model_new (G_LIST_MODEL (g_object_ref (self->base_filtered_list)),
+                               GTK_FILTER (g_object_ref (self->accepted_filter)));
 
   self->filter_list_tentative =
-    gtk_filter_list_model_new (G_LIST_MODEL (self->base_filtered_list),
-                               GTK_FILTER (self->tentative_filter));
+    gtk_filter_list_model_new (G_LIST_MODEL (g_object_ref (self->base_filtered_list)),
+                               GTK_FILTER (g_object_ref (self->tentative_filter)));
 
   self->filter_list_declined =
-    gtk_filter_list_model_new (G_LIST_MODEL (self->base_filtered_list),
-                               GTK_FILTER (self->declined_filter));
+    gtk_filter_list_model_new (G_LIST_MODEL (g_object_ref (self->base_filtered_list)),
+                               GTK_FILTER (g_object_ref (self->declined_filter)));
 
   self->filter_list_delegated =
-    gtk_filter_list_model_new (G_LIST_MODEL (self->base_filtered_list),
-                               GTK_FILTER (self->delegated_filter));
+    gtk_filter_list_model_new (G_LIST_MODEL (g_object_ref (self->base_filtered_list)),
+                               GTK_FILTER (g_object_ref (self->delegated_filter)));
 
   self->filter_list_not_responded =
-    gtk_filter_list_model_new (G_LIST_MODEL (self->base_filtered_list),
-                               GTK_FILTER (self->not_responded_filter));
+    gtk_filter_list_model_new (G_LIST_MODEL (g_object_ref (self->base_filtered_list)),
+                               GTK_FILTER (g_object_ref (self->not_responded_filter)));
 }
 
 static void
@@ -311,7 +329,7 @@ gcal_attendee_details_page_class_init (GcalAttendeeDetailsPageClass *klass)
 
   /* object */
 
-  object_class->finalize = gcal_attendee_details_page_finalize;
+  object_class->dispose = gcal_attendee_details_page_dispose;
   object_class->get_property = gcal_attendee_details_page_get_property;
   object_class->set_property = gcal_attendee_details_page_set_property;
 
@@ -398,8 +416,7 @@ gcal_attendee_details_page_class_init (GcalAttendeeDetailsPageClass *klass)
  * @self: a #GcalAttendeeDetailsPage instance.
  * @attendees: a borrowed list of #GcalEventAttendee to display.
  *
- * Sets the attendees for display. This list is owned by the
- * event editor dialog. Do not free here.
+ * Sets the attendees for display, retaining a reference to the model.
  */
 void
 gcal_attendee_details_page_set_attendees (GcalAttendeeDetailsPage *self,
@@ -410,7 +427,7 @@ gcal_attendee_details_page_set_attendees (GcalAttendeeDetailsPage *self,
   if (self->attendees == attendees)
     return;
 
-  self->attendees = attendees;
+  g_set_object (&self->attendees, attendees);
   gtk_filter_list_model_set_model (self->base_filtered_list, self->attendees);
 }
 

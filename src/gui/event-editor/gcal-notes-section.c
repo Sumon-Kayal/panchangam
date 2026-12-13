@@ -70,7 +70,7 @@ static gboolean
 empty_string (gpointer     user_data,
               const gchar *text)
 {
-  return g_utf8_strlen (text, -1) == 0;
+  return !text || *text == '\0';
 }
 
 static void

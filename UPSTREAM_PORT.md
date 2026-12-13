@@ -31,3 +31,7 @@ The archive was inspected and the Git blob hashes of its Meson file and source-d
 - [ ] Real Mint 22.x Cinnamon testing, including calendar sync, recurrence, event duration, meeting links, maps, keyboard navigation, themes and coexistence.
 
 The migration imports the upstream source delta instead of vendoring an archive or replacing the independent fork's packaging. Compatibility adaptations may need further fixes after CI.
+
+## Noble compatibility follow-up
+
+The first full-port CI run failed during Blueprint compilation: the notes closure needed an explicit boolean cast, and agenda filtering used the newer `watch-items` property. The follow-up replaces that property with a custom filter and day notifications, uses GTK list boxes for attendee groups, and corrects attendee model reference ownership. Writable-calendar notifications now have a regression test for item removal and subsequent changes. Fresh CI and Mint runtime validation remain required.
