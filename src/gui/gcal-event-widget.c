@@ -18,25 +18,24 @@
 
 #define G_LOG_DOMAIN "GcalEventWidget"
 
-#include <glib/gi18n.h>
 #include <libecal/libecal.h>
+#include <glib/gi18n.h>
 #include <string.h>
 
+#include "gcal-fading-label.h"
 #include "gcal-application.h"
 #include "gcal-clock.h"
-#include "gcal-context.h"
 #include "gcal-debug.h"
 #include "gcal-event-popover.h"
 #include "gcal-event-widget.h"
-#include "gcal-fading-label.h"
 #include "gcal-overflow-bin.h"
-#include "gcal-utils.h"
 #include "gcal-view.h"
+#include "gcal-utils.h"
 
 #define LOCATION_MAX_LEN 50
-#define DESC_MAX_CHAR 200
-#define INTENSITY(c) ((c->red) * 0.30 + (c->green) * 0.59 + (c->blue) * 0.11)
-#define ICON_SIZE 16
+#define DESC_MAX_CHAR    200
+#define INTENSITY(c)     ((c->red) * 0.30 + (c->green) * 0.59 + (c->blue) * 0.11)
+#define ICON_SIZE        16
 
 typedef struct
 {
@@ -47,45 +46,44 @@ typedef struct
 
 struct _GcalEventWidget
 {
-  GtkWidget parent;
+  GtkWidget           parent;
 
   /* properties */
-  GDateTime *dt_start;
-  GDateTime *dt_end;
+  GDateTime          *dt_start;
+  GDateTime          *dt_end;
 
   /* widgets */
-  GtkWidget *horizontal_box;
-  GtkWidget *timestamp_label;
-  GtkWidget *edge;
-  GtkWidget *overflow_bin;
-  GtkWidget *summary_label;
-  GtkWidget *vertical_box;
+  GtkWidget          *horizontal_box;
+  GtkWidget          *timestamp_label;
+  GtkWidget          *edge;
+  GtkWidget          *overflow_bin;
+  GtkWidget          *summary_label;
+  GtkWidget          *vertical_box;
   GtkEventController *drag_source;
-  GtkWidget *preview_popover;
+  GtkWidget          *preview_popover;
 
   /* internal data */
-  gchar *css_class;
+  gchar              *css_class;
 
-  GcalEvent *event;
+  GcalEvent          *event;
 
-  GtkOrientation orientation;
+  GtkOrientation      orientation;
 
   GcalTimestampPolicy timestamp_policy;
 
-  gint old_width;
-  gint old_height;
-
-  GcalContext *context;
+  GSignalGroup       *clock_signal_group;
+  GSignalGroup       *context_signal_group;
+  GSignalGroup       *event_signal_group;
 };
 
 enum
 {
   PROP_0,
-  PROP_CONTEXT,
   PROP_EVENT,
   PROP_TIMESTAMP_POLICY,
+  N_PROPS,
+
   PROP_ORIENTATION,
-  NUM_PROPS
 };
 
 enum
@@ -101,16 +99,11 @@ typedef enum
   CURSOR_GRABBING
 } CursorType;
 
-static guint signals[NUM_SIGNALS] = {
-  0,
-};
+static guint signals[NUM_SIGNALS] = { 0, };
+static GParamSpec *properties[N_PROPS] = { NULL, };
 
-static gboolean read_only_to_propagation_phase_cb (GBinding *binding,
-                                                   const GValue *from_value,
-                                                   GValue *to_value,
-                                                   gpointer user_data);
-
-G_DEFINE_TYPE_WITH_CODE (GcalEventWidget, gcal_event_widget, GTK_TYPE_WIDGET, G_IMPLEMENT_INTERFACE (GTK_TYPE_ORIENTABLE, NULL));
+G_DEFINE_TYPE_WITH_CODE (GcalEventWidget, gcal_event_widget, GTK_TYPE_WIDGET,
+                         G_IMPLEMENT_INTERFACE (GTK_TYPE_ORIENTABLE, NULL));
 
 /*
  * Auxiliary methods
@@ -240,7 +233,7 @@ update_color (GcalEventWidget *self)
 
 static void
 gcal_event_widget_set_event_tooltip (GcalEventWidget *self,
-                                     GcalEvent *event)
+                                     GcalEvent       *event)
 {
   g_autoptr (GDateTime) tooltip_start = NULL;
   g_autoptr (GDateTime) tooltip_end = NULL;
@@ -251,6 +244,7 @@ gcal_event_widget_set_event_tooltip (GcalEventWidget *self,
   GString *tooltip_mesg;
   gboolean allday, multiday, is_ltr;
   guint description_len;
+  GcalContext *context;
 
   tooltip_mesg = g_string_new (NULL);
   escaped_summary = g_markup_escape_text (gcal_event_get_summary (event), -1);
@@ -280,12 +274,13 @@ gcal_event_widget_set_event_tooltip (GcalEventWidget *self,
     }
   else
     {
+      context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
       tooltip_start = g_date_time_to_local (gcal_event_get_date_start (event));
       tooltip_end = g_date_time_to_local (gcal_event_get_date_end (event));
 
       if (multiday)
         {
-          switch (gcal_context_get_time_format (self->context))
+          switch (gcal_context_get_time_format (context))
             {
             case GCAL_TIME_FORMAT_24H:
               if (is_ltr)
@@ -316,7 +311,7 @@ gcal_event_widget_set_event_tooltip (GcalEventWidget *self,
         }
       else
         {
-          switch (gcal_context_get_time_format (self->context))
+          switch (gcal_context_get_time_format (context))
             {
             case GCAL_TIME_FORMAT_24H:
               if (is_ltr)
@@ -386,7 +381,7 @@ gcal_event_widget_set_event_tooltip (GcalEventWidget *self,
           if (service_name)
             {
               /* Translators: %s is the meeting service name for the event (e.g. "Google Meet") */
-              g_string_append_printf (string, _ ("\n\nOn %s"), service_name);
+              g_string_append_printf (string, _("\n\nOn %s"), service_name);
             }
           else
             {
@@ -394,18 +389,19 @@ gcal_event_widget_set_event_tooltip (GcalEventWidget *self,
 
               if (truncated_location->len > LOCATION_MAX_LEN)
                 {
-                  g_string_truncate (truncated_location, LOCATION_MAX_LEN - 1);
+                  char *cut = g_utf8_offset_to_pointer (truncated_location->str, LOCATION_MAX_LEN - 1);
+                  g_string_truncate (truncated_location, cut - truncated_location->str);
                   g_string_append (truncated_location, "…");
                 }
 
               /* Translators: %s is a URL informed as the location of the event */
-              g_string_append_printf (string, _ ("\n\nAt %s"), truncated_location->str);
+              g_string_append_printf (string, _("\n\nAt %s"), truncated_location->str);
             }
         }
       else
         {
           /* Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue") */
-          g_string_append_printf (string, _ ("\n\nAt %s"), location);
+          g_string_append_printf (string, _("\n\nAt %s"), location);
         }
 
       escaped_location = g_markup_escape_text (string->str, -1);
@@ -426,7 +422,8 @@ gcal_event_widget_set_event_tooltip (GcalEventWidget *self,
       /* If the description is larger than DESC_MAX_CHAR, ellipsize it */
       if (description_len > DESC_MAX_CHAR)
         {
-          g_string_truncate (tooltip_desc, DESC_MAX_CHAR - 1);
+          char *cut = g_utf8_offset_to_pointer (tooltip_desc->str, DESC_MAX_CHAR - 1);
+          g_string_truncate (tooltip_desc, cut - tooltip_desc->str);
           g_string_append (tooltip_desc, "…");
         }
 
@@ -446,10 +443,11 @@ static void
 gcal_event_widget_update_timestamp (GcalEventWidget *self)
 {
   g_autofree gchar *timestamp_str = NULL;
+  GcalContext *context;
 
-  if (GCAL_IS_EVENT (self->event) &&
-      self->timestamp_policy != GCAL_TIMESTAMP_POLICY_NONE)
+  if (self->event && self->timestamp_policy != GCAL_TIMESTAMP_POLICY_NONE)
     {
+      context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
       g_autoptr (GDateTime) time = NULL;
 
       if (self->timestamp_policy == GCAL_TIMESTAMP_POLICY_START)
@@ -464,8 +462,8 @@ gcal_event_widget_update_timestamp (GcalEventWidget *self)
          * More formats can be found on the doc:
          * https://docs.gtk.org/glib/method.DateTime.format.html
          */
-        timestamp_str = g_date_time_format (time, _ ("%a %B %d"));
-      else if (gcal_context_get_time_format (self->context) == GCAL_TIME_FORMAT_24H)
+        timestamp_str = g_date_time_format (time, _("%a %B %d"));
+      else if (gcal_context_get_time_format (context) == GCAL_TIME_FORMAT_24H)
         timestamp_str = g_date_time_format (time, "%R");
       else
         timestamp_str = g_date_time_format (time, "%I:%M %P");
@@ -476,77 +474,9 @@ gcal_event_widget_update_timestamp (GcalEventWidget *self)
 }
 
 static void
-gcal_event_widget_set_event_internal (GcalEventWidget *self,
-                                      GcalEvent *event)
-{
-  /*
-   * This function is called only once, since the property is
-   * set as CONSTRUCT_ONLY. Any other attempt to set an event
-   * will be ignored.
-   *
-   * Because of that condition, we don't really have to care about
-   * disconnecting functions or cleaning up the previous event.
-   */
-
-  /* The event spawns with a floating reference, and we take it's ownership */
-  g_set_object (&self->event, event);
-
-  /*
-   * Initially, the widget's start and end dates are the same
-   * of the event's ones. We may change it afterwards.
-   */
-  gcal_event_widget_set_date_start (self, gcal_event_get_date_start (event));
-  gcal_event_widget_set_date_end (self, gcal_event_get_date_end (event));
-
-  /* Update color */
-  update_color (self);
-
-  g_signal_connect_object (event,
-                           "notify::color",
-                           G_CALLBACK (update_color),
-                           self,
-                           G_CONNECT_SWAPPED);
-
-  g_signal_connect_object (event,
-                           "notify::summary",
-                           G_CALLBACK (gtk_widget_queue_draw),
-                           self,
-                           G_CONNECT_SWAPPED);
-
-  g_signal_connect_object (self->context,
-                           "notify::time-format",
-                           G_CALLBACK (gcal_event_widget_update_timestamp),
-                           self,
-                           G_CONNECT_SWAPPED);
-
-  /* Tooltip */
-  gcal_event_widget_set_event_tooltip (self, event);
-
-  /* Summary label */
-  g_object_bind_property (event,
-                          "summary",
-                          self->summary_label,
-                          "label",
-                          G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-
-  g_object_bind_property_full (gcal_event_get_calendar (event),
-                               "read-only",
-                               self->drag_source,
-                               "propagation-phase",
-                               G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE,
-                               read_only_to_propagation_phase_cb,
-                               NULL,
-                               self,
-                               NULL);
-
-  gcal_event_widget_update_style (self);
-  gcal_event_widget_update_timestamp (self);
-}
-
-static void
-reply_preview_callback (GtkWidget *event_popover,
-                        PreviewData *data,
-                        GcalEventPreviewAction action)
+reply_preview_callback (GtkWidget              *event_popover,
+                        PreviewData            *data,
+                        GcalEventPreviewAction  action)
 {
   if (data->callback)
     data->callback (data->event_widget, action, data->user_data);
@@ -562,15 +492,16 @@ reply_preview_callback (GtkWidget *event_popover,
   g_clear_pointer (&data, g_free);
 }
 
+
 /*
  * Callbacks
  */
 
 static void
 on_click_gesture_pressed_cb (GtkGestureClick *click_gesture,
-                             gint n_press,
-                             gdouble x,
-                             gdouble y,
+                             gint             n_press,
+                             gdouble          x,
+                             gdouble          y,
                              GcalEventWidget *self)
 {
   gtk_gesture_set_state (GTK_GESTURE (click_gesture), GTK_EVENT_SEQUENCE_CLAIMED);
@@ -578,13 +509,14 @@ on_click_gesture_pressed_cb (GtkGestureClick *click_gesture,
 
 static void
 on_click_gesture_release_cb (GtkGestureClick *click_gesture,
-                             gint n_press,
-                             gdouble x,
-                             gdouble y,
+                             gint             n_press,
+                             gdouble          x,
+                             gdouble          y,
                              GcalEventWidget *self)
 {
-  GdkRectangle rect;
   gboolean not_inside_list_box;
+  GdkRectangle rect;
+  gint half_width;
 
   gtk_gesture_set_state (GTK_GESTURE (click_gesture), GTK_EVENT_SEQUENCE_CLAIMED);
   g_signal_emit (self, signals[ACTIVATE], 0);
@@ -594,18 +526,21 @@ on_click_gesture_release_cb (GtkGestureClick *click_gesture,
   not_inside_list_box = !gtk_widget_get_ancestor (GTK_WIDGET (self), GTK_TYPE_LIST_BOX);
   if (not_inside_list_box && gcal_event_is_multiday (self->event))
     {
-      rect.x = x;
+      rect.width = gtk_widget_get_width (GTK_WIDGET (self));
+      rect.height = gtk_widget_get_height (GTK_WIDGET (self));
+
+      half_width = rect.width / 2;
+
+      rect.x = CLAMP (x - half_width, -half_width, half_width);
       rect.y = 0;
-      rect.width = 1;
-      rect.height = 1;
 
       gtk_popover_set_pointing_to (GTK_POPOVER (self->preview_popover), &rect);
     }
 }
 
 static void
-on_drag_source_begin_cb (GtkDragSource *source,
-                         GdkDrag *drag,
+on_drag_source_begin_cb (GtkDragSource   *source,
+                         GdkDrag         *drag,
                          GcalEventWidget *self)
 {
   g_autoptr (GdkPaintable) paintable = NULL;
@@ -614,74 +549,54 @@ on_drag_source_begin_cb (GtkDragSource *source,
   gtk_drag_source_set_icon (source, paintable, 0, 0);
 }
 
-static GdkContentProvider *
-on_drag_source_prepare_cb (GtkDragSource *source,
-                           gdouble x,
-                           gdouble y,
+static GdkContentProvider*
+on_drag_source_prepare_cb (GtkDragSource   *source,
+                           gdouble          x,
+                           gdouble          y,
                            GcalEventWidget *self)
 {
   return gdk_content_provider_new_typed (GCAL_TYPE_EVENT_WIDGET, self);
 }
 
 static void
-on_event_popover_closed_cb (GtkWidget *event_popover,
+on_event_popover_closed_cb (GtkWidget   *event_popover,
                             PreviewData *data)
 {
   reply_preview_callback (event_popover, data, GCAL_EVENT_PREVIEW_ACTION_NONE);
 }
 
 static void
-on_event_popover_edit_cb (GtkWidget *event_popover,
-                          PreviewData *data)
+on_event_popover_edit_cb (GtkWidget   *event_popover,
+                               PreviewData *data)
 {
   reply_preview_callback (event_popover, data, GCAL_EVENT_PREVIEW_ACTION_EDIT);
 }
 
-static gboolean
-read_only_to_propagation_phase_cb (GBinding *binding,
-                                   const GValue *from_value,
-                                   GValue *to_value,
+static GtkPropagationPhase
+read_only_to_propagation_phase_cb (gpointer source_object,
+                                   gboolean read_only,
                                    gpointer user_data)
 {
-  GtkPropagationPhase phase;
-
-  if (g_value_get_boolean (from_value))
-    phase = GTK_PHASE_NONE;
-  else
-    phase = GTK_PHASE_BUBBLE;
-
-  g_value_set_enum (to_value, phase);
-
-  return TRUE;
+  return read_only ? GTK_PHASE_NONE : GTK_PHASE_BUBBLE;
 }
+
 
 /*
  * GObject overrides
  */
 
 static void
-gcal_event_widget_set_property (GObject *object,
-                                guint property_id,
+gcal_event_widget_set_property (GObject      *object,
+                                guint         property_id,
                                 const GValue *value,
-                                GParamSpec *pspec)
+                                GParamSpec   *pspec)
 {
   GcalEventWidget *self = GCAL_EVENT_WIDGET (object);
 
   switch (property_id)
     {
-    case PROP_CONTEXT:
-      g_assert (self->context == NULL);
-      self->context = g_value_dup_object (value);
-
-      g_signal_connect_object (gcal_context_get_clock (self->context),
-                               "minute-changed",
-                               G_CALLBACK (update_color),
-                               self,
-                               G_CONNECT_SWAPPED);
-      break;
-
     case PROP_EVENT:
-      gcal_event_widget_set_event_internal (self, g_value_get_object (value));
+      gcal_event_widget_set_event (self, g_value_get_object (value));
       break;
 
     case PROP_TIMESTAMP_POLICY:
@@ -702,19 +617,15 @@ gcal_event_widget_set_property (GObject *object,
 }
 
 static void
-gcal_event_widget_get_property (GObject *object,
-                                guint property_id,
-                                GValue *value,
-                                GParamSpec *pspec)
+gcal_event_widget_get_property (GObject      *object,
+                                guint         property_id,
+                                GValue       *value,
+                                GParamSpec   *pspec)
 {
   GcalEventWidget *self = GCAL_EVENT_WIDGET (object);
 
   switch (property_id)
     {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
     case PROP_EVENT:
       g_value_set_object (value, self->event);
       break;
@@ -737,6 +648,10 @@ gcal_event_widget_dispose (GObject *object)
 {
   GcalEventWidget *self = GCAL_EVENT_WIDGET (object);
 
+  g_clear_object (&self->clock_signal_group);
+  g_clear_object (&self->context_signal_group);
+  g_clear_object (&self->event_signal_group);
+
   g_clear_pointer (&self->preview_popover, gtk_widget_unparent);
   g_clear_pointer (&self->overflow_bin, gtk_widget_unparent);
   g_clear_pointer (&self->edge, gtk_widget_unparent);
@@ -751,24 +666,13 @@ gcal_event_widget_finalize (GObject *object)
 
   self = GCAL_EVENT_WIDGET (object);
 
-  /* disconnect signals */
-  g_signal_handlers_disconnect_by_func (self->event, update_color, self);
-  g_signal_handlers_disconnect_by_func (self->event, gtk_widget_queue_draw, self);
-
   /* releasing properties */
   g_clear_pointer (&self->css_class, g_free);
   g_clear_object (&self->event);
-  g_clear_object (&self->context);
 
   G_OBJECT_CLASS (gcal_event_widget_parent_class)->finalize (object);
 }
 
-/**
- * Initializes the class definition for event widgets.
- *
- * Registers properties, activation behavior, keyboard shortcuts, template
- * bindings, accessibility metadata, and layout configuration.
- */
 static void
 gcal_event_widget_class_init (GcalEventWidgetClass *klass)
 {
@@ -783,30 +687,13 @@ gcal_event_widget_class_init (GcalEventWidgetClass *klass)
   object_class->finalize = gcal_event_widget_finalize;
 
   /**
-   * GcalEventWidget::context:
-   *
-   * The context of the event.
-   */
-  g_object_class_install_property (object_class,
-                                   PROP_CONTEXT,
-                                   g_param_spec_object ("context",
-                                                        "Context",
-                                                        "Context",
-                                                        GCAL_TYPE_CONTEXT,
-                                                        G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS));
-
-  /**
    * GcalEventWidget::event:
    *
    * The event this widget represents.
    */
-  g_object_class_install_property (object_class,
-                                   PROP_EVENT,
-                                   g_param_spec_object ("event",
-                                                        "Event",
-                                                        "The event this widget represents",
-                                                        GCAL_TYPE_EVENT,
-                                                        G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
+  properties[PROP_EVENT] = g_param_spec_object ("event", NULL, NULL,
+                                                GCAL_TYPE_EVENT,
+                                                G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
    * GcalEventWidget::timestamp-policy:
@@ -816,14 +703,12 @@ gcal_event_widget_class_init (GcalEventWidgetClass *klass)
    * Whether to show the start time, end time, or no time for the
    * event. Depending on the event's kind, it will be an hour or a day.
    */
-  g_object_class_install_property (object_class,
-                                   PROP_TIMESTAMP_POLICY,
-                                   g_param_spec_enum ("timestamp-policy",
-                                                      "Timestamp Policy",
-                                                      "The policy for this widget's timestamp",
-                                                      GCAL_TYPE_TIMESTAMP_POLICY,
-                                                      GCAL_TIMESTAMP_POLICY_NONE,
-                                                      G_PARAM_READWRITE));
+  properties[PROP_TIMESTAMP_POLICY] = g_param_spec_enum ("timestamp-policy", NULL, NULL,
+                                                         GCAL_TYPE_TIMESTAMP_POLICY,
+                                                         GCAL_TIMESTAMP_POLICY_NONE,
+                                                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  g_object_class_install_properties (object_class, N_PROPS, properties);
 
   /**
    * GcalEventWidget::orientation:
@@ -832,39 +717,7 @@ gcal_event_widget_class_init (GcalEventWidgetClass *klass)
    */
   g_object_class_override_property (object_class, PROP_ORIENTATION, "orientation");
 
-  signals[ACTIVATE] = g_signal_new ("activate",
-                                    GCAL_TYPE_EVENT_WIDGET,
-                                    G_SIGNAL_RUN_FIRST | G_SIGNAL_ACTION,
-                                    0,
-                                    NULL, NULL,
-                                    g_cclosure_marshal_VOID__VOID,
-                                    G_TYPE_NONE,
-                                    0);
-
-  gtk_widget_class_set_activate_signal (widget_class, signals[ACTIVATE]);
-
-  {
-    g_autoptr (GtkShortcutAction) activate_action = NULL;
-    const guint activate_keyvals[] = {
-      GDK_KEY_space,
-      GDK_KEY_KP_Space,
-      GDK_KEY_Return,
-      GDK_KEY_ISO_Enter,
-      GDK_KEY_KP_Enter,
-    };
-
-    activate_action = gtk_signal_action_new ("activate");
-
-    for (size_t i = 0; i < G_N_ELEMENTS (activate_keyvals); i++)
-      {
-        g_autoptr (GtkShortcut) activate_shortcut = NULL;
-
-        activate_shortcut = gtk_shortcut_new (gtk_keyval_trigger_new (activate_keyvals[i], 0),
-                                              g_object_ref (activate_action));
-
-        gtk_widget_class_add_shortcut (widget_class, activate_shortcut);
-      }
-  }
+  signals[ACTIVATE] = gcal_create_activate_signal_and_shortcuts (widget_class, GCAL_TYPE_EVENT_WIDGET);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/gui/gcal-event-widget.ui");
 
@@ -880,6 +733,7 @@ gcal_event_widget_class_init (GcalEventWidgetClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, on_click_gesture_release_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_drag_source_begin_cb);
   gtk_widget_class_bind_template_callback (widget_class, on_drag_source_prepare_cb);
+  gtk_widget_class_bind_template_callback (widget_class, read_only_to_propagation_phase_cb);
 
   gtk_widget_class_set_css_name (widget_class, "event");
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_TOGGLE_BUTTON);
@@ -903,14 +757,32 @@ gcal_event_widget_init (GcalEventWidget *self)
   gtk_accessible_update_state (GTK_ACCESSIBLE (self),
                                GTK_ACCESSIBLE_STATE_PRESSED, FALSE,
                                -1);
+
+  self->clock_signal_group = g_signal_group_new (GCAL_TYPE_CLOCK);
+  g_signal_group_connect_swapped (self->clock_signal_group,
+                                  "minute-changed",
+                                  G_CALLBACK (update_color),
+                                  self);
+
+  self->context_signal_group = g_signal_group_new (GCAL_TYPE_CONTEXT);
+  g_signal_group_connect_swapped (self->context_signal_group,
+                                  "notify::time-format",
+                                  G_CALLBACK (gcal_event_widget_update_timestamp),
+                                  self);
+
+  self->event_signal_group = g_signal_group_new (GCAL_TYPE_EVENT);
+  g_signal_group_connect_swapped (self->event_signal_group,
+                                  "notify::color",
+                                  G_CALLBACK (update_color),
+                                  self);
+
+
 }
 
-GtkWidget *
-gcal_event_widget_new (GcalContext *context,
-                       GcalEvent *event)
+GtkWidget*
+gcal_event_widget_new (GcalEvent   *event)
 {
   return g_object_new (GCAL_TYPE_EVENT_WIDGET,
-                       "context", context,
                        "event", event,
                        NULL);
 }
@@ -924,7 +796,7 @@ gcal_event_widget_new (GcalContext *context,
  *
  * Returns: (transfer none): a #GDateTime
  */
-GDateTime *
+GDateTime*
 gcal_event_widget_get_date_end (GcalEventWidget *self)
 {
   g_return_val_if_fail (GCAL_IS_EVENT_WIDGET (self), NULL);
@@ -948,7 +820,7 @@ gcal_event_widget_get_date_end (GcalEventWidget *self)
  */
 void
 gcal_event_widget_set_date_end (GcalEventWidget *self,
-                                GDateTime *date_end)
+                                GDateTime       *date_end)
 {
   g_return_if_fail (GCAL_IS_EVENT_WIDGET (self));
 
@@ -976,7 +848,7 @@ gcal_event_widget_set_date_end (GcalEventWidget *self,
  *
  * Returns: (transfer none): a #GDateTime
  */
-GDateTime *
+GDateTime*
 gcal_event_widget_get_date_start (GcalEventWidget *self)
 {
   g_return_val_if_fail (GCAL_IS_EVENT_WIDGET (self), NULL);
@@ -1000,7 +872,7 @@ gcal_event_widget_get_date_start (GcalEventWidget *self)
  */
 void
 gcal_event_widget_set_date_start (GcalEventWidget *self,
-                                  GDateTime *date_start)
+                                  GDateTime       *date_start)
 {
   g_return_if_fail (GCAL_IS_EVENT_WIDGET (self));
 
@@ -1028,8 +900,8 @@ gcal_event_widget_set_date_start (GcalEventWidget *self,
  * event. Depending on the event's kind, it will be an hour or a day.
  */
 void
-gcal_event_widget_set_timestamp_policy (GcalEventWidget *self,
-                                        GcalTimestampPolicy policy)
+gcal_event_widget_set_timestamp_policy (GcalEventWidget     *self,
+                                        GcalTimestampPolicy  policy)
 {
   g_return_if_fail (GCAL_IS_EVENT_WIDGET (self));
   g_return_if_fail (policy >= GCAL_TIMESTAMP_POLICY_NONE && policy <= GCAL_TIMESTAMP_POLICY_END);
@@ -1040,7 +912,7 @@ gcal_event_widget_set_timestamp_policy (GcalEventWidget *self,
 
       gcal_event_widget_update_timestamp (self);
 
-      g_object_notify (G_OBJECT (self), "timestamp-policy");
+      g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_TIMESTAMP_POLICY]);
     }
 }
 
@@ -1055,9 +927,9 @@ gcal_event_widget_set_timestamp_policy (GcalEventWidget *self,
  * the edit button is clicked.
  */
 void
-gcal_event_widget_show_preview (GcalEventWidget *self,
-                                GcalEventPreviewCallback callback,
-                                gpointer user_data)
+gcal_event_widget_show_preview (GcalEventWidget          *self,
+                                GcalEventPreviewCallback  callback,
+                                gpointer                  user_data)
 {
   PreviewData *data;
 
@@ -1070,7 +942,7 @@ gcal_event_widget_show_preview (GcalEventWidget *self,
   data->callback = callback;
   data->user_data = user_data;
 
-  self->preview_popover = gcal_event_popover_new (self->context, self->event);
+  self->preview_popover = gcal_event_popover_new (self->event);
   g_object_add_weak_pointer (G_OBJECT (self->preview_popover), (gpointer *) &self->preview_popover);
 
   gtk_widget_set_parent (self->preview_popover, GTK_WIDGET (self));
@@ -1092,7 +964,7 @@ gcal_event_widget_show_preview (GcalEventWidget *self,
  *
  * Returns: (transfer none): a #GcalEvent
  */
-GcalEvent *
+GcalEvent*
 gcal_event_widget_get_event (GcalEventWidget *self)
 {
   g_return_val_if_fail (GCAL_IS_EVENT_WIDGET (self), NULL);
@@ -1100,10 +972,52 @@ gcal_event_widget_get_event (GcalEventWidget *self)
   return self->event;
 }
 
-GtkWidget *
+/**
+ * gcal_event_widget_set_event:
+ * @event: (nullable)(transfer none): the event
+ *
+ * Sets the event of this widget to @event.
+ */
+void
+gcal_event_widget_set_event (GcalEventWidget *self,
+                             GcalEvent       *event)
+{
+  g_assert (GCAL_IS_EVENT_WIDGET (self));
+  g_assert (event == NULL || GCAL_IS_EVENT (event));
+
+  if (!g_set_object (&self->event, event))
+    return;
+
+  if (event)
+    {
+      GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+
+      gcal_event_widget_set_date_start (self, gcal_event_get_date_start (event));
+      gcal_event_widget_set_date_end (self, gcal_event_get_date_end (event));
+
+      g_signal_group_set_target (self->context_signal_group, context);
+      g_signal_group_set_target (self->clock_signal_group, gcal_context_get_clock (context));
+      g_signal_group_set_target (self->event_signal_group, event);
+
+      update_color (self);
+      gcal_event_widget_set_event_tooltip (self, event);
+      gcal_event_widget_update_style (self);
+      gcal_event_widget_update_timestamp (self);
+    }
+  else
+    {
+      g_signal_group_set_target (self->context_signal_group, NULL);
+      g_signal_group_set_target (self->clock_signal_group, NULL);
+      g_signal_group_set_target (self->event_signal_group, NULL);
+    }
+
+  g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_EVENT]);
+}
+
+GtkWidget*
 gcal_event_widget_clone (GcalEventWidget *widget)
 {
-  return gcal_event_widget_new (widget->context, widget->event);
+  return gcal_event_widget_new (widget->event);
 }
 
 /**

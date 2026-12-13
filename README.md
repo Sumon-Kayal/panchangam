@@ -9,14 +9,14 @@
 [![CodeQL](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml)
 <img src="https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/month-view.png" width="922" alt="Mint Calendar CE">
 
-Based on GNOME Calendar 50.0 with selected 51.0 backports, Linux Mint's compatibility patch and a maintenance focus on the Mint 22 LTS family. A full 51.0 port remains in progress.
+Based on GNOME Calendar 51.0, with Linux Mint's compatibility patch and a maintenance focus on the Mint 22 LTS family. The 51.0 source migration is integrated; fresh Noble CI and Mint desktop validation remain required.
 
 </div>
 
 A community-maintained, Linux Mint-flavored fork of [GNOME Calendar](https://apps.gnome.org/Calendar/),
 distributed independently — not an official Linux Mint or GNOME project.
 
-> **Status:** v1.5 — unreleased (51.0 compatibility port in progress)
+> **Status:** v1.5 — unreleased (51.0 port pending validation)
 > **Target:** Linux Mint 22.x (Ubuntu 24.04 Noble base)
 > **Package:** Native `.deb`
 
@@ -34,7 +34,7 @@ Mint Calendar CE serves users remaining on Linux Mint 22.x as the Mint team deve
 | Official Mint project            | Yes                           | —                       | No — independent/community                                                               |
 | Where to get it                  | Mint's own repos              | GNOME / Flathub        | This project's [Releases page](https://github.com/Sumon-Kayal/mint-calendar-ce/releases) |
 
-In short: Mint Calendar CE brings the newer GNOME Calendar 50 feature base to Linux Mint 22,
+In short: Mint Calendar CE brings the newer GNOME Calendar 51 feature base to Linux Mint 22,
 carries forward Linux Mint's compatibility work, and packages it independently under Mint
 Calendar CE branding.
 
@@ -42,7 +42,9 @@ Calendar CE branding.
 
 - Selected GNOME Calendar 51.0 fixes: remote iCalendar LF/CRLF recognition and regression tests, week-view zoom direction and preserving existing refresh settings.
 - About dialog support link points to CE's issue tracker.
-- Full upstream 51.0 compatibility work is tracked in [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The current core remains 50.0-based.
+- GNOME Calendar 51.0 GListModel calendar engine, updated timeline/search, month/week/agenda rendering and event editor; new meeting-link and map location support.
+- Import updated upstream translations and event-list tests.
+- Port newer GTK/libadwaita UI and CSS syntax to the Noble dependency floor. Validation status is tracked in [UPSTREAM_PORT.md](UPSTREAM_PORT.md).
 
 ### Earlier v1.0 development work
 
@@ -72,7 +74,7 @@ Distributed as a `.deb`. Grab the latest from the
 sudo apt install ./mint-calendar-ce_*.deb
 ```
 
-The v50.0 feature set has been ported to build against Mint 22 / Ubuntu 24.04's own GTK4
+The v51.0 source has been adapted to build against Mint 22 / Ubuntu 24.04's own GTK4
 and libadwaita stack directly — no PPA, container, or newer base is required. See
 [BUILD.md](BUILD.md) for the compatibility work, dependency list, and build details.
 
@@ -155,7 +157,7 @@ contributions.
 
 **What is Mint Calendar CE?**
 A community-maintained fork of GNOME Calendar for Linux Mint. It's based on GNOME Calendar's
-v50.0 release with selected 51.0 backports, carries forward Linux Mint's own compatibility patch, and has
+v51.0 release, carries forward Linux Mint's own compatibility patch, and has
 independent Mint-Y-Dark branding.
 
 **Is this an official Linux Mint project?**

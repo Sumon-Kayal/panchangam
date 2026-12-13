@@ -22,47 +22,41 @@
 
 #include <glib/gi18n.h>
 
-#include "gcal-calendar-management-page.h"
 #include "gcal-calendar.h"
-#include "gcal-calendars-page.h"
 #include "gcal-context.h"
+#include "gcal-calendar-management-page.h"
+#include "gcal-calendars-page.h"
 #include "gcal-debug.h"
 #include "gcal-utils.h"
 
 struct _GcalCalendarsPage
 {
-  AdwNavigationPage parent;
+  AdwNavigationPage   parent;
 
-  GtkListBox *listbox;
-  AdwToastOverlay *toast_overlay;
+  GtkListBox         *listbox;
+  AdwToastOverlay    *toast_overlay;
 
-  AdwToast *toast;
-
-  GcalContext *context;
+  AdwToast           *toast;
 };
 
-static void gcal_calendar_management_page_iface_init (GcalCalendarManagementPageInterface *iface);
+static void          gcal_calendar_management_page_iface_init    (GcalCalendarManagementPageInterface *iface);
 
-static void on_calendar_color_changed_cb (GcalCalendar *calendar,
-                                          GParamSpec *pspec,
-                                          GtkImage *icon);
+static void          on_calendar_color_changed_cb                (GcalCalendar       *calendar,
+                                                                  GParamSpec         *pspec,
+                                                                  GtkImage           *icon);
 
-G_DEFINE_TYPE_WITH_CODE (GcalCalendarsPage, gcal_calendars_page, ADW_TYPE_NAVIGATION_PAGE, G_IMPLEMENT_INTERFACE (GCAL_TYPE_CALENDAR_MANAGEMENT_PAGE, gcal_calendar_management_page_iface_init))
+G_DEFINE_TYPE_WITH_CODE (GcalCalendarsPage, gcal_calendars_page, ADW_TYPE_NAVIGATION_PAGE,
+                         G_IMPLEMENT_INTERFACE (GCAL_TYPE_CALENDAR_MANAGEMENT_PAGE,
+                                                gcal_calendar_management_page_iface_init))
 
-enum
-{
-  PROP_0,
-  PROP_CONTEXT,
-  N_PROPS
-};
 
 /*
  * Auxiliary methods
  */
 
-static GtkWidget *
+static GtkWidget*
 make_calendar_row (GcalCalendarsPage *self,
-                   GcalCalendar *calendar)
+                   GcalCalendar      *calendar)
 {
   g_autoptr (GdkPaintable) color_paintable = NULL;
   g_autofree gchar *parent_name = NULL;
@@ -122,7 +116,7 @@ make_calendar_row (GcalCalendarsPage *self,
 
 static void
 add_calendar (GcalCalendarsPage *self,
-              GcalCalendar *calendar)
+              GcalCalendar      *calendar)
 {
   GtkWidget *child;
   GtkWidget *row;
@@ -144,9 +138,10 @@ add_calendar (GcalCalendarsPage *self,
   gtk_list_box_append (self->listbox, row);
 }
 
+
 static void
 remove_calendar (GcalCalendarsPage *self,
-                 GcalCalendar *calendar)
+                 GcalCalendar      *calendar)
 {
   GtkWidget *child;
 
@@ -166,7 +161,7 @@ remove_calendar (GcalCalendarsPage *self,
 
 static void
 delete_calendar (GcalCalendarsPage *self,
-                 GcalCalendar *calendar)
+                 GcalCalendar      *calendar)
 {
   g_autoptr (GError) error = NULL;
   ESource *removed_source;
@@ -190,109 +185,9 @@ delete_calendar (GcalCalendarsPage *self,
     }
 }
 
-/*
- * Callbacks
- */
-
-static gint
-listbox_sort_func (GtkListBoxRow *row1,
-                   GtkListBoxRow *row2,
-                   gpointer user_data)
-{
-  GcalCalendar *calendar1;
-  GcalCalendar *calendar2;
-  const gchar *parent_name1;
-  const gchar *parent_name2;
-  gint retval;
-
-  calendar1 = g_object_get_data (G_OBJECT (row1), "calendar");
-  calendar2 = g_object_get_data (G_OBJECT (row2), "calendar");
-
-  retval = g_ascii_strcasecmp (gcal_calendar_get_name (calendar1), gcal_calendar_get_name (calendar2));
-
-  if (retval != 0)
-    return retval;
-
-  parent_name1 = e_source_get_display_name (gcal_calendar_get_parent_source (calendar1));
-  parent_name2 = e_source_get_display_name (gcal_calendar_get_parent_source (calendar2));
-
-  return g_strcmp0 (parent_name1, parent_name2);
-}
-
 static void
-on_calendar_color_changed_cb (GcalCalendar *calendar,
-                              GParamSpec *pspec,
-                              GtkImage *icon)
-{
-  g_autoptr (GdkPaintable) color_paintable = NULL;
-  const GdkRGBA *color;
-
-  color = gcal_calendar_get_color (calendar);
-  color_paintable = get_circle_paintable_from_color (color, 24);
-  gtk_image_set_from_paintable (GTK_IMAGE (icon), color_paintable);
-}
-
-static void
-on_listbox_row_activated_cb (GtkListBox *listbox,
-                             GtkListBoxRow *row,
-                             GcalCalendarsPage *self)
-{
-  GcalCalendarManagementPage *page = GCAL_CALENDAR_MANAGEMENT_PAGE (self);
-
-  GcalCalendar *calendar = g_object_get_data (G_OBJECT (row), "calendar");
-
-  gcal_calendar_management_page_switch_page (page, "edit-calendar", calendar);
-}
-
-static void
-on_new_calendar_row_activated_cb (AdwActionRow *button,
-                                  GcalCalendarsPage *self)
-{
-  GcalCalendarManagementPage *page = GCAL_CALENDAR_MANAGEMENT_PAGE (self);
-
-  gcal_calendar_management_page_switch_page (page, "new-calendar", NULL);
-}
-
-static void
-on_manager_calendar_added_cb (GcalManager *manager,
-                              GcalCalendar *calendar,
-                              GcalCalendarsPage *self)
-{
-  add_calendar (self, calendar);
-}
-
-static void
-on_manager_calendar_removed_cb (GcalManager *manager,
-                                GcalCalendar *calendar,
-                                GcalCalendarsPage *self)
-{
-  remove_calendar (self, calendar);
-}
-
-static void
-on_toast_button_clicked_cb (AdwToast *toast,
-                            GcalCalendarsPage *self)
-{
-  GcalCalendar *calendar;
-
-  GCAL_ENTRY;
-
-  calendar = g_object_get_data (G_OBJECT (toast), "calendar");
-  g_assert (calendar != NULL);
-
-  gcal_calendar_set_visible (calendar, TRUE);
-  add_calendar (self, calendar);
-
-  g_object_set_data (G_OBJECT (toast), "calendar", NULL);
-
-  g_clear_object (&self->toast);
-
-  GCAL_EXIT;
-}
-
-static void
-on_toast_dismissed_cb (AdwToast *toast,
-                       GcalCalendarsPage *self)
+clear_toast_and_delete_calendar (GcalCalendarsPage *self,
+                                 AdwToast          *toast)
 {
   GcalCalendar *calendar;
 
@@ -313,13 +208,123 @@ on_toast_dismissed_cb (AdwToast *toast,
   GCAL_EXIT;
 }
 
+
+/*
+ * Callbacks
+ */
+
+static gint
+listbox_sort_func (GtkListBoxRow *row1,
+                   GtkListBoxRow *row2,
+                   gpointer       user_data)
+{
+  GcalCalendar *calendar1;
+  GcalCalendar *calendar2;
+  const gchar *parent_name1;
+  const gchar *parent_name2;
+  gint retval;
+
+  calendar1 = g_object_get_data (G_OBJECT (row1), "calendar");
+  calendar2 = g_object_get_data (G_OBJECT (row2), "calendar");
+
+  retval = g_ascii_strcasecmp (gcal_calendar_get_name (calendar1), gcal_calendar_get_name (calendar2));
+
+  if (retval != 0)
+    return retval;
+
+
+  parent_name1 = e_source_get_display_name (gcal_calendar_get_parent_source (calendar1));
+  parent_name2 = e_source_get_display_name (gcal_calendar_get_parent_source (calendar2));
+
+  return g_strcmp0 (parent_name1, parent_name2);
+}
+
+static void
+on_calendar_color_changed_cb (GcalCalendar *calendar,
+                              GParamSpec   *pspec,
+                              GtkImage     *icon)
+{
+  g_autoptr (GdkPaintable) color_paintable = NULL;
+  const GdkRGBA *color;
+
+  color = gcal_calendar_get_color (calendar);
+  color_paintable = get_circle_paintable_from_color (color, 24);
+  gtk_image_set_from_paintable (GTK_IMAGE (icon), color_paintable);
+}
+
+static void
+on_listbox_row_activated_cb (GtkListBox        *listbox,
+                             GtkListBoxRow     *row,
+                             GcalCalendarsPage *self)
+{
+  GcalCalendarManagementPage *page = GCAL_CALENDAR_MANAGEMENT_PAGE (self);
+
+  GcalCalendar *calendar = g_object_get_data (G_OBJECT (row), "calendar");
+
+  gcal_calendar_management_page_switch_page (page, "edit-calendar", calendar);
+}
+
+static void
+on_new_calendar_row_activated_cb (AdwActionRow      *button,
+                                  GcalCalendarsPage *self)
+{
+  GcalCalendarManagementPage *page = GCAL_CALENDAR_MANAGEMENT_PAGE (self);
+
+  gcal_calendar_management_page_switch_page (page, "new-calendar", NULL);
+}
+
+static void
+on_manager_calendar_added_cb (GcalManager       *manager,
+                              GcalCalendar      *calendar,
+                              GcalCalendarsPage *self)
+{
+  add_calendar (self, calendar);
+}
+
+static void
+on_manager_calendar_removed_cb (GcalManager       *manager,
+                                GcalCalendar      *calendar,
+                                GcalCalendarsPage *self)
+{
+  remove_calendar (self, calendar);
+}
+
+static void
+on_toast_button_clicked_cb (AdwToast          *toast,
+                            GcalCalendarsPage *self)
+{
+  GcalCalendar *calendar;
+
+  GCAL_ENTRY;
+
+  calendar = g_object_get_data (G_OBJECT (toast), "calendar");
+  g_assert (calendar != NULL);
+
+  gcal_calendar_set_visible (calendar, TRUE);
+  add_calendar (self, calendar);
+
+  g_object_set_data (G_OBJECT (toast), "calendar", NULL);
+
+  g_clear_object (&self->toast);
+
+  GCAL_EXIT;
+}
+
+static void
+on_toast_dismissed_cb (AdwToast          *toast,
+                       GcalCalendarsPage *self)
+{
+  clear_toast_and_delete_calendar (self, toast);
+}
+
+
 /*
  * GcalCalendarManagementPage iface
  */
 
 static void
 gcal_calendars_page_activate (GcalCalendarManagementPage *page,
-                              GcalCalendar *calendar)
+                              GcalCalendar               *calendar)
 {
   g_autofree gchar *new_string = NULL;
   g_autoptr (AdwToast) toast = NULL;
@@ -341,12 +346,12 @@ gcal_calendars_page_activate (GcalCalendarManagementPage *page,
   /* Create the new toast */
 
   /* TRANSLATORS: %s is a calendar name. */
-  new_string = g_markup_printf_escaped (_ ("Calendar “%s” removed"),
+  new_string = g_markup_printf_escaped (_("Calendar “%s” removed"),
                                         gcal_calendar_get_name (calendar));
 
   toast = adw_toast_new (new_string);
   adw_toast_set_timeout (toast, 7);
-  adw_toast_set_button_label (toast, _ ("_Undo"));
+  adw_toast_set_button_label (toast, _("_Undo"));
   g_object_set_data_full (G_OBJECT (toast), "calendar", g_object_ref (calendar), g_object_unref);
   g_signal_connect (toast, "dismissed", G_CALLBACK (on_toast_dismissed_cb), self);
   g_signal_connect (toast, "button-clicked", G_CALLBACK (on_toast_button_clicked_cb), self);
@@ -365,6 +370,23 @@ gcal_calendar_management_page_iface_init (GcalCalendarManagementPageInterface *i
   iface->activate = gcal_calendars_page_activate;
 }
 
+
+/*
+ * GtkWidget overrides
+ */
+
+static void
+gcal_calendars_page_unmap (GtkWidget *widget)
+{
+  GcalCalendarsPage *self = GCAL_CALENDARS_PAGE (widget);
+
+  if (self->toast)
+    clear_toast_and_delete_calendar (self, self->toast);
+
+  GTK_WIDGET_CLASS (gcal_calendars_page_parent_class)->unmap (widget);
+}
+
+
 /*
  * GObject overrides
  */
@@ -372,65 +394,11 @@ gcal_calendar_management_page_iface_init (GcalCalendarManagementPageInterface *i
 static void
 gcal_calendars_page_finalize (GObject *object)
 {
-  GcalCalendarsPage *self = (GcalCalendarsPage *) object;
+  GcalCalendarsPage *self = (GcalCalendarsPage *)object;
 
   g_clear_object (&self->toast);
-  g_clear_object (&self->context);
 
   G_OBJECT_CLASS (gcal_calendars_page_parent_class)->finalize (object);
-}
-
-static void
-gcal_calendars_page_get_property (GObject *object,
-                                  guint prop_id,
-                                  GValue *value,
-                                  GParamSpec *pspec)
-{
-  GcalCalendarsPage *self = GCAL_CALENDARS_PAGE (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
-}
-
-static void
-gcal_calendars_page_set_property (GObject *object,
-                                  guint prop_id,
-                                  const GValue *value,
-                                  GParamSpec *pspec)
-{
-  GcalCalendarsPage *self = GCAL_CALENDARS_PAGE (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      {
-        g_autoptr (GList) calendars = NULL;
-        GcalManager *manager;
-        GList *l;
-
-        self->context = g_value_dup_object (value);
-        g_assert (self->context != NULL);
-
-        manager = gcal_context_get_manager (self->context);
-        g_signal_connect_object (manager, "calendar-added", G_CALLBACK (on_manager_calendar_added_cb), self, 0);
-        g_signal_connect_object (manager, "calendar-removed", G_CALLBACK (on_manager_calendar_removed_cb), self, 0);
-
-        calendars = gcal_manager_get_calendars (manager);
-        for (l = calendars; l; l = l->next)
-          add_calendar (self, l->data);
-      }
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
 }
 
 static void
@@ -440,10 +408,8 @@ gcal_calendars_page_class_init (GcalCalendarsPageClass *klass)
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
   object_class->finalize = gcal_calendars_page_finalize;
-  object_class->get_property = gcal_calendars_page_get_property;
-  object_class->set_property = gcal_calendars_page_set_property;
 
-  g_object_class_override_property (object_class, PROP_CONTEXT, "context");
+  widget_class->unmap = gcal_calendars_page_unmap;
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/gui/calendar-management/gcal-calendars-page.ui");
 
@@ -457,10 +423,22 @@ gcal_calendars_page_class_init (GcalCalendarsPageClass *klass)
 static void
 gcal_calendars_page_init (GcalCalendarsPage *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+  GcalManager *manager = gcal_context_get_manager (context);
+  g_autoptr (GList) calendars = NULL;
+  GList *l;
+
   gtk_widget_init_template (GTK_WIDGET (self));
 
   gtk_list_box_set_sort_func (self->listbox,
                               (GtkListBoxSortFunc) listbox_sort_func,
                               NULL,
                               NULL);
+
+  g_signal_connect_object (manager, "calendar-added", G_CALLBACK (on_manager_calendar_added_cb), self, 0);
+  g_signal_connect_object (manager, "calendar-removed", G_CALLBACK (on_manager_calendar_removed_cb), self, 0);
+
+  calendars = gcal_manager_get_calendars (manager);
+  for (l = calendars; l; l = l->next)
+      add_calendar (self, l->data);
 }

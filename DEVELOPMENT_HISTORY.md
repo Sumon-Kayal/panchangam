@@ -140,3 +140,7 @@ The follow-up namespace cleanup migrated the remaining private UI resource prefi
 ## GNOME Calendar 51.0 and CE v1.5
 
 The maintainer supplied a GNOME Calendar 51.0 source archive. Initial integration selectively backported iCalendar discovery, its tests, refresh-setting preservation, week zoom and the About support link. The upstream 51.0 core rewrite is not yet merged; the 50.0-derived runtime and all Mint 22 compatibility changes remain in place. CE version 1.5 is an unreleased development version. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md).
+
+### 51.0 source migration
+
+The upstream 51.0 source delta was integrated as one coordinated change, including the GListModel engine, timeline, dependent views, event editor, tests and translations. The existing CE settings launcher, writable-calendar compatibility helper, resource namespace, packaging, version and Noble build floor were retained. Newer UI and stylesheet constructs were adapted; no claim of successful compilation or desktop testing is made before fresh checks. The earlier 50.0-derived partial-port paragraph above records the previous stage.

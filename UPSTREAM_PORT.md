@@ -1,6 +1,6 @@
 # GNOME Calendar 51.0 port
 
-CE v1.5 is an unreleased development candidate. Its current runtime is GNOME Calendar 50.0-derived with selected 51.0 fixes, not a completed 51.0 rebase.
+CE v1.5 is an unreleased source-migration candidate, with the upstream 51.0 core, UI, tests and translations integrated. Successful Noble compilation and real Mint desktop behavior have not yet been established.
 
 ## Source provenance
 
@@ -11,26 +11,23 @@ CE v1.5 is an unreleased development candidate. Its current runtime is GNOME Cal
 - Source: https://gitlab.gnome.org/GNOME/gnome-calendar
 - Git mirror: https://github.com/GNOME/gnome-calendar
 
-The archive was inspected and the Git blob hashes of its Meson file and source-discoverer file matched the 51.0 mirror tag. The initial backports use the corresponding upstream source. The compressed archive itself is not vendored.
+The archive was inspected and the Git blob hashes of its Meson file and source-discoverer file matched the 51.0 mirror tag. The source migration uses the matching upstream Git mirror delta. The compressed archive itself is not vendored.
 
-## Compatibility requirements
+## Integrated source changes
 
-Upstream 51.0 requires GTK 4.21.2 and libadwaita 1.8.alpha. Keep CE's GTK 4.14.2 and libadwaita 1.5.0 floors; do not lower declarations without porting APIs and templates. Keep package identity, Mint desktop settings patch, existing GTK compatibility fixes, resource prefixes, native Debian packaging, tests and Noble-only workflows.
+- Upstream 51.0 core: GListModel event list, timeline and subscribers, search and calendar monitor changes.
+- Month, week and agenda views, event widget pooling, keyboard navigation, map location actions and event-editor changes.
+- Updated translations, new Lao, Māori and Norwegian Nynorsk catalogs, and upstream event-list and utility tests.
+- Preserve CE settings launcher, window icon, package and resource identity, GSettings schema, D-Bus path, Blueprint pin, watch-lifetime helper and regression test.
+- Replace unsupported widgets and properties with ActionRow, GtkToggleButton, GtkSpinner and ViewSwitcher; retain the GtkShortcutsWindow.
+- Convert stylesheet custom properties, media rules and modern color functions to GTK 4.14-compatible forms, with separate dark and high-contrast variants.
+- Keep GTK >= 4.14.2, libadwaita >= 1.5.0 and GLib >= 2.80.0 as the declared floor, native Debian packaging and Noble-only CI.
 
-## Integrated initially
+## Release gates
 
-- Remote iCalendar LF/CRLF detection and upstream regression fixtures.
-- Existing EDS refresh settings preservation.
-- Week-view Ctrl+scroll zoom direction.
-- About support URL, adapted to CE's tracker.
+- [ ] Clean Noble compilation and Blueprint template validation.
+- [ ] Upstream and CE regression tests, CodeQL, ASan/UBSan.
+- [ ] Package ownership, installed startup, removal and reproducibility checks.
+- [ ] Real Mint 22.x Cinnamon testing, including calendar sync, recurrence, event duration, meeting links, maps, keyboard navigation, themes and coexistence.
 
-## Remaining review and port work
-
-- GListModel event-list, timeline and subscriber rewrite, and all dependent views.
-- Month/agenda/week rendering changes and widget pooling.
-- Event-editor changes, including event duration handling and meeting-link extraction.
-- New map location action, GTK/libadwaita APIs, Blueprint templates and CSS changes.
-- New and revised upstream tests and translations.
-- Fresh Noble builds, sanitizer and package tests, and real Mint desktop validation.
-
-The supplied archive's NEWS records these upstream changes; listing them here does not imply they have been integrated. Do not publish v1.5 as a full GNOME Calendar 51.0 port until this work is complete.
+The migration imports the upstream source delta instead of vendoring an archive or replacing the independent fork's packaging. Compatibility adaptations may need further fixes after CI.

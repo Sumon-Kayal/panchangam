@@ -16,7 +16,7 @@
   <description>
     <p>
       Mint Calendar CE is a community-maintained, Linux Mint-flavored fork of
-      GNOME Calendar, based on upstream's v50 release with selected v51 fixes and packaged
+      GNOME Calendar, based on upstream's v51 release and packaged
       independently for the Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus
       on stability and compatible maintenance backports. Newer Mint releases, LMDE and
       other distributions are outside the support scope. All
@@ -117,11 +117,12 @@
   <releases>
     <release version="1.5" type="development" date="2026-12-14">
       <description>
-        <p>Begin the GNOME Calendar 51.0 compatibility port for Linux Mint 22.x, retaining the existing Noble-compatible core until the remaining upstream changes are ported.</p>
+        <p>GNOME Calendar 51.0 source migration for Linux Mint 22.x with Noble compatibility adaptations. This development version requires fresh build and desktop validation.</p>
         <ul>
           <li>Accept remote iCalendar files with LF or CRLF line endings</li>
           <li>Correct week view zoom direction and preserve existing calendar refresh settings</li>
           <li>Add the community support link</li>
+          <li>Integrate the GListModel engine, calendar view and event editor updates, meeting links, map actions and translations</li>
         </ul>
       </description>
     </release>

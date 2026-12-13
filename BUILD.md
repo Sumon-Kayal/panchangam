@@ -9,11 +9,11 @@ The supported release and maintenance scope is defined in [SUPPORT.md](SUPPORT.m
 
 ## GNOME 51.0 port status
 
-CE v1.5 currently retains the tested design of the 50.0 compatibility base and incorporates selected 51.0 fixes; this is not yet a completed 51.0 rebase. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The Noble dependency floor is unchanged.
+CE v1.5 imports the upstream 51.0 core, UI, tests and updated translations, with targeted compatibility adaptations. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The Noble dependency floor is unchanged; fresh CI is required before claiming build compatibility.
 
 ## Version requirements
 
-This tree is rebased onto upstream GNOME Calendar's tagged **v50.0 stable** release (it
+The previous compatibility base was upstream GNOME Calendar's tagged **v50.0 stable** release (it
 previously tracked upstream's `main` branch mid-development, at `51.beta` — see
 [debian/changelog](debian/changelog)). v50.0 itself needs GTK4 `>= 4.21.2` / libadwaita
 `>= 1.8~alpha` — newer than Linux Mint 22 / Ubuntu 24.04 (Noble) ship out of the box. Two
@@ -23,7 +23,7 @@ things were tried and ruled out before landing on the current approach:
 an _old_ GTK4 to ancient LTS releases, not providing a current one for Noble), and building on
 Ubuntu 26.04 instead worked but meant the resulting `.deb` couldn't install on actual Mint 22.
 
-**Current approach: the v50.0 feature set is ported down to Mint 22 / Ubuntu 24.04's real
+**Current approach: the 51.0 feature set is adapted to Mint 22 / Ubuntu 24.04's real
 libraries**, instead of chasing a newer base:
 
 | Dependency | Required                                                  | Ships in Mint 22 / Ubuntu 24.04 (Noble)?       |
@@ -40,6 +40,8 @@ lives in [`meson.build`](meson.build)'s `dependency()` calls and in
 [`debian/control`](debian/control)'s `Build-Depends`; both are kept in sync.
 
 ## Compatibility fixes from the v50.0 base
+
+These historical fixes remain relevant to the 51.0 port. In addition, 51.0 requires replacing the preferences-page banner and separate-rows properties, adapting the all-day/time-slot view switcher, and translating modern CSS custom properties, media queries and color functions into GTK 4.14-compatible symbolic colors and separate dark/high-contrast styles. New core and view APIs are imported as a coordinated set.
 
 Getting the v50.0 feature set to build against this older GTK4/libadwaita floor took real
 per-widget compatibility fixes, not just lowering the version numbers — several libadwaita

@@ -2,14 +2,17 @@
 
 ## [1.5] — Unreleased
 
-- Begin the GNOME Calendar 51.0 compatibility port; retain the existing 50.0 core while further changes are reviewed.
+- Import GNOME Calendar 51.0's GListModel core, timeline/subscriber rewrite, event widget pool, search, agenda/month/week views and event editor changes.
+- Include upstream 51.0 event-list tests and updated translations, including Lao, Māori and Norwegian Nynorsk.
+- Adapt newer UI widgets/properties and modern GTK CSS syntax for the Noble baseline; preserve the writable-calendar watch backport and independent CE identities.
+- Include upstream map location actions, Teams link extraction, event-duration fixes and rendering optimizations. Fresh CI and real Mint validation remain required.
 - Backport LF/CRLF iCalendar discovery and expanded test-server fixtures.
 - Correct Ctrl+scroll week-view zoom direction.
 - Preserve user-configured EDS refresh interval and enablement rather than forcing a 30-minute refresh at startup.
 - Add the CE support URL to About; synchronize package, Meson and AppStream version metadata.
 - Keep the Mint 22.x / Noble dependency floor, identifiers, packaging and CI checks.
 
-See [UPSTREAM_PORT.md](UPSTREAM_PORT.md) for remaining port work.
+See [UPSTREAM_PORT.md](UPSTREAM_PORT.md) for provenance, adaptations and outstanding validation.
 
 ## [1.0] — Earlier development (not published)
 

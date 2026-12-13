@@ -21,64 +21,64 @@
 
 #define G_LOG_DOMAIN "GcalMonthViewRow"
 
-#include "gcal-month-view-row.h"
 #include "config.h"
 #include "gcal-date-time-utils.h"
 #include "gcal-debug.h"
 #include "gcal-event-widget.h"
 #include "gcal-month-cell.h"
+#include "gcal-month-view-row.h"
 #include "gcal-range-tree.h"
 #include "gcal-utils.h"
 
 #define SEPARATOR_OFFSET -1
+#define EVENT_VERTICAL_GAP 2
 
 typedef struct
 {
-  GtkWidget *event_widget;
-  guint8 length;
-  guint8 cell;
+  GtkWidget          *event_widget;
+  guint8              length;
+  guint8              cell;
 
   /* These are updated during allocation */
-  gboolean visible;
-  gint height;
+  gboolean            visible;
+  gint                height;
 } GcalEventBlock;
 
 struct _GcalMonthViewRow
 {
-  GtkWidget parent;
+  GtkWidget           parent;
 
-  GtkWidget *day_cells[N_WEEKDAYS];
+  GtkWidget          *day_cells[N_WEEKDAYS];
 
-  GcalRange *range;
+  GcalRange          *range;
+  gboolean            ceiled_height;
 
-  GListStore *events;
-  GHashTable *layout_blocks;
-  gboolean layout_blocks_valid;
+  GListModel         *events;
 
-  GcalContext *context;
+  GcalEventWidgetPool *event_widget_pool;
+
+  GHashTable         *layout_blocks;
+  gboolean            layout_blocks_valid;
 };
 
-static gint compare_events_cb (gconstpointer a,
-                               gconstpointer b,
-                               gpointer user_data);
+static void          on_event_widget_activated_cb                (GcalEventWidget    *widget,
+                                                                  GcalMonthViewRow   *self);
 
-static void on_event_widget_activated_cb (GcalEventWidget *widget,
-                                          GcalMonthViewRow *self);
+static void          on_cell_activated_cb                        (GcalMonthCell    *cell,
+                                                                  GcalMonthViewRow *self);
 
-static void on_cell_activated_cb (GcalMonthCell *cell,
-                                  GcalMonthViewRow *self);
-
-static gboolean widget_tick_cb (GtkWidget *widget,
-                                GdkFrameClock *frame_clock,
-                                gpointer user_data);
+static gboolean      widget_tick_cb                              (GtkWidget          *widget,
+                                                                  GdkFrameClock      *frame_clock,
+                                                                  gpointer            user_data);
 
 G_DEFINE_FINAL_TYPE (GcalMonthViewRow, gcal_month_view_row, GTK_TYPE_WIDGET)
 
 enum
 {
   PROP_0,
-  PROP_CONTEXT,
-  N_PROPS,
+  PROP_RANGE,
+  PROP_CEILED_HEIGHT,
+  N_PROPS
 };
 
 enum
@@ -89,10 +89,9 @@ enum
   N_SIGNALS,
 };
 
-static guint signals[N_SIGNALS] = {
-  0,
-};
-static GParamSpec *properties[N_PROPS];
+static guint signals[N_SIGNALS] = { 0, };
+static GParamSpec *properties [N_PROPS] = { NULL, };
+
 
 /*
  * FocusEventData
@@ -102,7 +101,7 @@ typedef struct
 {
   GtkWidget *widget;
   graphene_rect_t rect;
-  gint focal_x;
+  gint normalized_x;
 } FocusEventData;
 
 static void
@@ -116,15 +115,15 @@ focus_event_data_free (gpointer data)
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (FocusEventData, focus_event_data_free)
 
 static FocusEventData *
-focus_event_data_new (GtkWidget *widget,
+focus_event_data_new (GtkWidget             *widget,
                       const graphene_rect_t *rect,
-                      gint focal_x)
+                      gint                   normalized_x)
 {
   g_autoptr (FocusEventData) focus_event_data = NULL;
 
   focus_event_data = g_new0 (FocusEventData, 1);
   focus_event_data->widget = widget;
-  focus_event_data->focal_x = focal_x;
+  focus_event_data->normalized_x = normalized_x;
   graphene_rect_init_from_rect (&focus_event_data->rect, rect);
 
   return g_steal_pointer (&focus_event_data);
@@ -132,7 +131,7 @@ focus_event_data_new (GtkWidget *widget,
 
 static inline void
 swap_focus_event_data (FocusEventData **dest,
-                       FocusEventData *src)
+                       FocusEventData  *src)
 {
   g_assert (dest != NULL);
 
@@ -140,17 +139,18 @@ swap_focus_event_data (FocusEventData **dest,
   *dest = g_steal_pointer (&src);
 }
 
+
 /*
  * Auxiliary methods
  */
 
 static FocusEventData *
 create_focus_event_data (GcalMonthViewRow *self,
-                         GtkWidget *child)
+                         GtkWidget        *child)
 {
+  gint focal_x, normalized_x;
   graphene_rect_t rect;
   gboolean is_rtl;
-  gint focal_x;
 
   g_assert (GTK_IS_WIDGET (child));
 
@@ -159,13 +159,14 @@ create_focus_event_data (GcalMonthViewRow *self,
 
   is_rtl = gtk_widget_get_direction (GTK_WIDGET (self)) == GTK_TEXT_DIR_RTL;
   focal_x = rect.origin.x + (is_rtl ? rect.size.width : 0);
+  normalized_x = is_rtl ? -focal_x : focal_x;
 
-  return focus_event_data_new (child, &rect, focal_x);
+  return focus_event_data_new (child, &rect, normalized_x);
 }
 
 static FocusEventData *
 create_focus_event_data_candidate (GcalMonthViewRow *self,
-                                   GtkWidget *child)
+                                   GtkWidget        *child)
 {
   g_autoptr (FocusEventData) candidate = NULL;
 
@@ -190,9 +191,6 @@ find_first_event_widget (GcalMonthViewRow *self)
   g_autoptr (FocusEventData) candidate = NULL;
   g_autoptr (FocusEventData) nearest = NULL;
   GtkWidget *child;
-  gboolean is_rtl;
-
-  is_rtl = gtk_widget_get_direction (GTK_WIDGET (self)) == GTK_TEXT_DIR_RTL;
 
   for (child = gtk_widget_get_first_child (GTK_WIDGET (self));
        child != NULL;
@@ -208,10 +206,10 @@ find_first_event_widget (GcalMonthViewRow *self)
 
       if (nearest == NULL)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
-      else if ((is_rtl && candidate->focal_x > nearest->focal_x) ||
-               (!is_rtl && candidate->focal_x < nearest->focal_x))
+      else if (candidate->normalized_x < nearest->normalized_x)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
-      else if (candidate->focal_x == nearest->focal_x && candidate->rect.origin.y < nearest->rect.origin.y)
+      else if (candidate->normalized_x == nearest->normalized_x &&
+               candidate->rect.origin.y < nearest->rect.origin.y)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
     }
 
@@ -226,9 +224,6 @@ find_last_event_widget (GcalMonthViewRow *self)
   g_autoptr (FocusEventData) candidate = NULL;
   g_autoptr (FocusEventData) nearest = NULL;
   GtkWidget *child;
-  gboolean is_rtl;
-
-  is_rtl = gtk_widget_get_direction (GTK_WIDGET (self)) == GTK_TEXT_DIR_RTL;
 
   for (child = gtk_widget_get_first_child (GTK_WIDGET (self));
        child != NULL;
@@ -244,10 +239,10 @@ find_last_event_widget (GcalMonthViewRow *self)
 
       if (nearest == NULL)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
-      else if ((is_rtl && candidate->focal_x < nearest->focal_x) ||
-               (!is_rtl && candidate->focal_x > nearest->focal_x))
+      else if (candidate->normalized_x > nearest->normalized_x)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
-      else if (candidate->focal_x == nearest->focal_x && candidate->rect.origin.y > nearest->rect.origin.y)
+      else if (candidate->normalized_x == nearest->normalized_x &&
+               candidate->rect.origin.y > nearest->rect.origin.y)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
     }
 
@@ -257,20 +252,20 @@ find_last_event_widget (GcalMonthViewRow *self)
 }
 
 static GtkWidget *
-find_nearest_vertical_event_widget (GcalMonthViewRow *self,
-                                    FocusEventData *focused,
-                                    GtkDirectionType direction)
+find_nearest_vertical_event_widget (GcalMonthViewRow  *self,
+                                    FocusEventData    *focused,
+                                    GtkDirectionType   direction)
 {
   g_autoptr (FocusEventData) candidate = NULL;
   g_autoptr (FocusEventData) nearest = NULL;
   GtkWidget *child;
-  gboolean downward, forward_or_backward;
-  gboolean is_rtl;
+  gboolean downward, upward, forward_or_backward;
 
   GCAL_ENTRY;
 
   downward = direction == GTK_DIR_DOWN || direction == GTK_DIR_TAB_FORWARD;
-  is_rtl = gtk_widget_get_direction (GTK_WIDGET (self)) == GTK_TEXT_DIR_RTL;
+  upward = !downward;
+
   forward_or_backward = direction == GTK_DIR_TAB_FORWARD || direction == GTK_DIR_TAB_BACKWARD;
 
   for (child = gtk_widget_get_first_child (GTK_WIDGET (self));
@@ -293,21 +288,20 @@ find_nearest_vertical_event_widget (GcalMonthViewRow *self,
                                        NULL))
         continue;
 
-      if (forward_or_backward && focused->focal_x != candidate->focal_x)
+      if (forward_or_backward && focused->normalized_x != candidate->normalized_x)
         continue;
 
       if ((downward && candidate->rect.origin.y < focused->rect.origin.y) ||
-          (!downward && candidate->rect.origin.y > focused->rect.origin.y))
+          (upward && candidate->rect.origin.y > focused->rect.origin.y))
         continue;
 
       if (nearest == NULL)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
       else if ((downward && candidate->rect.origin.y < nearest->rect.origin.y) ||
-               (!downward && candidate->rect.origin.y > nearest->rect.origin.y))
+               (upward && candidate->rect.origin.y > nearest->rect.origin.y))
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
       else if (downward && candidate->rect.origin.y == nearest->rect.origin.y &&
-               ((is_rtl && candidate->focal_x > nearest->focal_x) ||
-                (!is_rtl && candidate->focal_x < nearest->focal_x)))
+               candidate->normalized_x < nearest->normalized_x)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
     }
 
@@ -317,9 +311,9 @@ find_nearest_vertical_event_widget (GcalMonthViewRow *self,
 }
 
 static GtkWidget *
-find_nearest_horizontal_event_widget (GcalMonthViewRow *self,
-                                      FocusEventData *focused,
-                                      GtkDirectionType direction)
+find_nearest_horizontal_event_widget (GcalMonthViewRow  *self,
+                                      FocusEventData    *focused,
+                                      GtkDirectionType   direction)
 {
   g_autoptr (FocusEventData) candidate = NULL;
   g_autoptr (FocusEventData) nearest = NULL;
@@ -357,7 +351,6 @@ find_nearest_horizontal_event_widget (GcalMonthViewRow *self,
     {
       g_autoptr (FocusEventData) aux = NULL;
       gboolean candidate_intersects_vertically;
-      gboolean candidate_in_opposite_direction;
 
       if (!(aux = create_focus_event_data_candidate (self, child)))
         continue;
@@ -368,28 +361,29 @@ find_nearest_horizontal_event_widget (GcalMonthViewRow *self,
       if (candidate->widget == focused->widget)
         continue;
 
-      if (forward_or_backward &&
-          ((lateral == GTK_DIR_LEFT && candidate->focal_x >= focused->focal_x) ||
-           (lateral == GTK_DIR_RIGHT && candidate->focal_x <= focused->focal_x)))
+
+      if ((direction == GTK_DIR_TAB_FORWARD && candidate->normalized_x <= focused->normalized_x) ||
+          (direction == GTK_DIR_TAB_BACKWARD && candidate->normalized_x >= focused->normalized_x))
         continue;
 
-      candidate_in_opposite_direction = ((lateral == GTK_DIR_LEFT && candidate->focal_x > focused->focal_x) ||
-                                         (lateral == GTK_DIR_RIGHT && candidate->focal_x < focused->focal_x));
+      if ((direction == GTK_DIR_LEFT && ABS (candidate->normalized_x) > ABS (focused->normalized_x)) ||
+          (direction == GTK_DIR_RIGHT && ABS (candidate->normalized_x) < ABS (focused->normalized_x)))
+        continue;
 
       candidate_intersects_vertically =
           graphene_rect_intersection (&GRAPHENE_RECT_INIT (0, focused->rect.origin.y, 1, focused->rect.size.height),
                                       &GRAPHENE_RECT_INIT (0, candidate->rect.origin.y, 1, candidate->rect.size.height),
                                       NULL);
 
-      if (!forward_or_backward && (!candidate_intersects_vertically || candidate_in_opposite_direction))
+      if (!forward_or_backward && !candidate_intersects_vertically)
         continue;
 
       if (nearest == NULL)
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
-      else if ((lateral == GTK_DIR_LEFT && candidate->focal_x > nearest->focal_x) ||
-               (lateral == GTK_DIR_RIGHT && candidate->focal_x < nearest->focal_x))
+      else if ((lateral == GTK_DIR_LEFT && ABS (candidate->normalized_x) > ABS (nearest->normalized_x)) ||
+               (lateral == GTK_DIR_RIGHT && ABS (candidate->normalized_x) < ABS (nearest->normalized_x)))
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
-      else if (candidate->focal_x == nearest->focal_x &&
+      else if (ABS (candidate->normalized_x) == ABS (nearest->normalized_x) &&
                ((direction == GTK_DIR_TAB_FORWARD && candidate->rect.origin.y < nearest->rect.origin.y) ||
                 (direction == GTK_DIR_TAB_BACKWARD && candidate->rect.origin.y > nearest->rect.origin.y)))
         swap_focus_event_data (&nearest, g_steal_pointer (&candidate));
@@ -415,7 +409,7 @@ is_overflow_focused (GtkWidget *focused)
 
 static inline gboolean
 focus_vertical_cell (GcalMonthViewRow *self,
-                     GtkWidget *focused_cell)
+                     GtkWidget        *focused_cell)
 {
   graphene_point_t point;
   GtkWidget *row, *cell;
@@ -439,8 +433,8 @@ focus_vertical_cell (GcalMonthViewRow *self,
 
 static gboolean
 focus_horizontal_cell (GcalMonthViewRow *self,
-                       GtkWidget *focused_cell,
-                       GtkDirectionType direction)
+                       GtkWidget        *focused_cell,
+                       GtkDirectionType  direction)
 {
   gint width;
   GtkWidget *new_cell;
@@ -480,7 +474,7 @@ layout_block_free (gpointer data)
 
 static void
 setup_child_widget (GcalMonthViewRow *self,
-                    GtkWidget *widget)
+                    GtkWidget        *widget)
 {
   gtk_widget_insert_after (widget, GTK_WIDGET (self), self->day_cells[N_WEEKDAYS - 1]);
 
@@ -489,9 +483,9 @@ setup_child_widget (GcalMonthViewRow *self,
 
 static void
 calculate_event_cells (GcalMonthViewRow *self,
-                       GcalEvent *event,
-                       gint *out_first_cell,
-                       gint *out_last_cell)
+                       GcalEvent        *event,
+                       gint             *out_first_cell,
+                       gint             *out_last_cell)
 {
   g_autoptr (GDateTime) range_start = NULL;
   g_autoptr (GDateTime) start_date = NULL;
@@ -544,26 +538,18 @@ calculate_event_cells (GcalMonthViewRow *self,
 
 static void
 prepare_layout_blocks (GcalMonthViewRow *self,
-                       guint overflows[N_WEEKDAYS])
+                       guint             overflows[N_WEEKDAYS])
 {
   GPtrArray *blocks_per_day[N_WEEKDAYS];
-  gboolean cell_will_overflow[N_WEEKDAYS] = {
-    FALSE,
-  };
-  guint available_height_without_overflow[N_WEEKDAYS] = {
-    0,
-  };
-  guint available_height_with_overflow[N_WEEKDAYS] = {
-    0,
-  };
-  guint weekday_heights[N_WEEKDAYS] = {
-    0,
-  };
+  gboolean cell_will_overflow[N_WEEKDAYS] = { FALSE, };
+  guint combined_height[N_WEEKDAYS] = { 0, };
+  guint content_height[N_WEEKDAYS] = { 0, };
+  guint weekday_heights[N_WEEKDAYS] = { 0, };
   guint n_events;
 
   g_assert (self->layout_blocks_valid);
 
-  n_events = g_list_model_get_n_items (G_LIST_MODEL (self->events));
+  n_events = g_list_model_get_n_items (self->events);
 
   for (guint i = 0; i < N_WEEKDAYS; i++)
     {
@@ -571,10 +557,12 @@ prepare_layout_blocks (GcalMonthViewRow *self,
       gint content_space;
 
       content_space = gcal_month_cell_get_content_space (GCAL_MONTH_CELL (self->day_cells[i]));
+      if (self->ceiled_height)
+        content_space--;
       overflow_height = gcal_month_cell_get_overflow_height (GCAL_MONTH_CELL (self->day_cells[i]));
 
-      available_height_without_overflow[i] = content_space;
-      available_height_with_overflow[i] = content_space - overflow_height;
+      combined_height[i] = content_space + overflow_height;
+      content_height[i] = content_space;
       blocks_per_day[i] = g_ptr_array_sized_new (n_events);
     }
 
@@ -584,7 +572,10 @@ prepare_layout_blocks (GcalMonthViewRow *self,
       g_autoptr (GcalEvent) event = NULL;
       GPtrArray *blocks;
 
-      event = g_list_model_get_item (G_LIST_MODEL (self->events), i);
+      event = g_list_model_get_item (self->events, i);
+
+      if (!gcal_event_overlaps (event, self->range))
+        continue;
 
       blocks = g_hash_table_lookup (self->layout_blocks, event);
       g_assert (blocks != NULL);
@@ -605,10 +596,12 @@ prepare_layout_blocks (GcalMonthViewRow *self,
           for (guint j = 0; j < block->length; j++)
             {
               guint cell = block->cell + j;
+              int spacing;
 
               g_ptr_array_add (blocks_per_day[cell], block);
+              spacing = (blocks_per_day[cell]->len - 1) * EVENT_VERTICAL_GAP;
               weekday_heights[cell] += block->height;
-              cell_will_overflow[cell] |= weekday_heights[cell] > available_height_without_overflow[cell];
+              cell_will_overflow[cell] |= weekday_heights[cell] + spacing > combined_height[cell];
             }
         }
     }
@@ -631,9 +624,9 @@ prepare_layout_blocks (GcalMonthViewRow *self,
               gint available_height;
 
               if (cell_will_overflow[block_cell])
-                available_height = available_height_with_overflow[block_cell];
+                available_height = content_height[block_cell] - block_cell * EVENT_VERTICAL_GAP;
               else
-                available_height = available_height_without_overflow[block_cell];
+                available_height = combined_height[block_cell];
 
               block->visible &= available_height > block->height;
             }
@@ -642,8 +635,8 @@ prepare_layout_blocks (GcalMonthViewRow *self,
             {
               if (block->visible)
                 {
-                  available_height_with_overflow[block_cell] -= block->height;
-                  available_height_without_overflow[block_cell] -= block->height;
+                  content_height[block_cell] -= block->height;
+                  combined_height[block_cell] -= block->height;
                 }
               else
                 {
@@ -657,13 +650,94 @@ prepare_layout_blocks (GcalMonthViewRow *self,
     g_clear_pointer (&blocks_per_day[i], g_ptr_array_unref);
 }
 
+static GHashTable *
+extract_current_event_widgets (GcalMonthViewRow *self)
+{
+  g_autoptr (GHashTable) event_widgets = NULL;
+  GHashTableIter iter;
+  GPtrArray *blocks;
+  GcalEvent *event;
+
+  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
+
+  event_widgets = g_hash_table_new_full (g_direct_hash, g_direct_equal, NULL, (GDestroyNotify) g_ptr_array_unref);
+
+  g_hash_table_iter_init (&iter, self->layout_blocks);
+  while (g_hash_table_iter_next (&iter, (gpointer *) &event, (gpointer *) &blocks))
+    {
+      g_autoptr (GPtrArray) widgets = NULL;
+
+      g_assert (GCAL_IS_EVENT (event));
+      g_assert (blocks != NULL);
+
+      widgets = g_ptr_array_new_full (blocks->len, (GDestroyNotify) gtk_widget_unparent);
+
+      for (unsigned int i = 0; i < blocks->len; i++)
+        {
+          GcalEventBlock *block = g_ptr_array_index (blocks, i);
+
+          g_ptr_array_add (widgets, g_steal_pointer (&block->event_widget));
+        }
+
+      g_hash_table_insert (event_widgets, event, g_steal_pointer (&widgets));
+    }
+
+  return g_steal_pointer (&event_widgets);
+}
+
+static void
+return_remaining_event_widgets_to_pool (GcalMonthViewRow *self,
+                                        GHashTable       *event_widgets)
+{
+  GHashTableIter iter;
+  GPtrArray *widgets;
+
+  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
+  g_assert (event_widgets != NULL);
+
+  g_hash_table_iter_init (&iter, event_widgets);
+  while (g_hash_table_iter_next (&iter, NULL, (gpointer *) &widgets))
+    {
+      g_assert (widgets != NULL);
+
+      while (widgets->len > 0)
+        {
+          GtkWidget *widget = g_ptr_array_steal_index_fast (widgets, 0);
+
+          g_signal_handlers_disconnect_by_func (widget, on_event_widget_activated_cb, self);
+          gtk_widget_unparent (widget);
+
+          gcal_event_widget_pool_reclaim (self->event_widget_pool, g_steal_pointer (&widget));
+        }
+
+      g_hash_table_iter_remove (&iter);
+    }
+
+  g_assert (g_hash_table_size (event_widgets) == 0);
+}
+
+static GtkWidget *
+pick_existing_event_widget (GHashTable *event_widgets,
+                            GcalEvent  *event)
+{
+  GPtrArray *widgets;
+
+  g_assert (event_widgets != NULL);
+  g_assert (GCAL_IS_EVENT (event));
+
+  widgets = g_hash_table_lookup (event_widgets, event);
+  if (!widgets || widgets->len == 0)
+    return NULL;
+
+  return g_ptr_array_steal_index_fast (widgets, 0);
+}
+
 static void
 recalculate_layout_blocks (GcalMonthViewRow *self)
 {
+  g_autoptr (GHashTable) event_widgets = NULL;
   g_autoptr (GDateTime) range_start = NULL;
-  guint events_at_weekday[N_WEEKDAYS] = {
-    0,
-  };
+  guint events_at_weekday[N_WEEKDAYS] = { 0, };
   guint n_events;
 
   GCAL_ENTRY;
@@ -671,7 +745,9 @@ recalculate_layout_blocks (GcalMonthViewRow *self)
   g_assert (!self->layout_blocks_valid);
 
   range_start = gcal_range_get_start (self->range);
-  n_events = g_list_model_get_n_items (G_LIST_MODEL (self->events));
+  n_events = g_list_model_get_n_items (self->events);
+
+  event_widgets = extract_current_event_widgets (self);
 
   g_hash_table_remove_all (self->layout_blocks);
 
@@ -683,7 +759,10 @@ recalculate_layout_blocks (GcalMonthViewRow *self)
       gint first_cell;
       gint last_cell;
 
-      event = g_list_model_get_item (G_LIST_MODEL (self->events), i);
+      event = g_list_model_get_item (self->events, i);
+
+      if (!gcal_event_overlaps (event, self->range))
+        continue;
 
       calculate_event_cells (self, event, &first_cell, &last_cell);
       g_assert (last_cell >= first_cell);
@@ -692,33 +771,30 @@ recalculate_layout_blocks (GcalMonthViewRow *self)
 
       for (gint cell = first_cell; cell <= last_cell; cell++)
         {
+          gboolean event_will_break;
+
           events_at_weekday[cell]++;
 
-          if (!block)
-            {
-              GtkWidget *event_widget;
+          event_will_break = cell > first_cell && events_at_weekday[cell] != events_at_weekday[cell - 1];
 
-              event_widget = gcal_event_widget_new (self->context, event);
+          if (!block || event_will_break)
+            {
+              GtkWidget *event_widget = pick_existing_event_widget (event_widgets, event);
+
+              if (!event_widget)
+                {
+                  event_widget = gcal_event_widget_pool_take_or_create (self->event_widget_pool, event);
+
+                  g_assert (GCAL_IS_EVENT_WIDGET (event_widget));
+
+                  setup_child_widget (self, event_widget);
+                }
+
               if (!gcal_event_get_all_day (event) && !gcal_event_is_multiday (event))
                 gcal_event_widget_set_timestamp_policy (GCAL_EVENT_WIDGET (event_widget), GCAL_TIMESTAMP_POLICY_START);
-              setup_child_widget (self, event_widget);
 
               block = g_new (GcalEventBlock, 1);
               block->event_widget = g_steal_pointer (&event_widget);
-              block->length = 1;
-              block->cell = cell;
-
-              g_ptr_array_add (blocks, block);
-            }
-          else if (cell > first_cell && events_at_weekday[cell] != events_at_weekday[cell - 1])
-            {
-              GtkWidget *new_event_widget;
-
-              new_event_widget = gcal_event_widget_clone (GCAL_EVENT_WIDGET (block->event_widget));
-              setup_child_widget (self, new_event_widget);
-
-              block = g_new (GcalEventBlock, 1);
-              block->event_widget = g_steal_pointer (&new_event_widget);
               block->length = 1;
               block->cell = cell;
 
@@ -741,6 +817,7 @@ recalculate_layout_blocks (GcalMonthViewRow *self)
                                                   g_date_time_get_day_of_month (range_start),
                                                   0, 0, 0);
 
+
           for (guint j = 0; j < blocks->len; j++)
             {
               g_autoptr (GDateTime) block_start = NULL;
@@ -757,6 +834,8 @@ recalculate_layout_blocks (GcalMonthViewRow *self)
 
       g_hash_table_insert (self->layout_blocks, event, g_steal_pointer (&blocks));
     }
+
+  return_remaining_event_widgets_to_pool (self, event_widgets);
 
   self->layout_blocks_valid = TRUE;
 
@@ -782,50 +861,67 @@ invalidate_layout_blocks (GcalMonthViewRow *self)
   GCAL_EXIT;
 }
 
+
 /*
  * Callbacks
  */
 
-static gint
-compare_events_cb (gconstpointer a,
-                   gconstpointer b,
-                   gpointer user_data)
+static gboolean
+filter_by_range_cb (gpointer item,
+                    gpointer user_data)
 {
-  GcalEvent *event_a = (GcalEvent *) a;
-  GcalEvent *event_b = (GcalEvent *) b;
+  GcalMonthViewRow *self = user_data;
+  GcalEvent *event = item;
 
-  if (gcal_event_is_multiday (event_a) != gcal_event_is_multiday (event_b))
-    return gcal_event_is_multiday (event_b) - gcal_event_is_multiday (event_a);
+  g_assert (GCAL_IS_EVENT (event));
+  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
 
-  return gcal_event_compare (event_a, event_b);
+  if (!self->range)
+    return FALSE;
+
+  return gcal_event_overlaps (event, self->range);
 }
 
 static void
-on_event_widget_activated_cb (GcalEventWidget *widget,
+events_changed_cb (GListModel       *model,
+                   guint             position,
+                   guint             removed,
+                   guint             added,
+                   GcalMonthViewRow *self)
+{
+  GCAL_ENTRY;
+
+  invalidate_layout_blocks (self);
+
+  GCAL_EXIT;
+}
+
+static void
+on_event_widget_activated_cb (GcalEventWidget  *widget,
                               GcalMonthViewRow *self)
 {
   g_signal_emit (self, signals[EVENT_ACTIVATED], 0, widget);
 }
 
 static void
-on_cell_activated_cb (GcalMonthCell *cell,
+on_cell_activated_cb (GcalMonthCell    *cell,
                       GcalMonthViewRow *self)
 {
   g_signal_emit (self, signals[CELL_ACTIVATED], 0, cell);
 }
 
 static void
-on_month_cell_show_overflow_cb (GcalMonthCell *cell,
-                                GtkWidget *button,
+on_month_cell_show_overflow_cb (GcalMonthCell    *cell,
+                                GtkWidget        *button,
                                 GcalMonthViewRow *self)
 {
   g_signal_emit (self, signals[SHOW_OVERFLOW], 0, cell);
 }
 
 static gboolean
-widget_tick_cb (GtkWidget *widget,
+widget_tick_cb (GtkWidget     *widget,
                 GdkFrameClock *frame_clock,
-                gpointer user_data)
+                gpointer       user_data)
 {
   GcalMonthViewRow *self = (GcalMonthViewRow *) widget;
 
@@ -833,10 +929,12 @@ widget_tick_cb (GtkWidget *widget,
 
   g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
 
-  recalculate_layout_blocks (self);
+  if (!self->layout_blocks_valid)
+    recalculate_layout_blocks (self);
 
   GCAL_RETURN (G_SOURCE_REMOVE);
 }
+
 
 /*
  * GtkWidget overrides
@@ -856,8 +954,8 @@ gcal_month_view_row_map (GtkWidget *widget)
 }
 
 static gboolean
-gcal_month_view_row_focus (GtkWidget *widget,
-                           GtkDirectionType direction)
+gcal_month_view_row_focus (GtkWidget        *widget,
+                           GtkDirectionType  direction)
 {
   GcalMonthViewRow *self = GCAL_MONTH_VIEW_ROW (widget);
   g_autoptr (FocusEventData) data = NULL;
@@ -939,13 +1037,13 @@ gcal_month_view_row_focus (GtkWidget *widget,
 }
 
 static void
-gcal_month_view_row_measure (GtkWidget *widget,
-                             GtkOrientation orientation,
-                             gint for_size,
-                             gint *out_minimum,
-                             gint *out_natural,
-                             gint *out_minimum_baseline,
-                             gint *out_natural_baseline)
+gcal_month_view_row_measure (GtkWidget      *widget,
+                             GtkOrientation  orientation,
+                             gint            for_size,
+                             gint           *out_minimum,
+                             gint           *out_natural,
+                             gint           *out_minimum_baseline,
+                             gint           *out_natural_baseline)
 {
   GcalMonthViewRow *self = GCAL_MONTH_VIEW_ROW (widget);
   gint minimum = 0;
@@ -964,6 +1062,7 @@ gcal_month_view_row_measure (GtkWidget *widget,
                           NULL,
                           NULL);
 
+
       if (orientation == GTK_ORIENTATION_HORIZONTAL)
         {
           minimum += child_minimum;
@@ -971,8 +1070,8 @@ gcal_month_view_row_measure (GtkWidget *widget,
         }
       else
         {
-          minimum = MAX (minimum, child_minimum);
-          natural = MAX (natural, child_natural);
+          minimum = MAX(minimum, child_minimum);
+          natural = MAX(natural, child_natural);
         }
     }
 
@@ -991,9 +1090,9 @@ gcal_month_view_row_measure (GtkWidget *widget,
 
 static void
 gcal_month_view_row_size_allocate (GtkWidget *widget,
-                                   gint width,
-                                   gint height,
-                                   gint baseline)
+                                   gint       width,
+                                   gint       height,
+                                   gint       baseline)
 {
   GcalMonthViewRow *self = GCAL_MONTH_VIEW_ROW (widget);
   gboolean is_ltr;
@@ -1020,25 +1119,23 @@ gcal_month_view_row_size_allocate (GtkWidget *widget,
   /* Event widgets */
   if (self->layout_blocks_valid)
     {
-      gdouble cell_y[N_WEEKDAYS];
-      guint overflows[N_WEEKDAYS] = {
-        0,
-      };
+      gdouble cell_y[N_WEEKDAYS] = { 0, };
+      guint overflows[N_WEEKDAYS] = { 0, };
       guint n_events;
 
       prepare_layout_blocks (self, overflows);
 
-      for (guint i = 0; i < N_WEEKDAYS; i++)
-        cell_y[i] = gcal_month_cell_get_header_height (GCAL_MONTH_CELL (self->day_cells[i]));
-
-      n_events = g_list_model_get_n_items (G_LIST_MODEL (self->events));
+      n_events = g_list_model_get_n_items (self->events);
 
       for (guint i = 0; i < n_events; i++)
         {
           g_autoptr (GcalEvent) event = NULL;
           GPtrArray *blocks;
 
-          event = g_list_model_get_item (G_LIST_MODEL (self->events), i);
+          event = g_list_model_get_item (self->events, i);
+
+          if (!gcal_event_overlaps (event, self->range))
+            continue;
 
           blocks = g_hash_table_lookup (self->layout_blocks, event);
           g_assert (blocks != NULL);
@@ -1047,16 +1144,20 @@ gcal_month_view_row_size_allocate (GtkWidget *widget,
             {
               GcalEventBlock *block;
               GtkAllocation allocation;
+              gint header_height;
               gint start_cell;
               gint end_cell;
+              gint spacing;
 
               block = g_ptr_array_index (blocks, block_index);
 
               start_cell = is_ltr ? block->cell : N_WEEKDAYS - block->cell - block->length;
               end_cell = start_cell + block->length;
+              header_height = gcal_month_cell_get_header_height (GCAL_MONTH_CELL (self->day_cells[block->cell]));
+              spacing = (cell_y[block->cell] / block->height - 1) * EVENT_VERTICAL_GAP;
 
               allocation.x = round (start_cell * cell_width - (is_ltr ? 0 : SEPARATOR_OFFSET));
-              allocation.y = cell_y[block->cell];
+              allocation.y = cell_y[block->cell] + header_height + spacing;
               allocation.width = round (end_cell * cell_width) - allocation.x + (is_ltr ? SEPARATOR_OFFSET : 0);
               allocation.height = block->height;
 
@@ -1073,6 +1174,7 @@ gcal_month_view_row_size_allocate (GtkWidget *widget,
     }
 }
 
+
 /*
  * GObject overrides
  */
@@ -1080,7 +1182,7 @@ gcal_month_view_row_size_allocate (GtkWidget *widget,
 static void
 gcal_month_view_row_dispose (GObject *object)
 {
-  GcalMonthViewRow *self = (GcalMonthViewRow *) object;
+  GcalMonthViewRow *self = (GcalMonthViewRow *)object;
 
   for (guint i = 0; i < N_WEEKDAYS; i++)
     g_clear_pointer (&self->day_cells[i], gtk_widget_unparent);
@@ -1094,25 +1196,29 @@ gcal_month_view_row_dispose (GObject *object)
 static void
 gcal_month_view_row_finalize (GObject *object)
 {
-  GcalMonthViewRow *self = (GcalMonthViewRow *) object;
+  GcalMonthViewRow *self = (GcalMonthViewRow *)object;
 
+  g_clear_object (&self->event_widget_pool);
   g_clear_pointer (&self->range, gcal_range_unref);
 
   G_OBJECT_CLASS (gcal_month_view_row_parent_class)->finalize (object);
 }
 
 static void
-gcal_month_view_row_get_property (GObject *object,
-                                  guint prop_id,
-                                  GValue *value,
+gcal_month_view_row_get_property (GObject    *object,
+                                  guint       prop_id,
+                                  GValue     *value,
                                   GParamSpec *pspec)
 {
   GcalMonthViewRow *self = GCAL_MONTH_VIEW_ROW (object);
 
   switch (prop_id)
     {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
+    case PROP_CEILED_HEIGHT:
+      g_value_set_boolean (value, gcal_month_view_row_get_ceiled_height (self));
+      break;
+    case PROP_RANGE:
+      g_value_set_boxed (value, self->range);
       break;
 
     default:
@@ -1121,17 +1227,20 @@ gcal_month_view_row_get_property (GObject *object,
 }
 
 static void
-gcal_month_view_row_set_property (GObject *object,
-                                  guint prop_id,
+gcal_month_view_row_set_property (GObject      *object,
+                                  guint         prop_id,
                                   const GValue *value,
-                                  GParamSpec *pspec)
+                                  GParamSpec   *pspec)
 {
   GcalMonthViewRow *self = GCAL_MONTH_VIEW_ROW (object);
 
   switch (prop_id)
     {
-    case PROP_CONTEXT:
-      gcal_month_view_row_set_context (self, g_value_get_object (value));
+    case PROP_CEILED_HEIGHT:
+      gcal_month_view_row_set_ceiled_height (self, g_value_get_boolean (value));
+      break;
+    case PROP_RANGE:
+      gcal_month_view_row_set_range (self, g_value_get_boxed (value));
       break;
 
     default:
@@ -1155,18 +1264,30 @@ gcal_month_view_row_class_init (GcalMonthViewRowClass *klass)
   widget_class->measure = gcal_month_view_row_measure;
   widget_class->size_allocate = gcal_month_view_row_size_allocate;
 
-  properties[PROP_CONTEXT] = g_param_spec_object ("context",
-                                                  "Context",
-                                                  "The GcalContext of the application",
-                                                  GCAL_TYPE_CONTEXT,
-                                                  G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+  /**
+   * GcalMonthViewRow:ceiled-height:
+   *
+   * Whether the row should negate the compensated pixel when allocating overflow.
+   *
+   * This property should only be set to %TRUE if the height of [class@MonthView]
+   * is not divisible by the amount of visible rows, and this row's height is being
+   * allocated an additional pixel.
+   */
+  properties[PROP_CEILED_HEIGHT] =
+      g_param_spec_boolean ("ceiled-height", NULL, NULL,
+                            FALSE,
+                            G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
+
+  properties[PROP_RANGE] = g_param_spec_boxed ("range", NULL, NULL,
+                                               GCAL_TYPE_RANGE,
+                                               G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
   signals[EVENT_ACTIVATED] = g_signal_new ("event-activated",
                                            GCAL_TYPE_MONTH_VIEW_ROW,
                                            G_SIGNAL_RUN_FIRST,
-                                           0, NULL, NULL, NULL,
+                                           0,  NULL, NULL, NULL,
                                            G_TYPE_NONE,
                                            1,
                                            GCAL_TYPE_EVENT_WIDGET);
@@ -1174,7 +1295,7 @@ gcal_month_view_row_class_init (GcalMonthViewRowClass *klass)
   signals[CELL_ACTIVATED] = g_signal_new ("cell-activated",
                                           GCAL_TYPE_MONTH_VIEW_ROW,
                                           G_SIGNAL_RUN_FIRST,
-                                          0, NULL, NULL, NULL,
+                                          0,  NULL, NULL, NULL,
                                           G_TYPE_NONE,
                                           1,
                                           GCAL_TYPE_MONTH_CELL);
@@ -1182,7 +1303,7 @@ gcal_month_view_row_class_init (GcalMonthViewRowClass *klass)
   signals[SHOW_OVERFLOW] = g_signal_new ("show-overflow",
                                          GCAL_TYPE_MONTH_VIEW_ROW,
                                          G_SIGNAL_RUN_FIRST,
-                                         0, NULL, NULL, NULL,
+                                         0,  NULL, NULL, NULL,
                                          G_TYPE_NONE,
                                          1,
                                          GCAL_TYPE_MONTH_CELL);
@@ -1193,7 +1314,9 @@ gcal_month_view_row_class_init (GcalMonthViewRowClass *klass)
 static void
 gcal_month_view_row_init (GcalMonthViewRow *self)
 {
-  self->events = g_list_store_new (GCAL_TYPE_EVENT);
+  self->events = G_LIST_MODEL (gtk_filter_list_model_new (NULL, GTK_FILTER (gtk_custom_filter_new (filter_by_range_cb, self, NULL))));
+  g_signal_connect (self->events, "items-changed", G_CALLBACK (events_changed_cb), self);
+
   self->layout_blocks = g_hash_table_new_full (g_direct_hash, g_direct_equal, NULL, (GDestroyNotify) g_ptr_array_unref);
   self->layout_blocks_valid = TRUE;
 
@@ -1211,32 +1334,16 @@ gcal_month_view_row_init (GcalMonthViewRow *self)
 }
 
 GtkWidget *
-gcal_month_view_row_new (void)
+gcal_month_view_row_new (GcalEventWidgetPool *event_widget_pool)
 {
-  return g_object_new (GCAL_TYPE_MONTH_VIEW_ROW, NULL);
-}
+  g_autoptr (GcalMonthViewRow) self = NULL;
 
-GcalContext *
-gcal_month_view_row_get_context (GcalMonthViewRow *self)
-{
-  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
+  g_assert (GCAL_IS_EVENT_WIDGET_POOL (event_widget_pool));
 
-  return self->context;
-}
+  self = g_object_new (GCAL_TYPE_MONTH_VIEW_ROW, NULL);
+  self->event_widget_pool = g_object_ref (event_widget_pool);
 
-void
-gcal_month_view_row_set_context (GcalMonthViewRow *self,
-                                 GcalContext *context)
-{
-  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
-
-  if (g_set_object (&self->context, context))
-    {
-      for (guint i = 0; i < N_WEEKDAYS; i++)
-        gcal_month_cell_set_context (GCAL_MONTH_CELL (self->day_cells[i]), context);
-
-      g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_CONTEXT]);
-    }
+  return GTK_WIDGET (g_steal_pointer (&self));
 }
 
 GcalRange *
@@ -1249,9 +1356,10 @@ gcal_month_view_row_get_range (GcalMonthViewRow *self)
 
 void
 gcal_month_view_row_set_range (GcalMonthViewRow *self,
-                               GcalRange *range)
+                               GcalRange        *range)
 {
   g_autoptr (GDateTime) start = NULL;
+  GtkFilter *filter;
 
   g_return_if_fail (GCAL_IS_MONTH_VIEW_ROW (self));
   g_return_if_fail (range != NULL);
@@ -1264,11 +1372,6 @@ gcal_month_view_row_set_range (GcalMonthViewRow *self,
   g_clear_pointer (&self->range, gcal_range_unref);
   self->range = gcal_range_ref (range);
 
-  /* Preemptively remove all event widgets */
-  g_list_store_remove_all (self->events);
-  g_hash_table_remove_all (self->layout_blocks);
-  invalidate_layout_blocks (self);
-
   start = gcal_range_get_start (range);
   for (guint i = 0; i < N_WEEKDAYS; i++)
     {
@@ -1276,59 +1379,38 @@ gcal_month_view_row_set_range (GcalMonthViewRow *self,
       gcal_month_cell_set_date (GCAL_MONTH_CELL (self->day_cells[i]), day);
     }
 
-  GCAL_EXIT;
-}
+  filter = gtk_filter_list_model_get_filter (GTK_FILTER_LIST_MODEL (self->events));
+  g_assert (GTK_IS_CUSTOM_FILTER (filter));
+  gtk_filter_changed (filter, GTK_FILTER_CHANGE_DIFFERENT);
 
-void
-gcal_month_view_row_add_event (GcalMonthViewRow *self,
-                               GcalEvent *event)
-{
-  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
-  g_assert (GCAL_IS_EVENT (event));
-
-  g_list_store_insert_sorted (self->events, event, compare_events_cb, self);
-  invalidate_layout_blocks (self);
-}
-
-void
-gcal_month_view_row_remove_event (GcalMonthViewRow *self,
-                                  GcalEvent *event)
-{
-  guint position;
-
-  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
-  g_assert (GCAL_IS_EVENT (event));
-
-  GCAL_ENTRY;
-
-  if (!g_list_store_find (self->events, event, &position))
-    {
-      g_warning ("%s: Widget with uuid: %s not found in view: %s",
-                 G_STRFUNC,
-                 gcal_event_get_uid (event),
-                 G_OBJECT_TYPE_NAME (self));
-      GCAL_RETURN ();
-    }
-
-  g_list_store_remove (self->events, position);
-  invalidate_layout_blocks (self);
+  g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_RANGE]);
 
   GCAL_EXIT;
 }
 
-GList *
-gcal_month_view_row_get_children_by_uuid (GcalMonthViewRow *self,
-                                          GcalRecurrenceModType mod,
-                                          const gchar *uuid)
+void
+gcal_month_view_row_set_model (GcalMonthViewRow *self,
+                               GListModel       *model)
+{
+  g_return_if_fail (GCAL_IS_MONTH_VIEW_ROW (self));
+
+  gtk_filter_list_model_set_model (GTK_FILTER_LIST_MODEL (self->events), model);
+  invalidate_layout_blocks (self);
+}
+
+GList*
+gcal_month_view_row_get_children_by_uuid (GcalMonthViewRow      *self,
+                                          GcalRecurrenceModType  mod,
+                                          const gchar           *uuid)
 {
   g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
 
   return filter_children_by_uid_and_modtype (GTK_WIDGET (self), mod, uuid);
 }
 
-GtkWidget *
+GtkWidget*
 gcal_month_view_row_get_cell_at_x (GcalMonthViewRow *self,
-                                   gdouble x)
+                                   gdouble           x)
 {
   gint column;
   gint width;
@@ -1349,7 +1431,7 @@ gcal_month_view_row_get_cell_at_x (GcalMonthViewRow *self,
 
 void
 gcal_month_view_row_update_selection (GcalMonthViewRow *self,
-                                      GcalRange *selection_range)
+                                      GcalRange        *selection_range)
 {
   g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
 
@@ -1368,8 +1450,8 @@ gcal_month_view_row_update_selection (GcalMonthViewRow *self,
 }
 
 gboolean
-gcal_month_view_row_focus_adjacent_cell (GcalMonthViewRow *self,
-                                         GtkWidget *widget)
+gcal_month_view_row_focus_underlying_cell (GcalMonthViewRow *self,
+                                           GtkWidget        *widget)
 {
   GtkWidget *cell;
   g_autoptr (FocusEventData) data = NULL;
@@ -1379,7 +1461,87 @@ gcal_month_view_row_focus_adjacent_cell (GcalMonthViewRow *self,
 
   data = create_focus_event_data (self, widget);
 
-  cell = gcal_month_view_row_get_cell_at_x (self, data->focal_x);
+  cell = gcal_month_view_row_get_cell_at_x (self, ABS (data->normalized_x));
 
   return gtk_widget_grab_focus (cell);
+}
+
+/**
+ * gcal_month_view_row_focus_overlaying_event:
+ * @self: a #GcalMonthViewRow
+ * @widget: the month cell
+ *
+ * Focuses the overlaying event widget.
+ *
+ * Returns: %TRUE if the event widget grabbed focus
+ */
+gboolean
+gcal_month_view_row_focus_overlaying_event (GcalMonthViewRow *self,
+                                            GtkWidget        *widget)
+{
+  GtkWidget *picked_widget, *event_widget;
+  graphene_rect_t rect;
+  gdouble x, y;
+
+  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
+  g_assert (GCAL_IS_MONTH_CELL (widget));
+  g_assert (gtk_widget_is_ancestor (widget, GTK_WIDGET (self)));
+
+  if (!gtk_widget_compute_bounds (widget, GTK_WIDGET (self), &rect))
+    g_assert_not_reached ();
+
+  x = rect.origin.x + rect.size.width / 2;
+  y = rect.origin.y + gcal_month_cell_get_header_height (GCAL_MONTH_CELL (widget));
+
+  picked_widget = gtk_widget_pick (GTK_WIDGET (self), x, y, GTK_PICK_DEFAULT);
+
+  g_assert (GTK_IS_WIDGET (picked_widget));
+
+  event_widget = gtk_widget_get_ancestor (picked_widget, GCAL_TYPE_EVENT_WIDGET);
+
+  g_assert (event_widget == NULL || GCAL_IS_EVENT_WIDGET (event_widget));
+
+  if (event_widget)
+    return gtk_widget_grab_focus (event_widget);
+  else
+    return FALSE;
+}
+
+/**
+ * gcal_month_view_row_get_ceiled_height:
+ * @self: a #GcalMonthViewRow
+ *
+ * Gets whether the row is negating the compensated pixel.
+ *
+ * Returns: %TRUE if the row is negating the compensated pixel.
+ */
+gboolean
+gcal_month_view_row_get_ceiled_height (GcalMonthViewRow *self)
+{
+  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
+
+  return self->ceiled_height;
+}
+
+/**
+ * gcal_month_view_row_set_ceiled_height:
+ * @self: a #GcalMonthViewRow
+ * @ceiled_height: %TRUE if the row should negate the compensated pixel.
+ *
+ * Sets whether the row should negate the compensated pixel.
+ *
+ * See [property@MonthViewRow:ceiled-height] for more details.
+ */
+void
+gcal_month_view_row_set_ceiled_height (GcalMonthViewRow *self,
+                                       gboolean          ceiled_height)
+{
+  g_assert (GCAL_IS_MONTH_VIEW_ROW (self));
+
+  if (self->ceiled_height == ceiled_height)
+    return;
+
+  self->ceiled_height = ceiled_height;
+
+  g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_CEILED_HEIGHT]);
 }

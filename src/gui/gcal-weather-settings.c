@@ -18,49 +18,38 @@
 
 #define G_LOG_DOMAIN "GcalWeatherSettings"
 
-#include "gcal-weather-settings.h"
 #include "gcal-context.h"
 #include "gcal-debug.h"
 #include "gcal-manager.h"
 #include "gcal-utils.h"
 #include "gcal-weather-service.h"
+#include "gcal-weather-settings.h"
 
 struct _GcalWeatherSettings
 {
-  GtkBox parent;
+  GtkBox              parent;
 
-  GtkSwitch *show_weather_switch;
-  GtkSwitch *weather_auto_location_switch;
-  GtkEditable *weather_location_entry;
+  GtkSwitch          *show_weather_switch;
+  GtkSwitch          *weather_auto_location_switch;
+  GtkEditable        *weather_location_entry;
 
-  GWeatherLocation *location;
-
-  GcalContext *context;
+  GWeatherLocation   *location;
 };
 
-static void on_weather_location_searchbox_changed_cb (GtkEntry *entry,
-                                                      GcalWeatherSettings *self);
 
-static void on_show_weather_changed_cb (GtkSwitch *wswitch,
-                                        GParamSpec *pspec,
-                                        GcalWeatherSettings *self);
+static void          on_weather_location_searchbox_changed_cb    (GtkEntry            *entry,
+                                                                  GcalWeatherSettings *self);
 
-static void on_weather_auto_location_changed_cb (GtkSwitch *lswitch,
-                                                 GParamSpec *pspec,
-                                                 GcalWeatherSettings *self);
+static void          on_show_weather_changed_cb                  (GtkSwitch           *wswitch,
+                                                                  GParamSpec          *pspec,
+                                                                  GcalWeatherSettings *self);
+
+static void          on_weather_auto_location_changed_cb         (GtkSwitch           *lswitch,
+                                                                  GParamSpec          *pspec,
+                                                                  GcalWeatherSettings *self);
 
 G_DEFINE_TYPE (GcalWeatherSettings, gcal_weather_settings, GTK_TYPE_BOX)
 
-enum
-{
-  PROP_0,
-  PROP_CONTEXT,
-  N_PROPS
-};
-
-static GParamSpec *properties[N_PROPS] = {
-  NULL,
-};
 
 /*
  * Auxiliary methods
@@ -75,13 +64,13 @@ load_weather_settings (GcalWeatherSettings *self)
   GSettings *settings;
   gboolean show_weather;
   gboolean auto_location;
+  GcalContext *context;
 
   GCAL_ENTRY;
 
-  if (!self->context)
-    GCAL_RETURN ();
+  context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+  settings = gcal_context_get_settings (context);
 
-  settings = gcal_context_get_settings (self->context);
   value = g_settings_get_value (settings, "weather-settings");
 
   g_variant_get (value, "(bbsmv)",
@@ -125,6 +114,7 @@ load_weather_settings (GcalWeatherSettings *self)
 static void
 save_weather_settings (GcalWeatherSettings *self)
 {
+  GcalContext *context;
   GSettings *settings;
   GVariant *value;
   GVariant *vlocation;
@@ -132,12 +122,11 @@ save_weather_settings (GcalWeatherSettings *self)
 
   GCAL_ENTRY;
 
-  if (!self->context)
-    GCAL_RETURN ();
+  context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
 
   vlocation = self->location ? gweather_location_serialize (self->location) : NULL;
 
-  settings = gcal_context_get_settings (self->context);
+  settings = gcal_context_get_settings (context);
   value = g_variant_new ("(bbsmv)",
                          gtk_switch_get_active (self->show_weather_switch),
                          gtk_switch_get_active (self->weather_auto_location_switch),
@@ -165,7 +154,8 @@ update_menu_weather_sensitivity (GcalWeatherSettings *self)
   gtk_widget_set_sensitive (GTK_WIDGET (self->weather_location_entry), weather_enabled && !autoloc_enabled);
 }
 
-static GWeatherLocation *
+
+static GWeatherLocation*
 get_checked_fixed_location (GcalWeatherSettings *self)
 {
   /*
@@ -183,10 +173,13 @@ static void
 manage_weather_service (GcalWeatherSettings *self)
 {
   GcalWeatherService *weather_service;
+  GcalContext *context;
 
   GCAL_ENTRY;
 
-  weather_service = gcal_context_get_weather_service (self->context);
+  context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+
+  weather_service = gcal_context_get_weather_service (context);
 
   if (gtk_switch_get_active (self->show_weather_switch))
     {
@@ -211,13 +204,14 @@ manage_weather_service (GcalWeatherSettings *self)
   GCAL_EXIT;
 }
 
+
 /*
  * Callbacks
  */
 
 static void
-on_show_weather_changed_cb (GtkSwitch *wswitch,
-                            GParamSpec *pspec,
+on_show_weather_changed_cb (GtkSwitch           *wswitch,
+                            GParamSpec          *pspec,
                             GcalWeatherSettings *self)
 {
   save_weather_settings (self);
@@ -225,9 +219,10 @@ on_show_weather_changed_cb (GtkSwitch *wswitch,
   manage_weather_service (self);
 }
 
+
 static void
-on_weather_auto_location_changed_cb (GtkSwitch *lswitch,
-                                     GParamSpec *pspec,
+on_weather_auto_location_changed_cb (GtkSwitch           *lswitch,
+                                     GParamSpec          *pspec,
                                      GcalWeatherSettings *self)
 {
   save_weather_settings (self);
@@ -236,7 +231,7 @@ on_weather_auto_location_changed_cb (GtkSwitch *lswitch,
 }
 
 static void
-on_weather_location_searchbox_changed_cb (GtkEntry *entry,
+on_weather_location_searchbox_changed_cb (GtkEntry            *entry,
                                           GcalWeatherSettings *self)
 {
   GWeatherLocation *location;
@@ -259,6 +254,7 @@ on_weather_location_searchbox_changed_cb (GtkEntry *entry,
     }
 }
 
+
 /*
  * GObject overrides
  */
@@ -266,60 +262,13 @@ on_weather_location_searchbox_changed_cb (GtkEntry *entry,
 static void
 gcal_weather_settings_finalize (GObject *object)
 {
-  GcalWeatherSettings *self = (GcalWeatherSettings *) object;
+  GcalWeatherSettings *self = (GcalWeatherSettings *)object;
 
   g_clear_object (&self->location);
-  g_clear_object (&self->context);
 
   G_OBJECT_CLASS (gcal_weather_settings_parent_class)->finalize (object);
 }
 
-static void
-gcal_weather_settings_get_property (GObject *object,
-                                    guint prop_id,
-                                    GValue *value,
-                                    GParamSpec *pspec)
-{
-  GcalWeatherSettings *self = GCAL_WEATHER_SETTINGS (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
-}
-
-static void
-gcal_weather_settings_set_property (GObject *object,
-                                    guint prop_id,
-                                    const GValue *value,
-                                    GParamSpec *pspec)
-{
-  GcalWeatherSettings *self = GCAL_WEATHER_SETTINGS (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      g_assert (self->context == NULL);
-      self->context = g_value_dup_object (value);
-
-      load_weather_settings (self);
-      update_menu_weather_sensitivity (self);
-      manage_weather_service (self);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
-}
-
-/**
- * Initializes the weather settings widget class and its template bindings.
- */
 static void
 gcal_weather_settings_class_init (GcalWeatherSettingsClass *klass)
 {
@@ -327,16 +276,6 @@ gcal_weather_settings_class_init (GcalWeatherSettingsClass *klass)
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
   object_class->finalize = gcal_weather_settings_finalize;
-  object_class->get_property = gcal_weather_settings_get_property;
-  object_class->set_property = gcal_weather_settings_set_property;
-
-  properties[PROP_CONTEXT] = g_param_spec_object ("context",
-                                                  "Context",
-                                                  "Context",
-                                                  GCAL_TYPE_CONTEXT,
-                                                  G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
-  g_object_class_install_properties (object_class, N_PROPS, properties);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/gui/gcal-weather-settings.ui");
 
@@ -353,4 +292,8 @@ static void
 gcal_weather_settings_init (GcalWeatherSettings *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
+
+  load_weather_settings (self);
+  update_menu_weather_sensitivity (self);
+  manage_weather_service (self);
 }

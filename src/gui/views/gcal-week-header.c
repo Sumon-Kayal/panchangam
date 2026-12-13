@@ -22,20 +22,28 @@
 #define G_LOG_DOMAIN "GcalWeekHeader"
 
 #include "gcal-application.h"
-#include "gcal-clock.h"
 #include "gcal-context.h"
+#include "gcal-clock.h"
 #include "gcal-debug.h"
 #include "gcal-event-widget.h"
+#include "gcal-event-widget-pool.h"
 #include "gcal-gui-utils.h"
 #include "gcal-utils.h"
 #include "gcal-view-private.h"
 #include "gcal-week-header.h"
-#include "gcal-week-view-common.h"
 #include "gcal-week-view.h"
+#include "gcal-week-view-common.h"
 
 #include <glib/gi18n.h>
-#include <math.h>
 #include <string.h>
+#include <math.h>
+
+#define GDK_ARRAY_TYPE_NAME GcalEventArray
+#define GDK_ARRAY_NAME gcal_event_array
+#define GDK_ARRAY_ELEMENT_TYPE GcalEvent*
+#define GDK_ARRAY_PREALLOC 50
+#define GDK_ARRAY_FREE_FUNC g_object_unref
+#include "gdkarrayimpl.c"
 
 /* WeatherInfoDay:
  * @winfo: (nullable): Holds weather information for this week-day. All other fields are only valid if this one is not %NULL.
@@ -51,70 +59,71 @@
  */
 typedef struct
 {
-  GcalWeatherInfo *winfo;     /* owned */
-  GtkIconPaintable *icon_buf; /* owned */
+  GcalWeatherInfo    *winfo;    /* owned */
+  GtkIconPaintable   *icon_buf; /* owned */
 } WeatherInfoDay;
 
 typedef struct
 {
-  GtkWidget *day_number_label;
-  GtkWidget *weekday_name_label;
+  GtkWidget          *day_number_label;
+  GtkWidget          *weekday_name_label;
 } WeekdayHeader;
 
 typedef struct
 {
-  GcalWeekHeader *self;
-  GcalEvent *event;
-  gint drop_cell;
+  GcalWeekHeader     *self;
+  GcalEvent          *event;
+  gint                drop_cell;
 } DropData;
 
 struct _GcalWeekHeader
 {
-  GtkWidget parent;
+  GtkWidget           parent;
 
-  GtkGrid *grid;
-  GtkWidget *scrolledwindow;
+  GtkGrid            *grid;
+  GtkWidget          *scrolledwindow;
   GtkEventController *motion_controller;
-  GtkBox *weekdays_box;
-  GtkWidget *main_box;
+  GtkBox             *weekdays_box;
+  GtkWidget          *main_box;
 
-  GcalContext *context;
+  GtkFilterListModel *events_model;
+  GcalEventArray      event_array;
+
+  GcalEventWidgetPool *event_widget_pool;
 
   /*
    * Stores the events as they come from the week-view
    * The list will later be iterated after the active date is changed
    * and the events will be placed
    */
-  GList *events[N_WEEKDAYS];
-  GtkWidget *overflow_label[N_WEEKDAYS];
-  WeekdayHeader weekday_header[N_WEEKDAYS];
+  GPtrArray          *events[N_WEEKDAYS];
+  GtkWidget          *overflow_label[N_WEEKDAYS];
+  WeekdayHeader       weekday_header[N_WEEKDAYS];
 
-  gint first_weekday;
+  gint                first_weekday;
 
   /*
    * Used for checking if the header is in collapsed state or expand state
    * false is collapse state true is expand state
    */
-  gboolean can_expand;
-  gboolean expanded;
+  gboolean            can_expand;
+  gboolean            expanded;
 
-  GDateTime *active_date;
+  GDateTime          *active_date;
 
-  struct
-  {
-    gint start;
-    gint end;
-    GtkWidget *widget;
+  struct {
+    gint              start;
+    gint              end;
+    GtkWidget        *widget;
   } selection;
 
-  struct
-  {
-    gint cell;
-    GtkWidget *widget;
+  struct {
+    gint              cell;
+    GtkWidget        *widget;
   } dnd;
 
   /* Array of nullable weather infos for each day, starting with Sunday. */
-  WeatherInfoDay weather_infos[N_WEEKDAYS];
+  WeatherInfoDay      weather_infos[N_WEEKDAYS];
 };
 
 typedef enum
@@ -137,12 +146,11 @@ enum
   LAST_SIGNAL
 };
 
-static guint signals[LAST_SIGNAL] = {
-  0,
-};
-static GParamSpec *properties[N_PROPS];
+static guint signals[LAST_SIGNAL] = { 0, };
+static GParamSpec *properties [N_PROPS];
 
 G_DEFINE_TYPE (GcalWeekHeader, gcal_week_header, GTK_TYPE_WIDGET);
+
 
 /* WeatherInfoDay methods */
 
@@ -154,7 +162,7 @@ G_DEFINE_TYPE (GcalWeekHeader, gcal_week_header, GTK_TYPE_WIDGET);
 static inline void
 wid_clear (WeatherInfoDay *wid)
 {
-  g_return_if_fail (wid != NULL);
+   g_return_if_fail (wid != NULL);
 
   g_clear_object (&wid->winfo);
   g_clear_object (&wid->icon_buf);
@@ -162,7 +170,7 @@ wid_clear (WeatherInfoDay *wid)
 
 static gint
 add_weather_infos (GcalWeekHeader *self,
-                   GPtrArray *weather_infos)
+                   GPtrArray      *weather_infos)
 {
   g_autoptr (GDateTime) week_start_dt = NULL;
   GDate week_start;
@@ -217,6 +225,7 @@ clear_weather_infos (GcalWeekHeader *self)
 static void
 update_weather_infos (GcalWeekHeader *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   GPtrArray *weather_infos;
   GcalWeatherService *service;
 
@@ -224,43 +233,46 @@ update_weather_infos (GcalWeekHeader *self)
 
   clear_weather_infos (self);
 
-  g_assert (self->context);
-  service = gcal_context_get_weather_service (self->context);
+  service = gcal_context_get_weather_service (context);
 
   weather_infos = gcal_weather_service_get_weather_infos (service);
   add_weather_infos (self, weather_infos);
 }
 
+
 /* Event activation methods */
 static void
 on_event_widget_activated (GcalEventWidget *widget,
-                           GcalWeekHeader *self)
+                           GcalWeekHeader  *self)
 {
   g_signal_emit (self, signals[EVENT_ACTIVATED], 0, widget);
 }
 
+
 static inline void
 setup_event_widget (GcalWeekHeader *self,
-                    GtkWidget *widget)
+                    GtkWidget      *widget)
 {
   g_signal_connect_object (widget, "activate", G_CALLBACK (on_event_widget_activated), self, 0);
 }
 
 static inline void
 destroy_event_widget (GcalWeekHeader *self,
-                      GtkWidget *widget)
+                      GtkWidget      *widget)
 {
   g_signal_handlers_disconnect_by_func (widget, on_event_widget_activated, self);
   gtk_grid_remove (self->grid, widget);
+
+  gcal_event_widget_pool_reclaim (self->event_widget_pool, widget);
 }
 
 /* Auxiliary methods */
 static void
 on_button_pressed (GtkGestureClick *click_gesture,
-                   gint n_press,
-                   gdouble x,
-                   gdouble y,
-                   GcalWeekHeader *self)
+                   gint             n_press,
+                   gdouble          x,
+                   gdouble          y,
+                   GcalWeekHeader  *self)
 {
   gboolean ltr;
   gdouble column_width;
@@ -283,9 +295,9 @@ on_button_pressed (GtkGestureClick *click_gesture,
 
 static void
 on_motion_notify (GtkEventControllerMotion *motion_event,
-                  gdouble x,
-                  gdouble y,
-                  GcalWeekHeader *self)
+                  gdouble                   x,
+                  gdouble                   y,
+                  GcalWeekHeader           *self)
 {
   gboolean ltr;
   gdouble column_width;
@@ -304,10 +316,10 @@ on_motion_notify (GtkEventControllerMotion *motion_event,
 
 static void
 on_button_released (GtkGestureClick *click_gesture,
-                    gint n_press,
-                    gdouble x,
-                    gdouble y,
-                    GcalWeekHeader *self)
+                    gint             n_press,
+                    gdouble          x,
+                    gdouble          y,
+                    GcalWeekHeader  *self)
 {
   g_autoptr (GDateTime) selection_start = NULL;
   g_autoptr (GDateTime) selection_end = NULL;
@@ -364,32 +376,12 @@ on_button_released (GtkGestureClick *click_gesture,
 
 static void
 on_weather_update (GcalWeatherService *weather_service,
-                   GcalWeekHeader *self)
+                   GcalWeekHeader     *self)
 {
   g_assert (GCAL_IS_WEATHER_SERVICE (weather_service));
   g_assert (GCAL_IS_WEEK_HEADER (self));
 
   update_weather_infos (self);
-}
-
-static GcalEvent *
-get_event_by_uuid (GcalWeekHeader *self,
-                   const gchar *uuid)
-{
-  gint weekday;
-
-  for (weekday = 0; weekday < N_WEEKDAYS; weekday++)
-    {
-      GList *l;
-
-      for (l = self->events[weekday]; l != NULL; l = l->next)
-        {
-          if (g_strcmp0 (gcal_event_get_uid (l->data), uuid) == 0)
-            return l->data;
-        }
-    }
-
-  return NULL;
 }
 
 static inline gint
@@ -411,43 +403,44 @@ get_today_column (GcalWeekHeader *self)
 }
 
 static gint
-compare_events_by_length (GcalEvent *event1,
-                          GcalEvent *event2)
+compare_events_by_length (GcalEvent **event1,
+                          GcalEvent **event2)
 {
   /* Multiday events should come before single day events */
-  if (gcal_event_is_multiday (event1) != gcal_event_is_multiday (event2))
-    return gcal_event_is_multiday (event2) - gcal_event_is_multiday (event1);
+  if (gcal_event_is_multiday (*event1) != gcal_event_is_multiday (*event2))
+    return gcal_event_is_multiday (*event2) - gcal_event_is_multiday (*event1);
 
   /* Compare with respect to start day */
-  return gcal_event_compare (event1, event2);
+  return gcal_event_compare (*event1, *event2);
 }
 
 static gint
 add_event_to_weekday (GcalWeekHeader *self,
-                      GcalEvent *event,
-                      gint weekday)
+                      GcalEvent      *event,
+                      gint            weekday)
 {
-  GList *l;
+  guint position = 0;
 
-  l = self->events[weekday];
-  l = g_list_insert_sorted (l, event, (GCompareFunc) compare_events_by_length);
+  g_ptr_array_add (self->events[weekday], g_object_ref (event));
+  g_ptr_array_sort (self->events[weekday], (GCompareFunc) compare_events_by_length);
 
-  self->events[weekday] = l;
+  if (!g_ptr_array_find (self->events[weekday], event, &position))
+    g_assert_not_reached ();
 
-  return g_list_index (l, event);
+  return position;
 }
 
 static gboolean
 is_event_visible (GcalWeekHeader *self,
-                  gint weekday,
-                  gint position)
+                  gint            weekday,
+                  gint            position)
 {
   gboolean show_label;
 
   if (self->expanded)
     return TRUE;
 
-  show_label = g_list_length (self->events[weekday]) > 3;
+  show_label = self->events[weekday]->len > 3;
 
   return show_label ? position < 2 : position < 3;
 }
@@ -467,7 +460,7 @@ update_overflow (GcalWeekHeader *self)
       gboolean show_label;
       gint n_events;
 
-      n_events = g_list_length (self->events[i]);
+      n_events = self->events[i]->len;
       show_label = n_events > 3;
       label = self->overflow_label[i];
 
@@ -513,8 +506,8 @@ update_overflow (GcalWeekHeader *self)
 
 static void
 merge_events (GcalWeekHeader *self,
-              GtkWidget *event,
-              GtkWidget *to_be_removed)
+              GtkWidget      *event,
+              GtkWidget      *to_be_removed)
 {
   GtkLayoutManager *layout_manager;
   GtkLayoutChild *layout_child;
@@ -543,25 +536,20 @@ merge_events (GcalWeekHeader *self,
 static void
 check_mergeable_events (GcalWeekHeader *self)
 {
-  GList *checked_events[N_WEEKDAYS] = {
-    NULL,
-  };
+  GList *checked_events[N_WEEKDAYS] = { NULL, };
   gint weekday;
 
   /* We don't need to check the last column */
   for (weekday = 0; weekday < N_WEEKDAYS - 1; weekday++)
     {
-      GList *l;
-      gint index;
+      gint index = 0;
 
-      index = 0;
-
-      for (l = self->events[weekday]; l != NULL; l = l->next)
+      for (gsize i = 0; i < self->events[weekday]->len; i++)
         {
           GcalEvent *current_event;
-          gint events_to_merge, i;
+          gint events_to_merge;
 
-          current_event = l->data;
+          current_event = g_ptr_array_index (self->events[weekday], i);
           events_to_merge = 0;
 
           if (g_list_find (checked_events[weekday], current_event))
@@ -578,29 +566,31 @@ check_mergeable_events (GcalWeekHeader *self)
            * Horizontally check if the next cells have the same event
            * than the current cell.
            */
-          for (i = 1; i < N_WEEKDAYS - weekday; i++)
+          for (gsize j = 1; j < N_WEEKDAYS - weekday; j++)
             {
               GcalEvent *next_event;
 
-              next_event = g_list_nth_data (self->events[weekday + i], index);
+              if (index >= self->events[weekday + j]->len)
+                break;
 
+              next_event = g_ptr_array_index (self->events[weekday + j], index);
               if (next_event != current_event)
                 break;
 
               events_to_merge++;
 
               /* Add to the list of checked days so we don't check it more times than necessary */
-              checked_events[weekday + i] = g_list_prepend (checked_events[weekday + i], current_event);
+              checked_events[weekday + j] = g_list_prepend (checked_events[weekday + j], current_event);
             }
 
           /* We found events to merge. Lets merge them */
 
-          for (i = 0; i < events_to_merge; i++)
+          for (gsize j = 0; j < events_to_merge; j++)
             {
               GtkWidget *current_widget, *to_be_removed;
 
-              current_widget = gtk_grid_get_child_at (self->grid, weekday + i, index + 1);
-              to_be_removed = gtk_grid_get_child_at (self->grid, weekday + i + 1, index + 1);
+              current_widget = gtk_grid_get_child_at (self->grid, weekday + j, index + 1);
+              to_be_removed = gtk_grid_get_child_at (self->grid, weekday + j + 1, index + 1);
 
               /*
                * We don't want to merge:
@@ -618,7 +608,7 @@ check_mergeable_events (GcalWeekHeader *self)
 
               merge_events (self, current_widget, to_be_removed);
 
-              gtk_widget_set_visible (current_widget, is_event_visible (self, weekday + i, index));
+              gtk_widget_set_visible (current_widget, is_event_visible (self, weekday + j, index));
             }
 
           index++;
@@ -631,12 +621,13 @@ check_mergeable_events (GcalWeekHeader *self)
 
 static void
 split_event_widget_at_column (GcalWeekHeader *self,
-                              GtkWidget *widget,
-                              gint column)
+                              GtkWidget      *widget,
+                              gint            column)
 {
   GtkLayoutManager *layout_manager;
   GtkLayoutChild *layout_child;
   GDateTime *week_start, *column_date, *end_column_date;
+  GcalEvent *event;
   gboolean create_before;
   gboolean create_after;
   gint left_attach;
@@ -657,11 +648,15 @@ split_event_widget_at_column (GcalWeekHeader *self,
   create_before = column > 0 && left_attach < column;
   create_after = column < N_WEEKDAYS - 1 && old_width > 1 && left_attach + old_width > column + 1;
 
+  event = gcal_event_widget_get_event (GCAL_EVENT_WIDGET (widget));
+
   if (create_before)
     {
       GtkWidget *widget_before;
 
-      widget_before = gcal_event_widget_clone (GCAL_EVENT_WIDGET (widget));
+      widget_before = gcal_event_widget_pool_take_or_create (self->event_widget_pool, event);
+      g_assert (GCAL_IS_EVENT_WIDGET (widget_before));
+
       gcal_event_widget_set_date_end (GCAL_EVENT_WIDGET (widget_before), column_date);
 
       setup_event_widget (self, widget_before);
@@ -695,7 +690,9 @@ split_event_widget_at_column (GcalWeekHeader *self,
 
       event_end = g_date_time_to_local (gcal_event_widget_get_date_end (GCAL_EVENT_WIDGET (widget)));
 
-      widget_after = gcal_event_widget_clone (GCAL_EVENT_WIDGET (widget));
+      widget_after = gcal_event_widget_pool_take_or_create (self->event_widget_pool, event);
+      g_assert (GCAL_IS_EVENT_WIDGET (widget_after));
+
       gcal_event_widget_set_date_start (GCAL_EVENT_WIDGET (widget_after), end_column_date);
       gcal_event_widget_set_date_end (GCAL_EVENT_WIDGET (widget_after), event_end);
 
@@ -723,9 +720,9 @@ split_event_widget_at_column (GcalWeekHeader *self,
 
 static void
 move_events_at_column (GcalWeekHeader *self,
-                       MoveDirection direction,
-                       gint column,
-                       gint start_at)
+                       MoveDirection   direction,
+                       gint            column,
+                       gint            start_at)
 {
   GtkLayoutManager *layout_manager;
   GtkWidget *child;
@@ -764,7 +761,7 @@ move_events_at_column (GcalWeekHeader *self,
 
 static void
 apply_overflow_at_weekday (GcalWeekHeader *self,
-                           guint weekday)
+                           guint           weekday)
 {
   GtkWidget *child;
 
@@ -772,7 +769,7 @@ apply_overflow_at_weekday (GcalWeekHeader *self,
    * If we don't need overflow, or we already applied the overflow,
    * we don't need to do anything els.
    */
-  if (self->expanded || self->overflow_label[weekday] || g_list_length (self->events[weekday]) < 4)
+  if (self->expanded || self->overflow_label[weekday] || self->events[weekday]->len < 4)
     return;
 
   child = gtk_grid_get_child_at (self->grid, weekday, 3);
@@ -786,9 +783,9 @@ apply_overflow_at_weekday (GcalWeekHeader *self,
 
 static void
 add_event_to_grid (GcalWeekHeader *self,
-                   GcalEvent *event,
-                   gint start,
-                   gint end)
+                   GcalEvent      *event,
+                   gint            start,
+                   gint            end)
 {
   g_autoptr (GDateTime) week_start = NULL;
   g_autoptr (GDateTime) week_end = NULL;
@@ -807,7 +804,8 @@ add_event_to_grid (GcalWeekHeader *self,
   move_events_at_column (self, DOWN, start, position);
 
   /* Add the event to the grid */
-  widget = gcal_event_widget_new (self->context, event);
+  widget = gcal_event_widget_pool_take_or_create (self->event_widget_pool, event);
+  g_assert (GCAL_IS_EVENT_WIDGET (widget));
   setup_event_widget (self, widget);
 
   gtk_grid_attach (self->grid,
@@ -869,7 +867,9 @@ add_event_to_grid (GcalWeekHeader *self,
           GtkWidget *cloned_widget;
 
           cloned_widget_start_dt = g_date_time_add_days (week_start, i);
-          cloned_widget = gcal_event_widget_clone (GCAL_EVENT_WIDGET (widget));
+
+          cloned_widget = gcal_event_widget_pool_take_or_create (self->event_widget_pool, event);
+          g_assert (GCAL_IS_EVENT_WIDGET (cloned_widget));
           setup_event_widget (self, cloned_widget);
 
           gtk_grid_attach (self->grid,
@@ -899,17 +899,147 @@ add_event_to_grid (GcalWeekHeader *self,
 }
 
 static void
-update_unchanged_events (GcalWeekHeader *self,
-                         GDateTime *new_date)
+add_event (GcalWeekHeader *self,
+           GcalEvent      *event)
 {
+  g_autoptr (GDateTime) event_start = NULL;
+  g_autoptr (GDateTime) event_end = NULL;
+  g_autoptr (GDateTime) week_start = NULL;
+  g_autoptr (GDateTime) week_end = NULL;
+  gboolean all_day;
+  gint start, end;
+
+  g_return_if_fail (GCAL_IS_WEEK_HEADER (self));
+
+  all_day = gcal_event_get_all_day (event);
+  week_start = gcal_date_time_get_start_of_week (self->active_date);
+  week_end = gcal_date_time_get_end_of_week (self->active_date);
+
+  /* Retrieve the real start and end dates */
+  if (all_day)
+    {
+      GDateTime *utc_week_start, *utc_week_end, *aux;
+
+      utc_week_start = g_date_time_new_utc (g_date_time_get_year (week_start),
+                                            g_date_time_get_month (week_start),
+                                            g_date_time_get_day_of_month (week_start),
+                                            0, 0, 0);
+      utc_week_end = g_date_time_new_utc (g_date_time_get_year (week_end),
+                                          g_date_time_get_month (week_end),
+                                          g_date_time_get_day_of_month (week_end),
+                                          0, 0, 0);
+
+      event_start = g_date_time_ref (gcal_event_get_date_start (event));
+      event_end = g_date_time_ref (gcal_event_get_date_end (event));
+
+      /*
+       * Switch the week start and end by the UTC variants, in
+       * order to correctly compare all-day events.
+       */
+      aux = week_start;
+      week_start = utc_week_start;
+      gcal_clear_date_time (&aux);
+
+      aux = week_end;
+      week_end = utc_week_end;
+      gcal_clear_date_time (&aux);
+
+    }
+  else
+    {
+      event_start = g_date_time_to_local (gcal_event_get_date_start (event));
+      event_end = g_date_time_to_local (gcal_event_get_date_end (event));
+    }
+
+  /* Start position */
+  if (g_date_time_compare (event_start, week_start) >= 0)
+    start = floor (g_date_time_difference (event_start, week_start) / G_TIME_SPAN_DAY);
+  else
+    start = 0;
+
+  /* End position */
+  if (g_date_time_compare (event_end, week_end) < 0)
+    end = floor (g_date_time_difference (event_end, week_start) / G_TIME_SPAN_DAY) - all_day;
+  else
+    end = N_WEEKDAYS - 1;
+
+  /* Sanity checks */
+  if (start > end || start > N_WEEKDAYS - 1 || end < 0)
+    {
+      g_warning ("Error adding event '%s' to the week header", gcal_event_get_summary (event));
+      return;
+    }
+
+  /* Add the event widget to the grid */
+  add_event_to_grid (self, event, start, end);
+
+  /* Check if we eventually can merge events */
+  check_mergeable_events (self);
+
+  /* And also update the overflow labels */
+  update_overflow (self);
+}
+
+static void
+remove_event (GcalWeekHeader *self,
+              GcalEvent      *event)
+{
+  GtkWidget *child;
+  gint weekday;
+
+  g_return_if_fail (GCAL_IS_WEEK_HEADER (self));
+
+  child = gtk_widget_get_first_child (GTK_WIDGET (self->grid));
+  while (child)
+    {
+      GtkWidget *next = gtk_widget_get_next_sibling (child);
+
+      if (GCAL_IS_EVENT_WIDGET (child))
+        {
+          GcalEventWidget *child_widget = GCAL_EVENT_WIDGET (child);
+
+          if (gcal_event_widget_get_event (child_widget) == event)
+            destroy_event_widget (self, child);
+        }
+
+      child = next;
+    }
+
+  /* Remove from the weekday's GList */
+  for (weekday = 0; weekday < N_WEEKDAYS; weekday++)
+    {
+      guint event_position;
+
+      if (!g_ptr_array_find (self->events[weekday], event, &event_position))
+        continue;
+
+      /* Remove from the current weekday */
+      g_ptr_array_remove_index (self->events[weekday], event_position);
+
+      /* Move remaining events up */
+      move_events_at_column (self, UP, weekday, event_position);
+    }
+
+  /* Check if we eventually can merge events */
+  check_mergeable_events (self);
+
+  /* And also update the overflow labels */
+  update_overflow (self);
+}
+
+static void
+update_unchanged_events (GcalWeekHeader *self,
+                         GDateTime      *new_date)
+{
+  g_autoptr (GHashTable) events_to_update = NULL;
   g_autoptr (GDateTime) new_week_start = NULL;
   g_autoptr (GDateTime) utc_week_start = NULL;
   g_autoptr (GDateTime) new_week_end = NULL;
   g_autoptr (GDateTime) utc_week_end = NULL;
-  GList *events_to_update, *l;
+  GHashTableIter iter;
   gint weekday;
 
-  events_to_update = NULL;
+  events_to_update = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, NULL);
 
   new_week_start = gcal_date_time_get_start_of_week (new_date);
   new_week_end = gcal_date_time_get_end_of_week (new_date);
@@ -922,32 +1052,31 @@ update_unchanged_events (GcalWeekHeader *self,
 
   for (weekday = 0; weekday < N_WEEKDAYS; weekday++)
     {
-      GList *events;
-
-      events = self->events[weekday];
-
-      for (l = events; l != NULL; l = l->next)
+      for (gsize i = 0; i < self->events[weekday]->len; i++)
         {
           g_autoptr (GDateTime) event_start = NULL;
           g_autoptr (GDateTime) event_end = NULL;
           GDateTime *week_start, *week_end;
+          GcalEvent *event;
+
+          event = g_ptr_array_index (self->events[weekday], i);
 
           /*
            * When the event is all day, we must be careful to compare its dates
            * against the UTC variants of the week start and end dates.
            */
-          if (gcal_event_get_all_day (l->data))
+          if (gcal_event_get_all_day (event))
             {
-              event_start = g_date_time_ref (gcal_event_get_date_start (l->data));
-              event_end = g_date_time_ref (gcal_event_get_date_end (l->data));
+              event_start = g_date_time_ref (gcal_event_get_date_start (event));
+              event_end = g_date_time_ref (gcal_event_get_date_end (event));
 
               week_start = utc_week_start;
               week_end = utc_week_end;
             }
           else
             {
-              event_start = g_date_time_to_local (gcal_event_get_date_start (l->data));
-              event_end = g_date_time_to_local (gcal_event_get_date_end (l->data));
+              event_start = g_date_time_to_local (gcal_event_get_date_start (event));
+              event_end = g_date_time_to_local (gcal_event_get_date_end (event));
 
               week_start = new_week_start;
               week_end = new_week_end;
@@ -960,20 +1089,22 @@ update_unchanged_events (GcalWeekHeader *self,
            */
           if (g_date_time_compare (event_start, week_end) < 0 &&
               g_date_time_compare (event_end, week_start) > 0 &&
-              !g_list_find (events_to_update, l->data))
+              !g_hash_table_contains (events_to_update, event))
             {
-              events_to_update = g_list_append (events_to_update, l->data);
+              g_hash_table_add (events_to_update, g_object_ref (event));
             }
         }
     }
 
-  for (l = events_to_update; l != NULL; l = l->next)
-    {
-      gcal_week_header_remove_event (self, gcal_event_get_uid (l->data));
-      gcal_week_header_add_event (self, l->data);
-    }
-
-  g_clear_pointer (&events_to_update, g_list_free);
+  g_hash_table_iter_init (&iter, events_to_update);
+  {
+    GcalEvent *event;
+    while (g_hash_table_iter_next (&iter, (gpointer *) &event, NULL))
+      {
+        remove_event (self, event);
+        add_event (self, event);
+      }
+  }
 }
 
 /* Header */
@@ -983,7 +1114,7 @@ update_title (GcalWeekHeader *self)
   g_autoptr (GDateTime) week_start = NULL;
   gint today_column;
 
-  if (!self->active_date)
+  if(!self->active_date)
     return;
 
   week_start = gcal_date_time_get_start_of_week (self->active_date);
@@ -1115,7 +1246,7 @@ header_expand (GcalWeekHeader *self)
 
 static void
 on_expand_action_activated (GcalWeekHeader *self,
-                            gpointer user_data)
+                            gpointer        user_data)
 {
   if (self->expanded)
     header_collapse (self);
@@ -1125,8 +1256,8 @@ on_expand_action_activated (GcalWeekHeader *self,
 
 static gint
 get_dnd_cell (GcalWeekHeader *self,
-              gint x,
-              gint y)
+              gint            x,
+              gint            y)
 {
   gdouble column_width;
 
@@ -1136,11 +1267,12 @@ get_dnd_cell (GcalWeekHeader *self,
 }
 
 static void
-move_event_to_cell (GcalWeekHeader *self,
-                    GcalEvent *event,
-                    guint cell,
-                    GcalRecurrenceModType mod_type)
+move_event_to_cell (GcalWeekHeader        *self,
+                    GcalEvent             *event,
+                    guint                  cell,
+                    GcalRecurrenceModType  mod_type)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   g_autoptr (GDateTime) week_start = NULL;
   g_autoptr (GDateTime) dnd_date = NULL;
   g_autoptr (GDateTime) new_end = NULL;
@@ -1197,13 +1329,13 @@ move_event_to_cell (GcalWeekHeader *self,
   gcal_event_set_date_start (changed_event, dnd_date);
 
   /* Commit the changes */
-  gcal_manager_update_event (gcal_context_get_manager (self->context), changed_event, mod_type);
+  gcal_manager_update_event (gcal_context_get_manager (context), changed_event, mod_type);
 }
 
 static void
-on_ask_recurrence_response_cb (GcalEvent *event,
-                               GcalRecurrenceModType mod_type,
-                               gpointer user_data)
+on_ask_recurrence_response_cb (GcalEvent             *event,
+                               GcalRecurrenceModType  mod_type,
+                               gpointer               user_data)
 {
   DropData *data = user_data;
 
@@ -1215,10 +1347,10 @@ on_ask_recurrence_response_cb (GcalEvent *event,
 }
 
 static gboolean
-on_drop_target_drop_cb (GtkDropTarget *drop_target,
-                        const GValue *value,
-                        gdouble x,
-                        gdouble y,
+on_drop_target_drop_cb (GtkDropTarget  *drop_target,
+                        const GValue   *value,
+                        gdouble         x,
+                        gdouble         y,
                         GcalWeekHeader *self)
 {
   GcalEventWidget *event_widget;
@@ -1258,9 +1390,9 @@ on_drop_target_drop_cb (GtkDropTarget *drop_target,
 }
 
 static GdkDragAction
-on_drop_target_enter_cb (GtkDropTarget *drop_target,
-                         gdouble x,
-                         gdouble y,
+on_drop_target_enter_cb (GtkDropTarget  *drop_target,
+                         gdouble         x,
+                         gdouble         y,
                          GcalWeekHeader *self)
 {
 
@@ -1273,7 +1405,7 @@ on_drop_target_enter_cb (GtkDropTarget *drop_target,
 }
 
 static void
-on_drop_target_leave_cb (GtkDropTarget *drop_target,
+on_drop_target_leave_cb (GtkDropTarget  *drop_target,
                          GcalWeekHeader *self)
 {
   GCAL_ENTRY;
@@ -1285,9 +1417,9 @@ on_drop_target_leave_cb (GtkDropTarget *drop_target,
 }
 
 static GdkDragAction
-on_drop_target_motion_cb (GtkDropTarget *drop_target,
-                          gdouble x,
-                          gdouble y,
+on_drop_target_motion_cb (GtkDropTarget  *drop_target,
+                          gdouble         x,
+                          gdouble         y,
                           GcalWeekHeader *self)
 {
   GCAL_ENTRY;
@@ -1299,16 +1431,65 @@ on_drop_target_motion_cb (GtkDropTarget *drop_target,
   GCAL_RETURN (self->dnd.cell != -1 ? GDK_ACTION_COPY : 0);
 }
 
+static gboolean
+event_is_all_day_or_multiday_func (gpointer item,
+                                   gpointer user_data)
+{
+  GcalEvent *event = (GcalEvent *) item;
+
+  g_assert (GCAL_IS_EVENT (event));
+
+  return gcal_event_get_all_day (event) || gcal_event_is_multiday (event);
+}
+
+static void
+events_changed_cb (GListModel     *model,
+                   guint           position,
+                   guint           removed,
+                   guint           added,
+                   GcalWeekHeader *self)
+{
+  g_autoptr (GPtrArray) added_events = NULL;
+
+  added_events = g_ptr_array_new_full (added, NULL);
+
+  for (unsigned int i = 0; i < removed; i++)
+    {
+      GcalEvent *event = gcal_event_array_get (&self->event_array, position + i);
+
+      g_assert (GCAL_IS_EVENT (event));
+
+      remove_event (self, event);
+    }
+
+  for (unsigned int i = 0; i < added; i++)
+    {
+      g_autoptr (GcalEvent) event = g_list_model_get_item (model, position + i);
+
+      g_assert (GCAL_IS_EVENT (event));
+
+      g_ptr_array_add (added_events, g_object_ref (event));
+      add_event (self, event);
+    }
+
+  gcal_event_array_splice (&self->event_array,
+                           position,
+                           removed,
+                           FALSE,
+                           (GcalEvent **) added_events->pdata,
+                           added_events->len);
+}
+
 /* Drawing area content and size */
 
 static void
-gcal_week_header_measure (GtkWidget *widget,
-                          GtkOrientation orientation,
-                          gint for_size,
-                          gint *minimum,
-                          gint *natural,
-                          gint *minimum_baseline,
-                          gint *natural_baseline)
+gcal_week_header_measure (GtkWidget      *widget,
+                          GtkOrientation  orientation,
+                          gint            for_size,
+                          gint           *minimum,
+                          gint           *natural,
+                          gint           *minimum_baseline,
+                          gint           *natural_baseline)
 {
   GcalWeekHeader *self = (GcalWeekHeader *) widget;
 
@@ -1324,9 +1505,9 @@ gcal_week_header_measure (GtkWidget *widget,
 
 static void
 gcal_week_header_size_allocate (GtkWidget *widget,
-                                gint width,
-                                gint height,
-                                gint baseline)
+                                gint       width,
+                                gint       height,
+                                gint       baseline)
 {
   GcalWeekHeader *self = (GcalWeekHeader *) widget;
   gboolean ltr;
@@ -1361,12 +1542,13 @@ gcal_week_header_size_allocate (GtkWidget *widget,
       selection_width = (end - start + 1) * cell_width;
       selection_x = ltr ? (start * cell_width) : (width - (start * cell_width + selection_width));
 
+
       gtk_widget_size_allocate (self->selection.widget,
-                                &(GtkAllocation){
-                                    .x = ALIGNED (selection_x),
-                                    .y = -6,
-                                    .width = ALIGNED (selection_width + 1),
-                                    .height = height + 6,
+                                &(GtkAllocation) {
+                                  .x = ALIGNED (selection_x),
+                                  .y = -6,
+                                  .width = ALIGNED (selection_width + 1),
+                                  .height = height + 6,
                                 },
                                 baseline);
     }
@@ -1374,18 +1556,18 @@ gcal_week_header_size_allocate (GtkWidget *widget,
   if (gtk_widget_should_layout (self->dnd.widget))
     {
       gtk_widget_size_allocate (self->dnd.widget,
-                                &(GtkAllocation){
-                                    .x = self->dnd.cell * cell_width,
-                                    .y = -6,
-                                    .width = cell_width,
-                                    .height = height + 6,
+                                &(GtkAllocation) {
+                                  .x = self->dnd.cell * cell_width,
+                                  .y = -6,
+                                  .width = cell_width,
+                                  .height = height + 6,
                                 },
                                 baseline);
     }
 }
 
 static void
-gcal_week_header_snapshot (GtkWidget *widget,
+gcal_week_header_snapshot (GtkWidget   *widget,
                            GtkSnapshot *snapshot)
 {
   GcalWeekHeader *self;
@@ -1412,6 +1594,7 @@ gcal_week_header_snapshot (GtkWidget *widget,
   gtk_widget_snapshot_child (widget, self->main_box, snapshot);
 }
 
+
 /*
  * GObject overrides
  */
@@ -1437,10 +1620,15 @@ gcal_week_header_finalize (GObject *object)
   GcalWeekHeader *self = GCAL_WEEK_HEADER (object);
   gint i;
 
+  g_clear_object (&self->event_widget_pool);
+
+  gcal_event_array_clear (&self->event_array);
+  g_clear_object (&self->events_model);
+
   gcal_clear_date_time (&self->active_date);
 
   for (i = 0; i < N_WEEKDAYS; i++)
-    g_list_free (self->events[i]);
+    g_clear_pointer (&self->events[i], g_ptr_array_unref);
 
   for (i = 0; i < G_N_ELEMENTS (self->weather_infos); i++)
     wid_clear (&self->weather_infos[i]);
@@ -1449,9 +1637,9 @@ gcal_week_header_finalize (GObject *object)
 }
 
 static void
-gcal_week_header_get_property (GObject *object,
-                               guint prop_id,
-                               GValue *value,
+gcal_week_header_get_property (GObject    *object,
+                               guint       prop_id,
+                               GValue     *value,
                                GParamSpec *pspec)
 {
   GcalWeekHeader *self = GCAL_WEEK_HEADER (object);
@@ -1472,10 +1660,10 @@ gcal_week_header_get_property (GObject *object,
 }
 
 static void
-gcal_week_header_set_property (GObject *object,
-                               guint prop_id,
+gcal_week_header_set_property (GObject      *object,
+                               guint         prop_id,
                                const GValue *value,
-                               GParamSpec *pspec)
+                               GParamSpec   *pspec)
 {
   GcalWeekHeader *self = GCAL_WEEK_HEADER (object);
 
@@ -1519,7 +1707,7 @@ gcal_week_header_class_init (GcalWeekHeaderClass *kclass)
   signals[EVENT_ACTIVATED] = g_signal_new ("event-activated",
                                            GCAL_TYPE_WEEK_HEADER,
                                            G_SIGNAL_RUN_FIRST,
-                                           0, NULL, NULL, NULL,
+                                           0,  NULL, NULL, NULL,
                                            G_TYPE_NONE,
                                            1,
                                            GCAL_TYPE_EVENT_WIDGET);
@@ -1543,8 +1731,23 @@ gcal_week_header_class_init (GcalWeekHeaderClass *kclass)
 static void
 gcal_week_header_init (GcalWeekHeader *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+  GtkCustomFilter *filter;
   GtkDropTarget *drop_target;
   gint i;
+
+  self->event_widget_pool = gcal_event_widget_pool_new ();
+
+  gcal_event_array_init (&self->event_array);
+
+  filter = gtk_custom_filter_new (event_is_all_day_or_multiday_func, NULL, NULL);
+
+  self->events_model = gtk_filter_list_model_new (NULL, GTK_FILTER (g_steal_pointer (&filter)));
+
+  g_signal_connect (self->events_model, "items-changed", G_CALLBACK (events_changed_cb), self);
+
+  for (gsize i = 0; i < N_WEEKDAYS; i++)
+    self->events[i] = g_ptr_array_new_with_free_func (g_object_unref);
 
   self->expanded = FALSE;
 
@@ -1597,15 +1800,6 @@ gcal_week_header_init (GcalWeekHeader *self)
   g_signal_connect (drop_target, "leave", G_CALLBACK (on_drop_target_leave_cb), self);
   g_signal_connect (drop_target, "motion", G_CALLBACK (on_drop_target_motion_cb), self);
   gtk_widget_add_controller (GTK_WIDGET (self), GTK_EVENT_CONTROLLER (drop_target));
-}
-
-void
-gcal_week_header_set_context (GcalWeekHeader *self,
-                              GcalContext *context)
-{
-  g_return_if_fail (GCAL_IS_WEEK_HEADER (self));
-
-  self->context = context;
 
   g_signal_connect_object (gcal_context_get_clock (context),
                            "day-changed",
@@ -1613,7 +1807,7 @@ gcal_week_header_set_context (GcalWeekHeader *self,
                            self,
                            G_CONNECT_SWAPPED);
 
-  g_signal_connect_object (gcal_context_get_weather_service (self->context),
+  g_signal_connect_object (gcal_context_get_weather_service (context),
                            "weather-changed",
                            G_CALLBACK (on_weather_update),
                            self,
@@ -1623,152 +1817,18 @@ gcal_week_header_set_context (GcalWeekHeader *self,
 }
 
 void
-gcal_week_header_add_event (GcalWeekHeader *self,
-                            GcalEvent *event)
+gcal_week_header_set_model (GcalWeekHeader *self,
+                            GListModel     *model)
 {
-  g_autoptr (GDateTime) event_start = NULL;
-  g_autoptr (GDateTime) event_end = NULL;
-  g_autoptr (GDateTime) week_start = NULL;
-  g_autoptr (GDateTime) week_end = NULL;
-  gboolean all_day;
-  gint start, end;
+  g_assert (GCAL_IS_WEEK_HEADER (self));
 
-  g_return_if_fail (GCAL_IS_WEEK_HEADER (self));
-
-  all_day = gcal_event_get_all_day (event);
-  week_start = gcal_date_time_get_start_of_week (self->active_date);
-  week_end = gcal_date_time_get_end_of_week (self->active_date);
-
-  /* Retrieve the real start and end dates */
-  if (all_day)
-    {
-      GDateTime *utc_week_start, *utc_week_end, *aux;
-
-      utc_week_start = g_date_time_new_utc (g_date_time_get_year (week_start),
-                                            g_date_time_get_month (week_start),
-                                            g_date_time_get_day_of_month (week_start),
-                                            0, 0, 0);
-      utc_week_end = g_date_time_new_utc (g_date_time_get_year (week_end),
-                                          g_date_time_get_month (week_end),
-                                          g_date_time_get_day_of_month (week_end),
-                                          0, 0, 0);
-
-      event_start = g_date_time_ref (gcal_event_get_date_start (event));
-      event_end = g_date_time_ref (gcal_event_get_date_end (event));
-
-      /*
-       * Switch the week start and end by the UTC variants, in
-       * order to correctly compare all-day events.
-       */
-      aux = week_start;
-      week_start = utc_week_start;
-      gcal_clear_date_time (&aux);
-
-      aux = week_end;
-      week_end = utc_week_end;
-      gcal_clear_date_time (&aux);
-    }
-  else
-    {
-      event_start = g_date_time_to_local (gcal_event_get_date_start (event));
-      event_end = g_date_time_to_local (gcal_event_get_date_end (event));
-    }
-
-  /* Start position */
-  if (g_date_time_compare (event_start, week_start) >= 0)
-    start = floor (g_date_time_difference (event_start, week_start) / G_TIME_SPAN_DAY);
-  else
-    start = 0;
-
-  /* End position */
-  if (g_date_time_compare (event_end, week_end) < 0)
-    end = floor (g_date_time_difference (event_end, week_start) / G_TIME_SPAN_DAY) - all_day;
-  else
-    end = N_WEEKDAYS - 1;
-
-  /* Sanity checks */
-  if (start > end || start > N_WEEKDAYS - 1 || end < 0)
-    {
-      g_warning ("Error adding event '%s' to the week header", gcal_event_get_summary (event));
-      return;
-    }
-
-  /* Add the event widget to the grid */
-  add_event_to_grid (self, event, start, end);
-
-  /* Check if we eventually can merge events */
-  check_mergeable_events (self);
-
-  /* And also update the overflow labels */
-  update_overflow (self);
+  gtk_filter_list_model_set_model (self->events_model, model);
 }
 
-void
-gcal_week_header_remove_event (GcalWeekHeader *self,
-                               const gchar *uuid)
-{
-  g_autoptr (GcalEvent) removed_event = NULL;
-  GtkWidget *child;
-  gint weekday;
-
-  g_return_if_fail (GCAL_IS_WEEK_HEADER (self));
-
-  removed_event = get_event_by_uuid (self, uuid);
-
-  if (!removed_event)
-    return;
-
-  child = gtk_widget_get_first_child (GTK_WIDGET (self->grid));
-  while (child)
-    {
-      GtkWidget *next = gtk_widget_get_next_sibling (child);
-
-      if (GCAL_IS_EVENT_WIDGET (child))
-        {
-          GcalEventWidget *child_widget;
-          GcalEvent *event;
-
-          child_widget = GCAL_EVENT_WIDGET (child);
-          event = gcal_event_widget_get_event (child_widget);
-
-          if (g_strcmp0 (uuid, gcal_event_get_uid (event)) == 0)
-            destroy_event_widget (self, child);
-        }
-
-      child = next;
-    }
-
-  /* Remove from the weekday's GList */
-  for (weekday = 0; weekday < N_WEEKDAYS; weekday++)
-    {
-      GList *l;
-      gint event_position;
-
-      l = self->events[weekday];
-      event_position = g_list_index (self->events[weekday], removed_event);
-
-      if (event_position == -1)
-        continue;
-
-      /* Remove from the current weekday */
-      l = g_list_remove (l, removed_event);
-      self->events[weekday] = l;
-
-      /* Move remaining events up */
-      move_events_at_column (self, UP, weekday, event_position);
-    }
-
-  /* Check if we eventually can merge events */
-  check_mergeable_events (self);
-
-  /* And also update the overflow labels */
-  update_overflow (self);
-}
-
-GList *
-gcal_week_header_get_children_by_uuid (GcalWeekHeader *self,
-                                       GcalRecurrenceModType mod,
-                                       const gchar *uuid)
+GList*
+gcal_week_header_get_children_by_uuid (GcalWeekHeader        *self,
+                                       GcalRecurrenceModType  mod,
+                                       const gchar           *uuid)
 {
   g_autolist (GcalEventWidget) result = NULL;
 
@@ -1791,7 +1851,7 @@ gcal_week_header_clear_marks (GcalWeekHeader *self)
 
 void
 gcal_week_header_set_date (GcalWeekHeader *self,
-                           GDateTime *date)
+                           GDateTime      *date)
 {
   gboolean had_date;
 
@@ -1837,7 +1897,7 @@ gcal_week_header_get_expanded (GcalWeekHeader *self)
 
 void
 gcal_week_header_set_expanded (GcalWeekHeader *self,
-                               gboolean expanded)
+                               gboolean        expanded)
 {
   g_assert (GCAL_IS_WEEK_HEADER (self));
 

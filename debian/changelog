@@ -1,11 +1,14 @@
 mint-calendar-ce (1.5) noble; urgency=medium
 
-  * Begin the GNOME Calendar 51.0 compatibility port while retaining
-    the 50.0-based runtime and Noble dependency floor.
+  * Integrate GNOME Calendar 51.0 source, GListModel core and dependent
+    views, event editor, search, tests and translations while retaining
+    the Noble dependency floor and CE identity.
+  * Adapt new libadwaita widgets and GTK CSS syntax for Noble; retain
+    Mint settings integration and the writable-calendar watch helper.
   * Backport remote iCalendar LF/CRLF parsing and updated test fixtures,
     preserve EDS refresh settings, correct week-view zoom direction,
     and expose the CE issue tracker as the About dialog support URL.
-  * Synchronize the independent CE version and document remaining port work.
+  * Synchronize the independent CE version and document validation requirements.
 
  -- Sumon Kayal <sumankayalsuman4@proton.me>  Mon, 14 Dec 2026 00:00:00 +0530
 

@@ -1,14 +1,5 @@
+/* GTK 4.14 / libadwaita 1.5 stylesheet: classic symbolic colors, no CSS custom properties. */
 @import 'events.css';
-
-:root {
-  --insensitive-fg-color: color-mix(in srgb, var(--window-fg-color) 50%, transparent);
-
-  --focus-ring-transition:
-    outline-color 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --focus-ring-color: rgb(from var(--accent-color) r g b / var(--dim-opacity));
-}
 
 /* Header labels */
 calendar-view {
@@ -16,29 +7,29 @@ calendar-view {
 }
 
 calendar-view box.header label {
-  opacity: var(--dim-opacity);
+  opacity: 0.55;
 }
 
 calendar-view.current,
 weekgrid.current {
-  background-color: rgb(from var(--accent-bg-color) r g b / 30%);
+  background-color: alpha(@accent_bg_color, 0.3);
 }
 
 calendar-view:selected {
-  color: var(--accent-color);
+  color: @accent_color;
   font-weight: bold;
 }
 
 popover.alarms modelbutton {
   outline: 0 solid transparent;
   outline-offset: 3px;
-  transition: var(--focus-ring-transition);
+  transition: outline-color 200ms, outline-width 200ms, outline-offset 200ms;
   padding-top: 2px;
   padding-bottom: 2px;
 }
 
 popover.alarms modelbutton:focus:focus-visible {
-  outline-color: var(--focus-ring-color);
+  outline-color: alpha(@accent_color, 0.55);
   outline-width: 2px;
   outline-offset: -2px;
 }
@@ -87,11 +78,11 @@ entry.compact > text {
 }
 
 .calendars-list > row:selected:hover {
-  background-image: image(color-mix(in srgb, currentColor 3%, transparent));
+  background-color: alpha(currentColor, 0.03);
 }
 
 .calendars-list > row:selected:active {
-  background-image: image(color-mix(in srgb, currentColor 8%, transparent));
+  background-color: alpha(currentColor, 0.08);
 }
 
 /* Date chooser */
@@ -107,11 +98,11 @@ datechooser navigator {
   outline: 0 solid transparent;
   border-radius: 9px;
   outline-offset: 6px;
-  transition: var(--focus-ring-transition);
+  transition: outline-color 200ms, outline-width 200ms, outline-offset 200ms;
 }
 
 datechooser navigator:focus:focus-visible {
-  outline-color: var(--focus-ring-color);
+  outline-color: alpha(@accent_color, 0.55);
   outline-width: 2px;
   outline-offset: 0px;
 }
@@ -122,30 +113,26 @@ datechooser navigator label {
 
 datechooser navigator button {
   padding: 0;
-  outline: unset;
+  outline: none;
 }
 
 /* week numbers, with a style resembling GNOME Shell's */
 datechooser .weeknum {
-  --padding: 4px;
-  --base-color: var(--insensitive-fg-color);
-
-  --_border-width: var(--border-width, 0px);
-  --_padding: calc(var(--padding) - var(--_border-width));
-
   font-size: smaller;
   font-weight: bold;
   margin: 6px;
-  padding: var(--_padding);
-  border: var(--_border-width) solid rgb(from currentColor r g b / 50%);
+  padding: 4px;
+  border: 0 solid alpha(currentColor, 0.5);
   border-radius: 5px;
-  background-color: rgb(from var(--base-color) r g b / 5%);
-  color: var(--base-color);
+  background-color: alpha(@window_fg_color, 0.05);
+  color: alpha(@window_fg_color, 0.5);
 }
+/* high contrast */
+
 
 /* day names */
 datechooser .weekday {
-  color: var(--insensitive-fg-color);
+  color: alpha(@window_fg_color, 0.5);
   font-size: smaller;
   font-weight: bold;
 }
@@ -162,65 +149,65 @@ datechooser button.day {
 }
 
 datechooser button.day dot {
-  background-color: var(--window-fg-color);
+  background-color: @window_fg_color;
   border-radius: 50%;
   min-height: 3px;
   min-width: 3px;
 }
 
 datechooser button.day:selected dot {
-  background-color: var(--accent-fg-color);
+  background-color: @accent_fg_color;
 }
 
 datechooser button.day.non-workday {
-  color: var(--insensitive-fg-color);
+  color: alpha(@window_fg_color, 0.5);
 }
 
 datechooser button.day:selected {
-  background-color: var(--accent-bg-color);
-  color: var(--accent-fg-color);
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
   font-weight: bold;
 }
 
 datechooser button.day.today {
-  color: var(--accent-color);
+  color: @accent_color;
 }
 
 datechooser button.day.today dot {
-  background-color: var(--accent-color);
+  background-color: @accent_color;
 }
 
 datechooser button.day.today:selected {
-  background-color: var(--accent-bg-color);
-  color: var(--accent-fg-color);
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
 }
 
 datechooser button.day.today:selected dot {
-  background-color: var(--accent-fg-color);
+  background-color: @accent_fg_color;
 }
 
 datechooser button.day.other-month:not(:hover),
 datechooser button.day.other-month:backdrop {
-  color: rgb(from currentColor r g b / 50%);
+  color: alpha(currentColor, 0.5);
 }
 
 datechooser button.day.other-month:not(:hover) dot,
 datechooser button.day.other-month:backdrop dot {
-  background-color: rgb(from currentColor r g b / 50%);
+  background-color: alpha(currentColor, 0.5);
 }
 
 datechooser button.day.other-month:hover:not(:backdrop) {
-  color: var(--insensitive-fg-color);
+  color: alpha(@window_fg_color, 0.5);
 }
 
 datechooser button.day.other-month:hover:not(:backdrop) dot {
-  background-color: var(--insensitive-fg-color);
+  background-color: alpha(@window_fg_color, 0.5);
 }
 
 label.month-name {
   font-size: 16pt;
   font-weight: bold;
-  color: var(--accent-color);
+  color: @accent_color;
   padding: 12px;
 }
 
@@ -232,25 +219,25 @@ weekhourbar > label {
 }
 
 .week-main-content {
-  border: 0 solid var(--border-color);
+  border: 0 solid @borders;
   border-width: 1px 0;
 }
 
 weekgrid > widget.now-strip {
-  background-color: rgb(from var(--accent-bg-color) r g b / 80%);
+  background-color: alpha(@accent_bg_color, 0.8);
   margin: 0 0 0 1px;
   min-height: 2px;
 }
 
 weekgrid.dnd, .week-header.dnd {
-  background-color: rgb(from var(--accent-bg-color) r g b / 25%);
+  background-color: alpha(@accent_bg_color, 0.25);
 }
 
 weekheader > selection,
 weekgrid > selection,
 weekheader > droptarget,
 weekgrid > droptarget {
-  background-color: rgb(from var(--accent-bg-color) r g b / 25%);
+  background-color: alpha(@accent_bg_color, 0.25);
   border-radius: 6px;
   margin: 2px 0 1px 2px;
 }
@@ -265,16 +252,9 @@ button.week-header-expander:checked image {
  */
 
 monthcell {
-  --bg-color: rgb(from var(--window-fg-color) r g b / 0);
-  --separator-color: rgb(from var(--border-color) r g b / calc(alpha + 7.5%));
-
-  box-shadow:
-    0 -1px var(--border-color),
-    var(--offset) 0 var(--border-color);
-  transition:
-    background-color 200ms,
-    var(--focus-ring-transition);
-  background-color: var(--bg-color);
+  box-shadow: 0 -1px @borders, -1px 0 @borders;
+  transition: background-color 200ms, outline-color 200ms, outline-width 200ms, outline-offset 200ms;
+  background-color: transparent;
   outline: 0 solid transparent;
   outline-offset: 4px;
 }
@@ -292,29 +272,24 @@ monthcell .day-label {
 monthcell label.first-day {
   font-weight: 700;
   color: white;
-  background-color: var(--dark-2);
+  background-color: #3d3846;
 }
 
-@media (prefers-color-scheme: dark) {
-  monthcell label.first-day {
-    color: black;
-    background-color: var(--light-3);
-  }
-}
+
 
 /* Today */
 monthcell.today label.day-label {
   font-weight: 700;
-  color: var(--accent-fg-color);
-  background-color: var(--accent-bg-color);
+  color: @accent_fg_color;
+  background-color: @accent_bg_color;
 }
 
 monthcell:hover {
-  background-color: rgb(from var(--bg-color) r g b / calc(alpha + 3.75%));
+  background-color: alpha(@window_fg_color, 0.0375);
 }
 
 monthcell:focus:focus-visible {
-  outline-color: var(--focus-ring-color);
+  outline-color: alpha(@accent_color, 0.55);
   outline-width: 2px;
   outline-offset: -2px;
 }
@@ -322,12 +297,12 @@ monthcell:focus:focus-visible {
 /* Selected */
 monthcell:selected {
   background-color:
-    color-mix(in srgb-linear, var(--bg-color) 82.5%, var(--accent-bg-color));
+    alpha(@accent_bg_color, 0.175);
 }
 
 monthcell:hover:selected {
   background-color:
-    color-mix(in srgb-linear, var(--bg-color) 77.5%, var(--accent-bg-color));
+    alpha(@accent_bg_color, 0.225);
 }
 
 monthcell:selected label.day-label {
@@ -344,25 +319,22 @@ monthcell button {
 }
 
 /* Separators */
-monthcell:dir(ltr) {
-  --offset: -1px;
-}
-
 monthcell:dir(rtl) {
-  --offset: 1px;
+  box-shadow: 0 -1px @borders, 1px 0 @borders;
 }
 
 monthcell.separator-top {
-  box-shadow:
-    0 -1px rgb(from var(--separator-color) r g b / calc(alpha * 2)),
-    var(--offset) 0 var(--border-color);
+  box-shadow: 0 -2px @borders, -1px 0 @borders;
+}
+monthcell.separator-top:dir(rtl) {
+  box-shadow: 0 -2px @borders, 1px 0 @borders;
 }
 
 monthcell.separator-top.separator-side {
-  box-shadow:
-    0 -1px var(--separator-color),
-    var(--offset) 0 var(--separator-color),
-    var(--offset) -1px var(--separator-color);
+  box-shadow: 0 -2px @borders, -2px 0 @borders;
+}
+monthcell.separator-top.separator-side:dir(rtl) {
+  box-shadow: 0 -2px @borders, 2px 0 @borders;
 }
 
 /*
@@ -370,19 +342,14 @@ monthcell.separator-top.separator-side {
  */
 
 calendar-view.month-view {
-  --raised-shade-color-base:
-    color-mix(in srgb, var(--headerbar-shade-color) 50%, transparent);
-
-  box-shadow:
-    inset 0 -1px var(--raised-shade-color, var(--raised-shade-color-base)),
-    inset 0 -2px 4px var(--raised-shade-color-base);
+  box-shadow: inset 0 -1px @borders, inset 0 -2px 4px alpha(@window_fg_color, 0.08);
 }
+/* high contrast */
+
 
 calendar-view.month-view > box.month-header {
   padding-bottom: 6px;
-  box-shadow:
-    0 1px var(--raised-shade-color, var(--raised-shade-color-base)),
-    0 2px 4px var(--raised-shade-color-base);
+  box-shadow: 0 1px @borders, 0 2px 4px alpha(@window_fg_color, 0.08);
 }
 
 /*
@@ -392,7 +359,7 @@ calendar-view.month-view > box.month-header {
 monthpopover > box {
   margin: 4px;
   padding: 12px;
-  background-color: var(--popover-bg-color);
+  background-color: @popover_bg_color;
 }
 
 .notes-section box > textview {
@@ -406,16 +373,24 @@ monthpopover > box {
 
 /* Agenda View CSS */
 
-agenda-view list > row {
-  padding: 3px;
-  margin-left: 9px;
-  margin-right: 9px;
-  border-radius: 6px;
+agenda-view listview > row {
   background: none;
 }
 
-agenda-view list > label {
-  padding: 6px 12px;
+agenda-view agendaviewdayrow {
+  margin-left: 9px;
+  margin-right: 9px;
+  margin-bottom: 3px;
+}
+
+agenda-view agendaviewdayrow > box > label {
+  padding: 6px 0;
+}
+
+agenda-view agendaviewdayrow list > row,
+agenda-view agendaviewdayrow list > label {
+  border-radius: 6px;
+  background: none;
 }
 
 .sidebar-pane agenda-view .background {
@@ -437,8 +412,10 @@ searchbutton > popover > arrow {
 }
 
 searchbutton > popover listview > row:selected {
-  background-color: rgb(from var(--accent-bg-color) r g b / 11%);
+  background-color: alpha(@accent_bg_color, 0.11);
 }
+/* dark mode */
+
 
 /*
  * Month selector
@@ -449,8 +426,8 @@ datechooser {
 }
 
 datechooser .current-week {
-  background: rgb(from currentColor r g b / 10%);
-  color: var(--headerbar-fg-color);
+  background: alpha(currentColor, 0.1);
+  color: @headerbar_fg_color;
   border-radius: 9px;
 }
 
@@ -494,8 +471,8 @@ syncindicator {
 /* Custom style for the drop overlay area */
 .drop-overlay-area {
   padding: 32px;
-  color: var(--accent-fg-color);
-  background-color: rgb(from var(--accent-bg-color) r g b / 50%);
+  color: @accent_fg_color;
+  background-color: alpha(@accent_bg_color, 0.5);
 }
 
 .blurred {
@@ -505,6 +482,6 @@ syncindicator {
 /* Participants section of the event editor dialog */
 .participants-count-label {
    border-radius: 12px;
-   background-color: color-mix(in srgb, currentColor 10%, transparent);
+   background-color: alpha(currentColor, 0.1);
    padding: 6px 9px;
 }
