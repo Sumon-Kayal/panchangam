@@ -176,17 +176,18 @@ schedule_position_scroll (GcalAgendaView *self)
 }
 
 static gboolean
-n_items_and_date_to_boolean (GcalAgendaViewDay *day,
-                             unsigned int       n_items,
-                             GDateTime         *date,
-                             gpointer           user_data)
+agenda_day_filter_cb (gpointer item,
+                      gpointer user_data)
 {
   GcalAgendaView *self = (GcalAgendaView *) user_data;
   g_autoptr (GcalRange) view_range = NULL;
 
-  g_assert (GCAL_IS_AGENDA_VIEW (self));
-  g_assert (GCAL_IS_AGENDA_VIEW_DAY (day));
-  g_assert (self->date != NULL);
+  GcalAgendaViewDay *day = GCAL_AGENDA_VIEW_DAY (item);
+  GDateTime *date = gcal_agenda_view_day_get_date (day);
+  guint n_items = g_list_model_get_n_items (G_LIST_MODEL (day));
+
+  if (!self->date || !date)
+    return FALSE;
 
   view_range = gcal_timeline_subscriber_get_range (GCAL_TIMELINE_SUBSCRIBER (self));
   if (!gcal_range_contains_datetime (view_range, date))
@@ -201,6 +202,15 @@ n_items_and_date_to_boolean (GcalAgendaViewDay *day,
   return FALSE;
 }
 
+
+static void
+on_agenda_day_changed_cb (GObject *day,
+                          GParamSpec *pspec,
+                          GcalAgendaView *self)
+{
+  if (self->filtered_days)
+    gtk_filter_changed (gtk_filter_list_model_get_filter (self->filtered_days), GTK_FILTER_CHANGE_DIFFERENT);
+}
 
 /*
  * GcalView interface
@@ -234,6 +244,9 @@ gcal_agenda_view_set_date (GcalView  *view,
 
       gcal_agenda_view_day_set_date (day, next_date);
     }
+
+  if (self->filtered_days)
+    gtk_filter_changed (gtk_filter_list_model_get_filter (self->filtered_days), GTK_FILTER_CHANGE_DIFFERENT);
 
   schedule_position_scroll (self);
 
@@ -355,7 +368,23 @@ gcal_agenda_view_dispose (GObject *object)
 {
   GcalAgendaView *self = GCAL_AGENDA_VIEW (object);
 
+  g_clear_handle_id (&self->scroll_grid_timeout_id, g_source_remove);
+  if (self->days_model)
+    {
+      for (guint i = 0; i < g_list_model_get_n_items (G_LIST_MODEL (self->days_model)); i++)
+        {
+          g_autoptr (GObject) day = g_list_model_get_item (G_LIST_MODEL (self->days_model), i);
+          g_signal_handlers_disconnect_by_data (day, self);
+        }
+    }
+  if (self->filtered_days)
+    {
+      gtk_filter_list_model_set_model (self->filtered_days, NULL);
+      gtk_filter_list_model_set_filter (self->filtered_days, NULL);
+    }
+  g_clear_object (&self->days_model);
   gtk_widget_dispose_template (GTK_WIDGET (self), GCAL_TYPE_AGENDA_VIEW);
+  self->filtered_days = NULL;
 
   G_OBJECT_CLASS (gcal_agenda_view_parent_class)->dispose (object);
 }
@@ -437,7 +466,6 @@ gcal_agenda_view_class_init (GcalAgendaViewClass *klass)
   gtk_widget_class_bind_template_child (widget_class, GcalAgendaView, filtered_days);
   gtk_widget_class_bind_template_child (widget_class, GcalAgendaView, scrolled_window);
 
-  gtk_widget_class_bind_template_callback (widget_class, n_items_and_date_to_boolean);
   gtk_widget_class_bind_template_callback (widget_class, on_day_row_event_activated_cb);
 
   gtk_widget_class_set_css_name (widget_class, "agenda-view");
@@ -450,6 +478,8 @@ gcal_agenda_view_init (GcalAgendaView *self)
 
   self->date = g_date_time_new_now_local ();
   self->days_model = g_list_store_new (GCAL_TYPE_AGENDA_VIEW_DAY);
+  g_autoptr (GtkCustomFilter) filter = gtk_custom_filter_new (agenda_day_filter_cb, self, NULL);
+  gtk_filter_list_model_set_filter (self->filtered_days, GTK_FILTER (filter));
 
   for (size_t i = 0; i < N_WEEKDAYS; i++)
     {
@@ -461,6 +491,8 @@ gcal_agenda_view_init (GcalAgendaView *self)
       day = gcal_agenda_view_day_new ();
       gcal_agenda_view_day_set_date (day, date);
 
+      g_signal_connect_object (day, "notify::n-items", G_CALLBACK (on_agenda_day_changed_cb), self, 0);
+      g_signal_connect_object (day, "notify::date", G_CALLBACK (on_agenda_day_changed_cb), self, 0);
       g_list_store_append (self->days_model, day);
     }
 

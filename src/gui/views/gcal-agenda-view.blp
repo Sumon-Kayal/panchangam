@@ -21,16 +21,7 @@ template $GcalAgendaView: Box {
       single-click-activate: true;
 
       model: Gtk.NoSelection {
-        model: FilterListModel filtered_days {
-          watch-items: true;
-
-          filter: BoolFilter {
-            expression: expr $n_items_and_date_to_boolean(
-              item as <$GcalAgendaViewDay>.n-items,
-              item as <$GcalAgendaViewDay>.date,
-            ) as <bool>;
-          };
-        };
+        model: FilterListModel filtered_days {};
       };
 
       factory: BuilderListItemFactory {

@@ -209,9 +209,14 @@ watched_boolean_model (void)
   g_simple_action_set_enabled (first, TRUE);
   g_assert_cmpuint (g_list_model_get_n_items (filtered), ==, 2);
 
-  /* Drop the last outside reference before removal: GTK may auto-unwatch. */
+  /* Drop the last outside reference before removal; the watcher must remain valid. */
   g_clear_object (&first);
   g_list_store_remove (store, 0);
+  g_assert_cmpuint (g_list_model_get_n_items (filtered), ==, 1);
+
+  g_simple_action_set_enabled (second, FALSE);
+  g_assert_cmpuint (g_list_model_get_n_items (filtered), ==, 0);
+  g_simple_action_set_enabled (second, TRUE);
   g_assert_cmpuint (g_list_model_get_n_items (filtered), ==, 1);
 
   /* The filter must keep the underlying model alive and clean up safely. */
@@ -219,6 +224,7 @@ watched_boolean_model (void)
   g_clear_object (&filtered);
   g_simple_action_set_enabled (second, FALSE);
 }
+
 
 gint
 main (gint   argc,

@@ -1018,8 +1018,8 @@ filter_children_by_uid_and_modtype (GtkWidget             *widget,
 
 static GDBusProxy *
 create_dbus_proxy (GDBusConnection *connection,
-                   const gchar     *name,
-                   const gchar     *object_path)
+                   const gchar *name,
+                   const gchar *object_path)
 {
   return g_dbus_proxy_new_sync (connection,
                                 G_DBUS_PROXY_FLAGS_NONE,
@@ -1108,7 +1108,7 @@ gcal_utils_launch_gnome_settings (GDBusConnection *connection,
                           NULL);
 }
 
-gchar*
+gchar *
 gcal_utils_format_filename_for_display (const gchar *filename)
 {
   /*
@@ -1490,138 +1490,119 @@ gcal_create_soup_session (void)
 }
 
 /*
- * gtk_filter_list_model_set_watch_items() isn't available on the GTK4
- * version this build targets. This block replicates it by hand for
- * gcal_create_writable_calendars_model() below: watch each calendar's
- * "read-only" property directly via GtkExpressionWatch (core GTK4 API,
- * available since 4.0) and re-run the filter whenever it changes, keeping
- * the set of watches in sync as calendars are added to or removed from
- * the manager's calendars list.
+ * GTK 4.14 does not implement gtk_filter_list_model_set_watch_items().
+ * Keep a strong reference to each item until its notify handler is
+ * disconnected. Unlike an expression watch, this cannot auto-unwatch and
+ * invalidate the filter while the source model is removing an item.
  */
 typedef struct
 {
-  GtkExpression *expression; /* owned; the "read-only" property expression, reused for every watch */
-  GtkFilter *bool_filter;    /* owned; retained until all watches are disconnected */
-  GListModel *calendars;     /* owned; kept alive until signal teardown */
-  GHashTable *watches;       /* GObject* (borrowed key) -> GtkExpressionWatch* (owned value) */
+  GtkFilter *filter;
+  GListModel *model;
+  GHashTable *handlers;
+  gchar *signal_name;
   gulong items_changed_id;
 } GcalWritableCalendarsWatch;
 
 static void
-on_writable_calendar_changed_cb (gpointer user_data)
+on_watched_boolean_changed (GObject   *item,
+                            GParamSpec *pspec,
+                            GtkFilter *filter)
 {
-  GtkFilter *bool_filter = GTK_FILTER (user_data);
-
-  gtk_filter_changed (bool_filter, GTK_FILTER_CHANGE_DIFFERENT);
+  gtk_filter_changed (filter, GTK_FILTER_CHANGE_DIFFERENT);
 }
 
 static void
-reconcile_writable_calendars_watches (GcalWritableCalendarsWatch *watch_data)
+reconcile_writable_calendars_watches (GcalWritableCalendarsWatch *data)
 {
-  g_autoptr (GHashTable) still_present = NULL;
+  g_autoptr (GHashTable) present = g_hash_table_new (g_direct_hash, g_direct_equal);
   GHashTableIter iter;
-  gpointer calendar_key;
-  gpointer watch_value;
-  guint i, n_items;
+  gpointer item, handler;
+  guint n_items = g_list_model_get_n_items (data->model);
 
-  still_present = g_hash_table_new (NULL, NULL);
-  n_items = g_list_model_get_n_items (watch_data->calendars);
-
-  for (i = 0; i < n_items; i++)
+  for (guint i = 0; i < n_items; i++)
     {
-      g_autoptr (GObject) calendar = g_list_model_get_item (watch_data->calendars, i);
+      g_autoptr (GObject) object = g_list_model_get_item (data->model, i);
 
-      g_hash_table_add (still_present, calendar);
-
-      if (!g_hash_table_contains (watch_data->watches, calendar))
+      g_hash_table_add (present, object);
+      if (!g_hash_table_contains (data->handlers, object))
         {
-          GtkExpressionWatch *expr_watch;
-
-          expr_watch = gtk_expression_watch (watch_data->expression,
-                                             calendar,
-                                             on_writable_calendar_changed_cb,
-                                             g_object_ref (watch_data->bool_filter),
-                                             g_object_unref);
-          g_hash_table_insert (watch_data->watches, calendar, gtk_expression_watch_ref (expr_watch));
+          gulong id = g_signal_connect (object, data->signal_name,
+                                        G_CALLBACK (on_watched_boolean_changed), data->filter);
+          g_hash_table_insert (data->handlers, g_object_ref (object), GSIZE_TO_POINTER (id));
         }
     }
 
-  g_hash_table_iter_init (&iter, watch_data->watches);
-  while (g_hash_table_iter_next (&iter, &calendar_key, &watch_value))
+  g_hash_table_iter_init (&iter, data->handlers);
+  while (g_hash_table_iter_next (&iter, &item, &handler))
     {
-      if (!g_hash_table_contains (still_present, calendar_key))
+      if (!g_hash_table_contains (present, item))
         {
-          gtk_expression_watch_unwatch (watch_value);
+          g_signal_handler_disconnect (item, GPOINTER_TO_SIZE (handler));
           g_hash_table_iter_remove (&iter);
         }
     }
 }
 
 static void
-on_writable_calendars_items_changed_cb (GListModel *calendars,
+on_writable_calendars_items_changed_cb (GListModel *model,
                                         guint position,
                                         guint removed,
                                         guint added,
-                                        GcalWritableCalendarsWatch *watch_data)
+                                        GcalWritableCalendarsWatch *data)
 {
-  reconcile_writable_calendars_watches (watch_data);
+  reconcile_writable_calendars_watches (data);
 }
 
 static void
-on_writable_calendars_watch_free (gpointer data)
+on_writable_calendars_watch_free (gpointer user_data)
 {
-  GcalWritableCalendarsWatch *watch_data = data;
+  GcalWritableCalendarsWatch *data = user_data;
   GHashTableIter iter;
-  gpointer watch_value;
+  gpointer item, handler;
 
-  g_signal_handler_disconnect (watch_data->calendars, watch_data->items_changed_id);
+  g_signal_handler_disconnect (data->model, data->items_changed_id);
+  g_hash_table_iter_init (&iter, data->handlers);
+  while (g_hash_table_iter_next (&iter, &item, &handler))
+    g_signal_handler_disconnect (item, GPOINTER_TO_SIZE (handler));
 
-  g_hash_table_iter_init (&iter, watch_data->watches);
-  while (g_hash_table_iter_next (&iter, NULL, &watch_value))
-    gtk_expression_watch_unwatch (watch_value);
-
-  g_hash_table_unref (watch_data->watches);
-  g_clear_object (&watch_data->calendars);
-  g_clear_object (&watch_data->bool_filter);
-  gtk_expression_unref (watch_data->expression);
-  g_free (watch_data);
+  g_hash_table_unref (data->handlers);
+  g_object_unref (data->model);
+  g_object_unref (data->filter);
+  g_free (data->signal_name);
+  g_free (data);
 }
 
-/* Internal compatibility helper; the model item type must expose a boolean property. */
+/* Internal compatibility helper; the item type must expose a boolean property. */
 GListModel *
-gcal_create_watched_boolean_model (GListModel   *calendars,
-                                   const gchar  *property,
-                                   gboolean      invert)
+gcal_create_watched_boolean_model (GListModel *model,
+                                   const gchar *property,
+                                   gboolean invert)
 {
-  g_autoptr (GtkFilterListModel) filter_model = NULL;
-  GcalWritableCalendarsWatch *watch_data;
-  GtkExpression *expression;
-  GtkBoolFilter *bool_filter;
-  g_return_val_if_fail (G_IS_LIST_MODEL (calendars), NULL);
+  g_autoptr (GtkFilterListModel) result = NULL;
+  GcalWritableCalendarsWatch *data;
+  GtkBoolFilter *filter;
+
+  g_return_val_if_fail (G_IS_LIST_MODEL (model), NULL);
   g_return_val_if_fail (property != NULL, NULL);
 
-  expression = gtk_property_expression_new (g_list_model_get_item_type (calendars), NULL, property);
-  bool_filter = gtk_bool_filter_new (gtk_expression_ref (expression));
-  gtk_bool_filter_set_invert (bool_filter, invert);
+  filter = gtk_bool_filter_new (gtk_property_expression_new (g_list_model_get_item_type (model),
+                                                              NULL, property));
+  gtk_bool_filter_set_invert (filter, invert);
+  result = gtk_filter_list_model_new (g_object_ref (model), GTK_FILTER (filter));
 
-  filter_model = gtk_filter_list_model_new (g_object_ref (calendars), GTK_FILTER (bool_filter));
+  data = g_new0 (GcalWritableCalendarsWatch, 1);
+  data->model = g_object_ref (model);
+  data->filter = g_object_ref (GTK_FILTER (filter));
+  data->handlers = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, NULL);
+  data->signal_name = g_strdup_printf ("notify::%s", property);
+  data->items_changed_id = g_signal_connect_after (model, "items-changed",
+                                                  G_CALLBACK (on_writable_calendars_items_changed_cb), data);
+  reconcile_writable_calendars_watches (data);
 
-  watch_data = g_new0 (GcalWritableCalendarsWatch, 1);
-  watch_data->expression = expression;
-  watch_data->bool_filter = g_object_ref (GTK_FILTER (bool_filter));
-  watch_data->calendars = g_object_ref (calendars);
-  watch_data->watches = g_hash_table_new_full (g_direct_hash, g_direct_equal, NULL,
-                                               (GDestroyNotify) gtk_expression_watch_unref);
-  watch_data->items_changed_id = g_signal_connect (calendars,
-                                                   "items-changed",
-                                                   G_CALLBACK (on_writable_calendars_items_changed_cb),
-                                                   watch_data);
-  reconcile_writable_calendars_watches (watch_data);
-
-  g_object_set_data_full (G_OBJECT (filter_model), "gcal-writable-calendars-watch",
-                          watch_data, on_writable_calendars_watch_free);
-
-  return G_LIST_MODEL (g_steal_pointer (&filter_model));
+  g_object_set_data_full (G_OBJECT (result), "gcal-writable-calendars-watch",
+                          data, on_writable_calendars_watch_free);
+  return G_LIST_MODEL (g_steal_pointer (&result));
 }
 
 /**

@@ -117,6 +117,9 @@ gcal_agenda_view_day_dispose (GObject *object)
 {
   GcalAgendaViewDay *self = (GcalAgendaViewDay *)object;
 
+  if (self->filtered_events)
+    g_signal_handlers_disconnect_by_data (self->filtered_events, self);
+  g_clear_object (&self->filtered_events);
   g_clear_pointer (&self->range, gcal_range_unref);
   gcal_clear_date_time (&self->date);
 
