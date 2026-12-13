@@ -75,7 +75,7 @@ make_calendar_row (GcalCalendarsPage *self,
 
   parent_name = e_source_dup_display_name (gcal_calendar_get_parent_source (calendar));
 
-  builder = gtk_builder_new_from_resource ("/org/gnome/calendar/ui/gui/calendar-management/calendar-row.ui");
+  builder = gtk_builder_new_from_resource ("/org/mint/calendar/ce/ui/gui/calendar-management/calendar-row.ui");
 
   /*
    * Since we're destroying the builder instance before adding
@@ -445,7 +445,7 @@ gcal_calendars_page_class_init (GcalCalendarsPageClass *klass)
 
   g_object_class_override_property (object_class, PROP_CONTEXT, "context");
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/gui/calendar-management/gcal-calendars-page.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/gui/calendar-management/gcal-calendars-page.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalCalendarsPage, listbox);
   gtk_widget_class_bind_template_child (widget_class, GcalCalendarsPage, toast_overlay);

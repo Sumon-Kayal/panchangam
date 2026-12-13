@@ -140,9 +140,7 @@ Mint Calendar CE is intended to be installable alongside Linux Mint's original
 | gettext domain         | `gnome-calendar`                         | `mint-calendar-ce`                         |
 | Private data directory | `gnome-calendar`                         | `mint-calendar-ce`                         |
 
-The internal `gcal_*` C symbols and embedded `/org/gnome/calendar/...` resource
-paths are not mechanically renamed. They are internal implementation/resource
-identifiers and do not by themselves create Debian filesystem ownership conflicts.
+Internal `gcal_*` C symbols retain their upstream names. Embedded UI resource prefixes and corresponding template lookups use `/org/mint/calendar/ce/`.
 
 ### Search-provider profile paths
 
@@ -169,10 +167,10 @@ sudo apt install ./mint-calendar-ce_*.deb
 Compare the package file lists:
 
 ```sh
-dpkg -L gnome-calendar | grep -v '/$' | sort > /tmp/gnome-calendar-sorted.txt
-dpkg -L mint-calendar-ce | grep -v '/$' | sort > /tmp/mint-calendar-ce-sorted.txt
+dpkg -L gnome-calendar | while IFS= read -r p; do [ -d "$p" ] && [ ! -L "$p" ] || printf '%s\n' "$p"; done | LC_ALL=C sort -u > /tmp/gnome-calendar-sorted.txt
+dpkg -L mint-calendar-ce | while IFS= read -r p; do [ -d "$p" ] && [ ! -L "$p" ] || printf '%s\n' "$p"; done | LC_ALL=C sort -u > /tmp/mint-calendar-ce-sorted.txt
 
-comm -12 /tmp/gnome-calendar-sorted.txt /tmp/mint-calendar-ce-sorted.txt
+LC_ALL=C comm -12 /tmp/gnome-calendar-sorted.txt /tmp/mint-calendar-ce-sorted.txt
 ```
 
 Expected output: **nothing**.
@@ -199,7 +197,7 @@ A few build options worth knowing about (see [`meson_options.txt`](meson_options
 full list):
 
 ```sh
-# Development profile build (installs alongside a stable version, distinct app ID/icon)
+# Development profile build (distinct app ID/icon; use a separate prefix for installation)
 meson setup builddir -Dprofile=development
 
 # Enable extra debugging/tracing output

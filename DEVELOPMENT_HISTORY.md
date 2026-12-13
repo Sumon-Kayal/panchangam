@@ -132,3 +132,5 @@ translated string set.
 ## Release hardening (PR #13)
 
 The release pipeline was consolidated, package ownership checks normalized, and a co-installation/startup/removal smoke test added. The GTK writable-calendar backport retains its watches and source model, with regression coverage. CodeQL now uses manual build tracing; dedicated memory-sanitizer and manual reproducibility workflows were added. These changes require fresh CI validation and real Mint desktop testing.
+
+The follow-up namespace cleanup migrated the remaining private UI resource prefixes and their C template lookups together. Earlier references above describe the historical layout, not the current tree.

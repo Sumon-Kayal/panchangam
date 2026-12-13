@@ -4,7 +4,7 @@
 
 ### Release hardening
 
-- Set the main window icon explicitly and identify HTTP requests as Mint Calendar CE.
+- Set the main window icon explicitly, normalize embedded UI resource paths, and identify HTTP requests as Mint Calendar CE.
 - Retain GTK expression watches and the backing model safely; add a regression test.
 - Correct the test schema directory and run CodeQL with manual compilation tracing.
 - Consolidate release publishing, validate tag/package versions, and publish SHA-256 checksums.

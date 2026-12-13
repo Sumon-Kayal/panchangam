@@ -1433,9 +1433,9 @@ gcal_create_soup_session (void)
 typedef struct
 {
   GtkExpression *expression; /* owned; the "read-only" property expression, reused for every watch */
-  GtkFilter *bool_filter;    /* borrowed; re-filtered when a watched calendar's value changes */
+  GtkFilter *bool_filter;    /* owned; retained until all watches are disconnected */
   GListModel *calendars;     /* owned; kept alive until signal teardown */
-  GHashTable *watches;       /* GcalCalendar* (borrowed key) -> GtkExpressionWatch* (owned value) */
+  GHashTable *watches;       /* GObject* (borrowed key) -> GtkExpressionWatch* (owned value) */
   gulong items_changed_id;
 } GcalWritableCalendarsWatch;
 
@@ -1514,6 +1514,7 @@ on_writable_calendars_watch_free (gpointer data)
 
   g_hash_table_unref (watch_data->watches);
   g_clear_object (&watch_data->calendars);
+  g_clear_object (&watch_data->bool_filter);
   gtk_expression_unref (watch_data->expression);
   g_free (watch_data);
 }
@@ -1539,7 +1540,7 @@ gcal_create_watched_boolean_model (GListModel   *calendars,
 
   watch_data = g_new0 (GcalWritableCalendarsWatch, 1);
   watch_data->expression = expression;
-  watch_data->bool_filter = GTK_FILTER (bool_filter);
+  watch_data->bool_filter = g_object_ref (GTK_FILTER (bool_filter));
   watch_data->calendars = g_object_ref (calendars);
   watch_data->watches = g_hash_table_new_full (g_direct_hash, g_direct_equal, NULL,
                                                (GDestroyNotify) gtk_expression_watch_unref);
