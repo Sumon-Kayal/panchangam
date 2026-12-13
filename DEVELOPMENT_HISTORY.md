@@ -128,3 +128,7 @@ All 77 languages from GNOME Calendar's community translations carried over uncha
 compatibility work didn't touch translatable string text. "Mint Calendar CE" itself is
 intentionally left untranslated, since the application name was never part of upstream's
 translated string set.
+
+## Release hardening (PR #13)
+
+The release pipeline was consolidated, package ownership checks normalized, and a co-installation/startup/removal smoke test added. The GTK writable-calendar backport retains its watches and source model, with regression coverage. CodeQL now uses manual build tracing; dedicated memory-sanitizer and manual reproducibility workflows were added. These changes require fresh CI validation and real Mint desktop testing.

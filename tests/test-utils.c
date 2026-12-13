@@ -132,6 +132,35 @@ date_time_from_icaltime (void)
 
 /*********************************************************************************************************************/
 
+static void
+watched_boolean_model (void)
+{
+  g_autoptr (GListStore) store = g_list_store_new (G_TYPE_SIMPLE_ACTION);
+  g_autoptr (GSimpleAction) first = g_simple_action_new ("first", NULL);
+  g_autoptr (GSimpleAction) second = g_simple_action_new ("second", NULL);
+  g_autoptr (GListModel) filtered = NULL;
+
+  g_list_store_append (store, first);
+  g_list_store_append (store, second);
+  filtered = gcal_create_watched_boolean_model (G_LIST_MODEL (store), "enabled", FALSE);
+  g_assert_cmpuint (g_list_model_get_n_items (filtered), ==, 2);
+
+  g_simple_action_set_enabled (first, FALSE);
+  g_assert_cmpuint (g_list_model_get_n_items (filtered), ==, 1);
+  g_simple_action_set_enabled (first, TRUE);
+  g_assert_cmpuint (g_list_model_get_n_items (filtered), ==, 2);
+
+  /* Drop the last outside reference before removal: GTK may auto-unwatch. */
+  g_clear_object (&first);
+  g_list_store_remove (store, 0);
+  g_assert_cmpuint (g_list_model_get_n_items (filtered), ==, 1);
+
+  /* The filter must keep the underlying model alive and clean up safely. */
+  g_clear_object (&store);
+  g_clear_object (&filtered);
+  g_simple_action_set_enabled (second, FALSE);
+}
+
 gint
 main (gint argc,
       gchar *argv[])
@@ -142,6 +171,8 @@ main (gint argc,
   g_test_bug_base ("https://gitlab.gnome.org/GNOME/gnome-calendar/-/issues/");
 
   g_test_add_func ("/utils/date-time/date_time_from_icaltime", date_time_from_icaltime);
+
+  g_test_add_func ("/utils/watched-boolean-model", watched_boolean_model);
 
   return g_test_run ();
 }

@@ -2,6 +2,16 @@
 
 ## [1.0] — Unreleased
 
+### Release hardening
+
+- Set the main window icon explicitly and identify HTTP requests as Mint Calendar CE.
+- Retain GTK expression watches and the backing model safely; add a regression test.
+- Correct the test schema directory and run CodeQL with manual compilation tracing.
+- Consolidate release publishing, validate tag/package versions, and publish SHA-256 checksums.
+- Normalize package conflict paths and test installation, startup and removal alongside GNOME Calendar.
+- Pin the Blueprint compiler commit; add memory sanitizer and manual reproducibility checks.
+
+
 First independent release. Built on GNOME Calendar 50.0, with Linux Mint's own compatibility
 patch carried forward, ported to run on Linux Mint 22 / Ubuntu 24.04's own GTK4/libadwaita
 stack, and packaged to install alongside Mint's original `gnome-calendar`.

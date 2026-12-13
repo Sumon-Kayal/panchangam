@@ -109,7 +109,7 @@ One real consequence: the build now needs network access to fetch the wrap subpr
 plain `meson setup`, this happens automatically on first configure. `dpkg-buildpackage` is
 different: it runs meson with `--wrap-mode=nodownload` (a deliberate safety default, so package
 builds can't reach out to arbitrary git URLs mid-build), which blocks the automatic fetch —
-`nodownload` only blocks _downloading_, not _using_ a wrap already on disk. `release-deb.yml`
+`nodownload` only blocks _downloading_, not _using_ a wrap already on disk. `build-debug-release.yml`
 handles this with an explicit `meson subprojects download` step before `dpkg-buildpackage` runs,
 while the job still has network access; do the same locally before a `.deb` build (`## Debian
 package build` below), or run it once and vendor the resulting `subprojects/blueprint-compiler/`
@@ -266,38 +266,14 @@ v50.0 checkout to confirm the compatibility fixes above are complete and nothing
 dropped in the process. The GTK4/libadwaita version floor is now confirmed satisfiable on
 Mint 22 / Ubuntu 24.04 directly (table above, checked against Ubuntu's package archive).
 
-### What CI actually verifies
+### What CI verifies
 
-Three workflows build this tree; each covers different ground:
-
-- **`build-debug-release.yml`** (every push/PR) and **`release-deb.yml`** (tag pushes) both run
-  the full `dpkg-buildpackage -us -uc -b` path. `debian/rules` defines
-  `override_dh_auto_test: xvfb-run -a dh_auto_test -- --no-suite blueprint-compiler`, so this
-  implicitly runs the project's `meson test` suite (under a virtual display, so the GTK4 tests
-  that need one still run headless) as part of that same build step — excluding only the
-  vendored blueprint-compiler subproject's own tests. A green "Build binary package" step means
-  the build compiled *and* the test suite passed; a test failure fails that step. Neither
-  workflow currently breaks the test result out into its own labeled step, so it isn't
-  independently visible in the Actions UI the way the checks below are — worth adding as an
-  explicit step if that visibility matters.
-- **`build-debug-release.yml`** additionally runs, as distinct labeled steps after the build:
-  package metadata inspection, a real ownership-conflict check against an installed
-  `gnome-calendar` package (`dpkg-query -L` diffed against the built `.deb`'s contents), a check
-  that every expected CE identity path is present, a check that no `org.gnome.Calendar`-named
-  path leaked into the package, and `lintian`.
-- **`codeql.yml`** runs a separate, simpler `meson setup && ninja` build — no
-  `dpkg-buildpackage`, no tests, no packaging, just enough of a build for CodeQL to trace C
-  compilation. This is the job that first caught the blueprint-compiler version gap during
-  development, failing at the very first `.blp`-compiling step before any C had compiled. That
-  gap is fixed now (the wrap + version-checked `find_program()` above), and all three workflows
-  pre-fetch the wrap via `meson subprojects download` before it's needed.
+- `build-debug-release.yml` builds the package, runs the Meson tests under Xvfb, checks exact non-directory ownership paths, verifies CE identity, installs both packages, smoke-tests CE startup in a private D-Bus session, removes CE, and runs Lintian. It alone publishes tagged releases after checking the package version and generating SHA-256 checksums.
+- `codeql.yml` traces the manual Meson/Ninja compilation on Ubuntu 24.04.
+- `memory-sanitizers.yml` runs the test suite with ASan and UBSan (leak detection disabled for external library noise).
+- `reproducibility.yml` is manually dispatched and compares two clean builds on the same runner.
+- Blueprint compiler v0.16.0 is pinned to its commit in the wrap.
 
 ### What's still manual
 
-All three workflows run on GitHub-hosted `ubuntu-24.04` runners, not a real Linux Mint 22
-system. The remaining release gate is exercising the built `.deb` there: install it alongside a
-real `gnome-calendar` package and confirm desktop/D-Bus activation, search integration, and a
-clean uninstall, per [Coexistence test](#coexistence-test) above. Give the
-`gtk_filter_list_model_set_watch_items()` backport in `gcal-utils.c` particular attention during
-that pass — it's new code written for this port, not a straight widget substitution like the
-rest of the compatibility list above, so it hasn't had real-world exercise yet.
+CI uses Ubuntu 24.04 rather than Linux Mint 22. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search and clean uninstall on a real Mint installation. CI success does not replace that release gate.

@@ -1,7 +1,7 @@
 [wrap-git]
 directory = blueprint-compiler
 url = https://gitlab.gnome.org/jwestman/blueprint-compiler.git
-revision = v0.16.0
+revision = 04ef0944db56ab01307a29aaa7303df6067cb3c0
 depth = 1
 
 [provide]

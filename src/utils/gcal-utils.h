@@ -149,6 +149,10 @@ const gchar *gcal_get_service_name_from_url (const gchar *url);
 
 SoupSession *gcal_create_soup_session (void);
 
+GListModel *gcal_create_watched_boolean_model (GListModel *model,
+                                               const gchar *property,
+                                               gboolean invert);
+
 GListModel *gcal_create_writable_calendars_model (GcalManager *manager);
 
 const gchar *gcal_get_email_from_mailto_uri (const gchar *mailto_uri);

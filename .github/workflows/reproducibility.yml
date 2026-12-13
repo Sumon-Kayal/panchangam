@@ -1,0 +1,31 @@
+name: Package reproducibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential devscripts equivs
+          sudo mk-build-deps --install --remove --tool="apt-get -y --no-install-recommends" debian/control
+      - name: Build twice and compare
+        run: |
+          set -euo pipefail
+          first="$(mktemp -d)"
+          trap 'rm -rf "$first"' EXIT
+          meson subprojects download
+          dpkg-buildpackage -us -uc -b
+          mv ../*.deb "$first/"
+          git clean -ffdx
+          meson subprojects download
+          dpkg-buildpackage -us -uc -b
+          (cd "$first" && sha256sum -- *.deb | sort) > /tmp/first-sha256
+          (cd .. && sha256sum -- *.deb | sort) > /tmp/second-sha256
+          diff -u /tmp/first-sha256 /tmp/second-sha256

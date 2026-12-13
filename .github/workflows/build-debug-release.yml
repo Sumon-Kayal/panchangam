@@ -94,12 +94,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gnome-calendar
 
-          dpkg-query -L gnome-calendar | sort -u > /tmp/gnome-calendar-files.txt
+          # Compare absolute non-directory paths, including symlinks.
+          dpkg-query -L gnome-calendar | while IFS= read -r path; do
+            if [ ! -d "$path" ] || [ -L "$path" ]; then
+              printf '%s\n' "$path"
+            fi
+          done | LC_ALL=C sort -u > /tmp/gnome-calendar-files.txt
 
-          dpkg-deb -c "$deb" \
-            | awk '{print $6}' \
-            | sed 's#/$##' \
-            | sort -u > /tmp/mint-calendar-ce-files.txt
+          extracted="$(mktemp -d)"
+          trap 'rm -rf "$extracted"' EXIT
+          dpkg-deb -x "$deb" "$extracted"
+          find "$extracted" -mindepth 1 ! -type d -printf '/%P\n' \
+            | LC_ALL=C sort -u > /tmp/mint-calendar-ce-files.txt
 
           echo "===== Files owned by GNOME Calendar ====="
           cat /tmp/gnome-calendar-files.txt
@@ -108,9 +114,9 @@ jobs:
           cat /tmp/mint-calendar-ce-files.txt
 
           echo "===== Overlapping paths ====="
-          overlaps="$(comm -12 \
+          overlaps="$(LC_ALL=C comm -12 \
             /tmp/gnome-calendar-files.txt \
-            /tmp/mint-calendar-ce-files.txt || true)"
+            /tmp/mint-calendar-ce-files.txt)"
 
           if [ -n "$overlaps" ]; then
             echo "::error::Mint Calendar CE contains files already owned by gnome-calendar:"
@@ -195,6 +201,29 @@ jobs:
 
           echo "No forbidden GNOME Calendar install identities found."
 
+      - name: Install, launch and remove CE alongside GNOME Calendar
+        run: |
+          set -euo pipefail
+          for deb in dist/*.deb; do
+            if [ "$(dpkg-deb -f "$deb" Package)" = mint-calendar-ce ]; then
+              sudo apt-get install -y --no-install-recommends "$PWD/$deb"
+              break
+            fi
+          done
+          test "$(dpkg-query -W -f='${db:Status-Status}' mint-calendar-ce)" = installed
+          test "$(dpkg-query -W -f='${db:Status-Status}' gnome-calendar)" = installed
+          dbus-run-session -- xvfb-run -a bash -eu -c '
+            mint-calendar-ce > /tmp/mint-calendar-ce-smoke.log 2>&1 &
+            pid=$!
+            trap "kill $pid 2>/dev/null || true; cat /tmp/mint-calendar-ce-smoke.log" EXIT
+            gdbus wait --session --timeout 30 org.mint.calendar.ce
+            sleep 5
+            kill -0 "$pid"
+          '
+          sudo apt-get remove -y mint-calendar-ce
+          test "$(dpkg-query -W -f='${db:Status-Status}' gnome-calendar)" = installed
+          test ! -e /usr/bin/mint-calendar-ce
+
       - name: Run Lintian
         run: |
           set -euo pipefail
@@ -213,6 +242,9 @@ jobs:
     needs: build-debug
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
       contents: write
 
@@ -241,12 +273,22 @@ jobs:
           dpkg-deb -I "$selected_deb"
           dpkg-deb -f "$selected_deb" Package Version Architecture
     
+      - name: Validate release version and generate checksums
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          for deb in dist/*.deb; do
+            test "v$(dpkg-deb -f "$deb" Version)" = "$RELEASE_TAG"
+          done
+          (cd dist && sha256sum -- *.deb > SHA256SUMS)
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" dist/*.deb \
+          gh release create "$RELEASE_TAG" dist/*.deb dist/SHA256SUMS --verify-tag \
             --repo "${{ github.repository }}" \
             --title "$RELEASE_TAG" \
             --generate-notes

@@ -1416,7 +1416,7 @@ gcal_create_soup_session (void)
   /* RFC2616 states HTTP requests "should" contain the User-Agent header. In practice though, in our situation
    * User-Agent is mandatory, or restrictive "web application firewalls" can do unexpected things with our request.
    * The trailing " - " lets libsoup append its name and version for us. */
-  soup_session_set_user_agent (session, "GNOME Calendar/" PACKAGE_VERSION " - ");
+  soup_session_set_user_agent (session, "Mint Calendar CE/" PACKAGE_VERSION " - ");
 
   return g_steal_pointer (&session);
 }
@@ -1434,7 +1434,7 @@ typedef struct
 {
   GtkExpression *expression; /* owned; the "read-only" property expression, reused for every watch */
   GtkFilter *bool_filter;    /* borrowed; re-filtered when a watched calendar's value changes */
-  GListModel *calendars;     /* borrowed; only kept to disconnect items-changed on teardown */
+  GListModel *calendars;     /* owned; kept alive until signal teardown */
   GHashTable *watches;       /* GcalCalendar* (borrowed key) -> GtkExpressionWatch* (owned value) */
   gulong items_changed_id;
 } GcalWritableCalendarsWatch;
@@ -1461,7 +1461,7 @@ reconcile_writable_calendars_watches (GcalWritableCalendarsWatch *watch_data)
 
   for (i = 0; i < n_items; i++)
     {
-      g_autoptr (GcalCalendar) calendar = g_list_model_get_item (watch_data->calendars, i);
+      g_autoptr (GObject) calendar = g_list_model_get_item (watch_data->calendars, i);
 
       g_hash_table_add (still_present, calendar);
 
@@ -1474,7 +1474,7 @@ reconcile_writable_calendars_watches (GcalWritableCalendarsWatch *watch_data)
                                              on_writable_calendar_changed_cb,
                                              g_object_ref (watch_data->bool_filter),
                                              g_object_unref);
-          g_hash_table_insert (watch_data->watches, calendar, expr_watch);
+          g_hash_table_insert (watch_data->watches, calendar, gtk_expression_watch_ref (expr_watch));
         }
     }
 
@@ -1513,43 +1513,36 @@ on_writable_calendars_watch_free (gpointer data)
     gtk_expression_watch_unwatch (watch_value);
 
   g_hash_table_unref (watch_data->watches);
+  g_clear_object (&watch_data->calendars);
   gtk_expression_unref (watch_data->expression);
   g_free (watch_data);
 }
 
-/**
- * gcal_create_writable_calendars_model:
- * @manager: a #GcalManager
- *
- * Retrieves a model with all available read-write #GcalCalendar.
- * This is useful for binding to combo rows.
- *
- * Returns: (transfer full): a #GListModel with all available read-write #GcalCalendar
- */
+/* Internal compatibility helper; the model item type must expose a boolean property. */
 GListModel *
-gcal_create_writable_calendars_model (GcalManager *manager)
+gcal_create_watched_boolean_model (GListModel   *calendars,
+                                   const gchar  *property,
+                                   gboolean      invert)
 {
   g_autoptr (GtkFilterListModel) filter_model = NULL;
   GcalWritableCalendarsWatch *watch_data;
   GtkExpression *expression;
   GtkBoolFilter *bool_filter;
-  GListModel *calendars;
+  g_return_val_if_fail (G_IS_LIST_MODEL (calendars), NULL);
+  g_return_val_if_fail (property != NULL, NULL);
 
-  g_return_val_if_fail (GCAL_IS_MANAGER (manager), NULL);
-
-  calendars = gcal_manager_get_calendars_model (manager);
-
-  expression = gtk_property_expression_new (GCAL_TYPE_CALENDAR, NULL, "read-only");
+  expression = gtk_property_expression_new (g_list_model_get_item_type (calendars), NULL, property);
   bool_filter = gtk_bool_filter_new (gtk_expression_ref (expression));
-  gtk_bool_filter_set_invert (bool_filter, TRUE);
+  gtk_bool_filter_set_invert (bool_filter, invert);
 
   filter_model = gtk_filter_list_model_new (g_object_ref (calendars), GTK_FILTER (bool_filter));
 
   watch_data = g_new0 (GcalWritableCalendarsWatch, 1);
   watch_data->expression = expression;
   watch_data->bool_filter = GTK_FILTER (bool_filter);
-  watch_data->calendars = calendars;
-  watch_data->watches = g_hash_table_new (NULL, NULL);
+  watch_data->calendars = g_object_ref (calendars);
+  watch_data->watches = g_hash_table_new_full (g_direct_hash, g_direct_equal, NULL,
+                                               (GDestroyNotify) gtk_expression_watch_unref);
   watch_data->items_changed_id = g_signal_connect (calendars,
                                                    "items-changed",
                                                    G_CALLBACK (on_writable_calendars_items_changed_cb),
@@ -1560,6 +1553,21 @@ gcal_create_writable_calendars_model (GcalManager *manager)
                           watch_data, on_writable_calendars_watch_free);
 
   return G_LIST_MODEL (g_steal_pointer (&filter_model));
+}
+
+/**
+ * gcal_create_writable_calendars_model:
+ * @manager: a #GcalManager
+ *
+ * Returns: (transfer full): a model of writable calendars.
+ */
+GListModel *
+gcal_create_writable_calendars_model (GcalManager *manager)
+{
+  g_return_val_if_fail (GCAL_IS_MANAGER (manager), NULL);
+
+  return gcal_create_watched_boolean_model (gcal_manager_get_calendars_model (manager),
+                                            "read-only", TRUE);
 }
 
 /**

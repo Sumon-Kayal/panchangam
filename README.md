@@ -6,7 +6,7 @@
 
 **v1.0**
 
-[![CodeQL](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml/badge.svg?branch=Finishing-touch)](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml)
+[![CodeQL](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml)
 <img src="https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/month-view.png" width="922" alt="Mint Calendar CE">
 
 Using the latest stable GNOME release as a base, with patches from Linux Mint's version of
@@ -72,9 +72,7 @@ Mint Calendar CE uses its own executable, application ID, desktop entry, D-Bus s
 GSettings schema, AppStream metadata, gettext domain, and private data directory, so it
 does not intentionally replace or claim the original package's installed files.
 
-The build and release automation — GitHub Actions building the `.deb`, running build and
-test validation, and publishing tagged releases, with CodeQL security scanning on every
-change — runs on an `ubuntu-24.04` runner.
+GitHub Actions builds and tests the `.deb` on Ubuntu 24.04, checks installation alongside the distro calendar, and publishes validated tagged releases with SHA-256 checksums. CodeQL and memory-sanitizer workflows provide additional analysis.
 
 ## Uninstalling
 
