@@ -1,3 +1,8 @@
+Mint Calendar CE 1.5 (unreleased)
+* Begin the GNOME Calendar 51.0 compatibility port on Mint 22.x / Noble.
+* Backport remote iCalendar LF/CRLF support, week zoom direction, refresh-setting preservation and About support link.
+* The full upstream 51.0 rebase is not yet complete; the runtime core remains 50.0-based.
+
 Mint Calendar CE 1.0 (unreleased)
 * Independent community maintenance edition for Linux Mint 22.x (Ubuntu 24.04 Noble).
 * Based on GNOME Calendar 50.0 with Mint's compatibility patch and native Debian packaging.

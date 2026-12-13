@@ -1,6 +1,17 @@
 # Changelog
 
-## [1.0] — Unreleased
+## [1.5] — Unreleased
+
+- Begin the GNOME Calendar 51.0 compatibility port; retain the existing 50.0 core while further changes are reviewed.
+- Backport LF/CRLF iCalendar discovery and expanded test-server fixtures.
+- Correct Ctrl+scroll week-view zoom direction.
+- Preserve user-configured EDS refresh interval and enablement rather than forcing a 30-minute refresh at startup.
+- Add the CE support URL to About; synchronize package, Meson and AppStream version metadata.
+- Keep the Mint 22.x / Noble dependency floor, identifiers, packaging and CI checks.
+
+See [UPSTREAM_PORT.md](UPSTREAM_PORT.md) for remaining port work.
+
+## [1.0] — Earlier development (not published)
 
 ### Maintenance scope
 

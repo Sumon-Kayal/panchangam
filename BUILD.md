@@ -7,6 +7,10 @@ contribution process, including how AI-assisted contributions are handled, see
 
 The supported release and maintenance scope is defined in [SUPPORT.md](SUPPORT.md). Cinnamon on Mint 22.x is the primary desktop target; Ubuntu 24.04 is the CI base only.
 
+## GNOME 51.0 port status
+
+CE v1.5 currently retains the tested design of the 50.0 compatibility base and incorporates selected 51.0 fixes; this is not yet a completed 51.0 rebase. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The Noble dependency floor is unchanged.
+
 ## Version requirements
 
 This tree is rebased onto upstream GNOME Calendar's tagged **v50.0 stable** release (it
@@ -277,7 +281,7 @@ Linux Mint 22.x (Ubuntu 24.04 Noble base) is the sole supported release target. 
 - `memory-sanitizers.yml` runs the test suite with ASan and UBSan (leak detection disabled for external library noise).
 - `reproducibility.yml` is manually dispatched and compares two clean builds on the same runner.
 - `weekly-sanitizer.yml` formats tracked C source; it is not a runtime memory sanitizer.
-- The package artifact is `mint-calendar-ce-mint22-noble-deb`. Tagged releases use the package version as the tag (for example `v1.0`) and include `SHA256SUMS`. Verify downloaded assets with `sha256sum -c SHA256SUMS` from the download directory.
+- The package artifact is `mint-calendar-ce-mint22-noble-deb`. Tagged releases use the package version as the tag (for example `v1.5`) and include `SHA256SUMS`. Verify downloaded assets with `sha256sum -c SHA256SUMS` from the download directory.
 - Blueprint compiler v0.16.0 is pinned to its commit in the wrap.
 
 ### What's still manual

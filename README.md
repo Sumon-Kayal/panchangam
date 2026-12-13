@@ -4,19 +4,19 @@
 
 # Mint Calendar CE
 
-**v1.0**
+**v1.5**
 
 [![CodeQL](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml)
 <img src="https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/month-view.png" width="922" alt="Mint Calendar CE">
 
-Based on GNOME Calendar 50.0, with Linux Mint's compatibility patch and a maintenance focus on the Mint 22 LTS family.
+Based on GNOME Calendar 50.0 with selected 51.0 backports, Linux Mint's compatibility patch and a maintenance focus on the Mint 22 LTS family. A full 51.0 port remains in progress.
 
 </div>
 
 A community-maintained, Linux Mint-flavored fork of [GNOME Calendar](https://apps.gnome.org/Calendar/),
 distributed independently — not an official Linux Mint or GNOME project.
 
-> **Status:** v1.0 — unreleased
+> **Status:** v1.5 — unreleased (51.0 compatibility port in progress)
 > **Target:** Linux Mint 22.x (Ubuntu 24.04 Noble base)
 > **Package:** Native `.deb`
 
@@ -38,7 +38,13 @@ In short: Mint Calendar CE brings the newer GNOME Calendar 50 feature base to Li
 carries forward Linux Mint's compatibility work, and packages it independently under Mint
 Calendar CE branding.
 
-## What's new in v1.0
+## What's new in v1.5
+
+- Selected GNOME Calendar 51.0 fixes: remote iCalendar LF/CRLF recognition and regression tests, week-view zoom direction and preserving existing refresh settings.
+- About dialog support link points to CE's issue tracker.
+- Full upstream 51.0 compatibility work is tracked in [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The current core remains 50.0-based.
+
+### Earlier v1.0 development work
 
 - GNOME Calendar 50.0 feature base
 - Linux Mint compatibility work carried forward
@@ -149,7 +155,7 @@ contributions.
 
 **What is Mint Calendar CE?**
 A community-maintained fork of GNOME Calendar for Linux Mint. It's based on GNOME Calendar's
-v50.0 release, carries forward Linux Mint's own compatibility patch, and has
+v50.0 release with selected 51.0 backports, carries forward Linux Mint's own compatibility patch, and has
 independent Mint-Y-Dark branding.
 
 **Is this an official Linux Mint project?**
@@ -174,11 +180,11 @@ provided by Mint 22 / Ubuntu 24.04. See [BUILD.md](BUILD.md) if you're building 
 
 **Has this actually been built and tested?**
 Earlier commits built successfully and passed automated tests and CodeQL. Fresh CI results must be checked for the current candidate.
-The v1.0 release should also be tested on a real Linux Mint 22 installation with the original
+The v1.5 release should also be tested on a real Linux Mint 22 installation with the original
 `gnome-calendar` package installed, including validation that the generated `.deb` has no
 filesystem conflicts, before publication.
 
-**Why does it say v1.0 instead of matching GNOME Calendar's version number?**
+**Why does it say v1.5 instead of matching GNOME Calendar's version number?**
 It versions independently now, since it's its own distributed product rather than a straight
 rebuild of upstream. The GNOME Calendar version it's based on is documented in "How this
 compares" instead.

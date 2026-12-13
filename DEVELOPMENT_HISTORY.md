@@ -136,3 +136,7 @@ translated string set.
 The release pipeline was consolidated, package ownership checks normalized, and a co-installation/startup/removal smoke test added. The GTK writable-calendar backport retains its watches and source model, with regression coverage. CodeQL now uses manual build tracing; dedicated memory-sanitizer and manual reproducibility workflows were added. These changes require fresh CI validation and real Mint desktop testing.
 
 The follow-up namespace cleanup migrated the remaining private UI resource prefixes and their C template lookups together. Earlier references above describe the historical layout, not the current tree.
+
+## GNOME Calendar 51.0 and CE v1.5
+
+The maintainer supplied a GNOME Calendar 51.0 source archive. Initial integration selectively backported iCalendar discovery, its tests, refresh-setting preservation, week zoom and the About support link. The upstream 51.0 core rewrite is not yet merged; the 50.0-derived runtime and all Mint 22 compatibility changes remain in place. CE version 1.5 is an unreleased development version. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md).

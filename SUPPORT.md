@@ -19,7 +19,7 @@ Cinnamon is the primary desktop integration target. The inherited Mint settings-
 
 - Keep the Ubuntu 24.04 runtime dependency floor and native Debian package format.
 - Prioritize security fixes, data integrity, stability, regression fixes and compatible improvements.
-- Use GNOME Calendar 50.0 as the v1.0 source base. Selectively backport compatible upstream fixes instead of automatically rebasing to every new version.
+- Use GNOME Calendar 50.0 as the initial compatibility base; v1.5 begins incorporating GNOME Calendar 51.0 fixes. Complete a full 51.0 port only after compatibility validation; newer releases do not automatically trigger a rebase.
 - Do not require a newer Ubuntu base, third-party PPA, newer system libraries or a distribution migration.
 - Keep package identity independent so the original calendar can remain installed.
 
@@ -27,6 +27,6 @@ The upstream Linux Mint 22.x support period ends in April 2029 ([official releas
 
 ## Release and bug reporting
 
-v1.0 remains unreleased. All jobs use the Noble runner and check its OS version. Release candidates require fresh passing checks and real Mint 22.x desktop validation before a stable release. See [BUILD.md](BUILD.md) for the test and packaging procedure.
+v1.5 remains unreleased. All jobs use the Noble runner and check its OS version. Release candidates require fresh passing checks and real Mint 22.x desktop validation before a stable release. See [BUILD.md](BUILD.md) for the test and packaging procedure.
 
 Report issues with the Mint version, desktop environment, architecture, CE version or commit, reproduction steps and relevant logs. Remove personal calendar data, credentials and tokens from reports. See [CONTRIBUTING.md](CONTRIBUTING.md).

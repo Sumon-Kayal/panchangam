@@ -6,7 +6,7 @@
 
   <name xml:lang="en">Mint Calendar CE</name>
   <shortdesc xml:lang="en">Community calendar for the Linux Mint 22 LTS family</shortdesc>
-  <description>Mint Calendar CE is a community-maintained, Linux Mint-flavored fork of GNOME Calendar, distributed independently — not an official Linux Mint or GNOME project. It carries forward Linux Mint's compatibility patch on top of GNOME Calendar 50.0, with selective compatible maintenance backports for Linux Mint 22.x (Ubuntu 24.04 Noble), packaged under independent branding and system identities so it can coexist with the original package. Newer Mint releases and LMDE are outside the support scope. Credit for the underlying application goes to the GNOME Calendar authors and the Linux Mint team.</description>
+  <description>Mint Calendar CE is a community-maintained, Linux Mint-flavored fork of GNOME Calendar, distributed independently — not an official Linux Mint or GNOME project. It carries forward Linux Mint's compatibility patch on top of GNOME Calendar 50.0 with selected 51.0 backports, with selective compatible maintenance backports for Linux Mint 22.x (Ubuntu 24.04 Noble), packaged under independent branding and system identities so it can coexist with the original package. Newer Mint releases and LMDE are outside the support scope. Credit for the underlying application goes to the GNOME Calendar authors and the Linux Mint team.</description>
   <homepage rdf:resource="https://github.com/Sumon-Kayal/mint-calendar-ce" />
   <bug-database rdf:resource="https://github.com/Sumon-Kayal/mint-calendar-ce/issues" />
   <category rdf:resource="http://api.gnome.org/doap-extensions#apps" />

@@ -1,3 +1,14 @@
+mint-calendar-ce (1.5) noble; urgency=medium
+
+  * Begin the GNOME Calendar 51.0 compatibility port while retaining
+    the 50.0-based runtime and Noble dependency floor.
+  * Backport remote iCalendar LF/CRLF parsing and updated test fixtures,
+    preserve EDS refresh settings, correct week-view zoom direction,
+    and expose the CE issue tracker as the About dialog support URL.
+  * Synchronize the independent CE version and document remaining port work.
+
+ -- Sumon Kayal <sumankayalsuman4@proton.me>  Mon, 14 Dec 2026 00:00:00 +0530
+
 mint-calendar-ce (1.0) noble; urgency=medium
 
   * Define Linux Mint 22.x on Noble as the sole supported release target,
