@@ -609,7 +609,7 @@ gcal_date_time_chooser_class_init (GcalDateTimeChooserClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/event-editor/gcal-date-time-chooser.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/event-editor/gcal-date-time-chooser.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalDateTimeChooser, date_row);
   gtk_widget_class_bind_template_child (widget_class, GcalDateTimeChooser, time_row);

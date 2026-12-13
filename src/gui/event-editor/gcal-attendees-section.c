@@ -224,7 +224,7 @@ gcal_attendees_section_class_init (GcalAttendeesSectionClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/event-editor/gcal-attendees-section.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/event-editor/gcal-attendees-section.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalAttendeesSection, summary_row);
 }

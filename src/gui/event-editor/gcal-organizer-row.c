@@ -202,7 +202,7 @@ gcal_organizer_row_class_init (GcalOrganizerRowClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/event-editor/gcal-organizer-row.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/event-editor/gcal-organizer-row.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalOrganizerRow, context_menu);
   gtk_widget_class_bind_template_child (widget_class, GcalOrganizerRow, gesture_click);

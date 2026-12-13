@@ -707,7 +707,7 @@ gcal_schedule_section_class_init (GcalScheduleSectionClass *klass)
 
   g_object_class_override_property (object_class, PROP_CONTEXT, "context");
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/event-editor/gcal-schedule-section.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/event-editor/gcal-schedule-section.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, all_day_toggle);
   gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, time_slot_toggle);

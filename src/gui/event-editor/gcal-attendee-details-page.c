@@ -374,7 +374,7 @@ gcal_attendee_details_page_class_init (GcalAttendeeDetailsPageClass *klass)
 
   /* widget */
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/event-editor/gcal-attendee-details-page.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/event-editor/gcal-attendee-details-page.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalAttendeeDetailsPage, list_accepted);
   gtk_widget_class_bind_template_child (widget_class, GcalAttendeeDetailsPage, list_tentative);
