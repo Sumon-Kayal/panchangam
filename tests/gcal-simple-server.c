@@ -24,20 +24,21 @@
 
 struct _GcalSimpleServer
 {
-  GObject parent;
+  GObject             parent;
 
   /* Only valid while running */
-  GThread *thread;
-  GMainLoop *thread_mainloop;
-  SoupServer *server;
-  GUri *uri;
+  GThread            *thread;
+  GMainLoop          *thread_mainloop;
+  SoupServer         *server;
+  GUri               *uri;
 
-  GMutex running_mutex;
-  GCond running_cond;
-  gboolean running;
+  GMutex              running_mutex;
+  GCond               running_cond;
+  gboolean            running;
 };
 
 G_DEFINE_TYPE (GcalSimpleServer, gcal_simple_server, G_TYPE_OBJECT)
+
 
 /*
  * Auxiliary methods
@@ -48,17 +49,50 @@ process_get (SoupServerMessage *message,
              const gchar *prefix,
              const gchar *path)
 {
-  g_autofree gchar *calendar_path = g_strdup_printf ("%s/calendar", prefix);
+  g_autofree gchar *crlf_calendar_path = g_strdup_printf ("%s/crlf-calendar", prefix);
+  g_autofree gchar *crlf_calendar_stream_path = g_strdup_printf ("%s/crlf-calendar-stream", prefix);
+  g_autofree gchar *lf_calendar_path = g_strdup_printf ("%s/lf-calendar", prefix);
+  g_autofree gchar *lf_calendar_stream_path = g_strdup_printf ("%s/lf-calendar-stream", prefix);
   g_autofree gchar *calendar_file = g_strdup_printf ("%s/calendar.ics", prefix);
 
-  if (g_strcmp0 (path, calendar_path) == 0)
+  if (g_strcmp0 (path, crlf_calendar_path) == 0)
     {
-      g_debug ("Serving empty calendar");
+      g_debug ("Serving empty CRLF calendar as text/calendar");
       soup_server_message_set_response (message,
                                         "text/calendar",
                                         SOUP_MEMORY_STATIC,
-                                        GCAL_TEST_SERVER_EMPTY_CALENDAR,
-                                        strlen (GCAL_TEST_SERVER_EMPTY_CALENDAR));
+                                        GCAL_TEST_SERVER_EMPTY_CRLF_CALENDAR,
+                                        strlen (GCAL_TEST_SERVER_EMPTY_CRLF_CALENDAR));
+    }
+
+  if (g_strcmp0 (path, crlf_calendar_stream_path) == 0)
+    {
+      g_debug ("Serving empty CRLF calendar as application/octet-stream");
+      soup_server_message_set_response (message,
+                                        "application/octet-stream",
+                                        SOUP_MEMORY_STATIC,
+                                        GCAL_TEST_SERVER_EMPTY_CRLF_CALENDAR,
+                                        strlen (GCAL_TEST_SERVER_EMPTY_CRLF_CALENDAR));
+    }
+
+  if (g_strcmp0 (path, lf_calendar_path) == 0)
+    {
+      g_debug ("Serving empty LF calendar as text/calendar");
+      soup_server_message_set_response (message,
+                                        "text/calendar",
+                                        SOUP_MEMORY_STATIC,
+                                        GCAL_TEST_SERVER_EMPTY_LF_CALENDAR,
+                                        strlen (GCAL_TEST_SERVER_EMPTY_LF_CALENDAR));
+    }
+
+  if (g_strcmp0 (path, lf_calendar_stream_path) == 0)
+    {
+      g_debug ("Serving empty LF calendar as application/octet-stream");
+      soup_server_message_set_response (message,
+                                        "application/octet-stream",
+                                        SOUP_MEMORY_STATIC,
+                                        GCAL_TEST_SERVER_EMPTY_LF_CALENDAR,
+                                        strlen (GCAL_TEST_SERVER_EMPTY_LF_CALENDAR));
     }
 
   if (g_strcmp0 (path, calendar_file) == 0)
@@ -77,7 +111,7 @@ process_get (SoupServerMessage *message,
 
       bytes = g_bytes_new_with_free_func (g_mapped_file_get_contents (mapping),
                                           g_mapped_file_get_length (mapping),
-                                          (GDestroyNotify) g_mapped_file_unref,
+                                          (GDestroyNotify)g_mapped_file_unref,
                                           mapping);
       soup_message_body_append_bytes (soup_server_message_get_response_body (message), bytes);
     }
@@ -89,6 +123,7 @@ process_caldav (SoupServerMessage *message,
 {
   g_debug ("Processing CalDAV request");
 }
+
 
 /*
  * Callbacks
@@ -105,11 +140,11 @@ idle_quit_server_cb (gpointer user_data)
 }
 
 static void
-no_auth_handler_cb (SoupServer *server,
+no_auth_handler_cb (SoupServer        *server,
                     SoupServerMessage *message,
-                    const gchar *path,
-                    GHashTable *query,
-                    gpointer user_data)
+                    const gchar       *path,
+                    GHashTable        *query,
+                    gpointer           user_data)
 {
   g_debug ("No authentication needed");
 
@@ -122,11 +157,11 @@ no_auth_handler_cb (SoupServer *server,
 }
 
 static void
-auth_handler_cb (SoupServer *server,
+auth_handler_cb (SoupServer        *server,
                  SoupServerMessage *message,
-                 const gchar *path,
-                 GHashTable *query,
-                 gpointer user_data)
+                 const gchar       *path,
+                 GHashTable        *query,
+                 gpointer           user_data)
 {
   g_debug ("Needs authentication");
 
@@ -139,14 +174,13 @@ auth_handler_cb (SoupServer *server,
 }
 
 static gboolean
-authorize_cb (SoupAuthDomain *domain,
+authorize_cb (SoupAuthDomain    *domain,
               SoupServerMessage *message,
-              const char *username,
-              const char *password,
-              gpointer user_data)
+              const char        *username,
+              const char        *password,
+              gpointer           user_data)
 {
-  const struct
-  {
+  const struct {
     const gchar *username;
     const gchar *password;
   } valid_credentials[] = {
@@ -236,6 +270,7 @@ run_server_in_thread (gpointer data)
   return NULL;
 }
 
+
 /*
  * GObject overrides
  */
@@ -243,7 +278,7 @@ run_server_in_thread (gpointer data)
 static void
 gcal_simple_server_finalize (GObject *object)
 {
-  GcalSimpleServer *self = (GcalSimpleServer *) object;
+  GcalSimpleServer *self = (GcalSimpleServer *)object;
 
   if (self->thread)
     gcal_simple_server_stop (self);
@@ -320,7 +355,7 @@ gcal_simple_server_stop (GcalSimpleServer *self)
   self->thread = NULL;
 }
 
-GUri *
+GUri*
 gcal_simple_server_get_uri (GcalSimpleServer *self)
 {
   g_return_val_if_fail (GCAL_IS_SIMPLE_SERVER (self), NULL);
