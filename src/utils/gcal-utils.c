@@ -1484,7 +1484,7 @@ gcal_create_soup_session (void)
   /* RFC2616 states HTTP requests "should" contain the User-Agent header. In practice though, in our situation
    * User-Agent is mandatory, or restrictive "web application firewalls" can do unexpected things with our request.
    * The trailing " - " lets libsoup append its name and version for us. */
-  soup_session_set_user_agent (session, "Mint Calendar CE/" PACKAGE_VERSION " - ");
+  soup_session_set_user_agent (session, "Panchangam/" PACKAGE_VERSION " - ");
 
   return g_steal_pointer (&session);
 }

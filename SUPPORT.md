@@ -1,6 +1,6 @@
 # Support and maintenance policy
 
-Mint Calendar CE is an independent, community-maintained calendar for the older Linux Mint 22 LTS family. It preserves the GNOME Calendar experience for users remaining on that base while the Linux Mint team develops its own newer calendar, Clockenstein. It is not a replacement for, or a competing upstream project to, Clockenstein.
+Panchangam is an independent, community-maintained calendar for the older Linux Mint 22 LTS family. It preserves the GNOME Calendar experience for users remaining on that base while the Linux Mint team develops its own newer calendar, Clockenstein. It is not a replacement for, or a competing upstream project to, Clockenstein.
 
 ## Supported releases
 

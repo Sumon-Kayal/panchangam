@@ -2,6 +2,8 @@
 
 ## [1.5] — Unreleased
 
+- Rename the application to Panchangam (formerly Mint Calendar CE); preserve the Debian package name, executable, application ID and settings schema.
+
 - Import GNOME Calendar 51.0's GListModel core, timeline/subscriber rewrite, event widget pool, search, agenda/month/week views and event editor changes.
 - Include upstream 51.0 event-list tests and updated translations, including Lao, Māori and Norwegian Nynorsk.
 - Adapt newer UI widgets/properties and modern GTK CSS syntax for the Noble baseline; preserve the writable-calendar watch backport and independent CE identities.

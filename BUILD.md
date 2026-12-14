@@ -1,6 +1,6 @@
 # Building from Source
 
-This covers building Mint Calendar CE yourself — either a local dev build, or
+This covers building Panchangam yourself — either a local dev build, or
 a `.deb` for Linux Mint Cinnamon. For coding style, see [HACKING.md](HACKING.md); for the
 contribution process, including how AI-assisted contributions are handled, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -132,10 +132,10 @@ settings rather than silently sharing one GSettings key space.
 
 ## Independent package identity and coexistence
 
-Mint Calendar CE is intended to be installable alongside Linux Mint's original
+Panchangam is intended to be installable alongside Linux Mint's original
 `gnome-calendar` package. System-visible identities are deliberately separate:
 
-| Resource               | Original GNOME Calendar                  | Mint Calendar CE                           |
+| Resource               | Original GNOME Calendar                  | Panchangam                           |
 | ---------------------- | ---------------------------------------- | ------------------------------------------ |
 | Binary                 | `gnome-calendar`                         | `mint-calendar-ce`                         |
 | Application ID         | `org.gnome.Calendar`                     | `org.mint.calendar.ce`                     |

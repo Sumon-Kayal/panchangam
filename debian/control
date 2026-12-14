@@ -38,7 +38,7 @@ Depends: ${misc:Depends},
          gsettings-desktop-schemas (>= 3.21.2)
 Recommends: evolution-data-server
 Description: Community calendar for the Linux Mint 22 LTS family
- Mint Calendar CE is a community-maintained, Linux
+ Panchangam is a community-maintained, Linux
  Mint-flavored fork of GNOME Calendar 51.0, maintained for the Mint 22.x
  LTS family with selective compatible backports and independent packaging. By reusing the components which
  the GNOME desktop is built on, it integrates cleanly with Cinnamon on

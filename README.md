@@ -1,13 +1,15 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/org.mint.calendar.ce.svg" width="128" height="128" alt="Mint Calendar CE">
+<img src="data/icons/hicolor/scalable/apps/org.mint.calendar.ce.svg" width="128" height="128" alt="Panchangam">
 
-# Mint Calendar CE
+# Panchangam
+
+Formerly Mint Calendar CE. The Debian package (`mint-calendar-ce`) and application ID (`org.mint.calendar.ce`) remain unchanged.
 
 **v1.5**
 
 [![CodeQL](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml)
-<img src="https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/month-view.png" width="922" alt="Mint Calendar CE">
+<img src="https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/month-view.png" width="922" alt="Panchangam">
 
 Based on GNOME Calendar 51.0, with Linux Mint's compatibility patch and a maintenance focus on the Mint 22 LTS family. The 51.0 source migration is integrated; fresh Noble CI and Mint desktop validation remain required.
 
@@ -22,11 +24,11 @@ distributed independently — not an official Linux Mint or GNOME project.
 
 ## Project scope and maintenance
 
-Mint Calendar CE serves users remaining on Linux Mint 22.x as the Mint team develops its newer calendar, Clockenstein. The project focuses on security, stability and compatible backports rather than chasing each new GNOME release. Mint 22.x is supported upstream until April 2029; CE maintenance is best-effort, not a guaranteed support contract. See [SUPPORT.md](SUPPORT.md) for the supported releases, exclusions and lifecycle policy.
+Panchangam serves users remaining on Linux Mint 22.x as the Mint team develops its newer calendar, Clockenstein. The project focuses on security, stability and compatible backports rather than chasing each new GNOME release. Mint 22.x is supported upstream until April 2029; CE maintenance is best-effort, not a guaranteed support contract. See [SUPPORT.md](SUPPORT.md) for the supported releases, exclusions and lifecycle policy.
 
 ## How this compares
 
-|                                  | Linux Mint's `gnome-calendar` | GNOME Calendar (stock) | Mint Calendar CE                                                                         |
+|                                  | Linux Mint's `gnome-calendar` | GNOME Calendar (stock) | Panchangam                                                                         |
 | -------------------------------- | ----------------------------- | ---------------------- | ---------------------------------------------------------------------------------------- |
 | Based on                         | GNOME Calendar 48             | GNOME Calendar 50      | GNOME Calendar 50                                                                        |
 | Linux Mint's compatibility patch | Yes                           | No                     | Yes                                                                                      |
@@ -34,7 +36,7 @@ Mint Calendar CE serves users remaining on Linux Mint 22.x as the Mint team deve
 | Official Mint project            | Yes                           | —                       | No — independent/community                                                               |
 | Where to get it                  | Mint's own repos              | GNOME / Flathub        | This project's [Releases page](https://github.com/Sumon-Kayal/mint-calendar-ce/releases) |
 
-In short: Mint Calendar CE brings the newer GNOME Calendar 51 feature base to Linux Mint 22,
+In short: Panchangam brings the newer GNOME Calendar 51 feature base to Linux Mint 22,
 carries forward Linux Mint's compatibility work, and packages it independently under Mint
 Calendar CE branding.
 
@@ -54,7 +56,7 @@ Calendar CE branding.
 - Independent native `.deb` packaging
 - Independent application, D-Bus, GSettings, AppStream, and package identities
 - Coexistence with the original Linux Mint `gnome-calendar` package
-- Mint Calendar CE branding
+- Original Mint Calendar CE branding (renamed to Panchangam in v1.5)
 - Preserved GNOME Calendar translations
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete history.
@@ -79,7 +81,7 @@ and libadwaita stack directly — no PPA, container, or newer base is required. 
 [BUILD.md](BUILD.md) for the compatibility work, dependency list, and build details.
 
 The package is designed to coexist with Linux Mint's original `gnome-calendar` package.
-Mint Calendar CE uses its own executable, application ID, desktop entry, D-Bus service,
+Panchangam uses its own executable, application ID, desktop entry, D-Bus service,
 GSettings schema, AppStream metadata, gettext domain, and private data directory, so it
 does not intentionally replace or claim the original package's installed files.
 
@@ -87,18 +89,18 @@ All GitHub Actions jobs, including publishing, are pinned to Ubuntu 24.04 (Noble
 
 ## Uninstalling
 
-To remove Mint Calendar CE:
+To remove Panchangam:
 
 ```sh
 sudo apt remove mint-calendar-ce
 ```
 
-Removing Mint Calendar CE does not intentionally remove Linux Mint's original
+Removing Panchangam does not intentionally remove Linux Mint's original
 `gnome-calendar` package.
 
 ## Package coexistence
 
-Mint Calendar CE is packaged as an independent application rather than as a replacement
+Panchangam is packaged as an independent application rather than as a replacement
 for Linux Mint's `gnome-calendar`.
 
 For example, both packages can be installed at the same time:
@@ -108,11 +110,11 @@ sudo apt install gnome-calendar
 sudo apt install ./mint-calendar-ce_*.deb
 ```
 
-Mint Calendar CE does not require the original GNOME Calendar package to be removed.
+Panchangam does not require the original GNOME Calendar package to be removed.
 
 Its system-visible identities are kept separate:
 
-| Component              | Mint Calendar CE               |
+| Component              | Panchangam               |
 | ----------------------- | ------------------------------- |
 | Package                | `mint-calendar-ce`             |
 | Binary                 | `mint-calendar-ce`             |
@@ -155,7 +157,7 @@ contributions.
 
 ## FAQ
 
-**What is Mint Calendar CE?**
+**What is Panchangam?**
 A community-maintained fork of GNOME Calendar for Linux Mint. It's based on GNOME Calendar's
 v51.0 release, carries forward Linux Mint's own compatibility patch, and has
 independent Mint-Y-Dark branding.

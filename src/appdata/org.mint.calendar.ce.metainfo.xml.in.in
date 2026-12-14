@@ -10,12 +10,12 @@
     <name>Sumon Kayal</name>
   </developer>
 
-  <name>Mint Calendar CE</name>
+  <name>Panchangam</name>
   <summary>Manage your schedule</summary>
 
   <description>
     <p>
-      Mint Calendar CE is a community-maintained, Linux Mint-flavored fork of
+      Panchangam is a community-maintained, Linux Mint-flavored fork of
       GNOME Calendar, based on upstream's v51 release and packaged
       independently for the Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus
       on stability and compatible maintenance backports. Newer Mint releases, LMDE and
@@ -117,7 +117,7 @@
   <releases>
     <release version="1.5" type="development" date="2026-12-14">
       <description>
-        <p>GNOME Calendar 51.0 source migration for Linux Mint 22.x with Noble compatibility adaptations. This development version requires fresh build and desktop validation.</p>
+        <p>Renamed to Panchangam (previously Mint Calendar CE). GNOME Calendar 51.0 source migration for Linux Mint 22.x with Noble compatibility adaptations. This development version requires fresh build and desktop validation.</p>
         <ul>
           <li>Accept remote iCalendar files with LF or CRLF line endings</li>
           <li>Correct week view zoom direction and preserve existing calendar refresh settings</li>

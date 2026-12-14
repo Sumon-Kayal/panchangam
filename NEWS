@@ -1,4 +1,5 @@
-Mint Calendar CE 1.5 (unreleased)
+Panchangam 1.5 (unreleased)
+* Rename the application from Mint Calendar CE; preserve its package and runtime identifiers.
 * Migrate to GNOME Calendar 51.0, including the GListModel engine, calendar views, event editor, search, maps support, tests and translations.
 * Adapt the GTK/libadwaita UI and CSS to the Mint 22.x / Noble dependency floor.
 * Preserve CE package identity, Mint settings integration and existing regression checks.

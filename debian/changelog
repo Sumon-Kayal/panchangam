@@ -1,5 +1,8 @@
 mint-calendar-ce (1.5) noble; urgency=medium
 
+  * Rename the application to Panchangam without changing its package,
+    executable or runtime identifiers.
+
   * Integrate GNOME Calendar 51.0 source, GListModel core and dependent
     views, event editor, search, tests and translations while retaining
     the Noble dependency floor and CE identity.

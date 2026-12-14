@@ -144,3 +144,7 @@ The maintainer supplied a GNOME Calendar 51.0 source archive. Initial integratio
 ### 51.0 source migration
 
 The upstream 51.0 source delta was integrated as one coordinated change, including the GListModel engine, timeline, dependent views, event editor, tests and translations. The existing CE settings launcher, writable-calendar compatibility helper, resource namespace, packaging, version and Noble build floor were retained. Newer UI and stylesheet constructs were adapted; no claim of successful compilation or desktop testing is made before fresh checks. The earlier 50.0-derived partial-port paragraph above records the previous stage.
+
+## Panchangam branding (v1.5)
+
+The user-facing application name changes from Mint Calendar CE to Panchangam. Existing package, executable, application ID, GSettings, D-Bus, icon and repository identities remain unchanged for upgrade compatibility.

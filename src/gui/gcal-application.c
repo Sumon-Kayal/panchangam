@@ -55,7 +55,7 @@ static GOptionEntry gcal_application_goptions[] = {
   { 
     "quit", 'q', 0,
     G_OPTION_ARG_NONE, NULL,
-    N_("Quit Mint Calendar CE"), NULL
+    N_("Quit Panchangam"), NULL
   },
   {
     "version", 'v', 0,
@@ -150,7 +150,7 @@ build_system_information (void)
 {
   GString *str = g_string_new (NULL);
 
-  g_string_append_printf (str, "Mint Calendar CE (`%s`)\n\n", VERSION);
+  g_string_append_printf (str, "Panchangam (`%s`)\n\n", VERSION);
 
   g_string_append_printf (str,
                           "* GLib: %d.%d.%d (%d.%d.%d)\n",
@@ -235,7 +235,7 @@ gcal_application_show_about (GSimpleAction *simple,
   adw_about_dialog_set_copyright (ADW_ABOUT_DIALOG (about), copyright);
   adw_about_dialog_set_developers (ADW_ABOUT_DIALOG (about), developers);
   adw_about_dialog_set_debug_info (ADW_ABOUT_DIALOG (about), troubleshooting);
-  adw_about_dialog_set_debug_info_filename (ADW_ABOUT_DIALOG (about), "Calendar.txt");
+  adw_about_dialog_set_debug_info_filename (ADW_ABOUT_DIALOG (about), "Panchangam.txt");
   adw_about_dialog_set_translator_credits (ADW_ABOUT_DIALOG (about), _("translator-credits"));
   adw_about_dialog_set_support_url (ADW_ABOUT_DIALOG (about), PACKAGE_BUGREPORT);
 

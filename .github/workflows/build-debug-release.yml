@@ -1,4 +1,4 @@
-# Builds, debugs, validates, and releases Mint Calendar CE.
+# Builds, debugs, validates, and releases Panchangam.
 #
 # Build validation runs on pushes/PRs/manual dispatches.
 # A GitHub Release is created only when a v* tag is pushed.
@@ -119,7 +119,7 @@ jobs:
           echo "===== Files owned by GNOME Calendar ====="
           cat /tmp/gnome-calendar-files.txt
 
-          echo "===== Files provided by Mint Calendar CE ====="
+          echo "===== Files provided by Panchangam ====="
           cat /tmp/mint-calendar-ce-files.txt
 
           echo "===== Overlapping paths ====="
@@ -128,7 +128,7 @@ jobs:
             /tmp/mint-calendar-ce-files.txt)"
 
           if [ -n "$overlaps" ]; then
-            echo "::error::Mint Calendar CE contains files already owned by gnome-calendar:"
+            echo "::error::Panchangam contains files already owned by gnome-calendar:"
             printf '%s\n' "$overlaps"
             exit 1
           fi
@@ -308,6 +308,6 @@ jobs:
         run: |
           gh release create "$RELEASE_TAG" dist/*.deb dist/SHA256SUMS --verify-tag \
             --repo "${{ github.repository }}" \
-            --title "Mint Calendar CE $RELEASE_TAG (Linux Mint 22.x)" \
+            --title "Panchangam $RELEASE_TAG (Linux Mint 22.x)" \
             --generate-notes
             
