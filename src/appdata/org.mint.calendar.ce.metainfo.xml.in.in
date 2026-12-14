@@ -10,14 +10,16 @@
     <name>Sumon Kayal</name>
   </developer>
 
-  <name>Mint Calendar CE</name>
+  <name>Panchangam</name>
   <summary>Manage your schedule</summary>
 
   <description>
     <p>
-      Mint Calendar CE is a community-maintained, Linux Mint-flavored fork of
-      GNOME Calendar, rebased on upstream GNOME Calendar's stable v50 release and packaged
-      independently for distribution outside the GNOME and Linux Mint release channels. All
+      Panchangam is a community-maintained, Linux Mint-flavored fork of
+      GNOME Calendar, based on upstream's v51 release and packaged
+      independently for the Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus
+      on stability and compatible maintenance backports. Newer Mint releases, LMDE and
+      other distributions are outside the support scope. All
       credit for the underlying application goes to the GNOME Calendar authors and the Linux
       Mint team.
     </p>
@@ -113,6 +115,17 @@
   <update_contact>sumankayalsuman4@proton.me</update_contact>
 
   <releases>
+    <release version="1.5" type="development" date="2026-12-14">
+      <description>
+        <p>Renamed to Panchangam (previously Mint Calendar CE). GNOME Calendar 51.0 source migration for Linux Mint 22.x with Noble compatibility adaptations. This development version requires fresh build and desktop validation.</p>
+        <ul>
+          <li>Accept remote iCalendar files with LF or CRLF line endings</li>
+          <li>Correct week view zoom direction and preserve existing calendar refresh settings</li>
+          <li>Add the community support link</li>
+          <li>Integrate the GListModel engine, calendar view and event editor updates, meeting links, map actions and translations</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0" type="development" date="2026-08-20">
       <description>
         <p>
@@ -127,6 +140,7 @@
           <li>Reapplied Linux Mint's desktop-environment-aware Settings launcher patch on top of the new base</li>
           <li>Rebranded application ID, icons, and launcher entry with Mint-Y-Dark-styled branding</li>
           <li>Added AI-assisted-contribution policy and build documentation</li>
+          <li>Defined the Mint 22.x LTS maintenance scope and hardened the Noble release pipeline</li>
         </ul>
       </description>
     </release>

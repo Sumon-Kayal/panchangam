@@ -1,4 +1,36 @@
+mint-calendar-ce (1.5) noble; urgency=medium
+
+  * Rename the application to Panchangam without changing its package,
+    executable or runtime identifiers.
+
+  * Integrate GNOME Calendar 51.0 source, GListModel core and dependent
+    views, event editor, search, tests and translations while retaining
+    the Noble dependency floor and CE identity.
+  * Adapt new libadwaita widgets and GTK CSS syntax for Noble; retain
+    Mint settings integration and the writable-calendar watch helper.
+  * Backport remote iCalendar LF/CRLF parsing and updated test fixtures,
+    preserve EDS refresh settings, correct week-view zoom direction,
+    and expose the CE issue tracker as the About dialog support URL.
+  * Fix Blueprint closure return types; preserve the desktop view preference
+    across temporary Agenda fallback and match release artifact names.
+  * Synchronize fork-specific gettext entries and documentation; retain the
+    independent version and document outstanding release validation.
+
+ -- Sumon Kayal <sumankayalsuman4@proton.me>  Mon, 14 Dec 2026 00:00:00 +0530
+
 mint-calendar-ce (1.0) noble; urgency=medium
+
+  * Define Linux Mint 22.x on Noble as the sole supported release target,
+    with best-effort stability and security maintenance and selective
+    backports. Document the upstream April 2029 support horizon.
+  * Consolidate Debian publishing, pin all CI jobs to Noble, verify the
+    runner OS, normalize ownership comparisons, add co-installation and
+    startup checks, validate release tags and publish SHA-256 checksums.
+  * Harden GTK expression-watch and model ownership, add a regression
+    test, fix the test schema path, pin the Blueprint compiler commit,
+    enable manual CodeQL tracing and add sanitizer/reproducibility jobs.
+  * Normalize CE UI resource paths and HTTP branding, set the window
+    icon, and synchronize support and build documentation.
 
   * First release under Mint Calendar CE's own version scheme. Previous
     work-in-progress entries tracked upstream's version number
@@ -82,7 +114,7 @@ mint-calendar-ce (1.0) noble; urgency=medium
     targets, 10/10 tests), then caught two packaging-step issues:
     dpkg-buildpackage runs meson with --wrap-mode=nodownload, which
     blocks the wrap from being fetched mid-build, fixed by adding an
-    explicit "meson subprojects download" step to release-deb.yml
+    explicit "meson subprojects download" step to the former release-deb.yml
     before dpkg-buildpackage runs; and debhelper's meson support calls
     plain "ninja install" (not "meson install" — a known, still-open
     debhelper limitation, Debian bug #1006805) while still trying to

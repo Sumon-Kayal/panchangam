@@ -1,6 +1,43 @@
 # Changelog
 
-## [1.0] — Unreleased
+## [1.5] — Unreleased
+
+- Rename the application to Panchangam (formerly Mint Calendar CE); preserve the Debian package name, executable, application ID and settings schema.
+
+- Import GNOME Calendar 51.0's GListModel core, timeline/subscriber rewrite, event widget pool, search, agenda/month/week views and event editor changes.
+- Include upstream 51.0 event-list tests and updated translations, including Lao, Māori and Norwegian Nynorsk.
+- Adapt newer UI widgets/properties and modern GTK CSS syntax for the Noble baseline; preserve the writable-calendar watch backport and independent CE identities.
+- Include upstream map location actions, Teams link extraction, event-duration fixes and rendering optimizations. Fresh CI and real Mint validation remain required.
+- Backport LF/CRLF iCalendar discovery and expanded test-server fixtures.
+- Correct Ctrl+scroll week-view zoom direction.
+- Preserve user-configured EDS refresh interval and enablement rather than forcing a 30-minute refresh at startup.
+- Add the CE support URL to About; synchronize package, Meson and AppStream version metadata.
+- Keep the Mint 22.x / Noble dependency floor, identifiers, packaging and CI checks.
+- Add explicit Blueprint closure return-type casts for the pinned compiler.
+- Correct the tagged-release artifact download name to match the upload.
+- Preserve the saved Week/Month view through narrow-window Agenda fallback; restore the desktop view when widening.
+- Synchronize documentation and Panchangam-specific gettext catalogue entries; preserve upstream translations and credits.
+
+See [UPSTREAM_PORT.md](UPSTREAM_PORT.md) for provenance, adaptations and outstanding validation.
+
+## [1.0] — Earlier development (not published)
+
+### Maintenance scope
+
+- Position CE as a community-maintained calendar for the older Mint 22 LTS family while newer Mint versions move toward the official calendar.
+- Define the best-effort maintenance policy and April 2029 upstream lifecycle in [SUPPORT.md](SUPPORT.md); no automatic GNOME rebases or support for LMDE/newer Mint bases.
+
+### Release hardening
+
+- Target Linux Mint 22.x exclusively; pin every CI and publishing job to Ubuntu 24.04 Noble and enforce the runner OS/version.
+
+- Set the main window icon explicitly, normalize embedded UI resource paths, and identify HTTP requests as Mint Calendar CE.
+- Retain GTK expression watches and the backing model safely; add a regression test.
+- Correct the test schema directory and run CodeQL with manual compilation tracing.
+- Consolidate release publishing, validate tag/package versions, and publish SHA-256 checksums.
+- Normalize package conflict paths and test installation, startup and removal alongside GNOME Calendar.
+- Pin the Blueprint compiler commit; add memory sanitizer and manual reproducibility checks.
+
 
 First independent release. Built on GNOME Calendar 50.0, with Linux Mint's own compatibility
 patch carried forward, ported to run on Linux Mint 22 / Ubuntu 24.04's own GTK4/libadwaita
@@ -12,9 +49,9 @@ stack, and packaged to install alongside Mint's original `gnome-calendar`.
   attendee/organizer details in the event editor
 - **Refreshed interface** — newer calendar sidebar, toolbar, and shared date/calendar-picker
   widgets
-- **Runs on Mint 22 / Ubuntu 24.04 as-is** — no PPA, container, or newer Ubuntu base needed; the
+- **Targets Mint 22.x on Ubuntu 24.04 Noble** — no PPA, container, or newer Ubuntu base needed; the
   newer feature set was ported down to Mint 22 / Ubuntu 24.04's own GTK4/libadwaita versions
-  (not yet manually validated on real Mint 22, validated on Ubuntu 24.04 CI runners)
+  (earlier builds validated on Noble CI; fresh checks and real Mint desktop validation remain required)
 - **Installs alongside the original package** — separate binary, application ID, D-Bus
   service, GSettings schema, search provider, and data directory (see table below)
 - **Mint Calendar CE branding** — new name, new Mint-Y-Dark-inspired icon

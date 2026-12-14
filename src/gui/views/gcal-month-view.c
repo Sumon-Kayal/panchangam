@@ -21,23 +21,24 @@
 
 #define G_LOG_DOMAIN "GcalMonthView"
 
-#include "gcal-month-view.h"
 #include "config.h"
-#include "gcal-context.h"
 #include "gcal-debug.h"
+#include "gcal-event-widget-pool.h"
+#include "gcal-gui-utils.h"
 #include "gcal-month-cell.h"
 #include "gcal-month-popover.h"
+#include "gcal-month-view.h"
 #include "gcal-month-view-row.h"
 #include "gcal-range-tree.h"
 #include "gcal-timeline-subscriber.h"
 #include "gcal-utils.h"
 #include "gcal-view-private.h"
 
-#include <adwaita.h>
 #include <math.h>
+#include <adwaita.h>
 
 #define N_ROWS_PER_PAGE 5
-#define N_PAGES 5
+#define N_PAGES 3
 #define N_TOTAL_ROWS (N_ROWS_PER_PAGE * N_PAGES)
 #define FIRST_VISIBLE_ROW_INDEX (N_ROWS_PER_PAGE * (N_PAGES - 1) / 2)
 #define LAST_VISIBLE_ROW_INDEX (FIRST_VISIBLE_ROW_INDEX + N_ROWS_PER_PAGE - 1)
@@ -48,60 +49,65 @@ G_STATIC_ASSERT (N_PAGES % 2 != 0);
 
 struct _GcalMonthView
 {
-  GtkWidget parent;
+  GtkWidget          parent;
 
-  GtkWidget *header;
-  GtkWidget *weekday_label[N_WEEKDAYS];
+  GtkWidget          *header;
+  GtkWidget          *weekday_label[N_WEEKDAYS];
 
   GtkEventController *motion_controller;
 
-  GPtrArray *week_rows;
-  GHashTable *events;
+  GPtrArray          *week_rows;
 
-  struct
-  {
-    GtkWidget *popover;
+  GcalEventWidgetPool *event_widget_pool;
+
+  struct {
+    GtkWidget        *popover;
     GcalMonthViewRow *row;
-    GtkWidget *relative_to;
+    GtkWidget        *relative_to;
   } overflow;
 
-  struct
-  {
-    GDateTime *start;
-    GDateTime *end;
+  struct {
+    GDateTime        *start;
+    GDateTime        *end;
   } selection;
 
   /* Ranges from [0.0, 1.0] */
-  gdouble row_offset;
-  AdwAnimation *row_offset_animation;
+  gdouble             row_offset;
+  AdwAnimation       *row_offset_animation;
 
-  AdwAnimation *kinetic_scroll_animation;
-  gdouble last_velocity;
+  AdwAnimation       *kinetic_scroll_animation;
+  gdouble             last_velocity;
 
-  GDateTime *date;
-  GcalContext *context;
+  GDateTime          *date;
 
-  GtkWidget *last_focused_widget;
+  GtkWidget          *last_focused_widget;
 
-  GdkModifierType state;
+  GdkModifierType     state;
+
+  GtkWidget          *dnd_cell;
+  GtkWidget          *dnd_widget;
 };
 
-static void gcal_view_interface_init (GcalViewInterface *iface);
+static void          gcal_view_interface_init                    (GcalViewInterface  *iface);
 
-static void gtk_buildable_interface_init (GtkBuildableIface *iface);
+static void          gtk_buildable_interface_init                (GtkBuildableIface  *iface);
 
-static void gcal_timeline_subscriber_interface_init (GcalTimelineSubscriberInterface *iface);
+static void          gcal_timeline_subscriber_interface_init     (GcalTimelineSubscriberInterface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (GcalMonthView, gcal_month_view, GTK_TYPE_WIDGET, G_IMPLEMENT_INTERFACE (GCAL_TYPE_TIMELINE_SUBSCRIBER, gcal_timeline_subscriber_interface_init) G_IMPLEMENT_INTERFACE (GCAL_TYPE_VIEW, gcal_view_interface_init) G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, gtk_buildable_interface_init))
+
+G_DEFINE_FINAL_TYPE_WITH_CODE (GcalMonthView, gcal_month_view, GTK_TYPE_WIDGET,
+                               G_IMPLEMENT_INTERFACE (GCAL_TYPE_TIMELINE_SUBSCRIBER, gcal_timeline_subscriber_interface_init)
+                               G_IMPLEMENT_INTERFACE (GCAL_TYPE_VIEW, gcal_view_interface_init)
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, gtk_buildable_interface_init))
 
 enum
 {
   PROP_0,
-  PROP_CONTEXT,
   PROP_DATE,
   PROP_TIME_DIRECTION,
   N_PROPS,
 };
+
 
 /*
  * Auxiliary methods
@@ -109,9 +115,9 @@ enum
 
 static void
 allocate_overflow_popover (GcalMonthView *self,
-                           gint width,
-                           gint height,
-                           gint baseline)
+                           gint           width,
+                           gint           height,
+                           gint           baseline)
 {
   graphene_point_t origin, end;
   GtkAllocation popover_allocation;
@@ -141,7 +147,7 @@ allocate_overflow_popover (GcalMonthView *self,
                                  &end))
     g_assert_not_reached ();
 
-  cell_allocation = (GtkAllocation){
+  cell_allocation = (GtkAllocation) {
     .x = origin.x,
     .y = origin.y,
     .width = end.x - origin.x,
@@ -167,7 +173,7 @@ allocate_overflow_popover (GcalMonthView *self,
                          cell_allocation.width * 1.5);
   popover_height = CLAMP (popover_height, cell_allocation.height * 1.5, height);
 
-  popover_allocation = (GtkAllocation){
+  popover_allocation = (GtkAllocation) {
     .x = MAX (0, cell_allocation.x - (popover_width - cell_allocation.width) / 2.0),
     .y = MAX (header_height, cell_allocation.y - (popover_height - cell_allocation.height) / 2.0),
     .width = popover_width,
@@ -234,28 +240,6 @@ update_active_date (GcalMonthView *self)
   g_object_notify (G_OBJECT (self), "active-date");
 }
 
-static void
-add_cached_events_to_row (GcalMonthView *self,
-                          GcalMonthViewRow *row)
-{
-  g_autoptr (GcalRange) row_range = NULL;
-  GHashTableIter iter;
-  GcalEvent *event;
-
-  row_range = gcal_month_view_row_get_range (row);
-
-  g_hash_table_iter_init (&iter, self->events);
-  while (g_hash_table_iter_next (&iter, (gpointer *) &event, NULL))
-    {
-      GcalRangeOverlap overlap = gcal_range_calculate_overlap (row_range, gcal_event_get_range (event), NULL);
-
-      if (overlap == GCAL_RANGE_NO_OVERLAP)
-        continue;
-
-      gcal_month_view_row_add_event (row, event);
-    }
-}
-
 static inline void
 maybe_popdown_overflow_popover (GcalMonthView *self)
 {
@@ -292,18 +276,16 @@ move_bottom_row_to_top (GcalMonthView *self)
                                    GCAL_RANGE_DEFAULT);
 
 #ifdef GCAL_ENABLE_TRACE
-  {
-    g_autofree gchar *first_row_range_str = gcal_range_to_string (first_row_range);
-    g_autofree gchar *new_range_str = gcal_range_to_string (new_range);
-    GCAL_TRACE_MSG ("Moved bottom row to top, new range: %s (first row range: %s)", new_range_str, first_row_range_str);
-  }
+    {
+      g_autofree gchar *first_row_range_str = gcal_range_to_string (first_row_range);
+      g_autofree gchar *new_range_str = gcal_range_to_string (new_range);
+      GCAL_TRACE_MSG ("Moved bottom row to top, new range: %s (first row range: %s)", new_range_str, first_row_range_str);
+    }
 #endif
 
   last_row = g_ptr_array_steal_index (self->week_rows, self->week_rows->len - 1);
   gcal_month_view_row_set_range (GCAL_MONTH_VIEW_ROW (last_row), new_range);
   g_ptr_array_insert (self->week_rows, 0, last_row);
-
-  add_cached_events_to_row (self, GCAL_MONTH_VIEW_ROW (last_row));
 }
 
 static void
@@ -326,18 +308,16 @@ move_top_row_to_bottom (GcalMonthView *self)
                                    GCAL_RANGE_DEFAULT);
 
 #ifdef GCAL_ENABLE_TRACE
-  {
-    g_autofree gchar *last_row_range_str = gcal_range_to_string (last_row_range);
-    g_autofree gchar *new_range_str = gcal_range_to_string (new_range);
-    GCAL_TRACE_MSG ("Moved top row to bottom, new range: %s (last row range: %s)", new_range_str, last_row_range_str);
-  }
+    {
+      g_autofree gchar *last_row_range_str = gcal_range_to_string (last_row_range);
+      g_autofree gchar *new_range_str = gcal_range_to_string (new_range);
+      GCAL_TRACE_MSG ("Moved top row to bottom, new range: %s (last row range: %s)", new_range_str, last_row_range_str);
+    }
 #endif
 
   first_row = g_ptr_array_steal_index (self->week_rows, 0);
   gcal_month_view_row_set_range (GCAL_MONTH_VIEW_ROW (first_row), new_range);
   g_ptr_array_insert (self->week_rows, -1, first_row);
-
-  add_cached_events_to_row (self, GCAL_MONTH_VIEW_ROW (first_row));
 }
 
 static inline void
@@ -361,7 +341,7 @@ dump_row_ranges (GcalMonthView *self)
 
 static void
 update_week_ranges (GcalMonthView *self,
-                    GDateTime *new_date)
+                    GDateTime     *new_date)
 {
   g_autoptr (GcalRange) current_range = NULL;
   g_autoptr (GDateTime) current_date = NULL;
@@ -432,9 +412,34 @@ get_grid_height (GcalMonthView *self)
   return gtk_widget_get_height (GTK_WIDGET (self)) - gtk_widget_get_height (self->header);
 }
 
+static inline void
+update_visible_rows (GcalMonthView *self)
+{
+  int actual_first_visible_row;
+  int actual_last_visible_row;
+
+  actual_first_visible_row = MAX (FIRST_VISIBLE_ROW_INDEX - (self->row_offset < 0.0 ? 1 : 0), 0);
+  actual_last_visible_row = MIN (LAST_VISIBLE_ROW_INDEX + (self->row_offset > 0.0 ? 1 : 0), N_TOTAL_ROWS);
+
+  for (unsigned int i = 0; i < self->week_rows->len; i++)
+    {
+      GtkWidget *row;
+      gboolean child_visible;
+      gboolean visible;
+
+      row = g_ptr_array_index (self->week_rows, i);
+
+      child_visible = i >= actual_first_visible_row && i <= actual_last_visible_row;
+      visible = (i >= actual_first_visible_row - 1) && (i <= actual_last_visible_row + 1);
+
+      gtk_widget_set_visible (row, visible);
+      gtk_widget_set_child_visible (row, child_visible);
+    }
+}
+
 static void
 offset_and_shuffle_rows (GcalMonthView *self,
-                         gdouble dy)
+                         gdouble        dy)
 {
   GCAL_ENTRY;
 
@@ -466,6 +471,7 @@ offset_and_shuffle_rows (GcalMonthView *self,
       dump_row_ranges (self);
     }
 
+  update_visible_rows (self);
   gtk_widget_queue_allocate (GTK_WIDGET (self));
 
   GCAL_EXIT;
@@ -473,7 +479,7 @@ offset_and_shuffle_rows (GcalMonthView *self,
 
 static void
 offset_and_shuffle_rows_by_pixels (GcalMonthView *self,
-                                   gdouble dy_pixels)
+                                   gdouble        dy_pixels)
 {
   gdouble row_height;
   gint grid_height;
@@ -489,23 +495,27 @@ offset_and_shuffle_rows_by_pixels (GcalMonthView *self,
 }
 
 static void
-animate_row_offset_cb (gdouble value,
+animate_row_offset_cb (gdouble  value,
                        gpointer user_data)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (user_data);
 
   self->row_offset = value;
+
+  update_visible_rows (self);
   gtk_widget_queue_allocate (GTK_WIDGET (self));
 }
 
 static void
-on_row_offset_animation_done (AdwAnimation *animation,
+on_row_offset_animation_done (AdwAnimation  *animation,
                               GcalMonthView *self)
 {
   gtk_widget_remove_css_class (GTK_WIDGET (self), "scrolling");
   cancel_row_offset_animation (self);
 
   self->row_offset = 0.0;
+
+  update_visible_rows (self);
   gtk_widget_queue_allocate (GTK_WIDGET (self));
 }
 
@@ -521,7 +531,7 @@ snap_to_top_row (GcalMonthView *self)
 
   animation_target = adw_callback_animation_target_new (animate_row_offset_cb, self, NULL);
 
-  g_clear_object (&self->row_offset_animation);
+  cancel_row_offset_animation (self);
   self->row_offset_animation = adw_timed_animation_new (GTK_WIDGET (self),
                                                         self->row_offset,
                                                         0.0,
@@ -540,7 +550,7 @@ snap_to_top_row (GcalMonthView *self)
 }
 
 static void
-animate_row_scroll_cb (gdouble value,
+animate_row_scroll_cb (gdouble  value,
                        gpointer user_data)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (user_data);
@@ -559,7 +569,7 @@ animate_row_scroll_cb (gdouble value,
 
 static void
 animate_row_scroll (GcalMonthView *self,
-                    gint n_rows)
+                    gint           n_rows)
 {
   GCAL_ENTRY;
 
@@ -572,15 +582,13 @@ animate_row_scroll (GcalMonthView *self,
     {
       g_autoptr (AdwAnimationTarget) animation_target = NULL;
       g_autofree gdouble *last_offset_location = NULL;
-      gboolean enable_animations;
+      gboolean increase_duration;
 
       /*
-       * "The newer reduced-motion setting" isn't available on the GTK4
-       * version this build targets, so we only follow the older,
-       * broader "gtk-enable-animations" setting.
+       * Noble GTK uses gtk-enable-animations.
        */
       g_object_get (gtk_widget_get_settings (GTK_WIDGET (self)),
-                    "gtk-enable-animations", &enable_animations,
+                    "gtk-enable-animations", &increase_duration,
                     NULL);
 
       animation_target = adw_callback_animation_target_new (animate_row_scroll_cb, self, NULL);
@@ -588,7 +596,7 @@ animate_row_scroll (GcalMonthView *self,
       self->row_offset_animation = adw_timed_animation_new (GTK_WIDGET (self),
                                                             self->row_offset,
                                                             n_rows,
-                                                            enable_animations ? 500 : 200, // ms
+                                                            increase_duration ? 500 : 200, // ms
                                                             g_steal_pointer (&animation_target));
       adw_timed_animation_set_easing (ADW_TIMED_ANIMATION (self->row_offset_animation),
                                       ADW_EASE_OUT_QUART);
@@ -662,7 +670,7 @@ update_selection_range (GcalMonthView *self)
 
 static gboolean
 child_focus_from_keyval (GtkWidget *widget,
-                         guint keyval)
+                         guint      keyval)
 {
   switch (keyval)
     {
@@ -689,7 +697,7 @@ child_focus_from_keyval (GtkWidget *widget,
 
 static void
 trigger_scroll (GcalMonthView *self,
-                gint n_rows)
+                gint           n_rows)
 {
   gtk_widget_add_css_class (GTK_WIDGET (self), "scrolling");
 
@@ -702,7 +710,7 @@ trigger_scroll (GcalMonthView *self,
 
 static gint
 compute_horizontal_axis_of_cell (GcalMonthView *self,
-                                 GtkWidget *cell)
+                                 GtkWidget     *cell)
 {
   gint cell_center;
   graphene_point_t point;
@@ -718,9 +726,9 @@ compute_horizontal_axis_of_cell (GcalMonthView *self,
 }
 
 static gboolean
-focus_month_cell (GcalMonthView *self,
-                  GtkWidget *cell,
-                  GtkDirectionType direction)
+focus_month_cell (GcalMonthView    *self,
+                  GtkWidget        *cell,
+                  GtkDirectionType  direction)
 {
   GtkWidget *row, *new_row, *new_cell;
   GtkDirectionType lateral;
@@ -777,16 +785,77 @@ focus_month_cell (GcalMonthView *self,
   return gtk_widget_grab_focus (new_cell);
 }
 
+static GtkWidget *
+get_month_cell_at_position (GcalMonthView *self,
+                            double         x,
+                            double         y)
+{
+  gint height = gtk_widget_get_height (GTK_WIDGET (self));
+  gint header_height = gtk_widget_get_height (self->header);
+
+  gdouble grid_y = MAX (0, y - header_height);
+  gdouble grid_height = height - header_height;
+  gdouble row_height = grid_height / N_ROWS_PER_PAGE;
+
+  gint row_idx = floor (grid_y / row_height);
+  row_idx = CLAMP (row_idx, 0, N_ROWS_PER_PAGE - 1);
+
+  GtkWidget *row_widget = g_ptr_array_index (self->week_rows, FIRST_VISIBLE_ROW_INDEX + row_idx);
+  GtkWidget *hovered_cell = gcal_month_view_row_get_cell_at_x (GCAL_MONTH_VIEW_ROW (row_widget), x);
+
+  return hovered_cell;
+}
+
+static void
+move_event_to_date (GcalMonthView         *self,
+                    GcalEvent             *event,
+                    GDateTime             *target_date,
+                    GcalRecurrenceModType  mod_type)
+{
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+  g_autoptr (GDateTime) new_start = NULL;
+  g_autoptr (GcalEvent) changed_event = NULL;
+  GDateTime *start_dt;
+  GDateTime *end_dt;
+  GTimeSpan timespan = 0;
+
+  changed_event = gcal_event_new_from_event (event);
+  start_dt = gcal_event_get_date_start (changed_event);
+  end_dt = gcal_event_get_date_end (changed_event);
+
+  if (end_dt && start_dt)
+    timespan = g_date_time_difference (end_dt, start_dt);
+
+  new_start = g_date_time_new (g_date_time_get_timezone (start_dt),
+                               g_date_time_get_year (target_date),
+                               g_date_time_get_month (target_date),
+                               g_date_time_get_day_of_month (target_date),
+                               g_date_time_get_hour (start_dt),
+                               g_date_time_get_minute (start_dt),
+                               g_date_time_get_seconds (start_dt));
+
+  gcal_event_set_date_start (changed_event, new_start);
+
+  if (end_dt)
+    {
+      g_autoptr (GDateTime) new_end = g_date_time_add (new_start, timespan);
+      gcal_event_set_date_end (changed_event, new_end);
+    }
+
+  gcal_manager_update_event (gcal_context_get_manager (context), changed_event, mod_type);
+}
+
+
 /*
  * Callbacks
  */
 
 static void
 on_click_gesture_pressed_cb (GtkGestureClick *click_gesture,
-                             gint n_press,
-                             gdouble x,
-                             gdouble y,
-                             GcalMonthView *self)
+                             gint             n_press,
+                             gdouble          x,
+                             gdouble          y,
+                             GcalMonthView   *self)
 {
   GtkWidget *widget_at_position;
   GtkWidget *day_cell;
@@ -813,10 +882,10 @@ on_click_gesture_pressed_cb (GtkGestureClick *click_gesture,
 
 static void
 on_click_gesture_released_cb (GtkGestureClick *click_gesture,
-                              gint n_press,
-                              gdouble x,
-                              gdouble y,
-                              GcalMonthView *self)
+                              gint             n_press,
+                              gdouble          x,
+                              gdouble          y,
+                              GcalMonthView   *self)
 {
   g_autoptr (GcalRange) selection_range = NULL;
   g_autoptr (GDateTime) selection_start = NULL;
@@ -862,11 +931,134 @@ on_click_gesture_released_cb (GtkGestureClick *click_gesture,
   GCAL_EXIT;
 }
 
+static GdkDragAction
+on_drop_target_motion_cb (GtkDropTarget *drop_target,
+                          gdouble        x,
+                          gdouble        y,
+                          GcalMonthView *self)
+{
+  GtkWidget *hovered_cell;
+
+  GCAL_ENTRY;
+
+  hovered_cell = get_month_cell_at_position (self, x, y);
+
+  if (self->dnd_cell != hovered_cell)
+    {
+      self->dnd_cell = hovered_cell;
+      gtk_widget_queue_allocate (GTK_WIDGET (self));
+    }
+
+  GCAL_RETURN (GDK_ACTION_COPY);
+}
+
+static GdkDragAction
+on_drop_target_enter_cb (GtkDropTarget *drop_target,
+                         double         x,
+                         double         y,
+                         GcalMonthView *self)
+{
+  GCAL_ENTRY;
+
+  gtk_widget_set_visible (self->dnd_widget, TRUE);
+  on_drop_target_motion_cb (drop_target, x, y, self);
+
+  GCAL_RETURN (GDK_ACTION_COPY);
+}
+
+static void
+on_drop_target_leave_cb (GtkDropTarget *drop_target,
+                         GcalMonthView *self)
+{
+  GCAL_ENTRY;
+
+  self->dnd_cell = NULL;
+  gtk_widget_set_visible (self->dnd_widget, FALSE);
+  gtk_widget_queue_allocate (GTK_WIDGET (self));
+
+  GCAL_EXIT;
+}
+
+
+typedef struct
+{
+  GcalMonthView *self;
+  GcalEvent     *event;
+  GDateTime     *target_date;
+} MonthDropData;
+
+static void
+on_recurrence_response_cb (GcalEvent             *event,
+                           GcalRecurrenceModType  mod_type,
+                           gpointer               user_data)
+{
+  MonthDropData *data = user_data;
+
+  if (mod_type != GCAL_RECURRENCE_MOD_NONE)
+    move_event_to_date (data->self, data->event, data->target_date, mod_type);
+
+  g_clear_object (&data->event);
+  gcal_clear_date_time (&data->target_date);
+  g_free (data);
+}
+
+static gboolean
+on_drop_target_drop_cb (GtkDropTarget *drop_target,
+                        const GValue  *value,
+                        double         x,
+                        double         y,
+                        GcalMonthView *self)
+{
+  GcalEventWidget *event_widget;
+  GDateTime *target_date = NULL;
+  GtkWidget *hovered_cell;
+  GcalEvent *event;
+
+  GCAL_ENTRY;
+
+  if (!G_VALUE_HOLDS (value, GCAL_TYPE_EVENT_WIDGET))
+    return FALSE;
+
+  event_widget = g_value_get_object (value);
+  event = gcal_event_widget_get_event (event_widget);
+
+  hovered_cell = get_month_cell_at_position (self, x, y);
+  g_assert (GCAL_IS_MONTH_CELL (hovered_cell));
+
+  target_date = gcal_month_cell_get_date (GCAL_MONTH_CELL (hovered_cell));
+
+  if (gcal_event_has_recurrence (event))
+    {
+      MonthDropData *data;
+
+      data = g_new0 (MonthDropData, 1);
+      data->self = self;
+      data->event = g_object_ref (event);
+      data->target_date = g_date_time_ref (target_date);
+
+      gcal_utils_ask_recurrence_modification_type (GTK_WIDGET (self),
+                                                   event,
+                                                   FALSE,
+                                                   on_recurrence_response_cb,
+                                                   data);
+    }
+  else
+    {
+      move_event_to_date (self, event, target_date, GCAL_RECURRENCE_MOD_THIS_ONLY);
+    }
+
+  self->dnd_cell = NULL;
+  gtk_widget_set_visible (self->dnd_widget, FALSE);
+  gtk_widget_queue_allocate (GTK_WIDGET (self));
+
+  GCAL_RETURN (TRUE);
+}
+
 static void
 on_motion_controller_motion_cb (GtkEventControllerMotion *motion_controller,
-                                gdouble x,
-                                gdouble y,
-                                GcalMonthView *self)
+                                gdouble                   x,
+                                gdouble                   y,
+                                GcalMonthView            *self)
 {
   GtkWidget *widget_at_position;
   GtkWidget *day_cell;
@@ -899,16 +1091,16 @@ on_motion_controller_motion_cb (GtkEventControllerMotion *motion_controller,
 
 static void
 on_event_widget_activated_cb (GcalMonthViewRow *row,
-                              GcalEventWidget *event_widget,
-                              GcalMonthView *self)
+                              GcalEventWidget  *event_widget,
+                              GcalMonthView    *self)
 {
   gcal_view_event_activated (GCAL_VIEW (self), event_widget);
 }
 
 static void
 on_month_row_cell_activated_cb (GcalMonthViewRow *row,
-                                GcalMonthCell *cell,
-                                GcalMonthView *self)
+                                GcalMonthCell    *cell,
+                                GcalMonthView    *self)
 {
   g_autoptr (GcalRange) selection_range = NULL;
   g_autoptr (GDateTime) selection_start = NULL;
@@ -950,10 +1142,10 @@ on_month_row_cell_activated_cb (GcalMonthViewRow *row,
 
 static gboolean
 on_key_controller_key_pressed_cb (GtkEventControllerKey *event_controller,
-                                  guint keyval,
-                                  guint keycode,
-                                  GdkModifierType state,
-                                  GcalMonthView *self)
+                                  guint                  keyval,
+                                  guint                  keycode,
+                                  GdkModifierType        state,
+                                  GcalMonthView         *self)
 {
   GDateTime *date = NULL;
   GtkWidget *focused_widget;
@@ -999,10 +1191,10 @@ on_key_controller_key_pressed_cb (GtkEventControllerKey *event_controller,
 
 static void
 on_key_controller_key_released_cb (GtkEventControllerKey *event_controller,
-                                   guint keyval,
-                                   guint keycode,
-                                   GdkModifierType state,
-                                   GcalMonthView *self)
+                                   guint                  keyval,
+                                   guint                  keycode,
+                                   GdkModifierType        state,
+                                   GcalMonthView         *self)
 {
   GtkWidget *focused_widget;
   GtkRoot *root;
@@ -1030,7 +1222,7 @@ on_key_controller_key_released_cb (GtkEventControllerKey *event_controller,
 
 static void
 on_scroll_controller_scroll_begin_cb (GtkEventControllerScroll *scroll_controller,
-                                      GcalMonthView *self)
+                                      GcalMonthView            *self)
 {
   GdkEvent *event;
 
@@ -1050,9 +1242,9 @@ on_scroll_controller_scroll_begin_cb (GtkEventControllerScroll *scroll_controlle
 
 static gboolean
 on_scroll_controller_scroll_cb (GtkEventControllerScroll *scroll_controller,
-                                gdouble dx,
-                                gdouble dy,
-                                GcalMonthView *self)
+                                gdouble                   dx,
+                                gdouble                   dy,
+                                GcalMonthView            *self)
 {
   GdkEvent *current_event;
 
@@ -1075,9 +1267,9 @@ on_scroll_controller_scroll_cb (GtkEventControllerScroll *scroll_controller,
 
 static gboolean
 on_discrete_scroll_controller_scroll_cb (GtkEventControllerScroll *scroll_controller,
-                                         gdouble dx,
-                                         gdouble dy,
-                                         GcalMonthView *self)
+                                         gdouble                   dx,
+                                         gdouble                   dy,
+                                         GcalMonthView            *self)
 {
   GdkEvent *current_event;
   gint n_rows = 0;
@@ -1107,7 +1299,7 @@ on_discrete_scroll_controller_scroll_cb (GtkEventControllerScroll *scroll_contro
 
 static void
 on_scroll_controller_scroll_end_cb (GtkEventControllerScroll *scroll_controller,
-                                    GcalMonthView *self)
+                                    GcalMonthView            *self)
 {
   GCAL_ENTRY;
 
@@ -1117,7 +1309,7 @@ on_scroll_controller_scroll_end_cb (GtkEventControllerScroll *scroll_controller,
 }
 
 static void
-decelerate_scroll_cb (gdouble value,
+decelerate_scroll_cb (gdouble  value,
                       gpointer user_data)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (user_data);
@@ -1133,7 +1325,7 @@ decelerate_scroll_cb (gdouble value,
 }
 
 static void
-on_kinetic_scroll_done_cb (AdwAnimation *animation,
+on_kinetic_scroll_done_cb (AdwAnimation  *animation,
                            GcalMonthView *self)
 {
   GCAL_ENTRY;
@@ -1145,9 +1337,9 @@ on_kinetic_scroll_done_cb (AdwAnimation *animation,
 
 static void
 on_scroll_controller_decelerate_cb (GtkEventControllerScroll *scroll_controller,
-                                    gdouble velocity_x,
-                                    gdouble velocity_y,
-                                    GcalMonthView *self)
+                                    gdouble                   velocity_x,
+                                    gdouble                   velocity_y,
+                                    GcalMonthView            *self)
 {
   g_autoptr (AdwAnimationTarget) animation_target = NULL;
   gdouble row_height;
@@ -1199,8 +1391,8 @@ on_scroll_controller_decelerate_cb (GtkEventControllerScroll *scroll_controller,
 
 static void
 on_month_row_show_overflow_cb (GcalMonthViewRow *row,
-                               GcalMonthCell *cell,
-                               GcalMonthView *self)
+                               GcalMonthCell    *cell,
+                               GcalMonthView    *self)
 {
   GcalMonthPopover *popover;
   GtkWidget *focused;
@@ -1232,7 +1424,7 @@ on_month_row_show_overflow_cb (GcalMonthViewRow *row,
 
 static void
 on_month_popover_event_activated_cb (GcalMonthPopover *month_popover,
-                                     GcalEventWidget *event_widget,
+                                     GcalEventWidget  *event_widget,
                                      GcalMonthViewRow *self)
 {
   gcal_view_event_activated (GCAL_VIEW (self), event_widget);
@@ -1240,7 +1432,7 @@ on_month_popover_event_activated_cb (GcalMonthPopover *month_popover,
 
 static void
 on_month_popover_closed_cb (GcalMonthPopover *month_popover,
-                            GcalMonthView *self)
+                            GcalMonthView    *self)
 {
   if (self->last_focused_widget)
     {
@@ -1249,11 +1441,12 @@ on_month_popover_closed_cb (GcalMonthPopover *month_popover,
     }
 }
 
+
 /*
  * GcalTimelineSubscriber iface
  */
 
-static GcalRange *
+static GcalRange*
 gcal_month_view_get_range (GcalTimelineSubscriber *subscriber)
 {
   g_autoptr (GcalRange) first_row_range = NULL;
@@ -1270,106 +1463,23 @@ gcal_month_view_get_range (GcalTimelineSubscriber *subscriber)
 }
 
 static void
-gcal_month_view_add_event (GcalTimelineSubscriber *subscriber,
-                           GcalEvent *event)
+gcal_month_view_set_model (GcalTimelineSubscriber *subscriber,
+                           GListModel             *model)
 {
   GcalMonthView *self;
 
   GCAL_ENTRY;
 
-  g_assert (event != NULL);
-
   self = GCAL_MONTH_VIEW (subscriber);
-
-  if (!g_hash_table_add (self->events, g_object_ref (event)))
-    {
-      g_warning ("Event with uuid: %s already added", gcal_event_get_uid (event));
-      GCAL_RETURN ();
-    }
 
   for (guint i = 0; i < self->week_rows->len; i++)
     {
-      g_autoptr (GcalRange) row_range = NULL;
-      GcalRangePosition position;
-      GcalRangeOverlap overlap;
-      GcalMonthViewRow *row;
+      GcalMonthViewRow *row = g_ptr_array_index (self->week_rows, i);
 
-      row = g_ptr_array_index (self->week_rows, i);
-      row_range = gcal_month_view_row_get_range (row);
-
-      overlap = gcal_range_calculate_overlap (row_range, gcal_event_get_range (event), &position);
-      if (overlap != GCAL_RANGE_NO_OVERLAP)
-        {
-          gcal_month_view_row_add_event (row, event);
-        }
-      else
-        {
-          if (position == GCAL_RANGE_AFTER)
-            break;
-        }
+      gcal_month_view_row_set_model (row, model);
     }
 
-  GCAL_EXIT;
-}
-
-static void
-gcal_month_view_remove_event (GcalTimelineSubscriber *subscriber,
-                              GcalEvent *event)
-{
-  g_autoptr (GcalEvent) G_GNUC_UNUSED owned_event = NULL;
-  GcalMonthView *self;
-
-  GCAL_ENTRY;
-
-  g_assert (event != NULL);
-
-  self = GCAL_MONTH_VIEW (subscriber);
-
-  /* Keep event alive while removing it */
-  owned_event = g_object_ref (event);
-
-  if (!g_hash_table_remove (self->events, event))
-    {
-      g_warning ("Event with uuid: %s not in %s", gcal_event_get_uid (event), G_OBJECT_TYPE_NAME (self));
-      GCAL_RETURN ();
-    }
-
-  for (guint i = 0; i < self->week_rows->len; i++)
-    {
-      g_autoptr (GcalRange) row_range = NULL;
-      GcalRangePosition position;
-      GcalRangeOverlap overlap;
-      GcalMonthViewRow *row;
-
-      row = g_ptr_array_index (self->week_rows, i);
-      row_range = gcal_month_view_row_get_range (row);
-
-      overlap = gcal_range_calculate_overlap (row_range, gcal_event_get_range (event), &position);
-      if (overlap != GCAL_RANGE_NO_OVERLAP)
-        {
-          gcal_month_view_row_remove_event (row, event);
-        }
-      else
-        {
-          if (position == GCAL_RANGE_AFTER)
-            break;
-        }
-    }
-
-  GCAL_EXIT;
-}
-
-static void
-gcal_month_view_update_event (GcalTimelineSubscriber *subscriber,
-                              GcalEvent *old_event,
-                              GcalEvent *event)
-{
-  GCAL_ENTRY;
-
-  g_assert (event != NULL);
-
-  gcal_month_view_remove_event (subscriber, old_event);
-  gcal_month_view_add_event (subscriber, event);
+  gcal_month_popover_set_model (GCAL_MONTH_POPOVER (self->overflow.popover), model);
 
   GCAL_EXIT;
 }
@@ -1378,16 +1488,15 @@ static void
 gcal_timeline_subscriber_interface_init (GcalTimelineSubscriberInterface *iface)
 {
   iface->get_range = gcal_month_view_get_range;
-  iface->add_event = gcal_month_view_add_event;
-  iface->update_event = gcal_month_view_update_event;
-  iface->remove_event = gcal_month_view_remove_event;
+  iface->set_model = gcal_month_view_set_model;
 }
+
 
 /*
  * GcalView interface
  */
 
-static GDateTime *
+static GDateTime*
 gcal_month_view_get_date (GcalView *view)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (view);
@@ -1396,7 +1505,7 @@ gcal_month_view_get_date (GcalView *view)
 }
 
 static void
-gcal_month_view_set_date (GcalView *view,
+gcal_month_view_set_date (GcalView  *view,
                           GDateTime *date)
 {
   GcalMonthView *self;
@@ -1422,6 +1531,7 @@ gcal_month_view_set_date (GcalView *view,
 #endif
 
   update_week_ranges (self, date);
+  update_visible_rows (self);
 
   gcal_timeline_subscriber_range_changed (GCAL_TIMELINE_SUBSCRIBER (view));
 
@@ -1445,10 +1555,10 @@ gcal_month_view_clear_marks (GcalView *view)
   GCAL_EXIT;
 }
 
-static GList *
-gcal_month_view_get_children_by_uuid (GcalView *view,
-                                      GcalRecurrenceModType mod,
-                                      const gchar *uuid)
+static GList*
+gcal_month_view_get_children_by_uuid (GcalView              *view,
+                                      GcalRecurrenceModType  mod,
+                                      const gchar           *uuid)
 {
   g_autoptr (GList) children = NULL;
   GcalMonthView *self;
@@ -1471,7 +1581,7 @@ gcal_month_view_get_children_by_uuid (GcalView *view,
   GCAL_RETURN (g_steal_pointer (&children));
 }
 
-static GDateTime *
+static GDateTime*
 gcal_month_view_get_next_date (GcalView *view)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (view);
@@ -1485,7 +1595,8 @@ gcal_month_view_get_next_date (GcalView *view)
   return g_date_time_new_local (year, month, 1, 0, 0, 0);
 }
 
-static GDateTime *
+
+static GDateTime*
 gcal_month_view_get_previous_date (GcalView *view)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (view);
@@ -1510,6 +1621,7 @@ gcal_view_interface_init (GcalViewInterface *iface)
   iface->get_previous_date = gcal_month_view_get_previous_date;
 }
 
+
 /*
  * GtkBuildable interface
  */
@@ -1518,9 +1630,9 @@ static GtkBuildableIface *parent_buildable_iface;
 
 static void
 gcal_month_view_add_child (GtkBuildable *buildable,
-                           GtkBuilder *builder,
-                           GObject *child,
-                           const gchar *type)
+                           GtkBuilder   *builder,
+                           GObject      *child,
+                           const gchar  *type)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (buildable);
 
@@ -1543,18 +1655,21 @@ gtk_buildable_interface_init (GtkBuildableIface *iface)
   iface->add_child = gcal_month_view_add_child;
 }
 
+
 /*
  * GtkWidget overrides
  */
 
 static gboolean
-gcal_month_view_focus (GtkWidget *widget,
-                       GtkDirectionType direction)
+gcal_month_view_focus (GtkWidget        *widget,
+                       GtkDirectionType  direction)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (widget);
   GtkWidget *candidate = NULL;
   GtkWidget *focused, *row;
   GtkRoot *root;
+
+  GCAL_ENTRY;
 
   root = gtk_widget_get_root (widget);
   focused = gtk_root_get_focus (root);
@@ -1567,38 +1682,52 @@ gcal_month_view_focus (GtkWidget *widget,
         {
           g_assert_nonnull (focused);
 
+          if (GCAL_IS_MONTH_CELL (focused))
+            {
+              gcal_view_clear_marks (GCAL_VIEW (self));
+              GCAL_RETURN (FALSE);
+            }
+
           gcal_month_popover_popdown (GCAL_MONTH_POPOVER (self->overflow.popover));
 
           if (gtk_widget_is_ancestor (focused, self->overflow.popover))
-            return gtk_widget_grab_focus (self->overflow.relative_to);
+            GCAL_RETURN (gtk_widget_grab_focus (self->overflow.relative_to));
+
+          if (direction == GTK_DIR_TAB_BACKWARD)
+            GCAL_RETURN (FALSE);
 
           row = gtk_widget_get_ancestor (focused, GCAL_TYPE_MONTH_VIEW_ROW);
 
-          return gcal_month_view_row_focus_adjacent_cell (GCAL_MONTH_VIEW_ROW (row), focused);
+          GCAL_RETURN (gcal_month_view_row_focus_underlying_cell (GCAL_MONTH_VIEW_ROW (row), focused));
         }
       else if (focused)
         {
           if (GCAL_IS_MONTH_CELL (focused))
             {
               gcal_view_clear_marks (GCAL_VIEW (self));
-              return FALSE;
+
+              if (direction == GTK_DIR_TAB_FORWARD)
+                GCAL_RETURN (FALSE);
+
+              row = gtk_widget_get_ancestor (focused, GCAL_TYPE_MONTH_VIEW_ROW);
+              GCAL_RETURN (gcal_month_view_row_focus_overlaying_event (GCAL_MONTH_VIEW_ROW (row), focused));
             }
 
           if (direction == GTK_DIR_TAB_FORWARD && GCAL_IS_EVENT_WIDGET (focused))
             {
               if (GTK_WIDGET_CLASS (gcal_month_view_parent_class)->focus (widget, direction))
-                return TRUE;
+                GCAL_RETURN (TRUE);
 
               row = gtk_widget_get_ancestor (focused, GCAL_TYPE_MONTH_VIEW_ROW);
-              return gcal_month_view_row_focus_adjacent_cell (GCAL_MONTH_VIEW_ROW (row), focused);
+              GCAL_RETURN (gcal_month_view_row_focus_underlying_cell (GCAL_MONTH_VIEW_ROW (row), focused));
             }
         }
 
-      return GTK_WIDGET_CLASS (gcal_month_view_parent_class)->focus (widget, direction);
+      GCAL_RETURN (GTK_WIDGET_CLASS (gcal_month_view_parent_class)->focus (widget, direction));
     }
 
   if (focused && !gtk_widget_is_ancestor (focused, widget))
-    return FALSE;
+    GCAL_RETURN (FALSE);
 
   do
     {
@@ -1614,22 +1743,22 @@ gcal_month_view_focus (GtkWidget *widget,
   if (candidate == NULL)
     {
       if (GCAL_IS_MONTH_CELL (focused) && !(self->state & GDK_CONTROL_MASK))
-        return focus_month_cell (self, focused, direction);
+        GCAL_RETURN (focus_month_cell (self, focused, direction));
       else
-        return gtk_widget_keynav_failed (widget, direction);
+        GCAL_RETURN (gtk_widget_keynav_failed (widget, direction));
     }
 
-  return TRUE;
+  GCAL_RETURN (TRUE);
 }
 
 static void
-gcal_month_view_measure (GtkWidget *widget,
-                         GtkOrientation orientation,
-                         gint for_size,
-                         gint *minimum,
-                         gint *natural,
-                         gint *minimum_baseline,
-                         gint *natural_baseline)
+gcal_month_view_measure (GtkWidget      *widget,
+                         GtkOrientation  orientation,
+                         gint            for_size,
+                         gint           *minimum,
+                         gint           *natural,
+                         gint           *minimum_baseline,
+                         gint           *natural_baseline)
 {
   GcalMonthView *self;
   gint natural_header_size;
@@ -1655,6 +1784,9 @@ gcal_month_view_measure (GtkWidget *widget,
 
       row = g_ptr_array_index (self->week_rows, i);
 
+      if (!gtk_widget_should_layout (row))
+        continue;
+
       gtk_widget_measure (row,
                           orientation,
                           for_size,
@@ -1675,6 +1807,7 @@ gcal_month_view_measure (GtkWidget *widget,
         }
     }
 
+
   if (orientation == GTK_ORIENTATION_VERTICAL)
     {
       if (minimum)
@@ -1686,10 +1819,10 @@ gcal_month_view_measure (GtkWidget *widget,
   else
     {
       if (minimum)
-        *minimum = MAX (minimum_header_size, minimum_row_size);
+        *minimum = MAX(minimum_header_size, minimum_row_size);
 
       if (natural)
-        *natural = MAX (natural_header_size, natural_row_size);
+        *natural = MAX(natural_header_size, natural_row_size);
     }
 
   if (minimum_baseline)
@@ -1701,9 +1834,9 @@ gcal_month_view_measure (GtkWidget *widget,
 
 static void
 gcal_month_view_size_allocate (GtkWidget *widget,
-                               gint width,
-                               gint height,
-                               gint baseline)
+                               gint       width,
+                               gint       height,
+                               gint       baseline)
 {
   GcalMonthView *self;
   gdouble row_scroll_offset;
@@ -1717,7 +1850,7 @@ gcal_month_view_size_allocate (GtkWidget *widget,
   gtk_widget_measure (self->header, GTK_ORIENTATION_VERTICAL, width, &header_height, NULL, NULL, NULL);
   gtk_widget_allocate (self->header, width, header_height, baseline, NULL);
 
-  grid_height = height - header_height;
+  grid_height = height - header_height + 1;
   row_height = grid_height / (gdouble) N_ROWS_PER_PAGE;
   row_scroll_offset = self->row_offset * row_height;
   y_offset = header_height - row_scroll_offset - (grid_height * ((N_PAGES - 1) / 2.0));
@@ -1726,9 +1859,11 @@ gcal_month_view_size_allocate (GtkWidget *widget,
     {
       GtkAllocation row_allocation;
       GtkWidget *row;
-      gboolean child_visible;
 
       row = g_ptr_array_index (self->week_rows, i);
+
+      if (!gtk_widget_should_layout (row))
+        continue;
 
 #define ROW_Y(_i) (row_height * (_i) + y_offset)
 
@@ -1736,11 +1871,9 @@ gcal_month_view_size_allocate (GtkWidget *widget,
       row_allocation.y = round (ROW_Y (i));
       row_allocation.width = width;
       row_allocation.height = round (ROW_Y (i + 1)) - row_allocation.y;
+      gcal_month_view_row_set_ceiled_height (GCAL_MONTH_VIEW_ROW (row), row_height < row_allocation.height);
 
 #undef ROW_Y
-
-      child_visible = (row_allocation.y + row_allocation.height > header_height) && row_allocation.y < height;
-      gtk_widget_set_child_visible (row, child_visible);
 
       gtk_widget_size_allocate (row, &row_allocation, baseline);
     }
@@ -1748,10 +1881,29 @@ gcal_month_view_size_allocate (GtkWidget *widget,
   /* Overflow popover */
   if (gtk_widget_should_layout (self->overflow.popover))
     allocate_overflow_popover (self, width, height, baseline);
+
+  if (gtk_widget_should_layout (self->dnd_widget))
+    {
+      graphene_point_t p;
+      GtkAllocation alloc = { 0, 0, 0, 0 };
+
+      if (self->dnd_cell && gtk_widget_compute_point (self->dnd_cell,
+                                                      GTK_WIDGET (self),
+                                                      &GRAPHENE_POINT_INIT (0, 0),
+                                                      &p))
+        {
+          alloc.x = p.x;
+          alloc.y = p.y;
+          alloc.width = gtk_widget_get_width (self->dnd_cell);
+          alloc.height = gtk_widget_get_height (self->dnd_cell);
+        }
+
+      gtk_widget_size_allocate (self->dnd_widget, &alloc, baseline);
+    }
 }
 
 static void
-gcal_month_view_snapshot (GtkWidget *widget,
+gcal_month_view_snapshot (GtkWidget   *widget,
                           GtkSnapshot *snapshot)
 {
   GcalMonthView *self;
@@ -1778,7 +1930,12 @@ gcal_month_view_snapshot (GtkWidget *widget,
 
   /* Overflow popover */
   gtk_widget_snapshot_child (widget, self->overflow.popover, snapshot);
+
+  /* Render the DND highlight on top of the cells and events */
+  if (self->dnd_widget && gtk_widget_is_visible (self->dnd_widget))
+    gtk_widget_snapshot_child (widget, self->dnd_widget, snapshot);
 }
+
 
 /*
  * GObject overrides
@@ -1791,8 +1948,6 @@ gcal_month_view_dispose (GObject *object)
 
   GCAL_ENTRY;
 
-  g_clear_pointer (&self->events, g_hash_table_destroy);
-
   g_clear_object (&self->kinetic_scroll_animation);
   g_clear_object (&self->row_offset_animation);
 
@@ -1801,6 +1956,7 @@ gcal_month_view_dispose (GObject *object)
   g_clear_pointer (&self->week_rows, g_ptr_array_unref);
 
   g_clear_weak_pointer (&self->last_focused_widget);
+  g_clear_pointer (&self->dnd_widget, gtk_widget_unparent);
 
   G_OBJECT_CLASS (gcal_month_view_parent_class)->dispose (object);
 
@@ -1810,20 +1966,20 @@ gcal_month_view_dispose (GObject *object)
 static void
 gcal_month_view_finalize (GObject *object)
 {
-  GcalMonthView *self = (GcalMonthView *) object;
+  GcalMonthView *self = (GcalMonthView *)object;
 
+  g_clear_object (&self->event_widget_pool);
   gcal_clear_date_time (&self->selection.start);
   gcal_clear_date_time (&self->selection.end);
   gcal_clear_date_time (&self->date);
-  g_clear_object (&self->context);
 
   G_OBJECT_CLASS (gcal_month_view_parent_class)->finalize (object);
 }
 
 static void
-gcal_month_view_get_property (GObject *object,
-                              guint prop_id,
-                              GValue *value,
+gcal_month_view_get_property (GObject    *object,
+                              guint       prop_id,
+                              GValue     *value,
                               GParamSpec *pspec)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (object);
@@ -1832,10 +1988,6 @@ gcal_month_view_get_property (GObject *object,
     {
     case PROP_DATE:
       g_value_set_boxed (value, self->date);
-      break;
-
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
       break;
 
     case PROP_TIME_DIRECTION:
@@ -1848,10 +2000,10 @@ gcal_month_view_get_property (GObject *object,
 }
 
 static void
-gcal_month_view_set_property (GObject *object,
-                              guint prop_id,
+gcal_month_view_set_property (GObject      *object,
+                              guint         prop_id,
                               const GValue *value,
-                              GParamSpec *pspec)
+                              GParamSpec   *pspec)
 {
   GcalMonthView *self = GCAL_MONTH_VIEW (object);
 
@@ -1859,16 +2011,6 @@ gcal_month_view_set_property (GObject *object,
     {
     case PROP_DATE:
       gcal_view_set_date (GCAL_VIEW (self), g_value_get_boxed (value));
-      break;
-
-    case PROP_CONTEXT:
-      g_assert (self->context == NULL);
-      self->context = g_value_dup_object (value);
-
-      for (gint i = 0; i < N_TOTAL_ROWS; i++)
-        gcal_month_view_row_set_context (g_ptr_array_index (self->week_rows, i), self->context);
-
-      g_object_notify (object, "context");
       break;
 
     default:
@@ -1892,11 +2034,10 @@ gcal_month_view_class_init (GcalMonthViewClass *klass)
   widget_class->size_allocate = gcal_month_view_size_allocate;
   widget_class->snapshot = gcal_month_view_snapshot;
 
-  g_object_class_override_property (object_class, PROP_CONTEXT, "context");
   g_object_class_override_property (object_class, PROP_DATE, "active-date");
   g_object_class_override_property (object_class, PROP_TIME_DIRECTION, "time-direction");
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/views/gcal-month-view.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/views/gcal-month-view.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalMonthView, motion_controller);
 
@@ -1925,9 +2066,10 @@ gcal_month_view_class_init (GcalMonthViewClass *klass)
 static void
 gcal_month_view_init (GcalMonthView *self)
 {
+  GtkDropTarget *drop_target;
   g_autoptr (GDateTime) now = NULL;
 
-  self->events = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, NULL);
+  self->event_widget_pool = gcal_event_widget_pool_new ();
 
   gtk_widget_init_template (GTK_WIDGET (self));
   update_weekday_labels (self);
@@ -1940,7 +2082,7 @@ gcal_month_view_init (GcalMonthView *self)
   self->week_rows = g_ptr_array_new_full (N_TOTAL_ROWS, (GDestroyNotify) gtk_widget_unparent);
   for (gint i = 0; i < N_TOTAL_ROWS; i++)
     {
-      GtkWidget *row = gcal_month_view_row_new ();
+      GtkWidget *row = gcal_month_view_row_new (self->event_widget_pool);
       g_signal_connect (row, "event-activated", G_CALLBACK (on_event_widget_activated_cb), self);
       g_signal_connect (row, "cell-activated", G_CALLBACK (on_month_row_cell_activated_cb), self);
       g_signal_connect (row, "show-overflow", G_CALLBACK (on_month_row_show_overflow_cb), self);
@@ -1952,7 +2094,6 @@ gcal_month_view_init (GcalMonthView *self)
 
   /* Overflow popover */
   self->overflow.popover = gcal_month_popover_new ();
-  g_object_bind_property (self, "context", self->overflow.popover, "context", G_BINDING_DEFAULT);
   g_signal_connect (self->overflow.popover, "event-activated", G_CALLBACK (on_month_popover_event_activated_cb), self);
   g_signal_connect (self->overflow.popover, "closed", G_CALLBACK (on_month_popover_closed_cb), self);
 
@@ -1960,4 +2101,20 @@ gcal_month_view_init (GcalMonthView *self)
 
   now = g_date_time_new_now_local ();
   gcal_view_set_date (GCAL_VIEW (self), now);
+
+  update_visible_rows (self);
+  drop_target = gtk_drop_target_new (GCAL_TYPE_EVENT_WIDGET, GDK_ACTION_COPY);
+
+  gtk_drop_target_set_preload (drop_target, TRUE);
+
+  g_signal_connect (drop_target, "drop", G_CALLBACK (on_drop_target_drop_cb), self);
+  g_signal_connect (drop_target, "enter", G_CALLBACK (on_drop_target_enter_cb), self);
+  g_signal_connect (drop_target, "motion", G_CALLBACK (on_drop_target_motion_cb), self);
+  g_signal_connect (drop_target, "leave", G_CALLBACK (on_drop_target_leave_cb), self);
+
+  gtk_widget_add_controller (GTK_WIDGET (self), GTK_EVENT_CONTROLLER (drop_target));
+
+  self->dnd_widget = gcal_create_drop_target_widget ();
+  gtk_widget_set_visible (self->dnd_widget, FALSE);
+  gtk_widget_set_parent (self->dnd_widget, GTK_WIDGET (self));
 }

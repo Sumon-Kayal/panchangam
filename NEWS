@@ -1,3 +1,21 @@
+Panchangam 1.5 (unreleased)
+* Rename the application from Mint Calendar CE; preserve its package and runtime identifiers.
+* Migrate to GNOME Calendar 51.0, including the GListModel engine, calendar views, event editor, search, maps support, tests and translations.
+* Adapt the GTK/libadwaita UI and CSS to the Mint 22.x / Noble dependency floor.
+* Preserve CE package identity, Mint settings integration and existing regression checks.
+* Add explicit Blueprint closure casts; Noble package and sanitizer CI passed at c0b2eba.
+* Fix release artifact lookup and preserve the desktop view across narrow-window Agenda transitions.
+* Synchronize fork-specific gettext entries and documentation.
+* Fresh candidate CI, tagged publishing and real Mint desktop testing remain required.
+
+Mint Calendar CE 1.0 (unreleased)
+* Independent community maintenance edition for Linux Mint 22.x (Ubuntu 24.04 Noble).
+* Based on GNOME Calendar 50.0 with Mint's compatibility patch and native Debian packaging.
+* Release hardening, package coexistence checks, memory-safety fixes and regression coverage.
+* See CHANGELOG.md and SUPPORT.md for CE release details and maintenance scope.
+
+Historical upstream GNOME Calendar release notes follow.
+
 Major changes in 50.0:
 * Updated screenshots
 * Focus adjacent cell when pressing Ctrl+Tab in the Month view

@@ -11,6 +11,9 @@ template $GcalEventWidget: Widget {
   }
 
   DragSource drag_source {
+    propagation-phase: bind $read_only_to_propagation_phase_cb(
+      template.event as <$GcalEvent>.calendar as <$GcalCalendar>.read-only
+      ) as <Gtk.PropagationPhase>;
     prepare => $on_drag_source_prepare_cb(template) not-swapped;
     begin => $on_drag_source_begin_cb(template) not-swapped;
   }
@@ -51,7 +54,7 @@ template $GcalEventWidget: Widget {
       }
 
       Inscription {
-        text: bind summary_label.label;
+        text: bind summary_label.text;
         hexpand: true;
         vexpand: true;
         xalign: 0.0;
@@ -64,12 +67,14 @@ template $GcalEventWidget: Widget {
     Box horizontal_box {
       spacing: 4;
 
-      $GcalFadingLabel summary_label {}
+      $GcalFadingLabel summary_label {
+        text: bind template.event as <$GcalEvent>.summary;
+        hexpand: true;
+        vexpand: true;
+      }
 
       Label timestamp_label {
         halign: end;
-        hexpand: true;
-        vexpand: true;
 
         styles [
           "dimmed",

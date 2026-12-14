@@ -1,4 +1,4 @@
-# Builds, debugs, validates, and releases Mint Calendar CE.
+# Builds, debugs, validates, and releases Panchangam.
 #
 # Build validation runs on pushes/PRs/manual dispatches.
 # A GitHub Release is created only when a v* tag is pushed.
@@ -7,7 +7,7 @@
 # distro GNOME Calendar package so package ownership/path conflicts are caught
 # before a release is published.
 
-name: Build, Debug & Release (.deb)
+name: Linux Mint 22.x — Build, Debug & Release (.deb)
 
 on:
   push:
@@ -23,10 +23,19 @@ permissions:
 
 jobs:
   build-debug:
-    name: Build & debug .deb (Ubuntu 24.04 / Noble)
+    name: Build & validate Mint 22.x .deb (Noble)
     runs-on: ubuntu-24.04
 
     steps:
+      - name: Verify Linux Mint 22 build base (Ubuntu Noble)
+        shell: bash
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "${VERSION_CODENAME:-}" = noble
+
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -94,26 +103,32 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gnome-calendar
 
-          dpkg-query -L gnome-calendar | sort -u > /tmp/gnome-calendar-files.txt
+          # Compare absolute non-directory paths, including symlinks.
+          dpkg-query -L gnome-calendar | while IFS= read -r path; do
+            if [ ! -d "$path" ] || [ -L "$path" ]; then
+              printf '%s\n' "$path"
+            fi
+          done | LC_ALL=C sort -u > /tmp/gnome-calendar-files.txt
 
-          dpkg-deb -c "$deb" \
-            | awk '{print $6}' \
-            | sed 's#/$##' \
-            | sort -u > /tmp/mint-calendar-ce-files.txt
+          extracted="$(mktemp -d)"
+          trap 'rm -rf "$extracted"' EXIT
+          dpkg-deb -x "$deb" "$extracted"
+          find "$extracted" -mindepth 1 ! -type d -printf '/%P\n' \
+            | LC_ALL=C sort -u > /tmp/mint-calendar-ce-files.txt
 
           echo "===== Files owned by GNOME Calendar ====="
           cat /tmp/gnome-calendar-files.txt
 
-          echo "===== Files provided by Mint Calendar CE ====="
+          echo "===== Files provided by Panchangam ====="
           cat /tmp/mint-calendar-ce-files.txt
 
           echo "===== Overlapping paths ====="
-          overlaps="$(comm -12 \
+          overlaps="$(LC_ALL=C comm -12 \
             /tmp/gnome-calendar-files.txt \
-            /tmp/mint-calendar-ce-files.txt || true)"
+            /tmp/mint-calendar-ce-files.txt)"
 
           if [ -n "$overlaps" ]; then
-            echo "::error::Mint Calendar CE contains files already owned by gnome-calendar:"
+            echo "::error::Panchangam contains files already owned by gnome-calendar:"
             printf '%s\n' "$overlaps"
             exit 1
           fi
@@ -195,6 +210,29 @@ jobs:
 
           echo "No forbidden GNOME Calendar install identities found."
 
+      - name: Install, launch and remove CE alongside GNOME Calendar
+        run: |
+          set -euo pipefail
+          for deb in dist/*.deb; do
+            if [ "$(dpkg-deb -f "$deb" Package)" = mint-calendar-ce ]; then
+              sudo apt-get install -y --no-install-recommends "$PWD/$deb"
+              break
+            fi
+          done
+          test "$(dpkg-query -W -f='${db:Status-Status}' mint-calendar-ce)" = installed
+          test "$(dpkg-query -W -f='${db:Status-Status}' gnome-calendar)" = installed
+          dbus-run-session -- xvfb-run -a bash -eu -c '
+            mint-calendar-ce > /tmp/mint-calendar-ce-smoke.log 2>&1 &
+            pid=$!
+            trap "kill $pid 2>/dev/null || true; cat /tmp/mint-calendar-ce-smoke.log" EXIT
+            gdbus wait --session --timeout 30 org.mint.calendar.ce
+            sleep 5
+            kill -0 "$pid"
+          '
+          sudo apt-get remove -y mint-calendar-ce
+          test "$(dpkg-query -W -f='${db:Status-Status}' gnome-calendar)" = installed
+          test ! -e /usr/bin/mint-calendar-ce
+
       - name: Run Lintian
         run: |
           set -euo pipefail
@@ -203,24 +241,36 @@ jobs:
       - name: Upload debug package artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: mint-calendar-ce-deb-debug
+          name: mint-calendar-ce-mint22-noble-deb
           path: dist/*.deb
           if-no-files-found: error
           retention-days: 14
 
   release:
-    name: Publish GitHub Release
+    name: Publish Linux Mint 22.x release
     needs: build-debug
     if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
       contents: write
 
     steps:
+      - name: Verify Linux Mint 22 build base (Ubuntu Noble)
+        shell: bash
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "${VERSION_CODENAME:-}" = noble
+
       - name: Download .deb
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          name: mint-calendar-ce-deb-debug
+          name: mint-calendar-ce-mint22-noble-deb
           path: dist
 
       - name: Verify release package
@@ -241,13 +291,23 @@ jobs:
           dpkg-deb -I "$selected_deb"
           dpkg-deb -f "$selected_deb" Package Version Architecture
     
+      - name: Validate release version and generate checksums
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          for deb in dist/*.deb; do
+            test "v$(dpkg-deb -f "$deb" Version)" = "$RELEASE_TAG"
+          done
+          (cd dist && sha256sum -- *.deb > SHA256SUMS)
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" dist/*.deb \
+          gh release create "$RELEASE_TAG" dist/*.deb dist/SHA256SUMS --verify-tag \
             --repo "${{ github.repository }}" \
-            --title "$RELEASE_TAG" \
+            --title "Panchangam $RELEASE_TAG (Linux Mint 22.x)" \
             --generate-notes
             

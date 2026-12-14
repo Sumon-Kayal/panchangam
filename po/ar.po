@@ -11,8 +11,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-calendar main\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-calendar/issues\n"
-"POT-Creation-Date: 2025-08-01 13:45+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2025-08-02 09:47+0300\n"
 "Last-Translator: Ahmed Najmawi <iramosu@protonmail.com>\n"
 "Language-Team: Arabic\n"
@@ -20,76 +20,84 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
-"n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Poedit 3.6\n"
-"X-Project-Style: gnome\n"
 "X-Poedit-Bookmarks: -1,-1,-1,-1,-1,37,-1,-1,-1,-1\n"
+"X-Project-Style: gnome\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
-#: src/gui/common/gcal-calendar-combo-row.blp:5
-#: src/gui/gcal-quick-add-popover.blp:131 src/gui/gcal-window.blp:5
-#: src/gui/gcal-window.c:407 src/main.c:35
-msgid "Calendar"
-msgstr "التقويم"
+#: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:4
 msgid "Access and manage your calendars"
 msgstr "انفذ إلى تقاويمك وأدرها"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
-msgid "Calendar;Event;Reminder;"
-msgstr "التقويم;الحدث;الأحداث;التذكير;Calendar;Event;Reminder;"
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "التقويم;الحدث;الأحداث;التذكير;Calendar;Event;Reminder;Mint;"
 
-#: data/org.gnome.calendar.gschema.xml.in:6
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "تكبير النافذة"
 
-#: data/org.gnome.calendar.gschema.xml.in:7
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "حالة تكبير النافذة"
 
-#: data/org.gnome.calendar.gschema.xml.in:11
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "حجم النافذة"
 
-#: data/org.gnome.calendar.gschema.xml.in:12
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "حجم النافذة (العرض والارتفاع)."
 
-#: data/org.gnome.calendar.gschema.xml.in:16
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "نوع المنظور النشط"
 
-#: data/org.gnome.calendar.gschema.xml.in:17
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr "نوع منظور النافذة النشط. القيمة المبدئية هي: المنظور الشهري"
 
-#: data/org.gnome.calendar.gschema.xml.in:21
+#: data/org.mint.calendar.ce.gschema.xml.in:21
 msgid "Weather Service Configuration"
 msgstr "ضبط خدمة الطقس"
 
-#: data/org.gnome.calendar.gschema.xml.in:22
+#: data/org.mint.calendar.ce.gschema.xml.in:22
 msgid ""
 "Whether weather reports are shown, automatic locations are used and a "
 "location-name"
-msgstr "فيما إذا كانت تقارير الطقس تُعرض، وتُستخدم المواقع التلقائية، واسم موقع"
+msgstr ""
+"فيما إذا كانت تقارير الطقس تُعرض، وتُستخدم المواقع التلقائية، واسم موقع"
 
-#: data/org.gnome.calendar.gschema.xml.in:26
+#: data/org.mint.calendar.ce.gschema.xml.in:26
 msgid "Zoom level of the week grid"
 msgstr "مستوى تحجيم شبكة الأسبوع"
 
-#: data/org.gnome.calendar.gschema.xml.in:27
+#: data/org.mint.calendar.ce.gschema.xml.in:27
 msgid "The current zoom level of the week grid"
 msgstr "مستوى التحجيم الحالي لشبكة الأسبوع"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "أدر جدولك"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -100,22 +108,23 @@ msgstr ""
 "والأسابيع الآتية، سواء كانت شهورك حافلة بالاجتماعات والمواعيد، أو الأحداث "
 "العامة، أو ترتيبات السفر، أو التزامات أخرى في حياتك."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
 msgid ""
-"Easily create and manage unlimited calendars and events with GNOME Calendar's "
-"infinite scrolling month view, week timetable, and scheduling list view."
+"Easily create and manage unlimited calendars and events with GNOME "
+"Calendar's infinite scrolling month view, week timetable, and scheduling "
+"list view."
 msgstr ""
-"أنشئ وأدر عددًا غير محدود من التقويمات والأحداث بسهولة باستخدام منظور الشهر ذي "
-"التمرير اللانهائي، والجدول الزمني الأسبوعي، ومنظور قائمة الجدولة في تقويم "
-"جنوم."
+"أنشئ وأدر عددًا غير محدود من التقويمات والأحداث بسهولة باستخدام منظور الشهر "
+"ذي التمرير اللانهائي، والجدول الزمني الأسبوعي، ومنظور قائمة الجدولة في تقويم"
+" جنوم."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
-"quantities of events and to provide integration with other applications. You "
-"can add calendars from various online calendaring services (like NextCloud, "
-"Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
 "your events across multiple devices and platforms. GNOME Calendar also "
 "supports local and offline calendaring, so you can use it anywhere and "
 "anytime while travelling (or after civilization's collapse.)"
@@ -123,42 +132,46 @@ msgstr ""
 "يدمج تقويم جنوم أحدث تقنيات جنوم وأفضل ممارسات التصميم، ويستند إلى خادوم "
 "بيانات إفلوشن الناضج لإدارة كميات كبيرة من الأحداث وتوفير التكامل مع "
 "التطبيقات الأخرى. يمكنك إضافة تقويمات من مختلف خدمات التقويم عبر الإنترنت "
-"(مثل نكست‌كلاود، وتقويم جوجل، وخوادم CalDAV / WebDAV)، مما يُمكِّنك من مزامنة "
-"أحداثك عبر أجهزة ومنصات متعددة. يدعم تقويم جنوم أيضًا التقويم المحلي وغير "
-"المتصل بالإنترنت، لذا يمكنك استخدامه في أي مكان وزمان أثناء السفر (أو بعد "
-"انهيار الحضارة)."
+"(مثل نكست‌كلاود، وتقويم جوجل، وخوادم CalDAV / WebDAV)، مما يُمكِّنك من "
+"مزامنة أحداثك عبر أجهزة ومنصات متعددة. يدعم تقويم جنوم أيضًا التقويم المحلي "
+"وغير المتصل بالإنترنت، لذا يمكنك استخدامه في أي مكان وزمان أثناء السفر (أو "
+"بعد انهيار الحضارة)."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:39
-msgid "Week view"
-msgstr "منظور الأسبوع"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Year view"
+msgid "Day view"
+msgstr "منظور السنة"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:43
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
 msgid "Month view"
 msgstr "منظور الشهر"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:47
-msgid "Event editor"
-msgstr "محرِّر الأحداث"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
+msgid "Week view"
+msgstr "منظور الأسبوع"
 
 #. Translators: %1$s is the start date and %2$s is the end date.
-#. Translators: %1$s is the start date, and %2$s. For example: June 21 - November 29, 2022
-#: src/core/gcal-event.c:1902 src/gui/gcal-event-popover.c:423
-#, c-format
-msgid "%1$s — %2$s"
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
+#: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
+#, fuzzy, c-format
+#| msgid "%1$s — %2$s"
+msgid "%1$s – %2$s"
 msgstr "%1$s إلى %2$s"
 
-#.
 #. * Translators: %1$s is the start date, %2$s is the start time,
 #. * %3$s is the end date, and %4$s is the end time.
-#.
-#: src/core/gcal-event.c:1910
-#, c-format
-msgid "%1$s %2$s — %3$s %4$s"
+#: src/core/gcal-event.c:1945
+#, fuzzy, c-format
+#| msgid "%1$s %2$s — %3$s %4$s"
+msgid "%1$s %2$s – %3$s %4$s"
 msgstr "%1$s %2$s إلى %3$s %4$s"
 
-#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end hour
-#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is the end hour
-#: src/core/gcal-event.c:1926 src/gui/gcal-quick-add-popover.c:471
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
+#: src/core/gcal-event.c:1961
 #, c-format
 msgid "%1$s, %2$s – %3$s"
 msgstr "%1$s، %2$s إلى %3$s"
@@ -180,23 +193,23 @@ msgid "Calendar Settings"
 msgstr "إعدادات التقويم"
 
 #: src/gui/calendar-management/gcal-calendars-page.blp:5
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:88
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
 msgid "Calendars"
 msgstr "التقويمات"
 
-#: src/gui/calendar-management/gcal-calendars-page.blp:52
+#: src/gui/calendar-management/gcal-calendars-page.blp:37
 msgid "_Add Calendar"
 msgstr "أ_ضف تقويمًا"
 
 #. Create the new toast
 #. TRANSLATORS: %s is a calendar name.
-#: src/gui/calendar-management/gcal-calendars-page.c:351
+#: src/gui/calendar-management/gcal-calendars-page.c:349
 #, c-format
 msgid "Calendar “%s” removed"
 msgstr "أُزيل التقويم «%s»"
 
-#: src/gui/calendar-management/gcal-calendars-page.c:356
-#: src/gui/gcal-window.c:953
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
 msgid "_Undo"
 msgstr "_تراجع"
 
@@ -213,10 +226,10 @@ msgid "Open in Settings"
 msgstr "افتح في تطبيق الإعدادات"
 
 #: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
-#: src/gui/calendar-management/gcal-edit-calendar-page.c:197
-#: src/gui/event-editor/gcal-summary-section.blp:18
-#: src/gui/gcal-event-popover.blp:143
-#: src/gui/importer/gcal-import-file-row.c:177
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
 msgid "Location"
 msgstr "المكان"
 
@@ -235,16 +248,28 @@ msgid "_Display Calendar"
 msgstr "ا_عرض التقويم"
 
 #: src/gui/calendar-management/gcal-edit-calendar-page.blp:82
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "_Export Calendar"
+msgstr "استورد تقويمًا"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
 msgid "_Remove Calendar"
 msgstr "أ_زل التقويم"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.c:180
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:174
 msgid "Calendar URL"
 msgstr "مسار التقويم"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.c:198
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:192
 msgid "On This Computer"
 msgstr "على هذا الحاسوب"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:338
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "Export Calendar"
+msgstr "استورد تقويمًا"
 
 #: src/gui/calendar-management/gcal-new-calendar-page.blp:5
 msgid "New Calendar"
@@ -258,51 +283,51 @@ msgstr "أنشئ تقويمًا محليًا"
 msgid "Connect to an Online Calendar"
 msgstr "اتصل بتقويم عبر الشبكة"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:49
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:50
 msgid ""
 "HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
 "be updated by the provider will be added as read-only."
 msgstr ""
-"مسارات HTTPS، وCalDAV، وWebcal مدعومة. ستضاف تقاويم الإنترنت التي يمكن للموفِّر "
-"تحديثها حصرًا للقراءة فقط."
+"مسارات HTTPS، وCalDAV، وWebcal مدعومة. ستضاف تقاويم الإنترنت التي يمكن "
+"للموفِّر تحديثها حصرًا للقراءة فقط."
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:108
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:111
 msgid ""
 "If the calendar belongs to one of your online accounts, you can add it "
 "through the <a href=\"GOA\">online account settings</a>."
 msgstr ""
-"إن كان التقويم في أحد حساباتك فيمكنك إضافته باستخدام <a href=\"GOA\">إعدادات "
-"حسابات الإنترنت</a>."
+"إن كان التقويم في أحد حساباتك فيمكنك إضافته باستخدام <a href=\"GOA\">إعدادات"
+" حسابات الإنترنت</a>."
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:126
-#: src/gui/calendar-management/gcal-new-calendar-page.c:124
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
 msgctxt "button"
 msgid "Add Calendar"
 msgstr "أضف تقويمًا"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:141
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:145
 msgid "Credentials"
 msgstr "بيانات الاعتماد"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:147
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
 msgid "User"
 msgstr "المستخدم"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:155
 msgid "Password"
 msgstr "كلمة السر"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:161
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:16
-#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1127
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
 msgid "_Cancel"
 msgstr "أ_لغِ"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:162
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:166
 msgid "_Connect"
 msgstr "ا_تصل"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.c:117
+#: src/gui/calendar-management/gcal-new-calendar-page.c:109
 #, c-format
 msgid "Add Calendar"
 msgid_plural "Add %1$u Calendars"
@@ -313,17 +338,52 @@ msgstr[3] "أضف %1$u تقويمات"
 msgstr[4] "أضف %1$u تقويمًا"
 msgstr[5] "أضف %1$u تقويم"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.c:332
+#: src/gui/calendar-management/gcal-new-calendar-page.c:324
 msgid "The URL you have entered appears to be invalid."
 msgstr "المسار الذي أدخلته غير صالح."
 
-#: src/gui/calendar-management/gcal-new-calendar-page.c:385
+#: src/gui/calendar-management/gcal-new-calendar-page.c:379
 msgid "A valid user and password are required to connect to this calendar."
 msgstr "يتوجب وجود اسم مستخدم وكلمة سر صالحين للاتصال بهذا التقويم."
 
-#: src/gui/common/gcal-calendar-combo-row-item.c:70
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "التقويم"
+
+#: src/gui/common/gcal-calendar-row.c:74
 msgid "This calendar is hidden"
 msgstr "هذا التقويم مخفي"
+
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
+msgid "Month"
+msgstr "الشهر"
+
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+msgid "Previous Month"
+msgstr "الشهر السابق"
+
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+msgid "Next Month"
+msgstr "الشهر القادم"
+
+#: src/gui/common/gcal-date-chooser.blp:34
+msgid "Year"
+msgstr "السنة"
+
+#: src/gui/common/gcal-date-chooser.blp:35
+#, fuzzy
+#| msgid "Previous Week"
+msgid "Previous Year"
+msgstr "الأسبوع السابق"
+
+#: src/gui/common/gcal-date-chooser.blp:36
+#, fuzzy
+#| msgid "Next Week"
+msgid "Next Year"
+msgstr "الأسبوع القادم"
 
 #. Translators: Calendar grid abbreviation for Sunday.
 #. *
@@ -332,57 +392,52 @@ msgstr "هذا التقويم مخفي"
 #. *
 #. * Please make sure these abbreviations match GNOME Shell's
 #. * abbreviations for your language.
-#.
-#: src/gui/common/gcal-date-chooser.c:273
+#: src/gui/common/gcal-date-chooser.c:333
 msgctxt "grid sunday"
 msgid "S"
 msgstr "ح"
 
 #. Translators: Calendar grid abbreviation for Monday
-#: src/gui/common/gcal-date-chooser.c:278
+#: src/gui/common/gcal-date-chooser.c:338
 msgctxt "grid monday"
 msgid "M"
 msgstr "ن"
 
 #. Translators: Calendar grid abbreviation for Tuesday
-#: src/gui/common/gcal-date-chooser.c:283
+#: src/gui/common/gcal-date-chooser.c:343
 msgctxt "grid tuesday"
 msgid "T"
 msgstr "ث"
 
 #. Translators: Calendar grid abbreviation for Wednesday
-#: src/gui/common/gcal-date-chooser.c:288
+#: src/gui/common/gcal-date-chooser.c:348
 msgctxt "grid wednesday"
 msgid "W"
 msgstr "ر"
 
 #. Translators: Calendar grid abbreviation for Thursday
-#: src/gui/common/gcal-date-chooser.c:293
+#: src/gui/common/gcal-date-chooser.c:353
 msgctxt "grid thursday"
 msgid "T"
 msgstr "خ"
 
 #. Translators: Calendar grid abbreviation for Friday
-#: src/gui/common/gcal-date-chooser.c:298
+#: src/gui/common/gcal-date-chooser.c:358
 msgctxt "grid friday"
 msgid "F"
 msgstr "ج"
 
 #. Translators: Calendar grid abbreviation for Saturday
-#: src/gui/common/gcal-date-chooser.c:303
+#: src/gui/common/gcal-date-chooser.c:363
 msgctxt "grid saturday"
 msgid "S"
 msgstr "س"
 
 #: src/gui/event-editor/gcal-alarm-row.blp:8
-msgid "Toggle Alarm Sound"
-msgstr "بدِّل صوت المنبِّه"
-
-#: src/gui/event-editor/gcal-alarm-row.blp:20
 msgid "Remove Alarm"
 msgstr "أزل المنبِّه"
 
-#: src/gui/event-editor/gcal-alarm-row.c:85
+#: src/gui/event-editor/gcal-alarm-row.c:88
 #, c-format
 msgid "%1$u day, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
@@ -393,7 +448,7 @@ msgstr[3] "قبله %1$u أيام و%2$u ساعات و%3$u دقائق"
 msgstr[4] "قبله %1$u يومًا و%2$u ساعة و%3$u دقيقة"
 msgstr[5] "قبله %1$u يوم و%2$u ساعة و%3$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:89
+#: src/gui/event-editor/gcal-alarm-row.c:92
 #, c-format
 msgid "%1$u day, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
@@ -404,7 +459,7 @@ msgstr[3] "قبله %1$u أيام و%2$u ساعات و%3$u دقائق"
 msgstr[4] "قبله %1$u يومًا و%2$u ساعة و%3$u دقيقة"
 msgstr[5] "قبله %1$u يوم و%2$u ساعة و%3$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:95
+#: src/gui/event-editor/gcal-alarm-row.c:98
 #, c-format
 msgid "%1$u days, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
@@ -415,7 +470,7 @@ msgstr[3] "قبله %1$u أيام و%2$u ساعات و%3$u دقائق"
 msgstr[4] "قبله %1$u يومًا و%2$u ساعة و%3$u دقيقة"
 msgstr[5] "قبله %1$u يوم و%2$u ساعة و%3$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:99
+#: src/gui/event-editor/gcal-alarm-row.c:102
 #, c-format
 msgid "%1$u days, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
@@ -426,7 +481,7 @@ msgstr[3] "قبله %1$u أيام و%2$u ساعات و%3$u دقائق"
 msgstr[4] "قبله %1$u يومًا و%2$u ساعة و%3$u دقيقة"
 msgstr[5] "قبله %1$u يوم و%2$u ساعة و%3$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:114
+#: src/gui/event-editor/gcal-alarm-row.c:117
 #, c-format
 msgid "%1$u day and %2$u hour before"
 msgid_plural "%1$u day and %2$u hours before"
@@ -437,7 +492,7 @@ msgstr[3] "قبله %1$u أيام و%2$u ساعات"
 msgstr[4] "قبله %1$u يومًا و%2$u ساعة"
 msgstr[5] "قبله %1$u يوم و%2$u ساعة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:118
+#: src/gui/event-editor/gcal-alarm-row.c:121
 #, c-format
 msgid "%1$u days and %2$u hour before"
 msgid_plural "%1$u days and %2$u hours before"
@@ -448,7 +503,7 @@ msgstr[3] "قبله %1$u أيام و%2$u ساعات"
 msgstr[4] "قبله %1$u يومًا و%2$u ساعة"
 msgstr[5] "قبله %1$u يوم و%2$u ساعة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:134
+#: src/gui/event-editor/gcal-alarm-row.c:137
 #, c-format
 msgid "%1$u day and %2$u minute before"
 msgid_plural "%1$u day and %2$u minutes before"
@@ -459,7 +514,7 @@ msgstr[3] "قبله %1$u أيام و%2$u دقائق"
 msgstr[4] "قبله %1$u يومًا و%2$u دقيقة"
 msgstr[5] "قبله %1$u يوم و%2$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:138
+#: src/gui/event-editor/gcal-alarm-row.c:141
 #, c-format
 msgid "%1$u days and %2$u minute before"
 msgid_plural "%1$u days and %2$u minutes before"
@@ -470,7 +525,7 @@ msgstr[3] "قبله %1$u أيام و%2$u دقائق"
 msgstr[4] "قبله %1$u يومًا و%2$u دقيقة"
 msgstr[5] "قبله %1$u يوم و%2$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:148
+#: src/gui/event-editor/gcal-alarm-row.c:151
 #, c-format
 msgid "%1$u day before"
 msgid_plural "%1$u days before"
@@ -481,7 +536,7 @@ msgstr[3] "قبله %1$u أيام"
 msgstr[4] "قبله %1$u يومًا"
 msgstr[5] "قبله %1$u يوم"
 
-#: src/gui/event-editor/gcal-alarm-row.c:166
+#: src/gui/event-editor/gcal-alarm-row.c:169
 #, c-format
 msgid "%1$u hour and %2$u minute before"
 msgid_plural "%1$u hour and %2$u minutes before"
@@ -492,7 +547,7 @@ msgstr[3] "قبله %1$u ساعات و%2$u دقائق"
 msgstr[4] "قبله %1$u ساعة و%2$u دقيقة"
 msgstr[5] "قبله %1$u ساعة و%2$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:170
+#: src/gui/event-editor/gcal-alarm-row.c:173
 #, c-format
 msgid "%1$u hours and %2$u minute before"
 msgid_plural "%1$u hours and %2$u minutes before"
@@ -503,7 +558,7 @@ msgstr[3] "قبله %1$u ساعات و%2$u دقائق"
 msgstr[4] "قبله %1$u ساعة و%2$u دقيقة"
 msgstr[5] "قبله %1$u ساعة و%2$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:180
+#: src/gui/event-editor/gcal-alarm-row.c:183
 #, c-format
 msgid "%1$u hour before"
 msgid_plural "%1$u hours before"
@@ -514,7 +569,7 @@ msgstr[3] "قبله %1$u ساعات"
 msgstr[4] "قبله %1$u ساعة"
 msgstr[5] "قبله %1$u ساعة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:192
+#: src/gui/event-editor/gcal-alarm-row.c:195
 #, c-format
 msgid "%1$u minute before"
 msgid_plural "%1$u minutes before"
@@ -525,15 +580,122 @@ msgstr[3] "قبله %1$u دقائق"
 msgstr[4] "قبله %1$u دقيقة"
 msgstr[5] "قبله %1$u دقيقة"
 
-#: src/gui/event-editor/gcal-alarm-row.c:199
+#: src/gui/event-editor/gcal-alarm-row.c:202
 msgid "Event start time"
 msgstr "وقت بدء الحدث"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+#, fuzzy
+#| msgid "No results found"
+msgid "Not responded"
+msgstr "لم يُعثر على أي نتائج"
+
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
+msgid "Copy email"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-row.c:108
+#, fuzzy
+#| msgid "Delete Event"
+msgid "Delegated to: "
+msgstr "احذف الحدث"
+
+#: src/gui/event-editor/gcal-attendee-row.c:124
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "المكان"
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
+#, c-format
+msgid "%1$u accepted"
+msgid_plural "%1$u accepted"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#, fuzzy, c-format
+#| msgid "%1$u day before"
+#| msgid_plural "%1$u days before"
+msgid "%1$u maybe"
+msgid_plural "%1$u maybe"
+msgstr[0] "قبله أقل من يوم"
+msgstr[1] "قبله يوم"
+msgstr[2] "قبله يومان"
+msgstr[3] "قبله %1$u أيام"
+msgstr[4] "قبله %1$u يومًا"
+msgstr[5] "قبله %1$u يوم"
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
+#, c-format
+msgid "%1$u declined"
+msgid_plural "%1$u declined"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
+#, c-format
+msgid "%1$u delegated"
+msgid_plural "%1$u delegated"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
+#, fuzzy, c-format
+#| msgid "%1$u minute before"
+#| msgid_plural "%1$u minutes before"
+msgid "%1$u not responded"
+msgid_plural "%1$u not responded"
+msgstr[0] "قبله أقل من دقيقة"
+msgstr[1] "قبله دقيقة"
+msgstr[2] "قبله دقيقتان"
+msgstr[3] "قبله %1$u دقائق"
+msgstr[4] "قبله %1$u دقيقة"
+msgstr[5] "قبله %1$u دقيقة"
+
+#: src/gui/event-editor/gcal-attendees-section.blp:15
+msgid "Resources"
+msgstr ""
 
 #: src/gui/event-editor/gcal-date-chooser-row.blp:12
 msgid "Edit Date"
 msgstr "حرِّر التاريخ"
 
-#: src/gui/event-editor/gcal-date-chooser-row.blp:32
+#: src/gui/event-editor/gcal-date-chooser-row.blp:33
 msgid "Edit date"
 msgstr "حرِّر التاريخ"
 
@@ -541,56 +703,54 @@ msgstr "حرِّر التاريخ"
 msgid "Date"
 msgstr "التاريخ"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:11
+#: src/gui/event-editor/gcal-date-time-chooser.blp:12
 msgid "Time"
 msgstr "الوقت"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:20
-#: src/gui/event-editor/gcal-time-chooser-row.blp:12
+#: src/gui/event-editor/gcal-date-time-chooser.blp:22
 msgid "Edit Time"
 msgstr "حرِّر الوقت"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:52
+#: src/gui/event-editor/gcal-date-time-chooser.blp:55
 msgid ":"
 msgstr ":"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:70
-#: src/gui/event-editor/gcal-date-time-chooser.c:205
-#: src/gui/event-editor/gcal-date-time-chooser.c:270
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "AM"
 msgstr "ص"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:75
-#: src/gui/event-editor/gcal-date-time-chooser.c:205
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "PM"
 msgstr "م"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:85
-#: src/gui/event-editor/gcal-date-time-chooser.blp:94
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
 msgid "Change Timezone"
 msgstr "غيِّر المنطقة الزمنية"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:103
-#: src/gui/event-editor/gcal-time-chooser-row.blp:29
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
 msgid "Edit time"
 msgstr "حرِّر الوقت"
 
-#. Translators: "%1$s" is the timezone identifier (e.g. UTC, America/Sao_Paulo)
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
 #. * and "%2$s" is the timezone offset (e.g. UTC-3).
-#.
-#: src/gui/event-editor/gcal-date-time-chooser.c:141
+#: src/gui/event-editor/gcal-date-time-chooser.c:144
 #, c-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:23
-#: src/gui/event-editor/gcal-event-editor-dialog.c:120
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
 msgid "_Done"
 msgstr "_تم"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:36
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
 msgid "This event is in a read-only calendar. It cannot be edited or deleted."
 msgstr "هذا الحدث في تقويم للقراءة فقط. لا يمكن تحريره أو حذفه."
 
@@ -598,151 +758,159 @@ msgstr "هذا الحدث في تقويم للقراءة فقط. لا يمكن �
 msgid "Reminders"
 msgstr "التذكيرات"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:70
-msgid "Notes"
-msgstr "ملاحظات"
-
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:81
-msgid "Delete Event"
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Delete Event"
 msgstr "احذف الحدث"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:120
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
 msgid "_Save"
 msgstr "ا_حفظ"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:688
+#: src/gui/event-editor/gcal-event-editor-dialog.c:155
 msgid "New Event"
 msgstr "حدث جديد"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:690
+#: src/gui/event-editor/gcal-event-editor-dialog.c:157
 msgid "Event Details"
 msgstr "تفاصيل الحدث"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:692
+#: src/gui/event-editor/gcal-event-editor-dialog.c:159
 msgid "Edit Event"
 msgstr "حرِّر ح_دثًا"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:16
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "ملاحظات"
+
+#: src/gui/event-editor/gcal-organizer-row.blp:5
+msgid "Organizer"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:15
 msgid "Add Reminder"
 msgstr "أضف تذكيرًا"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:38
+#: src/gui/event-editor/gcal-reminders-section.blp:40
 msgid "Event start"
 msgstr "بدء الحدث"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:43
+#: src/gui/event-editor/gcal-reminders-section.blp:45
 msgid "5 Minutes"
 msgstr "خمس دقائق"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:48
+#: src/gui/event-editor/gcal-reminders-section.blp:50
 msgid "10 Minutes"
 msgstr "عشر دقائق"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:53
+#: src/gui/event-editor/gcal-reminders-section.blp:55
 msgid "15 Minutes"
 msgstr "15 دقيقة"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:58
+#: src/gui/event-editor/gcal-reminders-section.blp:60
 msgid "30 Minutes"
 msgstr "ثلاثون دقيقة"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:63
+#: src/gui/event-editor/gcal-reminders-section.blp:65
 msgid "1 Hour"
 msgstr "ساعة"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:68
+#: src/gui/event-editor/gcal-reminders-section.blp:70
 msgid "1 Day"
 msgstr "يوم"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:73
+#: src/gui/event-editor/gcal-reminders-section.blp:75
 msgid "2 Days"
 msgstr "يومان"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:78
+#: src/gui/event-editor/gcal-reminders-section.blp:80
 msgid "3 Days"
 msgstr "ثلاث أيام"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:83
+#: src/gui/event-editor/gcal-reminders-section.blp:85
 msgid "1 Week"
 msgstr "أسبوع"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:13
+#: src/gui/event-editor/gcal-schedule-section.blp:16
 msgid "_All Day"
 msgstr "_طول اليوم"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:19
-msgid "_Time Slot"
-msgstr "الحي_ز الزمني"
-
-#: src/gui/event-editor/gcal-schedule-section.blp:27
-#: src/gui/event-editor/gcal-schedule-section.blp:40
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
 msgid "Start Date"
 msgstr "تاريخ البدأ"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:34
-#: src/gui/event-editor/gcal-schedule-section.blp:46
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
 msgid "End Date"
 msgstr "تاريخ الانتهاء"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:41
+#: src/gui/event-editor/gcal-schedule-section.blp:37
+msgid "_Time Slot"
+msgstr "الحي_ز الزمني"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:47
 msgid "Start Time"
 msgstr "وقت البدأ"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:47
+#: src/gui/event-editor/gcal-schedule-section.blp:54
 msgid "End Time"
 msgstr "وقت الانتهاء"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:55
+#: src/gui/event-editor/gcal-schedule-section.blp:67
 msgid "Repeat"
 msgstr "كرِّر"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:60
+#: src/gui/event-editor/gcal-schedule-section.blp:72
 msgid "No Repeat"
 msgstr "لا تكرار"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:61
+#: src/gui/event-editor/gcal-schedule-section.blp:73
 msgid "Daily"
 msgstr "يومي"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:62
+#: src/gui/event-editor/gcal-schedule-section.blp:74
 msgid "Monday – Friday"
 msgstr "الاثنين – الجمعة"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:63
+#: src/gui/event-editor/gcal-schedule-section.blp:75
 msgid "Weekly"
 msgstr "أسبوعي"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:64
+#: src/gui/event-editor/gcal-schedule-section.blp:76
 msgid "Monthly"
 msgstr "شهري"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:65
+#: src/gui/event-editor/gcal-schedule-section.blp:77
 msgid "Yearly"
 msgstr "سنوي"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:73
+#: src/gui/event-editor/gcal-schedule-section.blp:85
 msgid "End Repeat"
 msgstr "أنهِ التكرار"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:78
+#: src/gui/event-editor/gcal-schedule-section.blp:90
 msgid "Forever"
 msgstr "للأبد"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:79
-#: src/gui/event-editor/gcal-schedule-section.blp:89
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
 msgid "Number of Occurrences"
 msgstr "عدد التكرارات"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:80
+#: src/gui/event-editor/gcal-schedule-section.blp:92
 msgid "Until Date"
 msgstr "حتى تاريخ"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:102
+#: src/gui/event-editor/gcal-schedule-section.blp:115
 msgid "End Repeat Date"
 msgstr "تاريخ انتهاء التكرار"
 
-#: src/gui/event-editor/gcal-summary-section.blp:13
-#: src/gui/importer/gcal-import-file-row.c:176
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
 msgid "Title"
 msgstr "العنوان"
 
@@ -760,15 +928,14 @@ msgstr "ابحث عن منطقة زمنية"
 
 #. Translators: "%1$s" is the city / region name, and
 #. * "%2$s" is the country name (already localized).
-#.
-#: src/gui/event-editor/gcal-time-zone-dialog.c:84
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
 #, c-format
 msgid "%1$s, %2$s"
 msgstr "%1$s، %2$s"
 
 #: src/gui/gcal-application.c:58
-msgid "Quit GNOME Calendar"
-msgstr "غادِر تقويم جنوم"
+msgid "Quit Panchangam"
+msgstr "إنهاء Panchangam"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -791,7 +958,7 @@ msgstr "افتح التقويم وأظهر التقويم الممرر"
 msgid "Copyright © 2012–%d The Calendar authors"
 msgstr "حقوق النشر © 2012–%Id لمؤلفي التقويم"
 
-#: src/gui/gcal-application.c:241
+#: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr ""
 "فريق عربآيز للتّرجمة http://www.arabeyes.org\n"
@@ -802,20 +969,28 @@ msgstr ""
 "عمار الجنابي <al_janabi7@yahoo.com>\n"
 "أحمد النجماوي <iramosu@protonmail.com>"
 
-#: src/gui/gcal-application.c:245 src/gui/gcal-window.blp:374
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
 msgid "Weather"
 msgstr "الطقس"
 
-#.
-#. * Translators: %B is the month name and %Y is the year.
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
+
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
+
+#. * Translators: %OB is the month name and %Y is the year.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
-#: src/gui/gcal-calendar-navigation-button.c:105
-msgid "%B %Y"
+#: src/gui/gcal-calendar-navigation-button.c:106
+#, fuzzy
+#| msgid "%B %Y"
+msgid "%OB %Y"
 msgstr "%OB %Y"
 
-#: src/gui/gcal-event-popover.blp:54
+#: src/gui/gcal-event-popover.blp:59
 msgid ""
 "<b>This event is part of a read-only calendar</b>\n"
 "    You cannot delete or change this event."
@@ -823,191 +998,183 @@ msgstr ""
 "<b>هذا الحدث جزء من تقويم للقراءة فقط</b>\r\n"
 "    لا يمكن حذف أو تغيير هذا الحدث."
 
-#: src/gui/gcal-event-popover.blp:71 src/gui/gcal-event-popover.c:593
+#: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
 msgid "Export Event"
 msgstr "استورد الحدث"
 
-#: src/gui/gcal-event-popover.blp:98
-msgid "<i>No event notes</i>"
+#: src/gui/gcal-event-popover.blp:104
+#, fuzzy
+#| msgid "<i>No event notes</i>"
+msgid "No event notes"
 msgstr "<i>لا توجد ملاحظات للحدث</i>"
 
-#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:253
+#: src/gui/gcal-event-popover.blp:170
+#, fuzzy
+#| msgid "Location"
+msgid "Open Location"
+msgstr "المكان"
+
+#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:199
 msgid "January"
 msgstr "يناير"
 
-#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:254
+#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:200
 msgid "February"
 msgstr "فبراير"
 
-#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:255
+#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:201
 msgid "March"
 msgstr "مارس"
 
-#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:256
+#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:202
 msgid "April"
 msgstr "أبريل"
 
-#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:257
+#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:203
 msgid "May"
 msgstr "مايو"
 
-#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:258
+#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:204
 msgid "June"
 msgstr "يونيو"
 
-#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:259
+#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:205
 msgid "July"
 msgstr "يوليو"
 
-#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:260
+#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:206
 msgid "August"
 msgstr "أغسطس"
 
-#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:261
+#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:207
 msgid "September"
 msgstr "سبتمبر"
 
-#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:262
+#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:208
 msgid "October"
 msgstr "أكتوبر"
 
-#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:263
+#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:209
 msgid "November"
 msgstr "نوفمبر"
 
-#: src/gui/gcal-event-popover.c:137 src/gui/gcal-quick-add-popover.c:264
+#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:210
 msgid "December"
 msgstr "ديسمبر"
 
-#: src/gui/gcal-event-popover.c:162
+#: src/gui/gcal-event-popover.c:161
 #, c-format
 msgid "Today %s"
 msgstr "اليوم %s"
 
-#: src/gui/gcal-event-popover.c:166
+#: src/gui/gcal-event-popover.c:165
 #, c-format
 msgid "Tomorrow %s"
 msgstr "يوم غد %s"
 
-#: src/gui/gcal-event-popover.c:170
+#: src/gui/gcal-event-popover.c:169
 #, c-format
 msgid "Yesterday %s"
 msgstr "الأمس %s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$ is the hour. This format string results in dates
 #. * like "November 21, 22:00".
-#.
-#: src/gui/gcal-event-popover.c:179
+#: src/gui/gcal-event-popover.c:178
 #, c-format
 msgid "%1$s %2$d, %3$s"
 msgstr "%2$d %1$s، %3$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, and %4$s is the hour. This format string
 #. * results in dates like "November 21, 2020, 22:00".
-#.
-#: src/gui/gcal-event-popover.c:191
+#: src/gui/gcal-event-popover.c:190
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s"
 msgstr "%2$d %1$s، %3$d، %4$s"
 
-#: src/gui/gcal-event-popover.c:203 src/gui/gcal-event-popover.c:317
-#: src/gui/views/gcal-agenda-view.c:198
+#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
+#: src/gui/views/gcal-agenda-view-day-row.c:77
 msgid "Today"
 msgstr "اليوم"
 
-#: src/gui/gcal-event-popover.c:207 src/gui/gcal-event-popover.c:321
-#: src/gui/gcal-window.c:280 src/gui/views/gcal-agenda-view.c:200
+#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
 msgid "Tomorrow"
 msgstr "يوم غد"
 
-#: src/gui/gcal-event-popover.c:211 src/gui/gcal-event-popover.c:325
-#: src/gui/gcal-window.c:249 src/gui/views/gcal-agenda-view.c:202
+#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
 msgid "Yesterday"
 msgstr "أمس"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), and %2$d is
 #. * the day of month. This format string results in dates like
 #. * "November 21".
-#.
-#: src/gui/gcal-event-popover.c:220 src/gui/gcal-event-popover.c:334
+#: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
 #, c-format
 msgid "%1$s %2$d"
 msgstr "%2$d %1$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$d is the year. This format string results in dates
 #. * like "November 21, 2020".
-#.
-#: src/gui/gcal-event-popover.c:231 src/gui/gcal-event-popover.c:345
+#: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
 #, c-format
 msgid "%1$s %2$d, %3$d"
 msgstr "%2$d %1$s، %3$d"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Today, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:265
-#, c-format
-msgid "Today, %1$s — %2$s"
+#. * example: "Today, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:264
+#, fuzzy, c-format
+#| msgid "Today, %1$s — %2$s"
+msgid "Today, %1$s – %2$s"
 msgstr "اليوم، %1$s إلى %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:273
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:272
 #, c-format
 msgid "Tomorrow, %1$s – %2$s"
 msgstr "يوم غد، %1$s إلى %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:281
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:280
 #, c-format
 msgid "Yesterday, %1$s – %2$s"
 msgstr "يوم أمس، %1$s إلى %2$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$s is the start hour, and %4$s is the end hour. This
-#. * format string results in dates like "November 21, 19:00 — 22:00".
-#.
-#: src/gui/gcal-event-popover.c:290
+#. * format string results in dates like "November 21, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:289
 #, c-format
 msgid "%1$s %2$d, %3$s – %4$s"
 msgstr "%2$d %1$s، %3$s إلى %4$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
 #. * end hour. This format string results in dates like:
 #. *
-#. * "November 21, 2021, 19:00 — 22:00".
-#.
-#: src/gui/gcal-event-popover.c:305
+#. * "November 21, 2021, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:304
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s – %5$s"
 msgstr "%2$d %1$s، %3$d، %4$s إلى %5$s"
 
-#: src/gui/gcal-event-popover.c:370
+#: src/gui/gcal-event-popover.c:369
 msgid "View Additional Details"
 msgstr "اعرض تفاصيل إضافية"
 
-#: src/gui/gcal-event-popover.c:375
+#: src/gui/gcal-event-popover.c:374
 msgid "Edit Additional Details"
 msgstr "حرِّر التفاصيل الإضافية"
 
-#. Translators: %s is the meeting service name for the event (e.g. "Google Meet")
-#: src/gui/gcal-event-widget.c:388
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
+#: src/gui/gcal-event-widget.c:384
 #, c-format
 msgid ""
 "\n"
@@ -1020,7 +1187,7 @@ msgstr ""
 
 #. Translators: %s is a URL informed as the location of the event
 #. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
-#: src/gui/gcal-event-widget.c:401 src/gui/gcal-event-widget.c:407
+#: src/gui/gcal-event-widget.c:398 src/gui/gcal-event-widget.c:404
 #, c-format
 msgid ""
 "\n"
@@ -1031,104 +1198,101 @@ msgstr ""
 "\n"
 "في %s"
 
-#.
 #. * Translators: %a is the abbreviated day name, %B is the month name
 #. * and %d is the day of the month as a number between 0 and 31.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
-#: src/gui/gcal-event-widget.c:466
+#: src/gui/gcal-event-widget.c:465
 msgid "%a %B %d"
 msgstr "%A %Oe %OB"
 
-#: src/gui/gcal-meeting-row.blp:35
+#: src/gui/gcal-meeting-row.blp:34
 msgid "_Join"
 msgstr "ان_ضم"
 
-#: src/gui/gcal-meeting-row.c:72
+#: src/gui/gcal-meeting-row.c:75
 msgid "Unknown Service"
 msgstr "خدمة مجهولة"
 
-#: src/gui/gcal-quick-add-popover.blp:83
-msgid "Edit Details…"
+#: src/gui/gcal-quick-add-popover.blp:85
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "_Edit Details"
 msgstr "حرِّر التفاصيل…"
 
-#: src/gui/gcal-quick-add-popover.blp:94
-msgid "Add"
-msgstr "أضف"
+#: src/gui/gcal-quick-add-popover.blp:97
+#, fuzzy
+#| msgid "New Event"
+msgid "_Save Event"
+msgstr "حدث جديد"
 
-#: src/gui/gcal-quick-add-popover.c:116
-#, c-format
-msgid "%s (this calendar is read-only)"
-msgstr "%s (هذا التقويم للقراءة فقط)"
-
-#: src/gui/gcal-quick-add-popover.c:231
+#: src/gui/gcal-quick-add-popover.c:177
 msgid "from next Monday"
 msgstr "من الاثنين القادم"
 
-#: src/gui/gcal-quick-add-popover.c:232
+#: src/gui/gcal-quick-add-popover.c:178
 msgid "from next Tuesday"
 msgstr "من الثلاثاء القادم"
 
-#: src/gui/gcal-quick-add-popover.c:233
+#: src/gui/gcal-quick-add-popover.c:179
 msgid "from next Wednesday"
 msgstr "من الأربعاء القادم"
 
-#: src/gui/gcal-quick-add-popover.c:234
+#: src/gui/gcal-quick-add-popover.c:180
 msgid "from next Thursday"
 msgstr "من الخميس القادم"
 
-#: src/gui/gcal-quick-add-popover.c:235
+#: src/gui/gcal-quick-add-popover.c:181
 msgid "from next Friday"
 msgstr "من الجمعة القادمة"
 
-#: src/gui/gcal-quick-add-popover.c:236
+#: src/gui/gcal-quick-add-popover.c:182
 msgid "from next Saturday"
 msgstr "من السبت القادم"
 
-#: src/gui/gcal-quick-add-popover.c:237
+#: src/gui/gcal-quick-add-popover.c:183
 msgid "from next Sunday"
 msgstr "من الأحد القادم"
 
-#: src/gui/gcal-quick-add-popover.c:242
+#: src/gui/gcal-quick-add-popover.c:188
 msgid "to next Monday"
 msgstr "إلى الاثنين القادم"
 
-#: src/gui/gcal-quick-add-popover.c:243
+#: src/gui/gcal-quick-add-popover.c:189
 msgid "to next Tuesday"
 msgstr "إلى الثلاثاء القادم"
 
-#: src/gui/gcal-quick-add-popover.c:244
+#: src/gui/gcal-quick-add-popover.c:190
 msgid "to next Wednesday"
 msgstr "إلى الأربعاء القادم"
 
-#: src/gui/gcal-quick-add-popover.c:245
+#: src/gui/gcal-quick-add-popover.c:191
 msgid "to next Thursday"
 msgstr "إلى الخميس القادم"
 
-#: src/gui/gcal-quick-add-popover.c:246
+#: src/gui/gcal-quick-add-popover.c:192
 msgid "to next Friday"
 msgstr "إلى الجمعة القادمة"
 
-#: src/gui/gcal-quick-add-popover.c:247
+#: src/gui/gcal-quick-add-popover.c:193
 msgid "to next Saturday"
 msgstr "إلى السبت القادم"
 
-#: src/gui/gcal-quick-add-popover.c:248
+#: src/gui/gcal-quick-add-popover.c:194
 msgid "to next Sunday"
 msgstr "إلى الأحد القادم"
 
-#: src/gui/gcal-quick-add-popover.c:273
+#: src/gui/gcal-quick-add-popover.c:218
 #, c-format
 msgid "from Today"
 msgstr "من اليوم"
 
-#: src/gui/gcal-quick-add-popover.c:277
+#: src/gui/gcal-quick-add-popover.c:222
 #, c-format
 msgid "from Tomorrow"
 msgstr "من يوم غد"
 
-#: src/gui/gcal-quick-add-popover.c:281
+#: src/gui/gcal-quick-add-popover.c:226
 #, c-format
 msgid "from Yesterday"
 msgstr "من أمس"
@@ -1136,23 +1300,22 @@ msgstr "من أمس"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:299
+#: src/gui/gcal-quick-add-popover.c:244
 #, c-format
 msgid "from %1$s %2$s"
 msgstr "من %2$s %1$s"
 
-#: src/gui/gcal-quick-add-popover.c:310
+#: src/gui/gcal-quick-add-popover.c:253
 #, c-format
 msgid "to Today"
 msgstr "إلى اليوم"
 
-#: src/gui/gcal-quick-add-popover.c:314
+#: src/gui/gcal-quick-add-popover.c:257
 #, c-format
 msgid "to Tomorrow"
 msgstr "إلى يوم غد"
 
-#: src/gui/gcal-quick-add-popover.c:318
+#: src/gui/gcal-quick-add-popover.c:261
 #, c-format
 msgid "to Yesterday"
 msgstr "إلى أمس"
@@ -1160,121 +1323,131 @@ msgstr "إلى أمس"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:336
+#: src/gui/gcal-quick-add-popover.c:279
 #, c-format
 msgid "to %1$s %2$s"
 msgstr "إلى %2$s %1$s"
 
-#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end date (e.g. "to Tomorrow")
-#: src/gui/gcal-quick-add-popover.c:343
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
+#: src/gui/gcal-quick-add-popover.c:285
 #, c-format
 msgid "New Event %1$s %2$s"
 msgstr "حدث جديد %1$s %2$s"
 
-#: src/gui/gcal-quick-add-popover.c:360
+#: src/gui/gcal-quick-add-popover.c:302
 #, c-format
 msgid "New Event Today"
 msgstr "حدث جديد اليوم"
 
-#: src/gui/gcal-quick-add-popover.c:364
+#: src/gui/gcal-quick-add-popover.c:306
 #, c-format
 msgid "New Event Tomorrow"
 msgstr "حدث جديد يوم غد"
 
-#: src/gui/gcal-quick-add-popover.c:368
+#: src/gui/gcal-quick-add-popover.c:310
 #, c-format
 msgid "New Event Yesterday"
 msgstr "حدث جديد الأمس"
 
-#: src/gui/gcal-quick-add-popover.c:374
+#: src/gui/gcal-quick-add-popover.c:316
 msgid "New Event next Monday"
 msgstr "حدث جديد الاثنين القادم"
 
-#: src/gui/gcal-quick-add-popover.c:375
+#: src/gui/gcal-quick-add-popover.c:317
 msgid "New Event next Tuesday"
 msgstr "حدث جديد الثلاثاء القادم"
 
-#: src/gui/gcal-quick-add-popover.c:376
+#: src/gui/gcal-quick-add-popover.c:318
 msgid "New Event next Wednesday"
 msgstr "حدث جديد الأربعاء القادم"
 
-#: src/gui/gcal-quick-add-popover.c:377
+#: src/gui/gcal-quick-add-popover.c:319
 msgid "New Event next Thursday"
 msgstr "حدث جديد الخميس القادم"
 
-#: src/gui/gcal-quick-add-popover.c:378
+#: src/gui/gcal-quick-add-popover.c:320
 msgid "New Event next Friday"
 msgstr "حدث جديد الجمعة القادمة"
 
-#: src/gui/gcal-quick-add-popover.c:379
+#: src/gui/gcal-quick-add-popover.c:321
 msgid "New Event next Saturday"
 msgstr "حدث جديد السبت القادم"
 
-#: src/gui/gcal-quick-add-popover.c:380
+#: src/gui/gcal-quick-add-popover.c:322
 msgid "New Event next Sunday"
 msgstr "حدث جديد الأحد القادم"
 
 #. Translators: %d is the numeric day of month
-#: src/gui/gcal-quick-add-popover.c:392
+#: src/gui/gcal-quick-add-popover.c:334
 #, c-format
 msgid "New Event on January %d"
 msgstr "حدث جديد في %d يناير"
 
-#: src/gui/gcal-quick-add-popover.c:393
+#: src/gui/gcal-quick-add-popover.c:335
 #, c-format
 msgid "New Event on February %d"
 msgstr "حدث جديد في %d فبراير"
 
-#: src/gui/gcal-quick-add-popover.c:394
+#: src/gui/gcal-quick-add-popover.c:336
 #, c-format
 msgid "New Event on March %d"
 msgstr "حدث جديد في %d مارس"
 
-#: src/gui/gcal-quick-add-popover.c:395
+#: src/gui/gcal-quick-add-popover.c:337
 #, c-format
 msgid "New Event on April %d"
 msgstr "حدث جديد في %d أبريل"
 
-#: src/gui/gcal-quick-add-popover.c:396
+#: src/gui/gcal-quick-add-popover.c:338
 #, c-format
 msgid "New Event on May %d"
 msgstr "حدث جديد في %d مايو"
 
-#: src/gui/gcal-quick-add-popover.c:397
+#: src/gui/gcal-quick-add-popover.c:339
 #, c-format
 msgid "New Event on June %d"
 msgstr "حدث جديد في %d يونيو"
 
-#: src/gui/gcal-quick-add-popover.c:398
+#: src/gui/gcal-quick-add-popover.c:340
 #, c-format
 msgid "New Event on July %d"
 msgstr "حدث جديد في %d يوليو"
 
-#: src/gui/gcal-quick-add-popover.c:399
+#: src/gui/gcal-quick-add-popover.c:341
 #, c-format
 msgid "New Event on August %d"
 msgstr "حدث جديد في %d أغسطس"
 
-#: src/gui/gcal-quick-add-popover.c:400
+#: src/gui/gcal-quick-add-popover.c:342
 #, c-format
 msgid "New Event on September %d"
 msgstr "حدث جديد في %d سبتمبر"
 
-#: src/gui/gcal-quick-add-popover.c:401
+#: src/gui/gcal-quick-add-popover.c:343
 #, c-format
 msgid "New Event on October %d"
 msgstr "حدث جديد في %d أكتوبر"
 
-#: src/gui/gcal-quick-add-popover.c:402
+#: src/gui/gcal-quick-add-popover.c:344
 #, c-format
 msgid "New Event on November %d"
 msgstr "حدث جديد في %d نوفمبر"
 
-#: src/gui/gcal-quick-add-popover.c:403
+#: src/gui/gcal-quick-add-popover.c:345
 #, c-format
 msgid "New Event on December %d"
 msgstr "حدث جديد في %d ديسمبر"
+
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
+#: src/gui/gcal-quick-add-popover.c:415
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s, %2$s – %3$s"
+msgstr "%1$s، %2$s إلى %3$s"
 
 #: src/gui/gcal-search-button.blp:26
 msgid "Search Events"
@@ -1284,7 +1457,23 @@ msgstr "ابحث عن الأحداث"
 msgid "Search events"
 msgstr "ابحث عن الأحداث"
 
-#: src/gui/gcal-sync-indicator.blp:19
+#: src/gui/gcal-search-button.c:169
+msgid "No results found"
+msgstr "لم يُعثر على أي نتائج"
+
+#: src/gui/gcal-search-button.c:169
+#, fuzzy, c-format
+#| msgid "No results found"
+msgid "One result found"
+msgid_plural "%u results found"
+msgstr[0] "لم يُعثر على أي نتائج"
+msgstr[1] "لم يُعثر على أي نتائج"
+msgstr[2] "لم يُعثر على أي نتائج"
+msgstr[3] "لم يُعثر على أي نتائج"
+msgstr[4] "لم يُعثر على أي نتائج"
+msgstr[5] "لم يُعثر على أي نتائج"
+
+#: src/gui/gcal-sync-indicator.blp:20
 msgctxt "tooltip"
 msgid "Synchronizing Remote Calendars"
 msgstr "تُزامن التقاويم الموجودة عن بعد"
@@ -1301,113 +1490,101 @@ msgstr "مكان تلقائي"
 msgid "Search locations"
 msgstr "ابحث عن الأماكن"
 
-#: src/gui/gcal-window.blp:111
+#: src/gui/gcal-window.blp:126
 msgid "Drop Event Files to Import"
 msgstr "أفلت ملفات الأحداث لاستيرادها"
 
-#: src/gui/gcal-window.blp:163
+#: src/gui/gcal-window.blp:178
 msgid "Toggle Sidebar"
 msgstr "بدِّل الشريط الجانبي"
 
-#: src/gui/gcal-window.blp:188
+#: src/gui/gcal-window.blp:203
 msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
-#: src/gui/gcal-window.blp:194
+#: src/gui/gcal-window.blp:209
 msgctxt "tooltip"
 msgid "Search"
 msgstr "ابحث"
 
-#: src/gui/gcal-window.blp:209
+#: src/gui/gcal-window.blp:224
 msgid "_Month"
 msgstr "ال_شهر"
 
-#: src/gui/gcal-window.blp:223
+#: src/gui/gcal-window.blp:238
 msgid "_Week"
 msgstr "الأ_سبوع"
 
-#: src/gui/gcal-window.blp:236
+#: src/gui/gcal-window.blp:251
 msgid "_Agenda"
 msgstr "المف_كرة"
 
-#: src/gui/gcal-window.blp:271
+#: src/gui/gcal-window.blp:286
 msgid "_Today"
 msgstr "ال_يوم"
 
-#: src/gui/gcal-window.blp:275
+#: src/gui/gcal-window.blp:290
 msgid "Go to Today"
 msgstr "اذهب إلى اليوم"
 
-#: src/gui/gcal-window.blp:291
+#: src/gui/gcal-window.blp:306
 msgctxt "tooltip"
 msgid "Add Event"
 msgstr "أضف حدثًا"
 
-#: src/gui/gcal-window.blp:297
+#: src/gui/gcal-window.blp:312
 msgid "Manage Calendars"
 msgstr "أدر التقاويم"
 
-#: src/gui/gcal-window.blp:357
+#: src/gui/gcal-window.blp:374
 msgid "_Synchronize Calendars"
 msgstr "_زامن التقاويم"
 
-#: src/gui/gcal-window.blp:364
+#: src/gui/gcal-window.blp:381
 msgid "_Date & Time Settings…"
 msgstr "إعدادات التاريخ والو_قت…"
 
-#: src/gui/gcal-window.blp:369
+#: src/gui/gcal-window.blp:386
 msgid "_Online Accounts…"
 msgstr "_حسابات الإنترنت…"
 
-#: src/gui/gcal-window.blp:384
+#: src/gui/gcal-window.blp:401
 msgid "_Keyboard Shortcuts"
 msgstr "ا_ختصارات لوحة المفاتيح"
 
-#: src/gui/gcal-window.blp:389
-msgid "_About Calendar"
-msgstr "_عن التقويم"
+#: src/gui/gcal-window.blp:406
+msgid "_About Panchangam"
+msgstr "_حول Panchangam"
 
-#: src/gui/gcal-window.c:245
+#: src/gui/gcal-window.c:251
 msgid "Previous Week"
 msgstr "الأسبوع السابق"
 
-#: src/gui/gcal-window.c:247
-msgid "Previous Month"
-msgstr "الشهر السابق"
-
-#: src/gui/gcal-window.c:276
+#: src/gui/gcal-window.c:282
 msgid "Next Week"
 msgstr "الأسبوع القادم"
 
-#: src/gui/gcal-window.c:278
-msgid "Next Month"
-msgstr "الشهر القادم"
-
-#: src/gui/gcal-window.c:398
+#: src/gui/gcal-window.c:408
 msgid "Week"
 msgstr "الأسبوع"
 
-#: src/gui/gcal-window.c:401
-msgid "Month"
-msgstr "الشهر"
-
-#: src/gui/gcal-window.c:404
+#: src/gui/gcal-window.c:414
 msgid "Agenda"
 msgstr "المفكرة"
 
-#: src/gui/gcal-window.c:951
+#: src/gui/gcal-window.c:1063
 msgid "Another event deleted"
 msgstr "حُذف حدث آخر"
 
-#: src/gui/gcal-window.c:951
+#: src/gui/gcal-window.c:1063
 msgid "Event deleted"
 msgstr "حُذف الحدث"
 
-#: src/gui/gcal-window.c:1016
+#: src/gui/gcal-window.c:1128
 msgid "Could not import some files: Not ICS files"
 msgstr "تعذَّر استيراد بعض الملفات: ليست ملفات ICS"
 
-#: src/gui/gcal-window.c:1021
+#: src/gui/gcal-window.c:1133
 #, c-format
 msgid "Could not import “%s”: Not an ICS file"
 msgstr "تعذَّر استيراد «%s»: ليس ملف ICS"
@@ -1424,7 +1601,7 @@ msgstr "ا_ستورد"
 msgid "C_alendar"
 msgstr "الت_قويم"
 
-#: src/gui/importer/gcal-import-dialog.c:338
+#: src/gui/importer/gcal-import-dialog.c:328
 #, c-format
 msgid "Import %d event"
 msgid_plural "Import %d events"
@@ -1435,15 +1612,15 @@ msgstr[3] "استورد %d أحداث"
 msgstr[4] "استورد %d حدثًا"
 msgstr[5] "استورد %d حدث"
 
-#: src/gui/importer/gcal-import-file-row.c:178
+#: src/gui/importer/gcal-import-file-row.c:177
 msgid "Starts"
 msgstr "يبدأ في"
 
-#: src/gui/importer/gcal-import-file-row.c:179
+#: src/gui/importer/gcal-import-file-row.c:178
 msgid "Ends"
 msgstr "ينتهي في"
 
-#: src/gui/importer/gcal-import-file-row.c:180
+#: src/gui/importer/gcal-import-file-row.c:179
 msgid "Description"
 msgstr "الوصف"
 
@@ -1479,124 +1656,178 @@ msgstr "خطأ داخلي"
 msgid "File is not an iCalendar (.ics) file"
 msgstr "الملف ليس ملف آي‌كلندر (.ics)"
 
-#: src/gui/shortcuts-dialog.blp:6
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:11
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "General"
+msgctxt "shortcut window"
 msgid "General"
 msgstr "عام"
 
-#: src/gui/shortcuts-dialog.blp:9
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:14
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Open Main Menu"
+msgctxt "shortcut window"
 msgid "Open Main Menu"
 msgstr "افتح القائمة الرئيسية"
 
-#: src/gui/shortcuts-dialog.blp:14
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:19
+#, fuzzy
+#| msgid "Toggle Sidebar"
+msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "بدِّل الشريط الجانبي"
 
-#: src/gui/shortcuts-dialog.blp:19
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:24
+#, fuzzy
+#| msgid "New Event"
+msgctxt "shortcut window"
 msgid "New Event"
 msgstr "حدث جديد"
 
-#: src/gui/shortcuts-dialog.blp:24
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:29
+#, fuzzy
+#| msgid "Manage Calendars"
+msgctxt "shortcut window"
 msgid "Manage Calendars"
 msgstr "أدر التقاويم"
 
-#: src/gui/shortcuts-dialog.blp:29
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:34
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Synchronize Calendars"
+msgctxt "shortcut window"
 msgid "Synchronize Calendars"
 msgstr "زامن التقاويم"
 
-#: src/gui/shortcuts-dialog.blp:34
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:39
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Close Window"
+msgctxt "shortcut window"
 msgid "Close Window"
 msgstr "أغلق النافذة"
 
-#: src/gui/shortcuts-dialog.blp:39
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:44
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Search"
+msgctxt "shortcut window"
 msgid "Search"
 msgstr "ابحث"
 
-#: src/gui/shortcuts-dialog.blp:44
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:49
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Show Help"
+msgctxt "shortcut window"
 msgid "Show Help"
 msgstr "أظهر المساعدة"
 
-#: src/gui/shortcuts-dialog.blp:49
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:54
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Shortcuts"
+msgctxt "shortcut window"
 msgid "Shortcuts"
 msgstr "الاختصارات"
 
-#: src/gui/shortcuts-dialog.blp:55
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:60
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Navigation"
+msgctxt "shortcut window"
 msgid "Navigation"
 msgstr "التنقل"
 
-#: src/gui/shortcuts-dialog.blp:58
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:63
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Go Back"
+msgctxt "shortcut window"
 msgid "Go Back"
 msgstr "ارجع"
 
-#: src/gui/shortcuts-dialog.blp:63
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:68
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Go Forward"
+msgctxt "shortcut window"
 msgid "Go Forward"
 msgstr "تقدم"
 
-#: src/gui/shortcuts-dialog.blp:68
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:73
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Show Today"
+msgctxt "shortcut window"
 msgid "Show Today"
 msgstr "اعرض اليوم"
 
-#: src/gui/shortcuts-dialog.blp:73
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:78
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Next View"
+msgctxt "shortcut window"
 msgid "Next View"
 msgstr "المنظور التالي"
 
-#: src/gui/shortcuts-dialog.blp:78
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:83
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Previous View"
+msgctxt "shortcut window"
 msgid "Previous View"
 msgstr "المنظور السابق"
 
-#: src/gui/shortcuts-dialog.blp:84
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:89
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "View"
+msgctxt "shortcut window"
 msgid "View"
 msgstr "المنظور"
 
-#: src/gui/shortcuts-dialog.blp:87
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Month View"
+msgctxt "shortcut window"
 msgid "Month View"
 msgstr "منظور الشهر"
 
-#: src/gui/shortcuts-dialog.blp:92
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:97
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Week View"
+msgctxt "shortcut window"
 msgid "Week View"
 msgstr "المنظور الأسبوع"
 
-#: src/gui/views/gcal-agenda-view.blp:27
+#: src/gui/views/gcal-agenda-view-day-row.blp:25
 msgid "No events"
 msgstr "لا أحداث"
 
-#.
 #. * Translators: %A is the full day name, %B is the month name
 #. * and %d is the day of the month as a number between 0 and 31.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
-#: src/gui/views/gcal-agenda-view.c:210
+#: src/gui/views/gcal-agenda-view-day-row.c:89
 msgid "%A %B %d"
 msgstr "%A %Oe %OB"
 
-#: src/gui/views/gcal-agenda-view.c:415
-msgid "On-going"
-msgstr "جارٍ"
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "_All Events"
+msgid "All Events"
+msgstr "_كل الأحداث"
 
-#: src/gui/views/gcal-month-popover.blp:56
+#: src/gui/views/gcal-month-popover.blp:58
 msgid "New Event…"
 msgstr "حدث جديد…"
 
-#: src/gui/views/gcal-week-header.c:480
+#: src/gui/views/gcal-week-header.c:473
 #, c-format
 msgid "Other event"
 msgid_plural "Other %d events"
@@ -1607,88 +1838,141 @@ msgstr[3] "%d أحداث أخرى"
 msgstr[4] "%d حدثًا آخرًا"
 msgstr[5] "%d حدث آخر"
 
-#: src/utils/gcal-utils.c:1123
+#: src/gui/views/gcal-week-view.c:235
+#, fuzzy
+#| msgid "View Additional Details"
+msgid "Hide Additional Events"
+msgstr "اعرض تفاصيل إضافية"
+
+#: src/gui/views/gcal-week-view.c:237
+#, fuzzy
+#| msgid "View Additional Details"
+msgid "Show Additional Events"
+msgstr "اعرض تفاصيل إضافية"
+
+#: src/utils/gcal-utils.c:1318
 msgid "Modify Multiple Events?"
 msgstr "أأعدِّل أحداثًا متعددة؟"
 
-#: src/utils/gcal-utils.c:1124
+#: src/utils/gcal-utils.c:1319
 msgid ""
 "The event you are trying to modify is recurring. The changes you have "
 "selected should be applied to:"
 msgstr "الحدث الذي تحاول تغييره متكرر. هل تريد تطبيق التغيرات على:"
 
-#: src/utils/gcal-utils.c:1128
+#: src/utils/gcal-utils.c:1323
 msgid "_Only This Event"
 msgstr "هذا الحدث _فقط"
 
-#: src/utils/gcal-utils.c:1134
+#: src/utils/gcal-utils.c:1329
 msgid "_Subsequent Events"
 msgstr "الأحداث ال_تالية"
 
-#: src/utils/gcal-utils.c:1137
+#: src/utils/gcal-utils.c:1332
 msgid "_All Events"
 msgstr "_كل الأحداث"
 
 #. Conferencing
-#: src/utils/gcal-utils.c:1240
+#: src/utils/gcal-utils.c:1435
 msgid "BlueJeans"
 msgstr "بلو جينز"
 
-#: src/utils/gcal-utils.c:1241 src/utils/gcal-utils.c:1242
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
 msgid "BigBlueButton"
 msgstr "بِج بلو بتن"
 
-#: src/utils/gcal-utils.c:1243
+#: src/utils/gcal-utils.c:1438
 msgid "Google Meet"
 msgstr "جوجل مِيت"
 
-#: src/utils/gcal-utils.c:1244 src/utils/gcal-utils.c:1245
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
 msgid "Jitsi"
 msgstr "جِتسي"
 
-#: src/utils/gcal-utils.c:1246
+#: src/utils/gcal-utils.c:1441
 msgid "Uber Conference"
 msgstr "أوبر كونفرنس"
 
-#: src/utils/gcal-utils.c:1247
+#: src/utils/gcal-utils.c:1442
 msgid "GNOME Meet"
 msgstr "جنوم ميت"
 
-#: src/utils/gcal-utils.c:1248
+#: src/utils/gcal-utils.c:1443
 msgid "Microsoft Teams"
 msgstr "مايكروسوفت تيمز"
 
-#: src/utils/gcal-utils.c:1249
+#: src/utils/gcal-utils.c:1444
 msgid "Whereby"
 msgstr "ويرباي"
 
-#: src/utils/gcal-utils.c:1250
+#: src/utils/gcal-utils.c:1445
 msgid "Webex"
 msgstr "وِبِكس"
 
-#: src/utils/gcal-utils.c:1251
+#: src/utils/gcal-utils.c:1446
 msgid "Zoom"
 msgstr "زوم"
 
 #. Map
-#: src/utils/gcal-utils.c:1254
+#: src/utils/gcal-utils.c:1449
 msgid "View Map"
 msgstr "اعرض الخريطة"
 
 # تسمية رسمية
-#: src/utils/gcal-utils.c:1255
+#: src/utils/gcal-utils.c:1450
 msgid "OpenStreetMap"
 msgstr "خريطة الشارع المفتوحة"
 
 # تسمية رسمية
-#: src/utils/gcal-utils.c:1256 src/utils/gcal-utils.c:1257
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
 msgid "Google Maps"
 msgstr "خرائط جوجل"
 
 # تسمية رسمية
-#: src/utils/gcal-utils.c:1258
+#: src/utils/gcal-utils.c:1453
 msgid "Bing Maps"
 msgstr "بِنج الخرائط"
+
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "التقويم;الحدث;الأحداث;التذكير;Calendar;Event;Reminder;"
+
+#~ msgid "Event editor"
+#~ msgstr "محرِّر الأحداث"
+
+#~ msgid "Toggle Alarm Sound"
+#~ msgstr "بدِّل صوت المنبِّه"
+
+#~ msgid "Quit GNOME Calendar"
+#~ msgstr "غادِر تقويم جنوم"
+
+#~ msgid "Add"
+#~ msgstr "أضف"
+
+#, c-format
+#~ msgid "%s (this calendar is read-only)"
+#~ msgstr "%s (هذا التقويم للقراءة فقط)"
+
+#~ msgid "_About Calendar"
+#~ msgstr "_عن التقويم"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Toggle Sidebar"
+#~ msgstr "بدِّل الشريط الجانبي"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "New Event"
+#~ msgstr "حدث جديد"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Manage Calendars"
+#~ msgstr "أدر التقاويم"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Search"
+#~ msgstr "ابحث"
+
+#~ msgid "On-going"
+#~ msgstr "جارٍ"
 
 #~ msgid "Calendar for GNOME"
 #~ msgstr "تطبيق تقويم لجنوم"
@@ -1703,13 +1987,13 @@ msgstr "بِنج الخرائط"
 #~ "مكتب جنوم."
 
 #~ msgid ""
-#~ "We aim to find the perfect balance between nicely crafted features and "
-#~ "user-centred usability. No excess, nothing missing. You’ll feel "
-#~ "comfortable using Calendar, like you’ve been using it for ages!"
+#~ "We aim to find the perfect balance between nicely crafted features and user-"
+#~ "centred usability. No excess, nothing missing. You’ll feel comfortable using"
+#~ " Calendar, like you’ve been using it for ages!"
 #~ msgstr ""
-#~ "نسعى لإيجاد التوازن الأمثل بين الميزات الجميلة وسهولة الاستخدام. بدون "
-#~ "أعذار، وبدون نقص. ستشعر بالراحة وأنت تستخدم «التقويم» كما لو كنت تستخدمه "
-#~ "منذ أعوام!"
+#~ "نسعى لإيجاد التوازن الأمثل بين الميزات الجميلة وسهولة الاستخدام. بدون أعذار،"
+#~ " وبدون نقص. ستشعر بالراحة وأنت تستخدم «التقويم» كما لو كنت تستخدمه منذ "
+#~ "أعوام!"
 
 #~ msgid "Window position"
 #~ msgstr "موضع النافذة"
@@ -1737,9 +2021,6 @@ msgstr "بِنج الخرائط"
 
 #~ msgid "Calendar files"
 #~ msgstr "ملفات التقويم"
-
-#~ msgid "Import a Calendar"
-#~ msgstr "استورد تقويمًا"
 
 #~ msgid ""
 #~ "Alternatively, enter the web address of an online calendar you want to "
@@ -1837,10 +2118,6 @@ msgstr "بِنج الخرائط"
 #~ msgid "org.gnome.Calendar"
 #~ msgstr "org.gnome.Calendar"
 
-#~ msgctxt "shortcut window"
-#~ msgid "Year view"
-#~ msgstr "منظور السنة"
-
 #~ msgid "Add Eve_nt…"
 #~ msgstr "أضف ح_دثًا…"
 
@@ -1852,9 +2129,6 @@ msgstr "بِنج الخرائط"
 
 #~ msgid "From Web…"
 #~ msgstr "من الوب…"
-
-#~ msgid "No results found"
-#~ msgstr "لم يُعثر على أي نتائج"
 
 #~ msgid "Try a different search"
 #~ msgstr "جرب بحثًا آخر"
@@ -1870,9 +2144,6 @@ msgstr "بِنج الخرائط"
 
 #~ msgid "Calendar Address"
 #~ msgstr "عنوان التقويم"
-
-#~ msgid "Year"
-#~ msgstr "السنة"
 
 #~ msgid "Add Event…"
 #~ msgstr "أضف حدثًا…"

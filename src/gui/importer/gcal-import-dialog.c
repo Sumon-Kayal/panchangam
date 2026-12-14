@@ -33,47 +33,39 @@
 
 typedef struct
 {
-  ECalClient *client;
-  GSList *components;
-  GSList *zones;
+  ECalClient         *client;
+  GSList             *components;
+  GSList             *zones;
 } ImportData;
 
 struct _GcalImportDialog
 {
-  AdwDialog parent;
+  AdwDialog             parent;
 
   GcalCalendarComboRow *calendar_combo_row;
-  GtkBox *calendars_box;
-  GtkWidget *cancel_button;
-  AdwPreferencesGroup *files_group;
-  AdwHeaderBar *headerbar;
-  GtkWidget *import_button;
-  GtkWidget *placeholder_spinner;
-  GtkSizeGroup *title_sizegroup;
-  AdwToastOverlay *toast_overlay;
+  GtkBox               *calendars_box;
+  GtkWidget            *cancel_button;
+  AdwPreferencesGroup  *files_group;
+  AdwHeaderBar         *headerbar;
+  GtkWidget            *import_button;
+  GtkWidget            *placeholder_spinner;
+  GtkSizeGroup         *title_sizegroup;
+  AdwToastOverlay      *toast_overlay;
 
-  GList *rows;
+  GList                *rows;
 
-  GCancellable *cancellable;
-  GcalContext *context;
-  gint n_events;
-  gint n_files;
+  GCancellable         *cancellable;
+  gint                  n_events;
+  gint                  n_files;
 };
 
-static void on_import_row_file_loaded_cb (GcalImportFileRow *row,
-                                          GPtrArray *events,
-                                          GcalImportDialog *self);
+
+static void          on_import_row_file_loaded_cb                 (GcalImportFileRow *row,
+                                                                   GPtrArray         *events,
+                                                                   GcalImportDialog  *self);
 
 G_DEFINE_TYPE (GcalImportDialog, gcal_import_dialog, ADW_TYPE_DIALOG)
 
-enum
-{
-  PROP_0,
-  PROP_CONTEXT,
-  N_PROPS
-};
-
-static GParamSpec *properties[N_PROPS];
 
 /*
  * Auxiliary methods
@@ -96,10 +88,11 @@ import_data_free (gpointer data)
 static void
 update_default_calendar (GcalImportDialog *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   GcalCalendar *default_calendar;
   GcalManager *manager;
 
-  manager = gcal_context_get_manager (self->context);
+  manager = gcal_context_get_manager (context);
   default_calendar = gcal_manager_get_default_calendar (manager);
 
   if (default_calendar)
@@ -109,12 +102,11 @@ update_default_calendar (GcalImportDialog *self)
 static void
 setup_calendars (GcalImportDialog *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   g_autoptr (GListModel) calendars = NULL;
   GcalManager *manager;
 
-  g_assert (self->context != NULL);
-
-  manager = gcal_context_get_manager (self->context);
+  manager = gcal_context_get_manager (context);
   calendars = gcal_create_writable_calendars_model (manager);
 
   // TODO: sort model
@@ -127,8 +119,8 @@ setup_calendars (GcalImportDialog *self)
 
 static void
 add_file (GcalImportDialog *self,
-          GFile *file,
-          gboolean multiple_files)
+          GFile            *file,
+          gboolean          multiple_files)
 {
   AdwPreferencesGroup *group;
   GtkWidget *row;
@@ -136,7 +128,7 @@ add_file (GcalImportDialog *self,
 
   GCAL_ENTRY;
 
-  row = gcal_import_file_row_new (self->context, file, self->title_sizegroup);
+  row = gcal_import_file_row_new (file, self->title_sizegroup);
   g_signal_connect (row, "file-loaded", G_CALLBACK (on_import_row_file_loaded_cb), self);
 
   group = ADW_PREFERENCES_GROUP (adw_preferences_group_new ());
@@ -157,9 +149,9 @@ add_file (GcalImportDialog *self,
 }
 
 static void
-setup_files (GcalImportDialog *self,
-             GFile **files,
-             gint n_files)
+setup_files (GcalImportDialog  *self,
+             GFile            **files,
+             gint               n_files)
 {
   gint i;
 
@@ -174,7 +166,7 @@ setup_files (GcalImportDialog *self,
 
 static void
 setup_files_list (GcalImportDialog *self,
-                  GList *list)
+                  GList            *list)
 {
   gint n_files = 0;
   gboolean has_multiple = list->next != NULL;
@@ -192,14 +184,15 @@ setup_files_list (GcalImportDialog *self,
   GCAL_EXIT;
 }
 
+
 /*
  * Callbacks
  */
 
 static void
-on_events_created_cb (GObject *source_object,
+on_events_created_cb (GObject      *source_object,
                       GAsyncResult *result,
-                      gpointer user_data)
+                      gpointer      user_data)
 {
   g_autoptr (GError) error = NULL;
   GcalImportDialog *self;
@@ -218,9 +211,9 @@ on_events_created_cb (GObject *source_object,
 }
 
 static void
-import_data_thread (GTask *task,
-                    gpointer source_object,
-                    gpointer task_data,
+import_data_thread (GTask        *task,
+                    gpointer      source_object,
+                    gpointer      task_data,
                     GCancellable *cancellable)
 {
   ImportData *id = task_data;
@@ -255,7 +248,7 @@ import_data_thread (GTask *task,
 }
 
 static void
-on_import_button_clicked_cb (GtkButton *button,
+on_import_button_clicked_cb (GtkButton        *button,
                              GcalImportDialog *self)
 {
   g_autoptr (GTask) task = NULL;
@@ -322,8 +315,8 @@ on_import_button_clicked_cb (GtkButton *button,
 
 static void
 on_import_row_file_loaded_cb (GcalImportFileRow *row,
-                              GPtrArray *events,
-                              GcalImportDialog *self)
+                              GPtrArray         *events,
+                              GcalImportDialog  *self)
 {
   g_autofree gchar *title = NULL;
 
@@ -343,6 +336,7 @@ on_import_row_file_loaded_cb (GcalImportFileRow *row,
   GCAL_EXIT;
 }
 
+
 /*
  * GObject overrides
  */
@@ -350,7 +344,7 @@ on_import_row_file_loaded_cb (GcalImportFileRow *row,
 static void
 gcal_import_dialog_constructed (GObject *object)
 {
-  GcalImportDialog *self = (GcalImportDialog *) object;
+  GcalImportDialog *self = (GcalImportDialog *)object;
 
   G_OBJECT_CLASS (gcal_import_dialog_parent_class)->constructed (object);
 
@@ -360,54 +354,14 @@ gcal_import_dialog_constructed (GObject *object)
 static void
 gcal_import_dialog_finalize (GObject *object)
 {
-  GcalImportDialog *self = (GcalImportDialog *) object;
+  GcalImportDialog *self = (GcalImportDialog *)object;
 
   g_cancellable_cancel (self->cancellable);
   g_clear_object (&self->cancellable);
-  g_clear_object (&self->context);
 
   g_clear_pointer (&self->rows, g_list_free);
 
   G_OBJECT_CLASS (gcal_import_dialog_parent_class)->finalize (object);
-}
-
-static void
-gcal_import_dialog_get_property (GObject *object,
-                                 guint prop_id,
-                                 GValue *value,
-                                 GParamSpec *pspec)
-{
-  GcalImportDialog *self = GCAL_IMPORT_DIALOG (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
-}
-
-static void
-gcal_import_dialog_set_property (GObject *object,
-                                 guint prop_id,
-                                 const GValue *value,
-                                 GParamSpec *pspec)
-{
-  GcalImportDialog *self = GCAL_IMPORT_DIALOG (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      g_assert (self->context == NULL);
-      self->context = g_value_dup_object (value);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
 }
 
 static void
@@ -420,23 +374,8 @@ gcal_import_dialog_class_init (GcalImportDialogClass *klass)
 
   object_class->constructed = gcal_import_dialog_constructed;
   object_class->finalize = gcal_import_dialog_finalize;
-  object_class->get_property = gcal_import_dialog_get_property;
-  object_class->set_property = gcal_import_dialog_set_property;
 
-  /**
-   * GcalEventPopover::context:
-   *
-   * The context of the import dialog.
-   */
-  properties[PROP_CONTEXT] = g_param_spec_object ("context",
-                                                  "Context",
-                                                  "Context",
-                                                  GCAL_TYPE_CONTEXT,
-                                                  G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
-  g_object_class_install_properties (object_class, N_PROPS, properties);
-
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/gui/importer/gcal-import-dialog.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/gui/importer/gcal-import-dialog.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalImportDialog, calendar_combo_row);
   gtk_widget_class_bind_template_child (widget_class, GcalImportDialog, cancel_button);
@@ -457,31 +396,27 @@ gcal_import_dialog_init (GcalImportDialog *self)
   gtk_widget_init_template (GTK_WIDGET (self));
 }
 
-GtkWidget *
-gcal_import_dialog_new_for_files (GcalContext *context,
-                                  GFile **files,
-                                  gint n_files)
+GtkWidget*
+gcal_import_dialog_new_for_files (GFile **files,
+                                  gint    n_files)
 {
   GcalImportDialog *self;
 
-  self = g_object_new (GCAL_TYPE_IMPORT_DIALOG,
-                       "context", context,
-                       NULL);
+  self =  g_object_new (GCAL_TYPE_IMPORT_DIALOG,
+                        NULL);
 
   setup_files (self, files, n_files);
 
   return GTK_WIDGET (self);
 }
 
-GtkWidget *
-gcal_import_dialog_new_for_file_list (GcalContext *context,
-                                      GList *file_list)
+GtkWidget*
+gcal_import_dialog_new_for_file_list (GList *file_list)
 {
   GcalImportDialog *self;
 
-  self = g_object_new (GCAL_TYPE_IMPORT_DIALOG,
-                       "context", context,
-                       NULL);
+  self =  g_object_new (GCAL_TYPE_IMPORT_DIALOG,
+                        NULL);
 
   setup_files_list (self, file_list);
 
@@ -490,7 +425,7 @@ gcal_import_dialog_new_for_file_list (GcalContext *context,
 
 void
 gcal_import_dialog_add_toast (GcalImportDialog *self,
-                              AdwToast *toast)
+                              AdwToast         *toast)
 {
   g_return_if_fail (GCAL_IS_IMPORT_DIALOG (self));
   g_return_if_fail (ADW_IS_TOAST (toast));

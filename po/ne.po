@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Gnome Nepali Translation Project\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-calendar/issues\n"
-"POT-Creation-Date: 2025-03-10 17:41+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2025-03-11 20:59+0545\n"
 "Last-Translator: Pawan Chitrakar <chautari@gmail.com>\n"
 "Language-Team: Nepali Translation Team <chautari@gmail.com>\n"
@@ -18,398 +18,370 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13 src/main.c:35
-#: src/gui/gcal-calendar-combo-row.ui:5 src/gui/gcal-quick-add-popover.ui:135
-#: src/gui/gcal-window.ui:4 src/gui/gcal-window.ui:147
-msgid "Calendar"
-msgstr "पात्रो"
+#: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
 
-#: data/org.gnome.Calendar.desktop.in.in:4
+#: data/org.mint.calendar.ce.desktop.in.in:4
 msgid "Access and manage your calendars"
 msgstr "पात्रो पहुच र ब्यवस्थापन गर्नुहोस"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:13
-msgid "Calendar;Event;Reminder;"
-msgstr "भित्तेपात्रो; नतिजा; स्मरणपत्र;"
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "भित्तेपात्रो; नतिजा; स्मरणपत्र;Mint;"
 
-#: data/org.gnome.calendar.gschema.xml.in:6
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "सञ्झ्यालको अधिकतम स्थिति"
 
-#: data/org.gnome.calendar.gschema.xml.in:7
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "विनडोज उच्च सिमासम्म पुर्‍याईएको अवस्था"
 
-#: data/org.gnome.calendar.gschema.xml.in:11
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "सञ्झ्याल साइज"
 
-#: data/org.gnome.calendar.gschema.xml.in:12
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "सञ्झ्यालको नाप( उचाइ र चौडाई )"
 
-#: data/org.gnome.calendar.gschema.xml.in:16
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "सकृय भिउको किसिम"
 
-#: data/org.gnome.calendar.gschema.xml.in:17
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr "सकृय विनडो भिउको किसिम, पूर्वनिर्धारित गुण: मासिक भिउ"
 
-#: data/org.gnome.calendar.gschema.xml.in:21
+#: data/org.mint.calendar.ce.gschema.xml.in:21
 msgid "Weather Service Configuration"
 msgstr "मौसम सेवा अध्यावधिक"
 
-#: data/org.gnome.calendar.gschema.xml.in:22
-msgid "Whether weather reports are shown, automatic locations are used and a location-name"
-msgstr "मौसम प्रतिवेदन देखाउने या नदेखाउने, स्वचालित स्थान र स्थान-नाम प्रयोग गरिन्छ"
+#: data/org.mint.calendar.ce.gschema.xml.in:22
+msgid ""
+"Whether weather reports are shown, automatic locations are used and a "
+"location-name"
+msgstr ""
+"मौसम प्रतिवेदन देखाउने या नदेखाउने, स्वचालित स्थान र स्थान-नाम प्रयोग गरिन्छ"
 
-#: data/org.gnome.calendar.gschema.xml.in:26
+#: data/org.mint.calendar.ce.gschema.xml.in:26
 msgid "Zoom level of the week grid"
 msgstr "हप्ता ग्रिडको जुम स्तर"
 
-#: data/org.gnome.calendar.gschema.xml.in:27
+#: data/org.mint.calendar.ce.gschema.xml.in:27
 msgid "The current zoom level of the week grid"
 msgstr "हप्ता ग्रिडको हालको जुम स्तर"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "तपाईँको अनुसूची व्यवस्थापन गर्नुहोस्"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
-"GNOME Calendar is an elegant tool to help you plan and stay on top of your schedule for "
-"upcoming days and weeks, whether your months are filled with meetings and appointments, "
-"public events, travel logistics, or other commitments in your life."
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
 msgstr ""
-"जिनोम क्यालेन्डर एक सुरुचिपूर्ण उपकरण हो जसले तपाईंलाई आगामी दिनहरू र हप्ताहरूको लागि तपाईंको तालिकाको "
-"शीर्षमा योजना बनाउन र रहन मद्दत गर्दछ, चाहे तपाईंको महिनाहरू बैठकहरू र नियुक्तिहरू, सार्वजनिक "
-"कार्यक्रमहरू, यात्रा रसद, वा तपाईंको जीवनमा अन्य प्रतिबद्धताहरूले भरिएका छन्।."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
-"Easily create and manage unlimited calendars and events with GNOME Calendar's infinite "
-"scrolling month view, week timetable, and scheduling list view."
+"GNOME Calendar is an elegant tool to help you plan and stay on top of your "
+"schedule for upcoming days and weeks, whether your months are filled with "
+"meetings and appointments, public events, travel logistics, or other "
+"commitments in your life."
 msgstr ""
-"जिनोम क्यालेन्डरको अनन्त स्क्रोलिङ महिना दृश्य, हप्ता को समय सारिणी, र समय तालिका सूची दृश्यको साथ "
-"असीमित क्यालेन्डर र घटनाहरू सजिलै सिर्जना र व्यवस्थापन गर्नुहोस्।."
+"जिनोम क्यालेन्डर एक सुरुचिपूर्ण उपकरण हो जसले तपाईंलाई आगामी दिनहरू र "
+"हप्ताहरूको लागि तपाईंको तालिकाको शीर्षमा योजना बनाउन र रहन मद्दत गर्दछ, चाहे"
+" तपाईंको महिनाहरू बैठकहरू र नियुक्तिहरू, सार्वजनिक कार्यक्रमहरू, यात्रा रसद,"
+" वा तपाईंको जीवनमा अन्य प्रतिबद्धताहरूले भरिएका छन्।."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
 msgid ""
-"Integrating the latest GNOME technologies and design best practices, GNOME Calendar builds "
-"on top of the mature Evolution data server to manage large quantities of events and to "
-"provide integration with other applications. You can add calendars from various online "
-"calendaring services (like NextCloud, Google Calendar, and CalDAV / WebDAV servers), "
-"enabling you to synchronize your events across multiple devices and platforms. GNOME "
-"Calendar also supports local and offline calendaring, so you can use it anywhere and "
+"Easily create and manage unlimited calendars and events with GNOME "
+"Calendar's infinite scrolling month view, week timetable, and scheduling "
+"list view."
+msgstr ""
+"जिनोम क्यालेन्डरको अनन्त स्क्रोलिङ महिना दृश्य, हप्ता को समय सारिणी, र समय "
+"तालिका सूची दृश्यको साथ असीमित क्यालेन्डर र घटनाहरू सजिलै सिर्जना र "
+"व्यवस्थापन गर्नुहोस्।."
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
+msgid ""
+"Integrating the latest GNOME technologies and design best practices, GNOME "
+"Calendar builds on top of the mature Evolution data server to manage large "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"your events across multiple devices and platforms. GNOME Calendar also "
+"supports local and offline calendaring, so you can use it anywhere and "
 "anytime while travelling (or after civilization's collapse.)"
 msgstr ""
-"नवीनतम जिनोम टेक्नोलोजीहरू र डिजाइन उत्तम अभ्यासहरू एकीकृत गर्दै, जिनोम क्यालेन्डरले परिपक्व इभोल्युसन डेटा "
-"सर्भरको शीर्षमा ठूलो मात्रामा घटनाहरू व्यवस्थापन गर्न र अन्य अनुप्रयोगहरूसँग एकीकरण प्रदान गर्न निर्माण "
-"गर्दछ। तपाईँले विभिन्न अनलाइन क्यालेन्डरिङ सेवाहरू (जस्तै नेक्स्टक्लाउड, गुगल क्यालेन्डर, र क्याल्डाभ / वेबडीएभी "
-"सर्भर) बाट क्यालेन्डरहरू थप्न सक्नुहुन्छ, जसले तपाईंलाई धेरै उपकरणहरू र प्लेटफर्महरूमा तपाईंको घटनाहरू समक्रमण "
-"गर्न सक्षम बनाउँदछ। जिनोम क्यालेन्डरले स्थानीय र अफलाइन क्यालेन्डरिङलाई पनि समर्थन गर्दछ, त्यसैले तपाईँले "
-"यसलाई यात्रा गर्दा (वा सभ्यताको पतन पछि) कहीं पनि र कुनै पनि समयमा प्रयोग गर्न सक्नुहुन्छ।"
+"नवीनतम जिनोम टेक्नोलोजीहरू र डिजाइन उत्तम अभ्यासहरू एकीकृत गर्दै, जिनोम "
+"क्यालेन्डरले परिपक्व इभोल्युसन डेटा सर्भरको शीर्षमा ठूलो मात्रामा घटनाहरू "
+"व्यवस्थापन गर्न र अन्य अनुप्रयोगहरूसँग एकीकरण प्रदान गर्न निर्माण गर्दछ। "
+"तपाईँले विभिन्न अनलाइन क्यालेन्डरिङ सेवाहरू (जस्तै नेक्स्टक्लाउड, गुगल "
+"क्यालेन्डर, र क्याल्डाभ / वेबडीएभी सर्भर) बाट क्यालेन्डरहरू थप्न सक्नुहुन्छ,"
+" जसले तपाईंलाई धेरै उपकरणहरू र प्लेटफर्महरूमा तपाईंको घटनाहरू समक्रमण गर्न "
+"सक्षम बनाउँदछ। जिनोम क्यालेन्डरले स्थानीय र अफलाइन क्यालेन्डरिङलाई पनि "
+"समर्थन गर्दछ, त्यसैले तपाईँले यसलाई यात्रा गर्दा (वा सभ्यताको पतन पछि) कहीं "
+"पनि र कुनै पनि समयमा प्रयोग गर्न सक्नुहुन्छ।"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:39
-msgid "Week view"
-msgstr "साप्ताहिक दृश्य"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+#, fuzzy
+#| msgid "Year view"
+msgid "Day view"
+msgstr "बार्सिक दृश्य"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:43
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
 msgid "Month view"
 msgstr "महिना दृश्य"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:47
-msgid "Event editor"
-msgstr "घटना सम्पादक"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
+msgid "Week view"
+msgstr "साप्ताहिक दृश्य"
 
 #. Translators: %1$s is the start date and %2$s is the end date.
-#. Translators: %1$s is the start date, and %2$s. For example: June 21 - November 29, 2022
-#: src/core/gcal-event.c:1902 src/gui/gcal-event-popover.c:422
-#, c-format
-msgid "%1$s — %2$s"
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
+#: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
+#, fuzzy, c-format
+#| msgid "%1$s — %2$s"
+msgid "%1$s – %2$s"
 msgstr "%1$s — %2$s"
 
-#.
 #. * Translators: %1$s is the start date, %2$s is the start time,
 #. * %3$s is the end date, and %4$s is the end time.
-#.
-#: src/core/gcal-event.c:1910
-#, c-format
-msgid "%1$s %2$s — %3$s %4$s"
+#: src/core/gcal-event.c:1945
+#, fuzzy, c-format
+#| msgid "%1$s %2$s — %3$s %4$s"
+msgid "%1$s %2$s – %3$s %4$s"
 msgstr "%1$s %2$s — %3$s %4$s"
 
-#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end hour
-#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is the end hour
-#: src/core/gcal-event.c:1926 src/gui/gcal-quick-add-popover.c:471
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
+#: src/core/gcal-event.c:1961
 #, c-format
 msgid "%1$s, %2$s – %3$s"
 msgstr "%1$s, %2$s – %3$s"
 
-#: src/gui/calendar-management/calendar-row.ui:19
+#: src/gui/calendar-management/calendar-row.blp:20
 msgid "Read-Only Calendar"
 msgstr "पढ्ने मात्र पात्रो"
 
-#: src/gui/calendar-management/calendar-row.ui:29
+#: src/gui/calendar-management/calendar-row.blp:29
 msgid "Display Calendar"
 msgstr "पात्रो प्रदर्शन गर्नुहोस्"
 
-#: src/gui/calendar-management/calendar-row.ui:39
+#: src/gui/calendar-management/calendar-row.blp:39
 msgid "Edit calendar"
 msgstr "पात्रो सम्पादन गर्नुहोस्"
 
-#: src/gui/calendar-management/gcal-calendar-management-dialog.ui:4
+#: src/gui/calendar-management/gcal-calendar-management-dialog.blp:5
 msgid "Calendar Settings"
 msgstr "पात्रो सेटिङ्"
 
+#: src/gui/calendar-management/gcal-calendars-page.blp:5
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
+msgid "Calendars"
+msgstr "पात्रोहरू"
+
+#: src/gui/calendar-management/gcal-calendars-page.blp:37
+msgid "_Add Calendar"
+msgstr "पात्रो थप्नुहोस्"
+
 #. Create the new toast
 #. TRANSLATORS: %s is a calendar name.
-#: src/gui/calendar-management/gcal-calendars-page.c:358
+#: src/gui/calendar-management/gcal-calendars-page.c:349
 #, c-format
 msgid "Calendar “%s” removed"
 msgstr "क्यालेन्डर \"%s\" हटाइयो"
 
-#: src/gui/calendar-management/gcal-calendars-page.c:363 src/gui/gcal-window.c:823
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
 msgid "_Undo"
 msgstr "पूर्वावस्थामा फर्काउनुहोस्"
 
-#: src/gui/calendar-management/gcal-calendars-page.ui:4
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:111
-msgid "Calendars"
-msgstr "पात्रोहरू"
-
-#: src/gui/calendar-management/gcal-calendars-page.ui:67
-msgid "_Add Calendar"
-msgstr "पात्रो थप्नुहोस्"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.c:190
-msgid "Calendar URL"
-msgstr "पात्रो यूआरएल"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.c:208
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:65
-#: src/gui/event-editor/gcal-summary-section.ui:24 src/gui/gcal-event-popover.ui:165
-#: src/gui/importer/gcal-import-file-row.c:177
-msgid "Location"
-msgstr "स्थान"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.c:209
-msgid "On This Computer"
-msgstr "यस कम्प्युटरमा"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:4
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:5
 msgid "Edit Calendar"
 msgstr "पात्रो सम्पादन गर्नुहोस्"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:34
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:19
 msgid "Account"
 msgstr "खाता"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:42
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:27
 msgid "Open in Settings"
 msgstr "सेटिङ्गमा खोल्नुहोस्"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:82
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:28
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
+msgid "Location"
+msgstr "स्थान"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:20
 msgid "Calendar Name"
 msgstr "पात्रो नाम"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:89
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:36
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:25
 msgid "Color"
 msgstr "रङ्ग"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:110
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:74
 msgid "_Display Calendar"
 msgstr "पात्रो प्रदर्शन गर्नुहोस्"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:117
-msgid "Default _Calendar"
-msgstr "पूर्वनिर्धारित पात्रो"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:82
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "_Export Calendar"
+msgstr "पात्रो भित्र्याउनुहोस्"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:118
-msgid "Add new events to this calendar by default"
-msgstr "पूर्वनिर्धारित रूपमा यो पात्रोमा नयाँ घटनाहरू थप्नुहोस्"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:132
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
 msgid "_Remove Calendar"
 msgstr "पात्रो हटाउनुहोस्"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.c:117
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:174
+msgid "Calendar URL"
+msgstr "पात्रो यूआरएल"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:192
+msgid "On This Computer"
+msgstr "यस कम्प्युटरमा"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:338
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "Export Calendar"
+msgstr "पात्रो भित्र्याउनुहोस्"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:5
+msgid "New Calendar"
+msgstr "नयाँ पात्रो"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:17
+msgid "Create a Local Calendar"
+msgstr "स्थानीय पात्रो सिर्जना गर्नुहोस्"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:42
+msgid "Connect to an Online Calendar"
+msgstr "अनलाइन पात्रोमा जडान गर्नुहोस्"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:50
+msgid ""
+"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
+"be updated by the provider will be added as read-only."
+msgstr ""
+"एचटीटीपीएस, क्यालडाभ, वा वेबकल यूआरएलसमर्थित छन्। अनलाइन क्यालेन्डरहरू जुन "
+"केवल प्रदायकद्वारा अद्यावधिक गर्न सकिन्छ पढ्नको लागि मात्र थपगरिनेछ।"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:111
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"यदि पात्रो तपाइँको अनलाईन खाताहरू मध्ये एक हो भने, तपाइँ यसलाई <a "
+"href=\"GOA\"> अनलाइन खाता सेटिङहरू </a> मार्फत थप्न सक्नुहुनेछ।."
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
+msgctxt "button"
+msgid "Add Calendar"
+msgstr "पात्रो थप्नुहोस्"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:145
+msgid "Credentials"
+msgstr "प्रमाणपत्रहरू"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
+msgid "User"
+msgstr "प्रयोगकर्ता"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:155
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
+msgid "_Cancel"
+msgstr "_रद्द गर्नुहोस्"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:166
+msgid "_Connect"
+msgstr "जडान गर्नुहोस्"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:109
 #, c-format
 msgid "Add Calendar"
 msgid_plural "Add %1$u Calendars"
 msgstr[0] "पात्रो थप्नुहोस्"
 msgstr[1] "पात्रो %1$u  थप्नुहोस्"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.c:124
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:160
-msgctxt "button"
-msgid "Add Calendar"
-msgstr "पात्रो थप्नुहोस्"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.c:332
+#: src/gui/calendar-management/gcal-new-calendar-page.c:324
 msgid "The URL you have entered appears to be invalid."
 msgstr "तपाईँले प्रविष्ट गर्नुभएको यूआरएल अवैध देखिन्छ ।"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.c:385
+#: src/gui/calendar-management/gcal-new-calendar-page.c:379
 msgid "A valid user and password are required to connect to this calendar."
 msgstr "यो पात्रोमा जडान गर्न वैध प्रयोगकर्ता र पासवर्ड आवश्यक पर्दछ ।"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:4
-msgid "New Calendar"
-msgstr "नयाँ पात्रो"
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "पात्रो"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:23
-msgid "Create a Local Calendar"
-msgstr "स्थानीय पात्रो सिर्जना गर्नुहोस्"
+#: src/gui/common/gcal-calendar-row.c:74
+msgid "This calendar is hidden"
+msgstr "यो पात्रो लुकेको छ"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:60
-msgid "Connect to an Online Calendar"
-msgstr "अनलाइन पात्रोमा जडान गर्नुहोस्"
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
+msgid "Month"
+msgstr "महिना"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:70
-msgid ""
-"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only be updated by "
-"the provider will be added as read-only."
-msgstr ""
-"एचटीटीपीएस, क्यालडाभ, वा वेबकल यूआरएलसमर्थित छन्। अनलाइन क्यालेन्डरहरू जुन केवल प्रदायकद्वारा अद्यावधिक "
-"गर्न सकिन्छ पढ्नको लागि मात्र थपगरिनेछ।"
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous View"
+msgid "Previous Month"
+msgstr "पहिलाको हेराइ"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:135
-msgid ""
-"If the calendar belongs to one of your online accounts, you can add it through the <a "
-"href=\"GOA\">online account settings</a>."
-msgstr ""
-"यदि पात्रो तपाइँको अनलाईन खाताहरू मध्ये एक हो भने, तपाइँ यसलाई <a href=\"GOA\"> अनलाइन खाता सेटिङहरू "
-"</a> मार्फत थप्न सक्नुहुनेछ।."
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+#, fuzzy
+#| msgid "Month"
+msgid "Next Month"
+msgstr "महिना"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:183
-msgid "Credentials"
-msgstr "प्रमाणपत्रहरू"
+#: src/gui/common/gcal-date-chooser.blp:34
+msgid "Year"
+msgstr "वर्ष"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:191
-msgid "User"
-msgstr "प्रयोगकर्ता"
+#: src/gui/common/gcal-date-chooser.blp:35
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous View"
+msgid "Previous Year"
+msgstr "पहिलाको हेराइ"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:196
-msgid "Password"
-msgstr "पासवर्ड"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:207
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:16
-#: src/gui/importer/gcal-import-dialog.ui:19 src/utils/gcal-utils.c:1162
-msgid "_Cancel"
-msgstr "_रद्द गर्नुहोस्"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:208
-msgid "_Connect"
-msgstr "जडान गर्नुहोस्"
-
-#: src/gui/event-editor/gcal-alarm-row.c:85
-#, c-format
-msgid "%1$u day, %2$u hour, and %3$u minute before"
-msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
-msgstr[0] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
-msgstr[1] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:89
-#, c-format
-msgid "%1$u day, %2$u hours, and %3$u minute before"
-msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
-msgstr[0] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
-msgstr[1] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:95
-#, c-format
-msgid "%1$u days, %2$u hour, and %3$u minute before"
-msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
-msgstr[0] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
-msgstr[1] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:99
-#, c-format
-msgid "%1$u days, %2$u hours, and %3$u minute before"
-msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
-msgstr[0] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
-msgstr[1] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:114
-#, c-format
-msgid "%1$u day and %2$u hour before"
-msgid_plural "%1$u day and %2$u hours before"
-msgstr[0] "%1$u दिन र %2$u घण्टा अघि"
-msgstr[1] "%1$u दिन र %2$u घण्टा अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:118
-#, c-format
-msgid "%1$u days and %2$u hour before"
-msgid_plural "%1$u days and %2$u hours before"
-msgstr[0] "%1$u दिन र %2$u घण्टा अघि"
-msgstr[1] "%1$u दिन र %2$u घण्टा अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:134
-#, c-format
-msgid "%1$u day and %2$u minute before"
-msgid_plural "%1$u day and %2$u minutes before"
-msgstr[0] "%1$u दिन र %2$u मिनेट अघि"
-msgstr[1] "%1$u दिन र %2$u मिनेट अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:138
-#, c-format
-msgid "%1$u days and %2$u minute before"
-msgid_plural "%1$u days and %2$u minutes before"
-msgstr[0] "%1$u दिन र %2$u मिनेट अघि"
-msgstr[1] "%1$u दिन र %2$u मिनेट अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:148
-#, c-format
-msgid "%1$u day before"
-msgid_plural "%1$u days before"
-msgstr[0] "%1$u दिन अगाडि"
-msgstr[1] "%1$u दिन पहिला"
-
-#: src/gui/event-editor/gcal-alarm-row.c:166
-#, c-format
-msgid "%1$u hour and %2$u minute before"
-msgid_plural "%1$u hour and %2$u minutes before"
-msgstr[0] "%1$u घण्टा र %2$u मिनेट अघि"
-msgstr[1] "%1$u घण्टा र %2$u मिनेट अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:170
-#, c-format
-msgid "%1$u hours and %2$u minute before"
-msgid_plural "%1$u hours and %2$u minutes before"
-msgstr[0] "%1$u घण्टा र %2$u मिनेट अघि"
-msgstr[1] "%1$u घण्टा र %2$u मिनेट अघि"
-
-#: src/gui/event-editor/gcal-alarm-row.c:180
-#, c-format
-msgid "%1$u hour before"
-msgid_plural "%1$u hours before"
-msgstr[0] "%1$u घन्टा अगाडि"
-msgstr[1] "%1$u घण्टा पहिला"
-
-#: src/gui/event-editor/gcal-alarm-row.c:192
-#, c-format
-msgid "%1$u minute before"
-msgid_plural "%1$u minutes before"
-msgstr[0] "%1$u मिनेट अगाडि"
-msgstr[1] "%1$u मिनेट पहिला"
-
-#: src/gui/event-editor/gcal-alarm-row.c:199
-msgid "Event start time"
-msgstr "कार्य सुरुआत समय"
-
-#: src/gui/event-editor/gcal-alarm-row.ui:8
-msgid "Toggle Alarm Sound"
-msgstr "संसूचक ध्वनि टगल गर्नुहोस्"
-
-#: src/gui/event-editor/gcal-alarm-row.ui:20
-msgid "Remove Alarm"
-msgstr "अलार्म हटाउनुहोस्"
+#: src/gui/common/gcal-date-chooser.blp:36
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next View"
+msgid "Next Year"
+msgstr "अर्को हेराइ"
 
 #. Translators: Calendar grid abbreviation for Sunday.
 #. *
@@ -418,286 +390,479 @@ msgstr "अलार्म हटाउनुहोस्"
 #. *
 #. * Please make sure these abbreviations match GNOME Shell's
 #. * abbreviations for your language.
-#.
-#: src/gui/event-editor/gcal-date-chooser.c:272
+#: src/gui/common/gcal-date-chooser.c:333
 msgctxt "grid sunday"
 msgid "S"
 msgstr "आइत"
 
 #. Translators: Calendar grid abbreviation for Monday
-#: src/gui/event-editor/gcal-date-chooser.c:277
+#: src/gui/common/gcal-date-chooser.c:338
 msgctxt "grid monday"
 msgid "M"
 msgstr "M"
 
 #. Translators: Calendar grid abbreviation for Tuesday
-#: src/gui/event-editor/gcal-date-chooser.c:282
+#: src/gui/common/gcal-date-chooser.c:343
 msgctxt "grid tuesday"
 msgid "T"
 msgstr "मंगल"
 
 #. Translators: Calendar grid abbreviation for Wednesday
-#: src/gui/event-editor/gcal-date-chooser.c:287
+#: src/gui/common/gcal-date-chooser.c:348
 msgctxt "grid wednesday"
 msgid "W"
 msgstr "बुध"
 
 #. Translators: Calendar grid abbreviation for Thursday
-#: src/gui/event-editor/gcal-date-chooser.c:292
+#: src/gui/common/gcal-date-chooser.c:353
 msgctxt "grid thursday"
 msgid "T"
 msgstr "बिहि"
 
 #. Translators: Calendar grid abbreviation for Friday
-#: src/gui/event-editor/gcal-date-chooser.c:297
+#: src/gui/common/gcal-date-chooser.c:358
 msgctxt "grid friday"
 msgid "F"
 msgstr "शुक्र"
 
 #. Translators: Calendar grid abbreviation for Saturday
-#: src/gui/event-editor/gcal-date-chooser.c:302
+#: src/gui/common/gcal-date-chooser.c:363
 msgctxt "grid saturday"
 msgid "S"
 msgstr "शनि"
 
-#: src/gui/event-editor/gcal-date-chooser-row.ui:15
+#: src/gui/event-editor/gcal-alarm-row.blp:8
+msgid "Remove Alarm"
+msgstr "अलार्म हटाउनुहोस्"
+
+#: src/gui/event-editor/gcal-alarm-row.c:88
+#, c-format
+msgid "%1$u day, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
+msgstr[0] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
+msgstr[1] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:92
+#, c-format
+msgid "%1$u day, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
+msgstr[0] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
+msgstr[1] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:98
+#, c-format
+msgid "%1$u days, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
+msgstr[0] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
+msgstr[1] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:102
+#, c-format
+msgid "%1$u days, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
+msgstr[0] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
+msgstr[1] "%1$u दिन, %2$u घण्टा, र %3$u मिनेट अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:117
+#, c-format
+msgid "%1$u day and %2$u hour before"
+msgid_plural "%1$u day and %2$u hours before"
+msgstr[0] "%1$u दिन र %2$u घण्टा अघि"
+msgstr[1] "%1$u दिन र %2$u घण्टा अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:121
+#, c-format
+msgid "%1$u days and %2$u hour before"
+msgid_plural "%1$u days and %2$u hours before"
+msgstr[0] "%1$u दिन र %2$u घण्टा अघि"
+msgstr[1] "%1$u दिन र %2$u घण्टा अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:137
+#, c-format
+msgid "%1$u day and %2$u minute before"
+msgid_plural "%1$u day and %2$u minutes before"
+msgstr[0] "%1$u दिन र %2$u मिनेट अघि"
+msgstr[1] "%1$u दिन र %2$u मिनेट अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:141
+#, c-format
+msgid "%1$u days and %2$u minute before"
+msgid_plural "%1$u days and %2$u minutes before"
+msgstr[0] "%1$u दिन र %2$u मिनेट अघि"
+msgstr[1] "%1$u दिन र %2$u मिनेट अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:151
+#, c-format
+msgid "%1$u day before"
+msgid_plural "%1$u days before"
+msgstr[0] "%1$u दिन अगाडि"
+msgstr[1] "%1$u दिन पहिला"
+
+#: src/gui/event-editor/gcal-alarm-row.c:169
+#, c-format
+msgid "%1$u hour and %2$u minute before"
+msgid_plural "%1$u hour and %2$u minutes before"
+msgstr[0] "%1$u घण्टा र %2$u मिनेट अघि"
+msgstr[1] "%1$u घण्टा र %2$u मिनेट अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:173
+#, c-format
+msgid "%1$u hours and %2$u minute before"
+msgid_plural "%1$u hours and %2$u minutes before"
+msgstr[0] "%1$u घण्टा र %2$u मिनेट अघि"
+msgstr[1] "%1$u घण्टा र %2$u मिनेट अघि"
+
+#: src/gui/event-editor/gcal-alarm-row.c:183
+#, c-format
+msgid "%1$u hour before"
+msgid_plural "%1$u hours before"
+msgstr[0] "%1$u घन्टा अगाडि"
+msgstr[1] "%1$u घण्टा पहिला"
+
+#: src/gui/event-editor/gcal-alarm-row.c:195
+#, c-format
+msgid "%1$u minute before"
+msgid_plural "%1$u minutes before"
+msgstr[0] "%1$u मिनेट अगाडि"
+msgstr[1] "%1$u मिनेट पहिला"
+
+#: src/gui/event-editor/gcal-alarm-row.c:202
+msgid "Event start time"
+msgstr "कार्य सुरुआत समय"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+#, fuzzy
+#| msgid "No results found"
+msgid "Not responded"
+msgstr "नतिजा भेटिएन"
+
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
+msgid "Copy email"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-row.c:108
+#, fuzzy
+#| msgid "Delete Event"
+msgid "Delegated to: "
+msgstr "घटना मेट्नुहोस्"
+
+#: src/gui/event-editor/gcal-attendee-row.c:124
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "स्थान"
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
+#, c-format
+msgid "%1$u accepted"
+msgid_plural "%1$u accepted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#, fuzzy, c-format
+#| msgid "%1$u day before"
+#| msgid_plural "%1$u days before"
+msgid "%1$u maybe"
+msgid_plural "%1$u maybe"
+msgstr[0] "%1$u दिन अगाडि"
+msgstr[1] "%1$u दिन पहिला"
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
+#, c-format
+msgid "%1$u declined"
+msgid_plural "%1$u declined"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
+#, c-format
+msgid "%1$u delegated"
+msgid_plural "%1$u delegated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
+#, fuzzy, c-format
+#| msgid "%1$u minute before"
+#| msgid_plural "%1$u minutes before"
+msgid "%1$u not responded"
+msgid_plural "%1$u not responded"
+msgstr[0] "%1$u मिनेट अगाडि"
+msgstr[1] "%1$u मिनेट पहिला"
+
+#: src/gui/event-editor/gcal-attendees-section.blp:15
+msgid "Resources"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-chooser-row.blp:12
 msgid "Edit Date"
 msgstr "मिति सम्पादन गर्नुहोस्"
 
-#: src/gui/event-editor/gcal-date-chooser-row.ui:38
+#: src/gui/event-editor/gcal-date-chooser-row.blp:33
 msgid "Edit date"
 msgstr "मिति सम्पादन गर्नुहोस्"
 
-#. Translators: "%1$s" is the timezone identifier (e.g. UTC, America/Sao_Paulo)
-#. * and "%2$s" is the timezone offset (e.g. UTC-3).
-#.
-#: src/gui/event-editor/gcal-date-time-chooser.c:141
-#, c-format
-#| msgid "%1$s, %2$s"
-msgid "%1$s (%2$s)"
-msgstr "%1$s (%2$s)"
-
-#: src/gui/event-editor/gcal-date-time-chooser.c:205
-#: src/gui/event-editor/gcal-date-time-chooser.c:270
-#: src/gui/event-editor/gcal-date-time-chooser.ui:90 src/gui/views/gcal-week-hour-bar.c:57
-msgid "AM"
-msgstr "पूर्वाह्न"
-
-#: src/gui/event-editor/gcal-date-time-chooser.c:205
-#: src/gui/event-editor/gcal-date-time-chooser.ui:96 src/gui/views/gcal-week-hour-bar.c:57
-msgid "PM"
-msgstr "अपराह्न"
-
-#: src/gui/event-editor/gcal-date-time-chooser.ui:7
+#: src/gui/event-editor/gcal-date-time-chooser.blp:6
 msgid "Date"
 msgstr "मिति"
 
-#: src/gui/event-editor/gcal-date-time-chooser.ui:14
+#: src/gui/event-editor/gcal-date-time-chooser.blp:12
 msgid "Time"
 msgstr "समय"
 
-#: src/gui/event-editor/gcal-date-time-chooser.ui:26
-#: src/gui/event-editor/gcal-time-chooser-row.ui:15
+#: src/gui/event-editor/gcal-date-time-chooser.blp:22
 msgid "Edit Time"
 msgstr "समय सम्पादन"
 
-#: src/gui/event-editor/gcal-date-time-chooser.ui:65
+#: src/gui/event-editor/gcal-date-time-chooser.blp:55
 msgid ":"
 msgstr ":"
 
-#: src/gui/event-editor/gcal-date-time-chooser.ui:109
-#: src/gui/event-editor/gcal-date-time-chooser.ui:120
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
+#: src/gui/views/gcal-week-hour-bar.c:57
+msgid "AM"
+msgstr "पूर्वाह्न"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/views/gcal-week-hour-bar.c:57
+msgid "PM"
+msgstr "अपराह्न"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
 msgid "Change Timezone"
 msgstr "समय क्षेत्र परिवर्तन गर्नुहोस्"
 
-#: src/gui/event-editor/gcal-date-time-chooser.ui:133
-#: src/gui/event-editor/gcal-time-chooser-row.ui:35
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
 msgid "Edit time"
 msgstr "समय सम्पादन"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:120
-msgid "_Save"
-msgstr "बचत गर्नुस"
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
+#. * and "%2$s" is the timezone offset (e.g. UTC-3).
+#: src/gui/event-editor/gcal-date-time-chooser.c:144
+#, c-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:120
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:23
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
 msgid "_Done"
 msgstr "गरियो"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:688
-msgid "New Event"
-msgstr "नया घटना"
-
-#: src/gui/event-editor/gcal-event-editor-dialog.c:690
-msgid "Event Details"
-msgstr "घटना विवरण"
-
-#: src/gui/event-editor/gcal-event-editor-dialog.c:692
-msgid "Edit Event"
-msgstr "घटना सम्पादन गर्नुहोस्"
-
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:37
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
 msgid "This event is in a read-only calendar. It cannot be edited or deleted."
-msgstr "यो घटना पढ्नका लागि मात्र क्यालेन्डरमा छ । यसलाई सम्पादन वा मेट्न सकिदैन ।."
+msgstr ""
+"यो घटना पढ्नका लागि मात्र क्यालेन्डरमा छ । यसलाई सम्पादन वा मेट्न सकिदैन ।."
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:81
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
 msgid "Reminders"
 msgstr "स्मरणपत्र"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:93
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Delete Event"
+msgstr "घटना मेट्नुहोस्"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+msgid "_Save"
+msgstr "बचत गर्नुस"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:155
+msgid "New Event"
+msgstr "नया घटना"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:157
+msgid "Event Details"
+msgstr "घटना विवरण"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:159
+msgid "Edit Event"
+msgstr "घटना सम्पादन गर्नुहोस्"
+
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
 msgid "Notes"
 msgstr "द्रष्टव्यहरू"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:110
-msgid "Delete Event"
-msgstr "घटना मेट्नुहोस्"
+#: src/gui/event-editor/gcal-organizer-row.blp:5
+msgid "Organizer"
+msgstr ""
 
-#: src/gui/event-editor/gcal-reminders-section.ui:17
+#: src/gui/event-editor/gcal-reminders-section.blp:15
 msgid "Add Reminder"
 msgstr "रिमाइन्डर थप्नुहोस्"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:41
+#: src/gui/event-editor/gcal-reminders-section.blp:40
 msgid "Event start"
 msgstr "कार्य सुरुआत समय"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:47
+#: src/gui/event-editor/gcal-reminders-section.blp:45
 msgid "5 Minutes"
 msgstr "५ मिनेट"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:53
+#: src/gui/event-editor/gcal-reminders-section.blp:50
 msgid "10 Minutes"
 msgstr "१० मिनेट"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:59
+#: src/gui/event-editor/gcal-reminders-section.blp:55
 msgid "15 Minutes"
 msgstr "१५ मिनेट"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:65
+#: src/gui/event-editor/gcal-reminders-section.blp:60
 msgid "30 Minutes"
 msgstr "३० मिनेट"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:71
+#: src/gui/event-editor/gcal-reminders-section.blp:65
 msgid "1 Hour"
 msgstr "१ घन्टा"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:77
+#: src/gui/event-editor/gcal-reminders-section.blp:70
 msgid "1 Day"
 msgstr "१ दिन"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:83
+#: src/gui/event-editor/gcal-reminders-section.blp:75
 msgid "2 Days"
 msgstr "२ दिन"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:89
+#: src/gui/event-editor/gcal-reminders-section.blp:80
 msgid "3 Days"
 msgstr "३ दिन"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:95
+#: src/gui/event-editor/gcal-reminders-section.blp:85
 msgid "1 Week"
 msgstr "१ हप्ता"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:12
+#: src/gui/event-editor/gcal-schedule-section.blp:16
 msgid "_All Day"
 msgstr "दिनभर"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:19
-msgid "_Time Slot"
-msgstr "समय स्लट"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:32
-#: src/gui/event-editor/gcal-schedule-section.ui:53
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
 msgid "Start Date"
 msgstr "सुरुआत मिति"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:44
-#: src/gui/event-editor/gcal-schedule-section.ui:61
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
 msgid "End Date"
 msgstr "समाप्ति मिति"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:54
+#: src/gui/event-editor/gcal-schedule-section.blp:37
+msgid "_Time Slot"
+msgstr "समय स्लट"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:47
 msgid "Start Time"
 msgstr "सुरुआत समय"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:62
+#: src/gui/event-editor/gcal-schedule-section.blp:54
 msgid "End Time"
 msgstr "समाप्ति समय"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:74
+#: src/gui/event-editor/gcal-schedule-section.blp:67
 msgid "Repeat"
 msgstr "दोहो-याउनु"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:79
+#: src/gui/event-editor/gcal-schedule-section.blp:72
 msgid "No Repeat"
 msgstr "नदोहो-याउनु"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:80
+#: src/gui/event-editor/gcal-schedule-section.blp:73
 msgid "Daily"
 msgstr "दैनिक"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:81
+#: src/gui/event-editor/gcal-schedule-section.blp:74
 msgid "Monday – Friday"
 msgstr "सोमबार - शुक्रबार"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:82
+#: src/gui/event-editor/gcal-schedule-section.blp:75
 msgid "Weekly"
 msgstr "साप्ताहिक"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:83
+#: src/gui/event-editor/gcal-schedule-section.blp:76
 msgid "Monthly"
 msgstr "मासिक"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:84
+#: src/gui/event-editor/gcal-schedule-section.blp:77
 msgid "Yearly"
 msgstr "वार्षिक"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:95
+#: src/gui/event-editor/gcal-schedule-section.blp:85
 msgid "End Repeat"
 msgstr "नदोहो-याउनुहोस्"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:100
+#: src/gui/event-editor/gcal-schedule-section.blp:90
 msgid "Forever"
 msgstr "सधै"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:101
-#: src/gui/event-editor/gcal-schedule-section.ui:114
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
 msgid "Number of Occurrences"
 msgstr "घटना सङ्ख्याहरू"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:102
+#: src/gui/event-editor/gcal-schedule-section.blp:92
 msgid "Until Date"
 msgstr "मिति सम्म"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:133
+#: src/gui/event-editor/gcal-schedule-section.blp:115
 msgid "End Repeat Date"
 msgstr "मिति नदोहो-याउनुहोस्"
 
-#: src/gui/event-editor/gcal-summary-section.ui:16 src/gui/importer/gcal-import-file-row.c:176
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
 msgid "Title"
 msgstr "शिर्षक"
 
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:5
+msgid "Select Timezone"
+msgstr "टाइमजोन चयन गर्नुहोस्"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:16
+msgid "Search Locations"
+msgstr "स्थान (हरूमा) खोजी गर्नुहोस्"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:29
+msgid "Search for a Timezone"
+msgstr "टाइमजोनका लागि खोजी गर्नुहोस्"
+
 #. Translators: "%1$s" is the city / region name, and
 #. * "%2$s" is the country name (already localized).
-#.
-#: src/gui/event-editor/gcal-time-zone-dialog.c:84
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
 #, c-format
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
-#: src/gui/event-editor/gcal-time-zone-dialog.ui:4
-msgid "Select Timezone"
-msgstr "टाइमजोन चयन गर्नुहोस्"
-
-#: src/gui/event-editor/gcal-time-zone-dialog.ui:16
-msgid "Search Locations"
-msgstr "स्थान (हरूमा) खोजी गर्नुहोस्"
-
-#: src/gui/event-editor/gcal-time-zone-dialog.ui:31
-msgid "Search for a Timezone"
-msgstr "टाइमजोनका लागि खोजी गर्नुहोस्"
-
 #: src/gui/gcal-application.c:58
-msgid "Quit GNOME Calendar"
-msgstr "जिनोमको पात्रोबाट बाहिरिनुहोस्"
+msgid "Quit Panchangam"
+msgstr "Panchangam बाट बाहिर निस्कनुहोस्"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -723,80 +888,100 @@ msgstr "प्रतिलिपि अधिकार © 2012–%d पात्
 #: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr ""
-"pawan chitrakar <chautari@gmail.com>,Jyotsna Shrestha <jyoshrestha@hotmail.com>,Ganesh "
-"Ghimire <gghimire@gmail.com>,Shiva  Pokharel <pokharelshiva@hotmail.com>,Jaydeep Bhusal "
-"<zaydeep@hotmail.com>,Mahesh Subedi <submanesh@hotmail.com>,Shyam Krishna Bal "
-"<shyamkrishna_bal@yahoo.com>.#"
+"pawan chitrakar <chautari@gmail.com>,Jyotsna Shrestha "
+"<jyoshrestha@hotmail.com>,Ganesh Ghimire <gghimire@gmail.com>,Shiva  "
+"Pokharel <pokharelshiva@hotmail.com>,Jaydeep Bhusal "
+"<zaydeep@hotmail.com>,Mahesh Subedi <submanesh@hotmail.com>,Shyam Krishna "
+"Bal <shyamkrishna_bal@yahoo.com>.#"
 
-#: src/gui/gcal-application.c:243 src/gui/gcal-window.ui:355
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
 msgid "Weather"
 msgstr "मौसम"
 
-#: src/gui/gcal-calendar-button.ui:6
-msgid "Manage Calendars"
-msgstr "पात्रो ब्यवस्था गर्नुहोस"
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:8
-msgid "_Calendars"
-msgstr "पात्रोहरू"
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:37
-msgid "_Synchronize Calendars"
-msgstr "पात्रोहरू समायोजन गर्नुहोस्"
+#. * Translators: %OB is the month name and %Y is the year.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-calendar-navigation-button.c:106
+msgid "%OB %Y"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:41
-msgid "_Manage Calendars…"
-msgstr "पात्रो ब्यवस्था गर्नुहोस…"
+#: src/gui/gcal-event-popover.blp:59
+msgid ""
+"<b>This event is part of a read-only calendar</b>\n"
+"    You cannot delete or change this event."
+msgstr ""
+"<b>यो घटना पढ्ने मात्र क्यालेन्डरको भाग हो</b>\n"
+"तपाईँले यो घटना मेट्न वा परिवर्तन गर्न सक्नुहुन्न ।."
 
-#: src/gui/gcal-calendar-combo-row-item.c:70
-msgid "This calendar is hidden"
-msgstr "यो पात्रो लुकेको छ"
+#: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
+#, fuzzy
+#| msgid "Edit Event"
+msgid "Export Event"
+msgstr "घटना सम्पादन गर्नुहोस्"
 
-#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:253
+#: src/gui/gcal-event-popover.blp:104
+msgid "No event notes"
+msgstr "घटना टिपोट छैन"
+
+#: src/gui/gcal-event-popover.blp:170
+#, fuzzy
+#| msgid "Location"
+msgid "Open Location"
+msgstr "स्थान"
+
+#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:199
 msgid "January"
 msgstr "जनवरी"
 
-#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:254
+#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:200
 msgid "February"
 msgstr "फेब्रुअरी"
 
-#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:255
+#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:201
 msgid "March"
 msgstr "मार्च"
 
-#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:256
+#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:202
 msgid "April"
 msgstr "अप्रेल"
 
-#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:257
+#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:203
 msgid "May"
 msgstr "मे"
 
-#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:258
+#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:204
 msgid "June"
 msgstr "जून"
 
-#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:259
+#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:205
 msgid "July"
 msgstr "जुलाई"
 
-#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:260
+#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:206
 msgid "August"
 msgstr "अगस्ट"
 
-#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:261
+#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:207
 msgid "September"
 msgstr "सेप्टेम्बर"
 
-#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:262
+#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:208
 msgid "October"
 msgstr "अक्टोबर"
 
-#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:263
+#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:209
 msgid "November"
 msgstr "नोभेम्बर"
 
-#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:264
+#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:210
 msgid "December"
 msgstr "डिसेम्बर"
 
@@ -815,105 +1000,88 @@ msgstr "भोलि %s"
 msgid "Yesterday %s"
 msgstr "हिजो %s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$ is the hour. This format string results in dates
 #. * like "November 21, 22:00".
-#.
 #: src/gui/gcal-event-popover.c:178
 #, c-format
 msgid "%1$s %2$d, %3$s"
 msgstr "%1$s %2$d, %3$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, and %4$s is the hour. This format string
 #. * results in dates like "November 21, 2020, 22:00".
-#.
 #: src/gui/gcal-event-popover.c:190
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s"
 msgstr "%1$s %2$d, %3$d, %4$s"
 
 #: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
-#: src/gui/views/gcal-agenda-view.c:197
+#: src/gui/views/gcal-agenda-view-day-row.c:77
 msgid "Today"
 msgstr "आज"
 
 #: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
-#: src/gui/views/gcal-agenda-view.c:199
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
 msgid "Tomorrow"
 msgstr "भोलि"
 
 #: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
-#: src/gui/views/gcal-agenda-view.c:201
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
 msgid "Yesterday"
 msgstr "हिजो"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), and %2$d is
 #. * the day of month. This format string results in dates like
 #. * "November 21".
-#.
 #: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
 #, c-format
 msgid "%1$s %2$d"
 msgstr "%1$s %2$d"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$d is the year. This format string results in dates
 #. * like "November 21, 2020".
-#.
 #: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
 #, c-format
 msgid "%1$s %2$d, %3$d"
 msgstr "%1$s %2$d, %3$d"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Today, 19:00 — 22:00"
-#.
+#. * example: "Today, 19:00 – 22:00"
 #: src/gui/gcal-event-popover.c:264
-#, c-format
-msgid "Today, %1$s — %2$s"
+#, fuzzy, c-format
+#| msgid "Today, %1$s — %2$s"
+msgid "Today, %1$s – %2$s"
 msgstr "आज, %1$s — %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
+#. * example: "Tomorrow, 19:00 – 22:00"
 #: src/gui/gcal-event-popover.c:272
 #, c-format
 msgid "Tomorrow, %1$s – %2$s"
 msgstr "भोलि, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
+#. * example: "Tomorrow, 19:00 – 22:00"
 #: src/gui/gcal-event-popover.c:280
 #, c-format
 msgid "Yesterday, %1$s – %2$s"
 msgstr "हिजो,%1$s – %2$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$s is the start hour, and %4$s is the end hour. This
-#. * format string results in dates like "November 21, 19:00 — 22:00".
-#.
+#. * format string results in dates like "November 21, 19:00 – 22:00".
 #: src/gui/gcal-event-popover.c:289
 #, c-format
 msgid "%1$s %2$d, %3$s – %4$s"
 msgstr "%1$s %2$d, %3$s – %4$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
 #. * end hour. This format string results in dates like:
 #. *
-#. * "November 21, 2021, 19:00 — 22:00".
-#.
+#. * "November 21, 2021, 19:00 – 22:00".
 #: src/gui/gcal-event-popover.c:304
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s – %5$s"
@@ -927,20 +1095,9 @@ msgstr "थप विवरण हेर्नुहोस्"
 msgid "Edit Additional Details"
 msgstr "थप विवरणहरु सम्पादन"
 
-#: src/gui/gcal-event-popover.ui:66
-msgid ""
-"<b>This event is part of a read-only calendar</b>\n"
-"    You cannot delete or change this event."
-msgstr ""
-"<b>यो घटना पढ्ने मात्र क्यालेन्डरको भाग हो</b>\n"
-"तपाईँले यो घटना मेट्न वा परिवर्तन गर्न सक्नुहुन्न ।."
-
-#: src/gui/gcal-event-popover.ui:107
-msgid "No event notes"
-msgstr "घटना टिपोट छैन"
-
-#. Translators: %s is the meeting service name for the event (e.g. "Google Meet")
-#: src/gui/gcal-event-widget.c:369
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
+#: src/gui/gcal-event-widget.c:384
 #, c-format
 msgid ""
 "\n"
@@ -953,7 +1110,7 @@ msgstr ""
 
 #. Translators: %s is a URL informed as the location of the event
 #. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
-#: src/gui/gcal-event-widget.c:382 src/gui/gcal-event-widget.c:388
+#: src/gui/gcal-event-widget.c:398 src/gui/gcal-event-widget.c:404
 #, c-format
 msgid ""
 "\n"
@@ -964,98 +1121,101 @@ msgstr ""
 "\n"
 "%s मा"
 
-#.
 #. * Translators: %a is the abbreviated day name, %B is the month name
 #. * and %d is the day of the month as a number between 0 and 31.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
-#: src/gui/gcal-event-widget.c:447
-#| msgid "%B %d"
+#: src/gui/gcal-event-widget.c:465
 msgid "%a %B %d"
 msgstr "%a %B %d"
 
-#: src/gui/gcal-meeting-row.c:72
-msgid "Unknown Service"
-msgstr "अज्ञात सेवा"
-
-#. Translators: "Join" as in "Join meeting"
-#: src/gui/gcal-meeting-row.ui:41
+#: src/gui/gcal-meeting-row.blp:34
 msgid "_Join"
 msgstr "सामेल हुनुहोस्"
 
-#: src/gui/gcal-quick-add-popover.c:116
-#, c-format
-msgid "%s (this calendar is read-only)"
-msgstr "%s पात्रो पढ्ने मात्र हो ।"
+#: src/gui/gcal-meeting-row.c:75
+msgid "Unknown Service"
+msgstr "अज्ञात सेवा"
 
-#: src/gui/gcal-quick-add-popover.c:231
+#: src/gui/gcal-quick-add-popover.blp:85
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "_Edit Details"
+msgstr "विवरणहरु सम्पादन…"
+
+#: src/gui/gcal-quick-add-popover.blp:97
+#, fuzzy
+#| msgid "New Event"
+msgid "_Save Event"
+msgstr "नया घटना"
+
+#: src/gui/gcal-quick-add-popover.c:177
 msgid "from next Monday"
 msgstr "अर्को सोमबार देखि"
 
-#: src/gui/gcal-quick-add-popover.c:232
+#: src/gui/gcal-quick-add-popover.c:178
 msgid "from next Tuesday"
 msgstr "अर्को मंगलबार देखि"
 
-#: src/gui/gcal-quick-add-popover.c:233
+#: src/gui/gcal-quick-add-popover.c:179
 msgid "from next Wednesday"
 msgstr "अर्को बुधबार देखि"
 
-#: src/gui/gcal-quick-add-popover.c:234
+#: src/gui/gcal-quick-add-popover.c:180
 msgid "from next Thursday"
 msgstr "अर्को बिहिबार देखि"
 
-#: src/gui/gcal-quick-add-popover.c:235
+#: src/gui/gcal-quick-add-popover.c:181
 msgid "from next Friday"
 msgstr "अर्को शुक्रबार देखि"
 
-#: src/gui/gcal-quick-add-popover.c:236
+#: src/gui/gcal-quick-add-popover.c:182
 msgid "from next Saturday"
 msgstr "अर्को शनिबार देखि"
 
-#: src/gui/gcal-quick-add-popover.c:237
+#: src/gui/gcal-quick-add-popover.c:183
 msgid "from next Sunday"
 msgstr "अर्को आइतबार देखि"
 
-#: src/gui/gcal-quick-add-popover.c:242
+#: src/gui/gcal-quick-add-popover.c:188
 msgid "to next Monday"
 msgstr "अर्को सोमबार सम्म"
 
-#: src/gui/gcal-quick-add-popover.c:243
+#: src/gui/gcal-quick-add-popover.c:189
 msgid "to next Tuesday"
 msgstr "अर्को मंगलबार सम्म"
 
-#: src/gui/gcal-quick-add-popover.c:244
+#: src/gui/gcal-quick-add-popover.c:190
 msgid "to next Wednesday"
 msgstr "अर्को बुधबार सम्म"
 
-#: src/gui/gcal-quick-add-popover.c:245
+#: src/gui/gcal-quick-add-popover.c:191
 msgid "to next Thursday"
 msgstr "अर्को बिहिबार सम्म"
 
-#: src/gui/gcal-quick-add-popover.c:246
+#: src/gui/gcal-quick-add-popover.c:192
 msgid "to next Friday"
 msgstr "अर्को शुक्रबार सम्म"
 
-#: src/gui/gcal-quick-add-popover.c:247
+#: src/gui/gcal-quick-add-popover.c:193
 msgid "to next Saturday"
 msgstr "अर्को शनिबार सम्म"
 
-#: src/gui/gcal-quick-add-popover.c:248
+#: src/gui/gcal-quick-add-popover.c:194
 msgid "to next Sunday"
 msgstr "अर्को आइतबार सम्म"
 
-#: src/gui/gcal-quick-add-popover.c:273
+#: src/gui/gcal-quick-add-popover.c:218
 #, c-format
 msgid "from Today"
 msgstr "आजदेखि"
 
-#: src/gui/gcal-quick-add-popover.c:277
+#: src/gui/gcal-quick-add-popover.c:222
 #, c-format
 msgid "from Tomorrow"
 msgstr "भोलिदेखि"
 
-#: src/gui/gcal-quick-add-popover.c:281
+#: src/gui/gcal-quick-add-popover.c:226
 #, c-format
 msgid "from Yesterday"
 msgstr "हिजोदेखि"
@@ -1063,23 +1223,22 @@ msgstr "हिजोदेखि"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:299
+#: src/gui/gcal-quick-add-popover.c:244
 #, c-format
 msgid "from %1$s %2$s"
 msgstr "%1$s %2$s देखि"
 
-#: src/gui/gcal-quick-add-popover.c:310
+#: src/gui/gcal-quick-add-popover.c:253
 #, c-format
 msgid "to Today"
 msgstr "आजसम्म"
 
-#: src/gui/gcal-quick-add-popover.c:314
+#: src/gui/gcal-quick-add-popover.c:257
 #, c-format
 msgid "to Tomorrow"
 msgstr "भोलिसम्म"
 
-#: src/gui/gcal-quick-add-popover.c:318
+#: src/gui/gcal-quick-add-popover.c:261
 #, c-format
 msgid "to Yesterday"
 msgstr "हिजोसम्म"
@@ -1087,343 +1246,305 @@ msgstr "हिजोसम्म"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:336
+#: src/gui/gcal-quick-add-popover.c:279
 #, c-format
 msgid "to %1$s %2$s"
 msgstr "%1$s %2$s सम्म"
 
-#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end date (e.g. "to Tomorrow")
-#: src/gui/gcal-quick-add-popover.c:343
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
+#: src/gui/gcal-quick-add-popover.c:285
 #, c-format
 msgid "New Event %1$s %2$s"
 msgstr "%1$s %2$s नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:360
+#: src/gui/gcal-quick-add-popover.c:302
 #, c-format
 msgid "New Event Today"
 msgstr "आज नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:364
+#: src/gui/gcal-quick-add-popover.c:306
 #, c-format
 msgid "New Event Tomorrow"
 msgstr "भोलि नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:368
+#: src/gui/gcal-quick-add-popover.c:310
 #, c-format
 msgid "New Event Yesterday"
 msgstr "हिजो नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:374
+#: src/gui/gcal-quick-add-popover.c:316
 msgid "New Event next Monday"
 msgstr "अर्को सोमबार नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:375
+#: src/gui/gcal-quick-add-popover.c:317
 msgid "New Event next Tuesday"
 msgstr "अर्को मंगलबार नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:376
+#: src/gui/gcal-quick-add-popover.c:318
 msgid "New Event next Wednesday"
 msgstr "अर्को बुधबार नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:377
+#: src/gui/gcal-quick-add-popover.c:319
 msgid "New Event next Thursday"
 msgstr "अर्को बिहिबार नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:378
+#: src/gui/gcal-quick-add-popover.c:320
 msgid "New Event next Friday"
 msgstr "अर्को शुक्रबार नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:379
+#: src/gui/gcal-quick-add-popover.c:321
 msgid "New Event next Saturday"
 msgstr "शनिबार नया घटना"
 
-#: src/gui/gcal-quick-add-popover.c:380
+#: src/gui/gcal-quick-add-popover.c:322
 msgid "New Event next Sunday"
 msgstr "अर्को आइतबार नया घटना"
 
 #. Translators: %d is the numeric day of month
-#: src/gui/gcal-quick-add-popover.c:392
+#: src/gui/gcal-quick-add-popover.c:334
 #, c-format
 msgid "New Event on January %d"
 msgstr "जनवरीमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:393
+#: src/gui/gcal-quick-add-popover.c:335
 #, c-format
 msgid "New Event on February %d"
 msgstr "फेब्रुअरीमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:394
+#: src/gui/gcal-quick-add-popover.c:336
 #, c-format
 msgid "New Event on March %d"
 msgstr "मार्चमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:395
+#: src/gui/gcal-quick-add-popover.c:337
 #, c-format
 msgid "New Event on April %d"
 msgstr "अप्रिलमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:396
+#: src/gui/gcal-quick-add-popover.c:338
 #, c-format
 msgid "New Event on May %d"
 msgstr "मेमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:397
+#: src/gui/gcal-quick-add-popover.c:339
 #, c-format
 msgid "New Event on June %d"
 msgstr "जूनमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:398
+#: src/gui/gcal-quick-add-popover.c:340
 #, c-format
 msgid "New Event on July %d"
 msgstr "जुलाईमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:399
+#: src/gui/gcal-quick-add-popover.c:341
 #, c-format
 msgid "New Event on August %d"
 msgstr "अगस्तमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:400
+#: src/gui/gcal-quick-add-popover.c:342
 #, c-format
 msgid "New Event on September %d"
 msgstr "सेप्टेम्बरमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:401
+#: src/gui/gcal-quick-add-popover.c:343
 #, c-format
 msgid "New Event on October %d"
 msgstr "अक्टोबरमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:402
+#: src/gui/gcal-quick-add-popover.c:344
 #, c-format
 msgid "New Event on November %d"
 msgstr "नोभेम्बरमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.c:403
+#: src/gui/gcal-quick-add-popover.c:345
 #, c-format
 msgid "New Event on December %d"
 msgstr "डिसेम्बरमा नया घटना %d"
 
-#: src/gui/gcal-quick-add-popover.ui:87
-msgid "Edit Details…"
-msgstr "विवरणहरु सम्पादन…"
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
+#: src/gui/gcal-quick-add-popover.c:415
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s, %2$s – %3$s"
+msgstr "%1$s, %2$s – %3$s"
 
-#: src/gui/gcal-quick-add-popover.ui:98
-msgid "Add"
-msgstr "थप्नुहोस्"
-
-#: src/gui/gcal-search-button.ui:29
+#: src/gui/gcal-search-button.blp:26
 msgid "Search Events"
 msgstr "घटना खोज्नुहोस्"
 
-#: src/gui/gcal-search-button.ui:54
+#: src/gui/gcal-search-button.blp:44
 msgid "Search events"
 msgstr "घटना खोज्नुहोस्"
 
-#: src/gui/gcal-sync-indicator.ui:21
+#: src/gui/gcal-search-button.c:169
+msgid "No results found"
+msgstr "नतिजा भेटिएन"
+
+#: src/gui/gcal-search-button.c:169
+#, fuzzy, c-format
+#| msgid "No results found"
+msgid "One result found"
+msgid_plural "%u results found"
+msgstr[0] "नतिजा भेटिएन"
+msgstr[1] "नतिजा भेटिएन"
+
+#: src/gui/gcal-sync-indicator.blp:20
 msgctxt "tooltip"
 msgid "Synchronizing Remote Calendars"
 msgstr "टाढा पात्रोहरू समायोजन गर्नुहोस्"
 
-#: src/gui/gcal-toolbar-end.ui:9
+#: src/gui/gcal-weather-settings.blp:17
+msgid "Show Weather"
+msgstr "मौसम देखाउनुहोस्"
+
+#: src/gui/gcal-weather-settings.blp:31
+msgid "Automatic Location"
+msgstr "स्वत: स्थान"
+
+#: src/gui/gcal-weather-settings.blp:40
+msgid "Search locations"
+msgstr "स्थान (हरूमा) खोजी गर्नुहोस्"
+
+#: src/gui/gcal-window.blp:126
+msgid "Drop Event Files to Import"
+msgstr "आयात गर्न घटना फाइलहरू छोड्नुहोस्"
+
+#: src/gui/gcal-window.blp:178
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/gcal-window.blp:203
+msgid "Main Menu"
+msgstr "मुख्य मेनु"
+
+#: src/gui/gcal-window.blp:209
 msgctxt "tooltip"
 msgid "Search"
 msgstr "खोजी गर्नुहोस्"
 
-#: src/gui/gcal-toolbar-end.ui:16
+#: src/gui/gcal-window.blp:224
+msgid "_Month"
+msgstr "महिना"
+
+#: src/gui/gcal-window.blp:238
+msgid "_Week"
+msgstr "हप्ता"
+
+#: src/gui/gcal-window.blp:251
+#, fuzzy
+#| msgid "C_alendar"
+msgid "_Agenda"
+msgstr "पात्रो"
+
+#: src/gui/gcal-window.blp:286
+msgid "_Today"
+msgstr "आज"
+
+#: src/gui/gcal-window.blp:290
+msgid "Go to Today"
+msgstr "'आज'मा जानुहोस्"
+
+#: src/gui/gcal-window.blp:306
 msgctxt "tooltip"
 msgid "Add Event"
 msgstr "कार्यक्रम थप्नुहोस्"
 
-#: src/gui/gcal-weather-settings.ui:17
-msgid "Show Weather"
-msgstr "मौसम देखाउनुहोस्"
+#: src/gui/gcal-window.blp:312
+msgid "Manage Calendars"
+msgstr "पात्रो ब्यवस्था गर्नुहोस"
 
-#: src/gui/gcal-weather-settings.ui:34
-msgid "Automatic Location"
-msgstr "स्वत: स्थान"
+#: src/gui/gcal-window.blp:374
+msgid "_Synchronize Calendars"
+msgstr "पात्रोहरू समायोजन गर्नुहोस्"
 
-#: src/gui/gcal-weather-settings.ui:46
-msgid "Search locations"
-msgstr "स्थान (हरूमा) खोजी गर्नुहोस्"
+#: src/gui/gcal-window.blp:381
+msgid "_Date & Time Settings…"
+msgstr "मिति र समय सेटिङ्ग…"
 
-#: src/gui/gcal-window.c:337
+#: src/gui/gcal-window.blp:386
+msgid "_Online Accounts…"
+msgstr "अनलाईन खाताहरू…"
+
+#: src/gui/gcal-window.blp:401
+msgid "_Keyboard Shortcuts"
+msgstr "कुञ्जीपाटी सटकर्ट"
+
+#: src/gui/gcal-window.blp:406
+msgid "_About Panchangam"
+msgstr "_Panchangam बारे"
+
+#: src/gui/gcal-window.c:251
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous View"
+msgid "Previous Week"
+msgstr "पहिलाको हेराइ"
+
+#: src/gui/gcal-window.c:282
+#, fuzzy
+#| msgid "1 Week"
+msgid "Next Week"
+msgstr "१ हप्ता"
+
+#: src/gui/gcal-window.c:408
 msgid "Week"
 msgstr "हप्ता"
 
-#: src/gui/gcal-window.c:339
-msgid "Month"
-msgstr "महिना"
+#: src/gui/gcal-window.c:414
+msgid "Agenda"
+msgstr ""
 
-#: src/gui/gcal-window.c:821
+#: src/gui/gcal-window.c:1063
 msgid "Another event deleted"
 msgstr "अन्य घटना मेट्नुहोस्"
 
-#: src/gui/gcal-window.c:821
+#: src/gui/gcal-window.c:1063
 msgid "Event deleted"
 msgstr "घटना मेट्नुहोस्"
 
-#: src/gui/gcal-window.c:886
+#: src/gui/gcal-window.c:1128
 msgid "Could not import some files: Not ICS files"
 msgstr "केहि फाइल आयात गर्न सकेन: आईसीएस फाइल होइन"
 
-#: src/gui/gcal-window.c:891
+#: src/gui/gcal-window.c:1133
 #, c-format
 msgid "Could not import “%s”: Not an ICS file"
 msgstr "\"%s\" आयात गर्न सकेन: आईसीएस फाइल होइन"
 
-#: src/gui/gcal-window.ui:123
-msgid "Drop Event Files to Import"
-msgstr "आयात गर्न घटना फाइलहरू छोड्नुहोस्"
+#: src/gui/importer/gcal-import-dialog.blp:5
+msgid "Import Files…"
+msgstr "आयात गर्नुहोस्…"
 
-#: src/gui/gcal-window.ui:166
-msgid "Main Menu"
-msgstr "मुख्य मेनु"
+#: src/gui/importer/gcal-import-dialog.blp:25
+msgid "_Import"
+msgstr "आयात गर्नुहोस्"
 
-#: src/gui/gcal-window.ui:203 src/gui/gcal-window.ui:243
-msgid "_Today"
-msgstr "आज"
+#: src/gui/importer/gcal-import-dialog.blp:51
+msgid "C_alendar"
+msgstr "पात्रो"
 
-#: src/gui/gcal-window.ui:207 src/gui/gcal-window.ui:247
-msgid "Go to Today"
-msgstr "'आज'मा जानुहोस्"
-
-#: src/gui/gcal-window.ui:281
-msgid "_Week"
-msgstr "हप्ता"
-
-#: src/gui/gcal-window.ui:296
-msgid "_Month"
-msgstr "महिना"
-
-#: src/gui/gcal-window.ui:347
-msgid "_Date & Time Settings…"
-msgstr "मिति र समय सेटिङ्ग…"
-
-#: src/gui/gcal-window.ui:351
-msgid "_Online Accounts…"
-msgstr "अनलाईन खाताहरू…"
-
-#: src/gui/gcal-window.ui:363
-msgid "_Keyboard Shortcuts"
-msgstr "कुञ्जीपाटी सटकर्ट"
-
-#: src/gui/gcal-window.ui:367
-msgid "_About Calendar"
-msgstr "पात्रो बारेमा"
-
-#: src/gui/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
-msgid "General"
-msgstr "सामान्य"
-
-#: src/gui/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Open Main Menu"
-msgstr "मुख्य मेनु खोल्नुहोस्"
-
-#: src/gui/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
-msgid "Open Calendars Menu"
-msgstr "पात्रो मेनु खोल्नुहोस्"
-
-#: src/gui/gtk/help-overlay.ui:26
-msgctxt "shortcut window"
-msgid "New Event"
-msgstr "नया घटना"
-
-#: src/gui/gtk/help-overlay.ui:32
-msgctxt "shortcut window"
-msgid "Manage Calendars"
-msgstr "पात्रो ब्यवस्था गर्नुहोस"
-
-#: src/gui/gtk/help-overlay.ui:38
-msgctxt "shortcut window"
-msgid "Synchronize Calendars"
-msgstr "पात्रोहरू समायोजन गर्नुहोस्"
-
-#: src/gui/gtk/help-overlay.ui:44
-msgctxt "shortcut window"
-msgid "Close Window"
-msgstr "सञ्झ्याल बन्द गर्नुहोस्"
-
-#: src/gui/gtk/help-overlay.ui:50
-msgctxt "shortcut window"
-msgid "Search"
-msgstr "खोजी गर्नुहोस्"
-
-#: src/gui/gtk/help-overlay.ui:56
-msgctxt "shortcut window"
-msgid "Show Help"
-msgstr "मद्दत देखाउनुहोस्"
-
-#: src/gui/gtk/help-overlay.ui:62
-msgctxt "shortcut window"
-msgid "Shortcuts"
-msgstr "सर्टकटहरू"
-
-#: src/gui/gtk/help-overlay.ui:70
-msgctxt "shortcut window"
-msgid "Navigation"
-msgstr "नेभिगेशन"
-
-#: src/gui/gtk/help-overlay.ui:73
-msgctxt "shortcut window"
-msgid "Go Back"
-msgstr "पछाडी जानुहोस्"
-
-#: src/gui/gtk/help-overlay.ui:79
-msgctxt "shortcut window"
-msgid "Go Forward"
-msgstr "अगाडि जानुहोस्"
-
-#: src/gui/gtk/help-overlay.ui:85
-msgctxt "shortcut window"
-msgid "Show Today"
-msgstr "आज देखाउनुहोस"
-
-#: src/gui/gtk/help-overlay.ui:91
-msgctxt "shortcut window"
-msgid "Next View"
-msgstr "अर्को हेराइ"
-
-#: src/gui/gtk/help-overlay.ui:97
-msgctxt "shortcut window"
-msgid "Previous View"
-msgstr "पहिलाको हेराइ"
-
-#: src/gui/gtk/help-overlay.ui:105
-msgctxt "shortcut window"
-msgid "View"
-msgstr "हेराइ"
-
-#: src/gui/gtk/help-overlay.ui:108
-msgctxt "shortcut window"
-msgid "Week View"
-msgstr "साप्ताहिक दृश्य"
-
-#: src/gui/gtk/help-overlay.ui:114
-msgctxt "shortcut window"
-msgid "Month View"
-msgstr "महिना दृश्य"
-
-#: src/gui/importer/gcal-import-dialog.c:341
+#: src/gui/importer/gcal-import-dialog.c:328
 #, c-format
 msgid "Import %d event"
 msgid_plural "Import %d events"
 msgstr[0] "%d घटना आयात गर्नुहोस्"
 msgstr[1] "%d घटनाहरू आयात गर्नुहोस्"
 
-#: src/gui/importer/gcal-import-dialog.ui:4
-msgid "Import Files…"
-msgstr "आयात गर्नुहोस्…"
+#: src/gui/importer/gcal-import-file-row.c:177
+msgid "Starts"
+msgstr "सुरु"
 
-#: src/gui/importer/gcal-import-dialog.ui:28
-msgid "_Import"
-msgstr "आयात गर्नुहोस्"
+#: src/gui/importer/gcal-import-file-row.c:178
+msgid "Ends"
+msgstr "अन्त्य"
 
-#: src/gui/importer/gcal-import-dialog.ui:60
-msgid "C_alendar"
-msgstr "पात्रो"
+#: src/gui/importer/gcal-import-file-row.c:179
+msgid "Description"
+msgstr "ब्याख्या"
 
 #: src/gui/importer/gcal-importer.c:34
 msgid "No error"
@@ -1457,123 +1578,303 @@ msgstr "आन्तरिक त्रुटि"
 msgid "File is not an iCalendar (.ics) file"
 msgstr "फाइल आइक्यालेन्डर (.ics) फाइल होइन"
 
-#: src/gui/importer/gcal-import-file-row.c:178
-msgid "Starts"
-msgstr "सुरु"
+#: src/gui/shortcuts-dialog.blp:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "सामान्य"
 
-#: src/gui/importer/gcal-import-file-row.c:179
-msgid "Ends"
-msgstr "अन्त्य"
+#: src/gui/shortcuts-dialog.blp:14
+msgctxt "shortcut window"
+msgid "Open Main Menu"
+msgstr "मुख्य मेनु खोल्नुहोस्"
 
-#: src/gui/importer/gcal-import-file-row.c:180
-msgid "Description"
-msgstr "ब्याख्या"
+#: src/gui/shortcuts-dialog.blp:19
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr ""
 
-#.
+#: src/gui/shortcuts-dialog.blp:24
+msgctxt "shortcut window"
+msgid "New Event"
+msgstr "नया घटना"
+
+#: src/gui/shortcuts-dialog.blp:29
+msgctxt "shortcut window"
+msgid "Manage Calendars"
+msgstr "पात्रो ब्यवस्था गर्नुहोस"
+
+#: src/gui/shortcuts-dialog.blp:34
+msgctxt "shortcut window"
+msgid "Synchronize Calendars"
+msgstr "पात्रोहरू समायोजन गर्नुहोस्"
+
+#: src/gui/shortcuts-dialog.blp:39
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr "सञ्झ्याल बन्द गर्नुहोस्"
+
+#: src/gui/shortcuts-dialog.blp:44
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "खोजी गर्नुहोस्"
+
+#: src/gui/shortcuts-dialog.blp:49
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "मद्दत देखाउनुहोस्"
+
+#: src/gui/shortcuts-dialog.blp:54
+msgctxt "shortcut window"
+msgid "Shortcuts"
+msgstr "सर्टकटहरू"
+
+#: src/gui/shortcuts-dialog.blp:60
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr "नेभिगेशन"
+
+#: src/gui/shortcuts-dialog.blp:63
+msgctxt "shortcut window"
+msgid "Go Back"
+msgstr "पछाडी जानुहोस्"
+
+#: src/gui/shortcuts-dialog.blp:68
+msgctxt "shortcut window"
+msgid "Go Forward"
+msgstr "अगाडि जानुहोस्"
+
+#: src/gui/shortcuts-dialog.blp:73
+msgctxt "shortcut window"
+msgid "Show Today"
+msgstr "आज देखाउनुहोस"
+
+#: src/gui/shortcuts-dialog.blp:78
+msgctxt "shortcut window"
+msgid "Next View"
+msgstr "अर्को हेराइ"
+
+#: src/gui/shortcuts-dialog.blp:83
+msgctxt "shortcut window"
+msgid "Previous View"
+msgstr "पहिलाको हेराइ"
+
+#: src/gui/shortcuts-dialog.blp:89
+msgctxt "shortcut window"
+msgid "View"
+msgstr "हेराइ"
+
+#: src/gui/shortcuts-dialog.blp:92
+msgctxt "shortcut window"
+msgid "Month View"
+msgstr "महिना दृश्य"
+
+#: src/gui/shortcuts-dialog.blp:97
+msgctxt "shortcut window"
+msgid "Week View"
+msgstr "साप्ताहिक दृश्य"
+
+#: src/gui/views/gcal-agenda-view-day-row.blp:25
+msgid "No events"
+msgstr "घटनाहरू छैन"
+
 #. * Translators: %A is the full day name, %B is the month name
 #. * and %d is the day of the month as a number between 0 and 31.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
-#: src/gui/views/gcal-agenda-view.c:209
-#| msgid "%B %d"
+#: src/gui/views/gcal-agenda-view-day-row.c:89
 msgid "%A %B %d"
 msgstr "%A %B %d"
 
-#: src/gui/views/gcal-agenda-view.c:414
-msgid "On-going"
-msgstr "चलिरहेको छ"
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "_All Events"
+msgid "All Events"
+msgstr "सबै घटनाहरू"
 
-#: src/gui/views/gcal-agenda-view.ui:22
-msgid "No events"
-msgstr "घटनाहरू छैन"
-
-#: src/gui/views/gcal-month-popover.ui:69
+#: src/gui/views/gcal-month-popover.blp:58
 msgid "New Event…"
 msgstr "नया घटना…"
 
-#: src/gui/views/gcal-week-grid.c:569
-msgid "00 AM"
-msgstr "०० पूर्वाह्न"
-
-#: src/gui/views/gcal-week-grid.c:572
-msgid "00:00"
-msgstr "००:००"
-
-#: src/gui/views/gcal-week-header.c:474
+#: src/gui/views/gcal-week-header.c:473
 #, c-format
 msgid "Other event"
 msgid_plural "Other %d events"
 msgstr[0] "अन्य घटना"
 msgstr[1] "अन्य %d घटनाहरू"
 
-#: src/gui/views/gcal-week-header.c:1006
-#, c-format
-msgid "Week %d"
-msgstr "%d हप्ता"
+#: src/gui/views/gcal-week-view.c:235
+#, fuzzy
+#| msgid "View Additional Details"
+msgid "Hide Additional Events"
+msgstr "थप विवरण हेर्नुहोस्"
 
-#: src/utils/gcal-utils.c:1158
+#: src/gui/views/gcal-week-view.c:237
+#, fuzzy
+#| msgid "View Additional Details"
+msgid "Show Additional Events"
+msgstr "थप विवरण हेर्नुहोस्"
+
+#: src/utils/gcal-utils.c:1318
 msgid "Modify Multiple Events?"
 msgstr "बहुविध घटना परिमार्जन गर्नुहुन्छ?"
 
-#: src/utils/gcal-utils.c:1159
+#: src/utils/gcal-utils.c:1319
 msgid ""
-"The event you are trying to modify is recurring. The changes you have selected should be "
-"applied to:"
+"The event you are trying to modify is recurring. The changes you have "
+"selected should be applied to:"
 msgstr ""
-"तपाईंले परिमार्जन गर्न खोज्नु भएको घटना पुनरावर्ती हो। तपाईंले चयन गर्नुभएको परिवर्तनहरू यसमा लागू गर्नु पर्छ:"
+"तपाईंले परिमार्जन गर्न खोज्नु भएको घटना पुनरावर्ती हो। तपाईंले चयन गर्नुभएको"
+" परिवर्तनहरू यसमा लागू गर्नु पर्छ:"
 
-#: src/utils/gcal-utils.c:1163
+#: src/utils/gcal-utils.c:1323
 msgid "_Only This Event"
 msgstr "यो घटना मात्र"
 
-#: src/utils/gcal-utils.c:1169
+#: src/utils/gcal-utils.c:1329
 msgid "_Subsequent Events"
 msgstr "पछिका कार्यक्रमहरू"
 
-#: src/utils/gcal-utils.c:1172
+#: src/utils/gcal-utils.c:1332
 msgid "_All Events"
 msgstr "सबै घटनाहरू"
 
-#: src/utils/gcal-utils.c:1274
+#. Conferencing
+#: src/utils/gcal-utils.c:1435
+msgid "BlueJeans"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
+msgid "BigBlueButton"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1438
 msgid "Google Meet"
 msgstr "गुगल मित"
 
-#: src/utils/gcal-utils.c:1275
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
 msgid "Jitsi"
 msgstr "जित्सि"
 
-#: src/utils/gcal-utils.c:1276
+#: src/utils/gcal-utils.c:1441
+#, fuzzy
+#| msgid "Number of Occurrences"
+msgid "Uber Conference"
+msgstr "घटना सङ्ख्याहरू"
+
+#: src/utils/gcal-utils.c:1442
+msgid "GNOME Meet"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1443
+msgid "Microsoft Teams"
+msgstr "माइक्रोसफ्ट टिम्स्"
+
+#: src/utils/gcal-utils.c:1444
 msgid "Whereby"
 msgstr "जसद्वारा"
 
-#: src/utils/gcal-utils.c:1277
+#: src/utils/gcal-utils.c:1445
+msgid "Webex"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1446
 msgid "Zoom"
 msgstr "जूम गर्नुहोस्"
 
-#: src/utils/gcal-utils.c:1278
-msgid "Microsoft Teams"
-msgstr "माइक्रोसफ्ट टिम्स्"
+#. Map
+#: src/utils/gcal-utils.c:1449
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "View"
+msgid "View Map"
+msgstr "हेराइ"
+
+#: src/utils/gcal-utils.c:1450
+msgid "OpenStreetMap"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
+#, fuzzy
+#| msgid "Google Meet"
+msgid "Google Maps"
+msgstr "गुगल मित"
+
+#: src/utils/gcal-utils.c:1453
+msgid "Bing Maps"
+msgstr ""
+
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "भित्तेपात्रो; नतिजा; स्मरणपत्र;"
+
+#~ msgid "Event editor"
+#~ msgstr "घटना सम्पादक"
+
+#~ msgid "Default _Calendar"
+#~ msgstr "पूर्वनिर्धारित पात्रो"
+
+#~ msgid "Add new events to this calendar by default"
+#~ msgstr "पूर्वनिर्धारित रूपमा यो पात्रोमा नयाँ घटनाहरू थप्नुहोस्"
+
+#~ msgid "Toggle Alarm Sound"
+#~ msgstr "संसूचक ध्वनि टगल गर्नुहोस्"
+
+#~ msgid "Quit GNOME Calendar"
+#~ msgstr "जिनोमको पात्रोबाट बाहिरिनुहोस्"
+
+#~ msgid "_Calendars"
+#~ msgstr "पात्रोहरू"
+
+#~ msgid "_Manage Calendars…"
+#~ msgstr "पात्रो ब्यवस्था गर्नुहोस…"
+
+#, c-format
+#~ msgid "%s (this calendar is read-only)"
+#~ msgstr "%s पात्रो पढ्ने मात्र हो ।"
+
+#~ msgid "Add"
+#~ msgstr "थप्नुहोस्"
+
+#~ msgid "_About Calendar"
+#~ msgstr "पात्रो बारेमा"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Open Calendars Menu"
+#~ msgstr "पात्रो मेनु खोल्नुहोस्"
+
+#~ msgid "On-going"
+#~ msgstr "चलिरहेको छ"
+
+#~ msgid "00 AM"
+#~ msgstr "०० पूर्वाह्न"
+
+#~ msgid "00:00"
+#~ msgstr "००:००"
+
+#, c-format
+#~ msgid "Week %d"
+#~ msgstr "%d हप्ता"
 
 #~ msgid "Calendar for GNOME"
 #~ msgstr "जिनोमको पात्रो"
 
 #~ msgid ""
-#~ "GNOME Calendar is a simple and beautiful calendar application designed to perfectly fit "
-#~ "the GNOME desktop. By reusing the components which the GNOME desktop is built on, "
-#~ "Calendar nicely integrates with the GNOME ecosystem."
+#~ "GNOME Calendar is a simple and beautiful calendar application designed to "
+#~ "perfectly fit the GNOME desktop. By reusing the components which the GNOME "
+#~ "desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
 #~ msgstr ""
-#~ "जिनोम पात्रो सजिलो र स्तरिय पात्रो हो, जुन जिनोम डेस्कटपमा पनि उचित रुपले मिल्छ, यसले जिनोम डेस्कटपकै "
-#~ "पाट्पुर्जा प्रयोग गरेर सही रुपले जिनोम ईकोसिस्टममा समावेश हुन्छ."
+#~ "जिनोम पात्रो सजिलो र स्तरिय पात्रो हो, जुन जिनोम डेस्कटपमा पनि उचित रुपले "
+#~ "मिल्छ, यसले जिनोम डेस्कटपकै पाट्पुर्जा प्रयोग गरेर सही रुपले जिनोम "
+#~ "ईकोसिस्टममा समावेश हुन्छ."
 
 #~ msgid ""
-#~ "We aim to find the perfect balance between nicely crafted features and user-centred "
-#~ "usability. No excess, nothing missing. You’ll feel comfortable using Calendar, like "
-#~ "you’ve been using it for ages!"
+#~ "We aim to find the perfect balance between nicely crafted features and user-"
+#~ "centred usability. No excess, nothing missing. You’ll feel comfortable using"
+#~ " Calendar, like you’ve been using it for ages!"
 #~ msgstr ""
-#~ "राम्ररी बनाइएका विशेषताहरू र प्रयोगकर्ता-केन्द्रीत उपयोगिताबीच सही सन्तुलन कायम गर्ने हामीले लक्ष्य "
-#~ "राखेका छौं। अतिरिक्त छैन, केही पनि छुटेको छैन । तपाईँले पात्रो प्रयोग गर्न सहज महसुस गर्नुहुनेछ, जस्तै तपाईँले "
-#~ "यसलाई युगौंयुगदेखि प्रयोग गर्दै हुनुहुन्छ!"
+#~ "राम्ररी बनाइएका विशेषताहरू र प्रयोगकर्ता-केन्द्रीत उपयोगिताबीच सही सन्तुलन "
+#~ "कायम गर्ने हामीले लक्ष्य राखेका छौं। अतिरिक्त छैन, केही पनि छुटेको छैन । "
+#~ "तपाईँले पात्रो प्रयोग गर्न सहज महसुस गर्नुहुनेछ, जस्तै तपाईँले यसलाई "
+#~ "युगौंयुगदेखि प्रयोग गर्दै हुनुहुन्छ!"
 
 #~ msgid "Window position"
 #~ msgstr "संझ्यालको स्थिति"
@@ -1599,15 +1900,12 @@ msgstr "माइक्रोसफ्ट टिम्स्"
 #~ msgid "Calendar files"
 #~ msgstr "पात्रो फाईल"
 
-#~ msgid "Import a Calendar"
-#~ msgstr "पात्रो भित्र्याउनुहोस्"
-
 #~ msgid ""
-#~ "Alternatively, enter the web address of an online calendar you want to import, or open a "
-#~ "supported calendar file."
+#~ "Alternatively, enter the web address of an online calendar you want to "
+#~ "import, or open a supported calendar file."
 #~ msgstr ""
-#~ "वैकल्पिक रूपमा, तपाईँले आयात गर्न चाहेको अनलाइन पात्रोको वेब ठेगाना प्रविष्ट गर्नुहोस्, वा समर्थित पात्रो "
-#~ "फाइल खोल्नुहोस् ।."
+#~ "वैकल्पिक रूपमा, तपाईँले आयात गर्न चाहेको अनलाइन पात्रोको वेब ठेगाना प्रविष्ट"
+#~ " गर्नुहोस्, वा समर्थित पात्रो फाइल खोल्नुहोस् ।."
 
 #~ msgid "Toggles the sound of the alarm"
 #~ msgstr "अलार्मको आवाज टगल गर्दछ"
@@ -1676,17 +1974,11 @@ msgstr "माइक्रोसफ्ट टिम्स्"
 #~ msgid "Month view"
 #~ msgstr "महिना दृश्य"
 
-#~ msgid "Year view"
-#~ msgstr "बार्सिक दृश्य"
-
 #~ msgid "Follow system night light"
 #~ msgstr "प्रणालीको रात प्रकाश अनुगमन गर्नुहोस्"
 
 #~ msgid "Use GNOME night light setting to activate night-mode."
 #~ msgstr "रातको मोड सक्रिय पार्न जिनोम राति प्रकाश सेटिङ्ग प्रयोग गर्नुहोस् ।."
-
-#~ msgid "Year"
-#~ msgstr "वर्ष"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Year view"
@@ -1712,9 +2004,6 @@ msgstr "माइक्रोसफ्ट टिम्स्"
 
 #~ msgid "From Web…"
 #~ msgstr "वेव बाट..."
-
-#~ msgid "No results found"
-#~ msgstr "नतिजा भेटिएन"
 
 #~ msgid "Try a different search"
 #~ msgstr "फरक खोज कोशिश गर्नुहोस्"

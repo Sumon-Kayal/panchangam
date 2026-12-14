@@ -345,7 +345,7 @@ gcal_attendee_summary_row_class_init (GcalAttendeeSummaryRowClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/event-editor/gcal-attendee-summary-row.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/event-editor/gcal-attendee-summary-row.ui");
 }
 
 static void

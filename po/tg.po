@@ -6,9 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-calendar master\n"
-"Report-Msgid-Bugs-To: http://bugzilla.gnome.org/enter_bug.cgi?product=gnome-"
-"calendar&keywords=I18N+L10N&component=general\n"
-"POT-Creation-Date: 2015-06-01 18:18+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2015-06-02 09:29+0500\n"
 "Last-Translator: Victor Ibragimov <victor.ibragimov@gmail.com>\n"
 "Language-Team: Tajik <tg@li.org>\n"
@@ -19,463 +18,2026 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 1.7.5\n"
 
-#: ../data/appdata/org.gnome.Calendar.appdata.xml.in.h:1
-#: ../data/org.gnome.Calendar.desktop.in.in.h:1
-#: ../data/org.gnome.Calendar.search-provider.ini.in.in.h:1
-#: ../data/ui/window.ui.h:3 ../src/gcal-application.c:516
-msgid "Calendar"
-msgstr "Тақвим"
+#: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
 
-#: ../data/appdata/org.gnome.Calendar.appdata.xml.in.h:2
-msgid "Calendar for GNOME"
-msgstr "Тақвим барои GNOME"
-
-#: ../data/appdata/org.gnome.Calendar.appdata.xml.in.h:3
-msgid ""
-"GNOME Calendar is a simple and beautiful calendar application designed to "
-"perfectly fit the GNOME desktop. By reusing the components which the GNOME "
-"desktop is build on, Calendar nicely integrates with the GNOME ecosystem."
-msgstr ""
-"Тақвими GNOME - ин барномаи осон ва зебо аст, ки барои мизи кории GNOME эҷод "
-"карда шудааст. Ба воситаи истифодаи такрории унсурҳои сохти мизи кории GNOME, "
-"ин тақвим бо экосистемаи GNOME комилан муттаҳид шудааст."
-
-#: ../data/appdata/org.gnome.Calendar.appdata.xml.in.h:4
-msgid ""
-"We aim to find the perfect balance between nicely crafted features and user-"
-"centred usability. No excess, no lacks. You'll feel comfortable using "
-"Calendar, like you've been using it for ages!"
-msgstr ""
-"Мо мехоҳем, ки тавозуни бенуқсонро байни хусусиятҳои ботафсил ва "
-"истифодабарии корбарӣ ёбем. Бе изофа ё камбудӣ. Шумо тақвимеро бароҳат "
-"истифода мебаред, тавре ки шумо онро солҳои дароз истифода бурдед!"
-
-#: ../data/appdata/org.gnome.Calendar.appdata.xml.in.h:5
-msgid "Search for events"
-msgstr "Ҷустуҷӯи рӯйдодҳо"
-
-#: ../data/appdata/org.gnome.Calendar.appdata.xml.in.h:6
-msgid "Calendar management"
-msgstr "Идоракунии тақвим"
-
-#: ../data/org.gnome.Calendar.desktop.in.in.h:2
-msgid "Access, and manage calendar"
+#: data/org.mint.calendar.ce.desktop.in.in:4
+#, fuzzy
+#| msgid "Access, and manage calendar"
+msgid "Access and manage your calendars"
 msgstr "Идоракунӣ ва дастрасӣ ба тақвим"
 
-#: ../data/org.gnome.Calendar.desktop.in.in.h:3
-msgid "Calendar;Event;Reminder;"
-msgstr "Тақвим;Рӯйдод;Ёдрасон;"
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Тақвим;Рӯйдод;Ёдрасон;Mint;"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:1
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Равзанаи кушода"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:2
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Вазъияти равзанаи кушода"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:3
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "Андозаи равзана"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:4
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Андозаи равзана (бар ва баландӣ)."
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:5
-msgid "Window position"
-msgstr "Мавқеи равзана"
-
-#: ../data/org.gnome.calendar.gschema.xml.in.h:6
-msgid "Window position (x and y)."
-msgstr "Мавқеи равзана (x ва y)."
-
-#: ../data/org.gnome.calendar.gschema.xml.in.h:7
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "Навъи намуди фаъол"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:8
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr "навъи намуди равзанаи фаъол, қимати пешфарз: намуди моҳона"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:9
-msgid "List of the disabled sources"
-msgstr "Рӯйхати манбаҳои ғайрифаъол"
-
-#: ../data/org.gnome.calendar.gschema.xml.in.h:10
-msgid "Sources disabled last time Calendar ran"
-msgstr "Манбаҳо ҳангоми иҷрокунии тақвим дар вақти охирин ғайрифаъол шудаанд"
-
-#: ../data/ui/edit-dialog.ui.h:1 ../data/ui/source-dialog.ui.h:23
-#: ../src/gcal-source-dialog.c:1131
-msgid "Cancel"
-msgstr "Бекор кардан"
-
-#: ../data/ui/edit-dialog.ui.h:2 ../src/gcal-edit-dialog.c:657
-msgid "Done"
-msgstr "Тайёр"
-
-#: ../data/ui/edit-dialog.ui.h:3
-msgid "Title"
-msgstr "Сарлавҳа"
-
-#: ../data/ui/edit-dialog.ui.h:4
-msgid "Starts"
-msgstr "Оғоз"
-
-#: ../data/ui/edit-dialog.ui.h:5
-msgid "Ends"
-msgstr "Анҷом"
-
-#: ../data/ui/edit-dialog.ui.h:6
-msgid "Notes"
-msgstr "Ёддоштҳо"
-
-#: ../data/ui/edit-dialog.ui.h:7 ../data/ui/source-dialog.ui.h:17
-msgid "Location"
-msgstr "Ҷойгиршавӣ"
-
-#: ../data/ui/edit-dialog.ui.h:8 ../src/gcal-search-view.c:406
-msgid "All day"
-msgstr "Тамоми рӯз"
-
-#: ../data/ui/edit-dialog.ui.h:9
-msgid "Delete event"
-msgstr "Нест кардани рӯйдод"
-
-#: ../data/ui/menus.ui.h:1
-msgid "Add Eve_nt…"
-msgstr "Илова кардани _рӯйдод…"
-
-#: ../data/ui/menus.ui.h:2
-msgid "_Search…"
-msgstr "_Ҷустуҷӯ…"
-
-#: ../data/ui/menus.ui.h:3
-msgid "_About"
-msgstr "_Дар бораи барнома"
-
-#: ../data/ui/menus.ui.h:4
-msgid "_Quit"
-msgstr "_Хориҷ шудан"
-
-#: ../data/ui/menus.ui.h:5
-msgid "_Synchronize"
-msgstr "_Ҳамоҳангсозӣ"
-
-#: ../data/ui/menus.ui.h:6
-msgid "From Web…"
-msgstr "Аз веб…"
-
-#: ../data/ui/menus.ui.h:7
-msgid "New Local Calendar…"
-msgstr "Тақвими маҳаллии нав…"
-
-#: ../data/ui/menus.ui.h:8
-msgid "From File…"
-msgstr "Аз файл…"
-
-#: ../data/ui/search-view.ui.h:1
-msgid "No results found"
-msgstr "Ягон натиҷа ёфт нашуд"
-
-#: ../data/ui/search-view.ui.h:2
-msgid "Use the entry above to search for events."
-msgstr "Барои ҷустуҷӯи рӯйдодҳо калимаи калидиро дар боло ворид кунед."
-
-#: ../data/ui/source-dialog.ui.h:1 ../src/gcal-window.c:1175
-#: ../src/gcal-window.c:1179
-msgid "Undo"
-msgstr "Ботил сохтан"
-
-#: ../data/ui/source-dialog.ui.h:2
-msgid "Online Accounts"
-msgstr "Ҳисобҳои онлайн"
-
-#: ../data/ui/source-dialog.ui.h:3
-msgid "Open online account settings"
-msgstr "Кушодани танзимоти ҳисоби онлайн"
-
-#: ../data/ui/source-dialog.ui.h:4
-msgid "Google"
-msgstr "Google"
-
-#: ../data/ui/source-dialog.ui.h:5
-msgid "Click to set up"
-msgstr "Барои танзим зер кунед"
-
-#: ../data/ui/source-dialog.ui.h:6
-msgid "Nextcloud"
-msgstr "Nextcloud"
-
-#: ../data/ui/source-dialog.ui.h:7
-msgid "Microsoft Exchange"
-msgstr "Microsoft Exchange"
-
-#: ../data/ui/source-dialog.ui.h:8
-msgid "Calendars"
-msgstr "Тақвимҳо"
-
-#: ../data/ui/source-dialog.ui.h:9
-msgid "Add"
-msgstr "Илова кардан"
-
-#: ../data/ui/source-dialog.ui.h:10
-msgid "Overview"
-msgstr "Хулоса"
-
-#: ../data/ui/source-dialog.ui.h:11
-msgid "Add new events to this calendar by default"
-msgstr "Илова кардани рӯйдодҳои нав ба ин тақвим ба сурати пешфарз"
-
-#: ../data/ui/source-dialog.ui.h:12
-msgid "Remove Calendar"
-msgstr "Тоза кардани тақвим"
-
-#: ../data/ui/source-dialog.ui.h:13
-msgid "Display calendar"
-msgstr "Намоиш додани тақвим"
-
-#: ../data/ui/source-dialog.ui.h:14
-msgid "Calendar name"
-msgstr "Номи тақвим"
-
-#: ../data/ui/source-dialog.ui.h:15
-msgid "Color"
-msgstr "Ранг"
-
-#: ../data/ui/source-dialog.ui.h:16
-msgid "Account"
-msgstr "Ҳисоб"
-
-#: ../data/ui/source-dialog.ui.h:18
-msgid "Settings"
-msgstr "Танзимот"
-
-#: ../data/ui/source-dialog.ui.h:19
-msgid "Edit Calendar"
-msgstr "Таҳрир кардани тақвим"
-
-#: ../data/ui/source-dialog.ui.h:20
-msgid ""
-"Enter the address of the calendar that you want to add. If the calendar "
-"belongs to one of you online accounts, you can add it through the <a href="
-"\"GOA\">online account settings</a>."
+#: data/org.mint.calendar.ce.gschema.xml.in:21
+msgid "Weather Service Configuration"
 msgstr ""
-"Суроғаи тақвимеро, ки мехоҳед илова намоед, ворид кунед. Агар тақвим ба яке "
-"аз ҳисобҳои онлайн тааллуқ дорад, шумо метавонед онро ба воситаи <a href=\"GOA"
-"\">танзимоти ҳисоби онлайн</a> илова намоед."
 
-#: ../data/ui/source-dialog.ui.h:21
-msgid "Calendar Address"
-msgstr "Суроғаи тақвим"
+#: data/org.mint.calendar.ce.gschema.xml.in:22
+msgid ""
+"Whether weather reports are shown, automatic locations are used and a "
+"location-name"
+msgstr ""
 
-#: ../data/ui/source-dialog.ui.h:22 ../src/gcal-source-dialog.c:2221
-#: ../src/gcal-source-dialog.c:2227
-msgid "Add Calendar"
-msgstr "Илова кардани тақвим"
+#: data/org.mint.calendar.ce.gschema.xml.in:26
+msgid "Zoom level of the week grid"
+msgstr ""
 
-#: ../data/ui/source-dialog.ui.h:24
-msgid "User"
-msgstr "Корбар"
+#: data/org.mint.calendar.ce.gschema.xml.in:27
+msgid "The current zoom level of the week grid"
+msgstr ""
 
-#: ../data/ui/source-dialog.ui.h:25
-msgid "Password"
-msgstr "Парол"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
+msgid "Manage your schedule"
+msgstr ""
 
-#: ../data/ui/source-dialog.ui.h:26
-msgid "Connect"
-msgstr "Пайваст кардан"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
 
-#: ../data/ui/time-selector.ui.h:1
-msgid "00:00"
-msgstr "00:00"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
+msgid ""
+"GNOME Calendar is an elegant tool to help you plan and stay on top of your "
+"schedule for upcoming days and weeks, whether your months are filled with "
+"meetings and appointments, public events, travel logistics, or other "
+"commitments in your life."
+msgstr ""
 
-#: ../data/ui/time-selector.ui.h:2
-msgid ":"
-msgstr ":"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
+msgid ""
+"Easily create and manage unlimited calendars and events with GNOME "
+"Calendar's infinite scrolling month view, week timetable, and scheduling "
+"list view."
+msgstr ""
 
-#: ../data/ui/time-selector.ui.h:3 ../src/gcal-week-view.c:417
-msgid "AM"
-msgstr "AM"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
+msgid ""
+"Integrating the latest GNOME technologies and design best practices, GNOME "
+"Calendar builds on top of the mature Evolution data server to manage large "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"your events across multiple devices and platforms. GNOME Calendar also "
+"supports local and offline calendaring, so you can use it anywhere and "
+"anytime while travelling (or after civilization's collapse.)"
+msgstr ""
 
-#: ../data/ui/time-selector.ui.h:4 ../src/gcal-week-view.c:417
-msgid "PM"
-msgstr "PM"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+msgid "Day view"
+msgstr ""
 
-#: ../data/ui/window.ui.h:1 ../src/gcal-date-selector.c:305
-msgid "Month"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
+#, fuzzy
+#| msgid "Month"
+msgid "Month view"
 msgstr "Моҳ"
 
-#: ../data/ui/window.ui.h:2 ../src/gcal-date-selector.c:307
-msgid "Year"
-msgstr "Сол"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
+msgid "Week view"
+msgstr ""
 
-#: ../data/ui/window.ui.h:4 ../data/ui/year-view.ui.h:1
-#: ../src/gcal-year-view.c:218 ../src/gcal-year-view.c:404
-msgid "Today"
-msgstr "Имрӯз"
+#. Translators: %1$s is the start date and %2$s is the end date.
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
+#: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
+#, c-format
+msgid "%1$s – %2$s"
+msgstr ""
 
-#: ../data/ui/window.ui.h:5 ../src/gcal-source-dialog.c:830
-#: ../src/gcal-source-dialog.c:2254
+#. * Translators: %1$s is the start date, %2$s is the start time,
+#. * %3$s is the end date, and %4$s is the end time.
+#: src/core/gcal-event.c:1945
+#, c-format
+msgid "%1$s %2$s – %3$s %4$s"
+msgstr ""
+
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
+#: src/core/gcal-event.c:1961
+#, c-format
+msgid "%1$s, %2$s – %3$s"
+msgstr ""
+
+#: src/gui/calendar-management/calendar-row.blp:20
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "Read-Only Calendar"
+msgstr "Тоза кардани тақвим"
+
+#: src/gui/calendar-management/calendar-row.blp:29
+#, fuzzy
+#| msgid "Display calendar"
+msgid "Display Calendar"
+msgstr "Намоиш додани тақвим"
+
+#: src/gui/calendar-management/calendar-row.blp:39
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit calendar"
+msgstr "Таҳрир кардани тақвим"
+
+#: src/gui/calendar-management/gcal-calendar-management-dialog.blp:5
 msgid "Calendar Settings"
 msgstr "Танзимоти тақвим"
 
-#: ../data/ui/window.ui.h:6
-msgid "Create"
-msgstr "Эҷод кардан"
+#: src/gui/calendar-management/gcal-calendars-page.blp:5
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
+msgid "Calendars"
+msgstr "Тақвимҳо"
 
-#: ../data/ui/window.ui.h:7
-msgid "Edit Details"
-msgstr "Таҳрир кардани тафсилот"
+#: src/gui/calendar-management/gcal-calendars-page.blp:37
+#, fuzzy
+#| msgid "Add Calendar"
+msgid "_Add Calendar"
+msgstr "Илова кардани тақвим"
 
-#: ../data/ui/year-view.ui.h:2
-msgid "No events"
-msgstr "Ягон рӯйдод нест"
-
-#: ../data/ui/year-view.ui.h:3 ../src/gcal-month-view.c:604
-msgid "Add Event…"
-msgstr "Илова кардани рӯйдод…"
-
-#: ../src/gb-scrolled-window.c:254
-msgid "Max Content Height"
-msgstr "Баландии муҳтаво дар ҳадди аксар"
-
-#: ../src/gb-scrolled-window.c:255
-msgid "The maximum height request that can be made."
-msgstr "Дархости баландӣ дар ҳадди аксар, ки дархост карда мешавад"
-
-#: ../src/gb-scrolled-window.c:263
-msgid "Max Content Width"
-msgstr "Бари муҳтаво дар ҳадди аксар"
-
-#: ../src/gb-scrolled-window.c:264
-msgid "The maximum width request that can be made."
-msgstr "Дархости бар дар ҳадди аксар, ки дархост карда мешавад"
-
-#. Dialog
-#: ../src/gcal-source-dialog.c:1128
-msgid "Select a calendar file"
-msgstr "Файли тақвимеро интихоб намоед"
-
-#: ../src/gcal-source-dialog.c:1132
-msgid "Open"
-msgstr "Кушодан"
-
-#: ../src/gcal-source-dialog.c:1139
-msgid "Calendar files"
-msgstr "Файлҳои тақвим"
-
-#. update the source properties
-#: ../src/gcal-source-dialog.c:1178
-msgid "Unnamed Calendar"
-msgstr "Тақвими беном"
-
-#. Update notification label
-#: ../src/gcal-source-dialog.c:1781
-#, c-format
-msgid "Calendar <b>%s</b> removed"
+#. Create the new toast
+#. TRANSLATORS: %s is a calendar name.
+#: src/gui/calendar-management/gcal-calendars-page.c:349
+#, fuzzy, c-format
+#| msgid "Calendar <b>%s</b> removed"
+msgid "Calendar “%s” removed"
 msgstr "Тақвими <b>%s</b> тоза шуд"
 
-#: ../src/gcal-source-dialog.c:1986 ../src/gcal-source-dialog.c:2042
-msgid "Off"
-msgstr "Хомӯш"
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
+#, fuzzy
+#| msgid "Undo"
+msgid "_Undo"
+msgstr "Ботил сохтан"
 
-#: ../src/gcal-source-dialog.c:1986 ../src/gcal-source-dialog.c:2042
-msgid "On"
-msgstr "Фаъол"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:5
+msgid "Edit Calendar"
+msgstr "Таҳрир кардани тақвим"
 
-#: ../src/gcal-application.c:102
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:19
+msgid "Account"
+msgstr "Ҳисоб"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:27
+#, fuzzy
+#| msgid "Open online account settings"
+msgid "Open in Settings"
+msgstr "Кушодани танзимоти ҳисоби онлайн"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
+msgid "Location"
+msgstr "Ҷойгиршавӣ"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:20
+#, fuzzy
+#| msgid "Calendar name"
+msgid "Calendar Name"
+msgstr "Номи тақвим"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:25
+msgid "Color"
+msgstr "Ранг"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:74
+#, fuzzy
+#| msgid "Display calendar"
+msgid "_Display Calendar"
+msgstr "Намоиш додани тақвим"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:82
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "_Export Calendar"
+msgstr "Таҳрир кардани тақвим"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "_Remove Calendar"
+msgstr "Тоза кардани тақвим"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:174
+#, fuzzy
+#| msgid "Calendar"
+msgid "Calendar URL"
+msgstr "Тақвим"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:192
+msgid "On This Computer"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:338
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Export Calendar"
+msgstr "Таҳрир кардани тақвим"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:5
+#, fuzzy
+#| msgid "Calendar"
+msgid "New Calendar"
+msgstr "Тақвим"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:17
+#, fuzzy
+#| msgid "New Local Calendar…"
+msgid "Create a Local Calendar"
+msgstr "Тақвими маҳаллии нав…"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:42
+msgid "Connect to an Online Calendar"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:50
+msgid ""
+"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
+"be updated by the provider will be added as read-only."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:111
+#, fuzzy
+#| msgid ""
+#| "Enter the address of the calendar that you want to add. If the calendar "
+#| "belongs to one of you online accounts, you can add it through the <a "
+#| "href=\"GOA\">online account settings</a>."
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"Суроғаи тақвимеро, ки мехоҳед илова намоед, ворид кунед. Агар тақвим ба яке "
+"аз ҳисобҳои онлайн тааллуқ дорад, шумо метавонед онро ба воситаи <a "
+"href=\"GOA\">танзимоти ҳисоби онлайн</a> илова намоед."
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
+#, fuzzy
+#| msgid "Add Calendar"
+msgctxt "button"
+msgid "Add Calendar"
+msgstr "Илова кардани тақвим"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:145
+msgid "Credentials"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
+msgid "User"
+msgstr "Корбар"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:155
+msgid "Password"
+msgstr "Парол"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
+#, fuzzy
+#| msgid "Cancel"
+msgid "_Cancel"
+msgstr "Бекор кардан"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:166
+#, fuzzy
+#| msgid "Connect"
+msgid "_Connect"
+msgstr "Пайваст кардан"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:109
+#, fuzzy, c-format
+#| msgid "Add Calendar"
+msgid "Add Calendar"
+msgid_plural "Add %1$u Calendars"
+msgstr[0] "Илова кардани тақвим"
+msgstr[1] "Илова кардани тақвим"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:324
+msgid "The URL you have entered appears to be invalid."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:379
+msgid "A valid user and password are required to connect to this calendar."
+msgstr ""
+
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "Тақвим"
+
+#: src/gui/common/gcal-calendar-row.c:74
+msgid "This calendar is hidden"
+msgstr ""
+
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
+msgid "Month"
+msgstr "Моҳ"
+
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+msgid "Previous Month"
+msgstr ""
+
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+#, fuzzy
+#| msgid "Month"
+msgid "Next Month"
+msgstr "Моҳ"
+
+#: src/gui/common/gcal-date-chooser.blp:34
+msgid "Year"
+msgstr "Сол"
+
+#: src/gui/common/gcal-date-chooser.blp:35
+msgid "Previous Year"
+msgstr ""
+
+#: src/gui/common/gcal-date-chooser.blp:36
+#, fuzzy
+#| msgid "Year"
+msgid "Next Year"
+msgstr "Сол"
+
+#. Translators: Calendar grid abbreviation for Sunday.
+#. *
+#. * NOTE: These grid abbreviations are always shown together
+#. * and in order, e.g. "S M T W T F S".
+#. *
+#. * Please make sure these abbreviations match GNOME Shell's
+#. * abbreviations for your language.
+#: src/gui/common/gcal-date-chooser.c:333
+msgctxt "grid sunday"
+msgid "S"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Monday
+#: src/gui/common/gcal-date-chooser.c:338
+#, fuzzy
+#| msgid "AM"
+msgctxt "grid monday"
+msgid "M"
+msgstr "AM"
+
+#. Translators: Calendar grid abbreviation for Tuesday
+#: src/gui/common/gcal-date-chooser.c:343
+msgctxt "grid tuesday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Wednesday
+#: src/gui/common/gcal-date-chooser.c:348
+msgctxt "grid wednesday"
+msgid "W"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Thursday
+#: src/gui/common/gcal-date-chooser.c:353
+msgctxt "grid thursday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Friday
+#: src/gui/common/gcal-date-chooser.c:358
+msgctxt "grid friday"
+msgid "F"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Saturday
+#: src/gui/common/gcal-date-chooser.c:363
+msgctxt "grid saturday"
+msgid "S"
+msgstr ""
+
+#: src/gui/event-editor/gcal-alarm-row.blp:8
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "Remove Alarm"
+msgstr "Тоза кардани тақвим"
+
+#: src/gui/event-editor/gcal-alarm-row.c:88
+#, c-format
+msgid "%1$u day, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:92
+#, c-format
+msgid "%1$u day, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:98
+#, c-format
+msgid "%1$u days, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:102
+#, c-format
+msgid "%1$u days, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:117
+#, c-format
+msgid "%1$u day and %2$u hour before"
+msgid_plural "%1$u day and %2$u hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:121
+#, c-format
+msgid "%1$u days and %2$u hour before"
+msgid_plural "%1$u days and %2$u hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:137
+#, c-format
+msgid "%1$u day and %2$u minute before"
+msgid_plural "%1$u day and %2$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:141
+#, c-format
+msgid "%1$u days and %2$u minute before"
+msgid_plural "%1$u days and %2$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:151
+#, c-format
+msgid "%1$u day before"
+msgid_plural "%1$u days before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:169
+#, c-format
+msgid "%1$u hour and %2$u minute before"
+msgid_plural "%1$u hour and %2$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:173
+#, c-format
+msgid "%1$u hours and %2$u minute before"
+msgid_plural "%1$u hours and %2$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:183
+#, c-format
+msgid "%1$u hour before"
+msgid_plural "%1$u hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:195
+#, c-format
+msgid "%1$u minute before"
+msgid_plural "%1$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:202
+msgid "Event start time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+#, fuzzy
+#| msgid "No results found"
+msgid "Not responded"
+msgstr "Ягон натиҷа ёфт нашуд"
+
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
+msgid "Copy email"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-row.c:108
+#, fuzzy
+#| msgid "Delete event"
+msgid "Delegated to: "
+msgstr "Нест кардани рӯйдод"
+
+#: src/gui/event-editor/gcal-attendee-row.c:124
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "Ҷойгиршавӣ"
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
+#, c-format
+msgid "%1$u accepted"
+msgid_plural "%1$u accepted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#, c-format
+msgid "%1$u maybe"
+msgid_plural "%1$u maybe"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
+#, c-format
+msgid "%1$u declined"
+msgid_plural "%1$u declined"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
+#, c-format
+msgid "%1$u delegated"
+msgid_plural "%1$u delegated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
+#, c-format
+msgid "%1$u not responded"
+msgid_plural "%1$u not responded"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendees-section.blp:15
+msgid "Resources"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-chooser-row.blp:12
+#, fuzzy
+#| msgid "Edit Details"
+msgid "Edit Date"
+msgstr "Таҳрир кардани тафсилот"
+
+#: src/gui/event-editor/gcal-date-chooser-row.blp:33
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit date"
+msgstr "Таҳрир кардани тақвим"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:6
+msgid "Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:12
+msgid "Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:22
+msgid "Edit Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:55
+msgid ":"
+msgstr ":"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
+#: src/gui/views/gcal-week-hour-bar.c:57
+msgid "AM"
+msgstr "AM"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/views/gcal-week-hour-bar.c:57
+msgid "PM"
+msgstr "PM"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
+msgid "Change Timezone"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
+#, fuzzy
+#| msgid "Edit Details"
+msgid "Edit time"
+msgstr "Таҳрир кардани тафсилот"
+
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
+#. * and "%2$s" is the timezone offset (e.g. UTC-3).
+#: src/gui/event-editor/gcal-date-time-chooser.c:144
+#, c-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Done"
+msgid "_Done"
+msgstr "Тайёр"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
+msgid "This event is in a read-only calendar. It cannot be edited or deleted."
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
+msgid "Reminders"
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
+#, fuzzy
+#| msgid "Delete event"
+msgid "_Delete Event"
+msgstr "Нест кардани рӯйдод"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Save"
+msgid "_Save"
+msgstr "Захира кардан"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:155
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:157
+#, fuzzy
+#| msgid "Edit Details"
+msgid "Event Details"
+msgstr "Таҳрир кардани тафсилот"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:159
+#, fuzzy
+#| msgid "Add Event…"
+msgid "Edit Event"
+msgstr "Илова кардани рӯйдод…"
+
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "Ёддоштҳо"
+
+#: src/gui/event-editor/gcal-organizer-row.blp:5
+msgid "Organizer"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:15
+#, fuzzy
+#| msgid "Add Calendar"
+msgid "Add Reminder"
+msgstr "Илова кардани тақвим"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:40
+msgid "Event start"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:45
+msgid "5 Minutes"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:50
+msgid "10 Minutes"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:55
+msgid "15 Minutes"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:60
+msgid "30 Minutes"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:65
+msgid "1 Hour"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:70
+msgid "1 Day"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:75
+msgid "2 Days"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:80
+msgid "3 Days"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:85
+msgid "1 Week"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:16
+#, fuzzy
+#| msgid "All day"
+msgid "_All Day"
+msgstr "Тамоми рӯз"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Date"
+msgstr "Оғоз"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
+msgid "End Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:37
+msgid "_Time Slot"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:47
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Time"
+msgstr "Оғоз"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:54
+msgid "End Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:67
+msgid "Repeat"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:72
+msgid "No Repeat"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:73
+msgid "Daily"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:74
+msgid "Monday – Friday"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:75
+msgid "Weekly"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:76
+#, fuzzy
+#| msgid "Month"
+msgid "Monthly"
+msgstr "Моҳ"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:77
+#, fuzzy
+#| msgid "Year"
+msgid "Yearly"
+msgstr "Сол"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:85
+msgid "End Repeat"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:90
+msgid "Forever"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
+msgid "Number of Occurrences"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:92
+msgid "Until Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:115
+msgid "End Repeat Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
+msgid "Title"
+msgstr "Сарлавҳа"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:5
+msgid "Select Timezone"
+msgstr ""
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:16
+#, fuzzy
+#| msgid "Location"
+msgid "Search Locations"
+msgstr "Ҷойгиршавӣ"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:29
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search for a Timezone"
+msgstr "Ҷустуҷӯи рӯйдодҳо"
+
+#. Translators: "%1$s" is the city / region name, and
+#. * "%2$s" is the country name (already localized).
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
+#, c-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: src/gui/gcal-application.c:58
+msgid "Quit Panchangam"
+msgstr "Баромадан аз Panchangam"
+
+#: src/gui/gcal-application.c:63
 msgid "Display version number"
 msgstr "Намоиш додани рақами версия"
 
-#: ../src/gcal-application.c:107
+#: src/gui/gcal-application.c:68
+msgid "Enable debug messages"
+msgstr ""
+
+#: src/gui/gcal-application.c:73
 msgid "Open calendar on the passed date"
 msgstr "Кушодани тақвим дар санаи гузашта"
 
-#: ../src/gcal-application.c:112
+#: src/gui/gcal-application.c:78
 msgid "Open calendar showing the passed event"
 msgstr "Кушодани тақвим бо рӯйдоди гузашта"
 
-#: ../src/gcal-application.c:337
-msgid "- Calendar management"
-msgstr "- Идоракунии тақвим"
-
-#: ../src/gcal-application.c:504
-msgid "Copyright © %Id The Calendar authors"
-msgstr "Ҳуқуқи муаллиф © %Id Муаллифони тақвим"
-
-#: ../src/gcal-application.c:510
-msgid "Copyright © %Id–%Id The Calendar authors"
+#: src/gui/gcal-application.c:144
+#, fuzzy, c-format
+#| msgid "Copyright © %Id–%Id The Calendar authors"
+msgid "Copyright © 2012–%d The Calendar authors"
 msgstr "Ҳуқуқи муаллиф © %Id–%Id Муаллифони тақвим"
 
-#: ../src/gcal-application.c:523
+#: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr "Victor Ibragimov"
 
-#: ../src/gcal-date-selector.c:303
-msgid "Day"
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
+msgid "Weather"
+msgstr ""
+
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
+
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
+
+#. * Translators: %OB is the month name and %Y is the year.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-calendar-navigation-button.c:106
+msgid "%OB %Y"
+msgstr ""
+
+#: src/gui/gcal-event-popover.blp:59
+msgid ""
+"<b>This event is part of a read-only calendar</b>\n"
+"    You cannot delete or change this event."
+msgstr ""
+
+#: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
+msgid "Export Event"
+msgstr ""
+
+#: src/gui/gcal-event-popover.blp:104
+#, fuzzy
+#| msgid "No events"
+msgid "No event notes"
+msgstr "Ягон рӯйдод нест"
+
+#: src/gui/gcal-event-popover.blp:170
+#, fuzzy
+#| msgid "Location"
+msgid "Open Location"
+msgstr "Ҷойгиршавӣ"
+
+#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:199
+msgid "January"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:200
+msgid "February"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:201
+msgid "March"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:202
+msgid "April"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:203
+#, fuzzy
+#| msgid "Day"
+msgid "May"
 msgstr "Рӯз"
 
-#: ../src/gcal-edit-dialog.c:657
-msgid "Save"
-msgstr "Захира кардан"
+#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:204
+msgid "June"
+msgstr ""
 
-#: ../src/gcal-edit-dialog.c:841
-msgid "Unnamed event"
-msgstr "Рӯйдоди беном"
+#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:205
+msgid "July"
+msgstr ""
 
-#: ../src/gcal-month-view.c:820
-msgid "Other events"
-msgstr "Рӯйдодҳои дигар"
+#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:206
+msgid "August"
+msgstr ""
 
-#. TODO: Warning in some languages this string can be too long and may overlap wit the number
-#: ../src/gcal-month-view.c:1203
+#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:207
+msgid "September"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:208
+msgid "October"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:209
+msgid "November"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:210
+msgid "December"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:161
+#, fuzzy, c-format
+#| msgid "Today"
+msgid "Today %s"
+msgstr "Имрӯз"
+
+#: src/gui/gcal-event-popover.c:165
+#, c-format
+msgid "Tomorrow %s"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:169
+#, c-format
+msgid "Yesterday %s"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, and %3$ is the hour. This format string results in dates
+#. * like "November 21, 22:00".
+#: src/gui/gcal-event-popover.c:178
+#, c-format
+msgid "%1$s %2$d, %3$s"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$d is the year, and %4$s is the hour. This format string
+#. * results in dates like "November 21, 2020, 22:00".
+#: src/gui/gcal-event-popover.c:190
+#, c-format
+msgid "%1$s %2$d, %3$d, %4$s"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
+#: src/gui/views/gcal-agenda-view-day-row.c:77
+msgid "Today"
+msgstr "Имрӯз"
+
+#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
+msgid "Tomorrow"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
+msgid "Yesterday"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), and %2$d is
+#. * the day of month. This format string results in dates like
+#. * "November 21".
+#: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
+#, c-format
+msgid "%1$s %2$d"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, and %3$d is the year. This format string results in dates
+#. * like "November 21, 2020".
+#: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
+#, c-format
+msgid "%1$s %2$d, %3$d"
+msgstr ""
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Today, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:264
+#, c-format
+msgid "Today, %1$s – %2$s"
+msgstr ""
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:272
+#, c-format
+msgid "Tomorrow, %1$s – %2$s"
+msgstr ""
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:280
+#, c-format
+msgid "Yesterday, %1$s – %2$s"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$s is the start hour, and %4$s is the end hour. This
+#. * format string results in dates like "November 21, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:289
+#, c-format
+msgid "%1$s %2$d, %3$s – %4$s"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
+#. * end hour. This format string results in dates like:
+#. *
+#. * "November 21, 2021, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:304
+#, c-format
+msgid "%1$s %2$d, %3$d, %4$s – %5$s"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:369
+#, fuzzy
+#| msgid "Edit Details"
+msgid "View Additional Details"
+msgstr "Таҳрир кардани тафсилот"
+
+#: src/gui/gcal-event-popover.c:374
+#, fuzzy
+#| msgid "Edit Details"
+msgid "Edit Additional Details"
+msgstr "Таҳрир кардани тафсилот"
+
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
+#: src/gui/gcal-event-widget.c:384
+#, c-format
+msgid ""
+"\n"
+"\n"
+"On %s"
+msgstr ""
+
+#. Translators: %s is a URL informed as the location of the event
+#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
+#: src/gui/gcal-event-widget.c:398 src/gui/gcal-event-widget.c:404
+#, c-format
+msgid ""
+"\n"
+"\n"
+"At %s"
+msgstr ""
+
+#. * Translators: %a is the abbreviated day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-event-widget.c:465
+#, fuzzy
+#| msgctxt "event date format"
+#| msgid "%B %d"
+msgid "%a %B %d"
+msgstr "%B %d"
+
+#: src/gui/gcal-meeting-row.blp:34
+msgid "_Join"
+msgstr ""
+
+#: src/gui/gcal-meeting-row.c:75
+msgid "Unknown Service"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.blp:85
+#, fuzzy
+#| msgid "Edit Details"
+msgid "_Edit Details"
+msgstr "Таҳрир кардани тафсилот"
+
+#: src/gui/gcal-quick-add-popover.blp:97
+msgid "_Save Event"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:177
+msgid "from next Monday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:178
+msgid "from next Tuesday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:179
+msgid "from next Wednesday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:180
+msgid "from next Thursday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:181
+msgid "from next Friday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:182
+msgid "from next Saturday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:183
+msgid "from next Sunday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:188
+msgid "to next Monday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:189
+msgid "to next Tuesday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:190
+msgid "to next Wednesday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:191
+msgid "to next Thursday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:192
+msgid "to next Friday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:193
+msgid "to next Saturday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:194
+msgid "to next Sunday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:218
+#, fuzzy, c-format
+#| msgid "Today"
+msgid "from Today"
+msgstr "Имрӯз"
+
+#: src/gui/gcal-quick-add-popover.c:222
+#, c-format
+msgid "from Tomorrow"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:226
+#, c-format
+msgid "from Yesterday"
+msgstr ""
+
+#. Translators:
+#. * this is the format string for representing a date consisting of a month
+#. * name and a date of month.
+#: src/gui/gcal-quick-add-popover.c:244
+#, c-format
+msgid "from %1$s %2$s"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:253
+#, fuzzy, c-format
+#| msgid "Today"
+msgid "to Today"
+msgstr "Имрӯз"
+
+#: src/gui/gcal-quick-add-popover.c:257
+#, c-format
+msgid "to Tomorrow"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:261
+#, c-format
+msgid "to Yesterday"
+msgstr ""
+
+#. Translators:
+#. * this is the format string for representing a date consisting of a month
+#. * name and a date of month.
+#: src/gui/gcal-quick-add-popover.c:279
+#, c-format
+msgid "to %1$s %2$s"
+msgstr ""
+
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
+#: src/gui/gcal-quick-add-popover.c:285
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event %1$s %2$s"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:302
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event Today"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:306
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event Tomorrow"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:310
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event Yesterday"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:316
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Monday"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:317
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Tuesday"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:318
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Wednesday"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:319
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Thursday"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:320
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Friday"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:321
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Saturday"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:322
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Sunday"
+msgstr "Рӯйдоди нав дар %s"
+
+#. Translators: %d is the numeric day of month
+#: src/gui/gcal-quick-add-popover.c:334
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on January %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:335
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on February %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:336
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on March %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:337
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on April %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:338
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on May %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:339
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on June %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:340
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on July %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:341
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on August %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:342
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on September %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:343
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on October %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:344
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on November %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/gcal-quick-add-popover.c:345
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on December %d"
+msgstr "Рӯйдоди нав дар %s"
+
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
+#: src/gui/gcal-quick-add-popover.c:415
+#, c-format
+msgid "%1$s, %2$s – %3$s"
+msgstr ""
+
+#: src/gui/gcal-search-button.blp:26
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search Events"
+msgstr "Ҷустуҷӯи рӯйдодҳо"
+
+#: src/gui/gcal-search-button.blp:44
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search events"
+msgstr "Ҷустуҷӯи рӯйдодҳо"
+
+#: src/gui/gcal-search-button.c:169
+msgid "No results found"
+msgstr "Ягон натиҷа ёфт нашуд"
+
+#: src/gui/gcal-search-button.c:169
+#, fuzzy, c-format
+#| msgid "No results found"
+msgid "One result found"
+msgid_plural "%u results found"
+msgstr[0] "Ягон натиҷа ёфт нашуд"
+msgstr[1] "Ягон натиҷа ёфт нашуд"
+
+#: src/gui/gcal-sync-indicator.blp:20
+#, fuzzy
+#| msgid "Remove Calendar"
+msgctxt "tooltip"
+msgid "Synchronizing Remote Calendars"
+msgstr "Тоза кардани тақвим"
+
+#: src/gui/gcal-weather-settings.blp:17
+msgid "Show Weather"
+msgstr ""
+
+#: src/gui/gcal-weather-settings.blp:31
+#, fuzzy
+#| msgid "Location"
+msgid "Automatic Location"
+msgstr "Ҷойгиршавӣ"
+
+#: src/gui/gcal-weather-settings.blp:40
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search locations"
+msgstr "Ҷустуҷӯи рӯйдодҳо"
+
+#: src/gui/gcal-window.blp:126
+msgid "Drop Event Files to Import"
+msgstr ""
+
+#: src/gui/gcal-window.blp:178
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/gcal-window.blp:203
+msgid "Main Menu"
+msgstr ""
+
+#: src/gui/gcal-window.blp:209
+#, fuzzy
+#| msgid "_Search…"
+msgctxt "tooltip"
+msgid "Search"
+msgstr "_Ҷустуҷӯ…"
+
+#: src/gui/gcal-window.blp:224
+#, fuzzy
+#| msgid "Month"
+msgid "_Month"
+msgstr "Моҳ"
+
+#: src/gui/gcal-window.blp:238
+msgid "_Week"
+msgstr ""
+
+#: src/gui/gcal-window.blp:251
+msgid "_Agenda"
+msgstr ""
+
+#: src/gui/gcal-window.blp:286
+#, fuzzy
+#| msgid "Today"
+msgid "_Today"
+msgstr "Имрӯз"
+
+#: src/gui/gcal-window.blp:290
+#, fuzzy
+#| msgid "Today"
+msgid "Go to Today"
+msgstr "Имрӯз"
+
+#: src/gui/gcal-window.blp:306
+#, fuzzy
+#| msgid "Add Event…"
+msgctxt "tooltip"
+msgid "Add Event"
+msgstr "Илова кардани рӯйдод…"
+
+#: src/gui/gcal-window.blp:312
+#, fuzzy
+#| msgid "Unnamed Calendar"
+msgid "Manage Calendars"
+msgstr "Тақвими беном"
+
+#: src/gui/gcal-window.blp:374
+#, fuzzy
+#| msgid "_Synchronize"
+msgid "_Synchronize Calendars"
+msgstr "_Ҳамоҳангсозӣ"
+
+#: src/gui/gcal-window.blp:381
+msgid "_Date & Time Settings…"
+msgstr ""
+
+#: src/gui/gcal-window.blp:386
+#, fuzzy
+#| msgid "Online Accounts"
+msgid "_Online Accounts…"
+msgstr "Ҳисобҳои онлайн"
+
+#: src/gui/gcal-window.blp:401
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: src/gui/gcal-window.blp:406
+msgid "_About Panchangam"
+msgstr "_Дар бораи Panchangam"
+
+#: src/gui/gcal-window.c:251
+msgid "Previous Week"
+msgstr ""
+
+#: src/gui/gcal-window.c:282
+msgid "Next Week"
+msgstr ""
+
+#: src/gui/gcal-window.c:408
+msgid "Week"
+msgstr ""
+
+#: src/gui/gcal-window.c:414
+msgid "Agenda"
+msgstr ""
+
+#: src/gui/gcal-window.c:1063
+msgid "Another event deleted"
+msgstr "Рӯйдоди дигар нест карда шуд"
+
+#: src/gui/gcal-window.c:1063
+msgid "Event deleted"
+msgstr "Рӯйдод нест карда шуд"
+
+#: src/gui/gcal-window.c:1128
+msgid "Could not import some files: Not ICS files"
+msgstr ""
+
+#: src/gui/gcal-window.c:1133
+#, c-format
+msgid "Could not import “%s”: Not an ICS file"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:5
+#, fuzzy
+#| msgid "From File…"
+msgid "Import Files…"
+msgstr "Аз файл…"
+
+#: src/gui/importer/gcal-import-dialog.blp:25
+msgid "_Import"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:51
+#, fuzzy
+#| msgid "Calendar"
+msgid "C_alendar"
+msgstr "Тақвим"
+
+#: src/gui/importer/gcal-import-dialog.c:328
+#, c-format
+msgid "Import %d event"
+msgid_plural "Import %d events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/importer/gcal-import-file-row.c:177
+msgid "Starts"
+msgstr "Оғоз"
+
+#: src/gui/importer/gcal-import-file-row.c:178
+msgid "Ends"
+msgstr "Анҷом"
+
+#: src/gui/importer/gcal-import-file-row.c:179
+msgid "Description"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:34
+msgid "No error"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:37
+msgid "Bad argument to function"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:41
+msgid "Failed to allocate a new object in memory"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:44
+msgid "File is malformed, invalid, or corrupted"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:47
+msgid "Failed to parse the calendar contents"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:50
+#, fuzzy
+#| msgid "Calendar files"
+msgid "Failed to read file"
+msgstr "Файлҳои тақвим"
+
+#: src/gui/importer/gcal-importer.c:57
+msgid "Internal error"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:112
+#, fuzzy
+#| msgid "Select a calendar file"
+msgid "File is not an iCalendar (.ics) file"
+msgstr "Файли тақвимеро интихоб намоед"
+
+#: src/gui/shortcuts-dialog.blp:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:14
+msgctxt "shortcut window"
+msgid "Open Main Menu"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:19
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:24
+#, fuzzy
+#| msgid "New Event on %s"
+msgctxt "shortcut window"
+msgid "New Event"
+msgstr "Рӯйдоди нав дар %s"
+
+#: src/gui/shortcuts-dialog.blp:29
+#, fuzzy
+#| msgid "Unnamed Calendar"
+msgctxt "shortcut window"
+msgid "Manage Calendars"
+msgstr "Тақвими беном"
+
+#: src/gui/shortcuts-dialog.blp:34
+#, fuzzy
+#| msgid "_Synchronize"
+msgctxt "shortcut window"
+msgid "Synchronize Calendars"
+msgstr "_Ҳамоҳангсозӣ"
+
+#: src/gui/shortcuts-dialog.blp:39
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:44
+#, fuzzy
+#| msgid "_Search…"
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "_Ҷустуҷӯ…"
+
+#: src/gui/shortcuts-dialog.blp:49
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:54
+msgctxt "shortcut window"
+msgid "Shortcuts"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:60
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:63
+msgctxt "shortcut window"
+msgid "Go Back"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:68
+msgctxt "shortcut window"
+msgid "Go Forward"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:73
+#, fuzzy
+#| msgid "Today"
+msgctxt "shortcut window"
+msgid "Show Today"
+msgstr "Имрӯз"
+
+#: src/gui/shortcuts-dialog.blp:78
+msgctxt "shortcut window"
+msgid "Next View"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:83
+msgctxt "shortcut window"
+msgid "Previous View"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:89
+msgctxt "shortcut window"
+msgid "View"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgid "Month"
+msgctxt "shortcut window"
+msgid "Month View"
+msgstr "Моҳ"
+
+#: src/gui/shortcuts-dialog.blp:97
+msgctxt "shortcut window"
+msgid "Week View"
+msgstr ""
+
+#: src/gui/views/gcal-agenda-view-day-row.blp:25
+msgid "No events"
+msgstr "Ягон рӯйдод нест"
+
+#. * Translators: %A is the full day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/views/gcal-agenda-view-day-row.c:89
+#, fuzzy
+#| msgctxt "event date format"
+#| msgid "%B %d"
+msgid "%A %B %d"
+msgstr "%B %d"
+
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "Add Event…"
+msgid "All Events"
+msgstr "Илова кардани рӯйдод…"
+
+#: src/gui/views/gcal-month-popover.blp:58
+#, fuzzy
+#| msgid "Add Event…"
+msgid "New Event…"
+msgstr "Илова кардани рӯйдод…"
+
+#: src/gui/views/gcal-week-header.c:473
 #, c-format
 msgid "Other event"
 msgid_plural "Other %d events"
 msgstr[0] "Рӯйдоди дигар"
 msgstr[1] "%d рӯйдоди дигар"
 
-#: ../src/gcal-time-selector.c:96
+#: src/gui/views/gcal-week-view.c:235
+msgid "Hide Additional Events"
+msgstr ""
+
+#: src/gui/views/gcal-week-view.c:237
+msgid "Show Additional Events"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1318
+msgid "Modify Multiple Events?"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1319
+msgid ""
+"The event you are trying to modify is recurring. The changes you have "
+"selected should be applied to:"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1323
+msgid "_Only This Event"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1329
+msgid "_Subsequent Events"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1332
+#, fuzzy
+#| msgid "Add Event…"
+msgid "_All Events"
+msgstr "Илова кардани рӯйдод…"
+
+#. Conferencing
+#: src/utils/gcal-utils.c:1435
+msgid "BlueJeans"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
+msgid "BigBlueButton"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1438
+#, fuzzy
+#| msgid "Google"
+msgid "Google Meet"
+msgstr "Google"
+
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
+msgid "Jitsi"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1441
+msgid "Uber Conference"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1442
+msgid "GNOME Meet"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1443
+#, fuzzy
+#| msgid "Microsoft Exchange"
+msgid "Microsoft Teams"
+msgstr "Microsoft Exchange"
+
+#: src/utils/gcal-utils.c:1444
+msgid "Whereby"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1445
+msgid "Webex"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1446
+msgid "Zoom"
+msgstr ""
+
+#. Map
+#: src/utils/gcal-utils.c:1449
+msgid "View Map"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1450
+msgid "OpenStreetMap"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
+#, fuzzy
+#| msgid "Google"
+msgid "Google Maps"
+msgstr "Google"
+
+#: src/utils/gcal-utils.c:1453
+msgid "Bing Maps"
+msgstr ""
+
+#~ msgid "Calendar for GNOME"
+#~ msgstr "Тақвим барои GNOME"
+
+#~ msgid ""
+#~ "GNOME Calendar is a simple and beautiful calendar application designed to "
+#~ "perfectly fit the GNOME desktop. By reusing the components which the GNOME "
+#~ "desktop is build on, Calendar nicely integrates with the GNOME ecosystem."
+#~ msgstr ""
+#~ "Тақвими GNOME - ин барномаи осон ва зебо аст, ки барои мизи кории GNOME эҷод"
+#~ " карда шудааст. Ба воситаи истифодаи такрории унсурҳои сохти мизи кории "
+#~ "GNOME, ин тақвим бо экосистемаи GNOME комилан муттаҳид шудааст."
+
+#~ msgid ""
+#~ "We aim to find the perfect balance between nicely crafted features and user-"
+#~ "centred usability. No excess, no lacks. You'll feel comfortable using "
+#~ "Calendar, like you've been using it for ages!"
+#~ msgstr ""
+#~ "Мо мехоҳем, ки тавозуни бенуқсонро байни хусусиятҳои ботафсил ва "
+#~ "истифодабарии корбарӣ ёбем. Бе изофа ё камбудӣ. Шумо тақвимеро бароҳат "
+#~ "истифода мебаред, тавре ки шумо онро солҳои дароз истифода бурдед!"
+
+#~ msgid "Calendar management"
+#~ msgstr "Идоракунии тақвим"
+
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "Тақвим;Рӯйдод;Ёдрасон;"
+
+#~ msgid "Window position"
+#~ msgstr "Мавқеи равзана"
+
+#~ msgid "Window position (x and y)."
+#~ msgstr "Мавқеи равзана (x ва y)."
+
+#~ msgid "List of the disabled sources"
+#~ msgstr "Рӯйхати манбаҳои ғайрифаъол"
+
+#~ msgid "Sources disabled last time Calendar ran"
+#~ msgstr "Манбаҳо ҳангоми иҷрокунии тақвим дар вақти охирин ғайрифаъол шудаанд"
+
+#~ msgid "Add Eve_nt…"
+#~ msgstr "Илова кардани _рӯйдод…"
+
+#~ msgid "_About"
+#~ msgstr "_Дар бораи барнома"
+
+#~ msgid "_Quit"
+#~ msgstr "_Хориҷ шудан"
+
+#~ msgid "From Web…"
+#~ msgstr "Аз веб…"
+
+#~ msgid "Use the entry above to search for events."
+#~ msgstr "Барои ҷустуҷӯи рӯйдодҳо калимаи калидиро дар боло ворид кунед."
+
+#~ msgid "Click to set up"
+#~ msgstr "Барои танзим зер кунед"
+
+#~ msgid "Nextcloud"
+#~ msgstr "Nextcloud"
+
+#~ msgid "Add"
+#~ msgstr "Илова кардан"
+
+#~ msgid "Overview"
+#~ msgstr "Хулоса"
+
+#~ msgid "Add new events to this calendar by default"
+#~ msgstr "Илова кардани рӯйдодҳои нав ба ин тақвим ба сурати пешфарз"
+
+#~ msgid "Settings"
+#~ msgstr "Танзимот"
+
+#~ msgid "Calendar Address"
+#~ msgstr "Суроғаи тақвим"
+
+#~ msgid "00:00"
+#~ msgstr "00:00"
+
+#~ msgid "Create"
+#~ msgstr "Эҷод кардан"
+
+#~ msgid "Max Content Height"
+#~ msgstr "Баландии муҳтаво дар ҳадди аксар"
+
+#~ msgid "The maximum height request that can be made."
+#~ msgstr "Дархости баландӣ дар ҳадди аксар, ки дархост карда мешавад"
+
+#~ msgid "Max Content Width"
+#~ msgstr "Бари муҳтаво дар ҳадди аксар"
+
+#~ msgid "The maximum width request that can be made."
+#~ msgstr "Дархости бар дар ҳадди аксар, ки дархост карда мешавад"
+
+#~ msgid "Open"
+#~ msgstr "Кушодан"
+
+#~ msgid "Off"
+#~ msgstr "Хомӯш"
+
+#~ msgid "On"
+#~ msgstr "Фаъол"
+
+#~ msgid "- Calendar management"
+#~ msgstr "- Идоракунии тақвим"
+
+#~ msgid "Copyright © %Id The Calendar authors"
+#~ msgstr "Ҳуқуқи муаллиф © %Id Муаллифони тақвим"
+
+#~ msgid "Unnamed event"
+#~ msgstr "Рӯйдоди беном"
+
+#~ msgid "Other events"
+#~ msgstr "Рӯйдодҳои дигар"
+
 #, c-format
-msgid "%.2d:%.2d AM"
-msgstr "%.2d:%.2d AM"
+#~ msgid "%.2d:%.2d AM"
+#~ msgstr "%.2d:%.2d AM"
 
-#: ../src/gcal-time-selector.c:98
 #, c-format
-msgid "%.2d:%.2d PM"
-msgstr "%.2d:%.2d PM"
+#~ msgid "%.2d:%.2d PM"
+#~ msgstr "%.2d:%.2d PM"
 
-#: ../src/gcal-week-view.c:420 ../src/gcal-week-view.c:493
-msgid "Midnight"
-msgstr "Ними шаб"
+#~ msgid "Midnight"
+#~ msgstr "Ними шаб"
 
-#: ../src/gcal-week-view.c:422 ../src/gcal-week-view.c:496
-msgid "Noon"
-msgstr "Нимирӯзӣ"
+#~ msgid "Noon"
+#~ msgstr "Нимирӯзӣ"
 
-#: ../src/gcal-week-view.c:499
-msgid "00:00 PM"
-msgstr "00:00 PM"
-
-#. Translators:
-#. * this is the format string for representing a date consisting of a month name
-#. * and a date of month.
-#: ../src/gcal-window.c:681
-msgctxt "event date format"
-msgid "%B %d"
-msgstr "%B %d"
-
-#: ../src/gcal-window.c:682
-#, c-format
-msgid "New Event on %s"
-msgstr "Рӯйдоди нав дар %s"
-
-#: ../src/gcal-window.c:1175
-msgid "Another event deleted"
-msgstr "Рӯйдоди дигар нест карда шуд"
-
-#: ../src/gcal-window.c:1179
-msgid "Event deleted"
-msgstr "Рӯйдод нест карда шуд"
+#~ msgid "00:00 PM"
+#~ msgstr "00:00 PM"

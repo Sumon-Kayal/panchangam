@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/org/gnome/calendar/ui/event-editor">
+  <gresource prefix="/org/mint/calendar/ce/ui/event-editor">
     <file compressed="true">gcal-alarm-row.ui</file>
     <file compressed="true">gcal-date-chooser-row.ui</file>
     <file compressed="true">gcal-date-time-chooser.ui</file>

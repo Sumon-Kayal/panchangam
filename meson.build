@@ -1,7 +1,7 @@
 project(
   'mint-calendar-ce',
                'c',
-           version: '1.0',
+           version: '1.5',
            license: 'GPL3+',
      meson_version: '>= 0.58.0'
 )
@@ -73,7 +73,7 @@ set_defines = [
   ['PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), calendar_version)],
   ['PACKAGE_TARNAME', meson.project_name()],
   ['PACKAGE_URL', 'https://github.com/Sumon-Kayal/mint-calendar-ce'],
-  ['MAJOR_VERSION', calendar_major_version + '.' + '0'],
+  ['MAJOR_VERSION', calendar_major_version + '.' + calendar_minor_version],
   ['PACKAGE_VERSION', calendar_version + rev],
   ['VERSION', calendar_version + rev],
   ['GETTEXT_PACKAGE', meson.project_name()],

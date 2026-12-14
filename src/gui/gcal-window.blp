@@ -2,7 +2,7 @@ using Gtk 4.0;
 using Adw 1;
 
 template $GcalWindow: Adw.ApplicationWindow {
-  title: _("Calendar");
+  title: "Panchangam";
   default-width: 800;
   default-height: 600;
   width-request: 360;
@@ -366,6 +366,8 @@ $GcalEventEditorDialog event_editor {
   remove-event => $on_event_editor_dialog_remove_event_cb(template) not-swapped;
 }
 
+$GcalCalendarManagementDialog calendar_management {}
+
 menu menu {
   section {
     item {
@@ -401,7 +403,7 @@ menu menu {
     }
 
     item {
-      label: _("_About Calendar");
+      label: _("_About Panchangam");
       action: "app.about";
     }
   }

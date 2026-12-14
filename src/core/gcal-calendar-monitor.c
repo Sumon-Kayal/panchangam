@@ -25,6 +25,7 @@
 #include "gcal-date-time-utils.h"
 #include "gcal-debug.h"
 #include "gcal-event.h"
+#include "gcal-event-list.h"
 
 #include <gio/gio.h>
 #include <libecal/libecal.h>
@@ -32,9 +33,9 @@
 typedef struct
 {
   GcalCalendarMonitor *monitor;
-  GPtrArray *events;
-  GPtrArray *event_ids;
-  gboolean complete;
+  GPtrArray           *events;
+  GPtrArray           *event_ids;
+  gboolean             complete;
 } IdleData;
 
 typedef enum
@@ -49,50 +50,48 @@ typedef enum
 
 struct _GcalCalendarMonitor
 {
-  GObject parent;
+  GObject             parent;
 
-  GThread *thread;
-  GCancellable *cancellable;
-  GMainContext *thread_context;
-  GMainContext *main_context;
+  GThread            *thread;
+  GCancellable       *cancellable;
+  GMainContext       *thread_context;
+  GMainContext       *main_context;
 
-  GAsyncQueue *messages;
-  GcalCalendar *calendar;
-  gboolean complete;
-
-  const GcalCalendarMonitorListener *listener;
-  gpointer listener_user_data;
+  GAsyncQueue        *messages;
+  GcalCalendar       *calendar;
+  gboolean            complete;
+  GcalEventList      *event_list;
 
   /*
    * These fields are only accessed on the monitor thread, and
    * never on the main thread.
    */
-  struct
-  {
-    gboolean populated;
-    GPtrArray *events_to_add;
-    ECalClientView *view;
+  struct {
+    gboolean          populated;
+    GPtrArray        *events_to_add;
+    ECalClientView   *view;
   } monitor_thread;
 
   /*
    * Accessing any of the fields below must be happen inside
    * a locked muxed.
    */
-  struct
-  {
-    GRWLock lock;
-    GHashTable *events; /* gchar* -> GcalEvent* */
-    GcalRange *range;
-    gchar *filter;
+  struct {
+    GRWLock           lock;
+    GHashTable       *events; /* gchar* -> GcalEvent* */
+    GcalRange        *range;
+    gchar            *filter;
   } shared;
 };
 
-static gboolean add_events_to_timeline_in_idle_cb (gpointer user_data);
-static gboolean update_events_in_idle_cb (gpointer user_data);
-static gboolean remove_events_from_timeline_in_idle_cb (gpointer user_data);
-static gboolean complete_in_idle_cb (gpointer user_data);
+static gboolean      add_events_to_timeline_in_idle_cb           (gpointer           user_data);
+static gboolean      update_events_in_idle_cb                    (gpointer           user_data);
+static gboolean      remove_events_from_timeline_in_idle_cb      (gpointer           user_data);
+static gboolean      complete_in_idle_cb                         (gpointer           user_data);
+static void          g_list_model_interface_init                 (GListModelInterface *iface);
 
-G_DEFINE_TYPE (GcalCalendarMonitor, gcal_calendar_monitor, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_CODE (GcalCalendarMonitor, gcal_calendar_monitor, G_TYPE_OBJECT,
+                         G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, g_list_model_interface_init))
 
 enum
 {
@@ -102,9 +101,49 @@ enum
   N_PROPS
 };
 
-static GParamSpec *properties[N_PROPS] = {
-  NULL,
-};
+static GParamSpec *properties [N_PROPS] = { NULL, };
+
+
+/*
+ * GListModel interface
+ */
+
+static GType
+gcal_calendar_monitor_get_item_type (GListModel *model G_GNUC_UNUSED)
+{
+  return GCAL_TYPE_EVENT;
+}
+
+static guint
+gcal_calendar_monitor_get_n_items (GListModel *model)
+{
+  GcalCalendarMonitor *self = (GcalCalendarMonitor *) model;
+
+  g_assert (GCAL_IS_CALENDAR_MONITOR (self));
+
+  return g_list_model_get_n_items (G_LIST_MODEL (self->event_list));
+}
+
+static gpointer
+gcal_calendar_monitor_get_item (GListModel *model,
+                                guint       position)
+{
+  GcalCalendarMonitor *self = (GcalCalendarMonitor *) model;
+
+  g_assert (GCAL_IS_CALENDAR_MONITOR (self));
+
+  return g_list_model_get_item (G_LIST_MODEL (self->event_list), position);
+}
+
+
+static void
+g_list_model_interface_init (GListModelInterface *iface)
+{
+  iface->get_item_type = gcal_calendar_monitor_get_item_type;
+  iface->get_n_items = gcal_calendar_monitor_get_n_items;
+  iface->get_item = gcal_calendar_monitor_get_item;
+}
+
 
 /*
  * Threads
@@ -112,8 +151,8 @@ static GParamSpec *properties[N_PROPS] = {
  * These methods must *never* be executed in the main thread.
  */
 
-static gchar *
-build_subscriber_filter (GcalRange *range,
+static gchar*
+build_subscriber_filter (GcalRange   *range,
                          const gchar *filter)
 {
   g_autoptr (GDateTime) inclusive_range_end = NULL;
@@ -166,8 +205,8 @@ maybe_init_event_arrays (GcalCalendarMonitor *self)
     self->monitor_thread.events_to_add = g_ptr_array_new_with_free_func (g_object_unref);
 }
 
-static GcalRange *
-get_monitor_ranges (GcalCalendarMonitor *self)
+static GcalRange*
+get_monitor_ranges (GcalCalendarMonitor  *self)
 {
   g_autoptr (GcalRange) range = NULL;
 
@@ -189,7 +228,7 @@ idle_data_free (IdleData *data)
 
 static void
 add_events_in_idle (GcalCalendarMonitor *self,
-                    GPtrArray *events)
+                    GPtrArray           *events)
 {
   IdleData *idle_data;
 
@@ -208,7 +247,7 @@ add_events_in_idle (GcalCalendarMonitor *self,
 
 static void
 update_events_in_idle (GcalCalendarMonitor *self,
-                       GPtrArray *events)
+                       GPtrArray           *events)
 {
   IdleData *idle_data;
 
@@ -227,7 +266,7 @@ update_events_in_idle (GcalCalendarMonitor *self,
 
 static void
 remove_events_in_idle (GcalCalendarMonitor *self,
-                       GPtrArray *events)
+                       GPtrArray           *events)
 {
   IdleData *idle_data;
 
@@ -246,7 +285,7 @@ remove_events_in_idle (GcalCalendarMonitor *self,
 
 static void
 set_complete_in_idle (GcalCalendarMonitor *self,
-                      gboolean complete)
+                      gboolean             complete)
 {
   IdleData *idle_data;
 
@@ -266,16 +305,16 @@ set_complete_in_idle (GcalCalendarMonitor *self,
 typedef struct
 {
   GcalCalendarMonitor *monitor;
-  GPtrArray *expanded_events;
+  GPtrArray           *expanded_events;
 } GenerateRecurrencesData;
 
 static gboolean
-client_instance_generated_cb (ICalComponent *icomponent,
-                              ICalTime *instance_start,
-                              ICalTime *instance_end,
-                              gpointer user_data,
-                              GCancellable *cancellable,
-                              GError **error)
+client_instance_generated_cb (ICalComponent  *icomponent,
+                              ICalTime       *instance_start,
+                              ICalTime       *instance_end,
+                              gpointer        user_data,
+                              GCancellable   *cancellable,
+                              GError        **error)
 {
   g_autoptr (GcalEvent) event = NULL;
   g_autoptr (GError) local_error = NULL;
@@ -309,8 +348,8 @@ client_instance_generated_cb (ICalComponent *icomponent,
 }
 
 static void
-on_client_view_objects_added_cb (ECalClientView *view,
-                                 const GSList *objects,
+on_client_view_objects_added_cb (ECalClientView      *view,
+                                 const GSList        *objects,
                                  GcalCalendarMonitor *self)
 {
   g_autoptr (GPtrArray) components_to_expand = NULL;
@@ -427,15 +466,15 @@ on_client_view_objects_added_cb (ECalClientView *view,
                                                            &recurrences_data);
 
 #if GCAL_ENABLE_TRACE
-          {
-            g_autofree gchar *range_str = gcal_range_to_string (range);
+            {
+              g_autofree gchar *range_str = gcal_range_to_string (range);
 
-            GCAL_TRACE_MSG ("Component %s (%s) added %d instance(s) between %s",
-                            i_cal_component_get_summary (icomponent),
-                            i_cal_component_get_uid (icomponent),
-                            recurrences_data.expanded_events->len - old_size,
-                            range_str);
-          }
+              GCAL_TRACE_MSG ("Component %s (%s) added %d instance(s) between %s",
+                              i_cal_component_get_summary (icomponent),
+                              i_cal_component_get_uid (icomponent),
+                              recurrences_data.expanded_events->len - old_size,
+                              range_str);
+            }
 #endif
         }
     }
@@ -447,8 +486,8 @@ on_client_view_objects_added_cb (ECalClientView *view,
 }
 
 static void
-on_client_view_objects_modified_cb (ECalClientView *view,
-                                    const GSList *objects,
+on_client_view_objects_modified_cb (ECalClientView      *view,
+                                    const GSList        *objects,
                                     GcalCalendarMonitor *self)
 {
   g_autoptr (GHashTable) events_to_remove = NULL;
@@ -515,7 +554,7 @@ on_client_view_objects_modified_cb (ECalClientView *view,
           const gchar *aux;
 
           g_hash_table_iter_init (&iter, self->shared.events);
-          while (g_hash_table_iter_next (&iter, (gpointer *) &aux, NULL))
+          while (g_hash_table_iter_next (&iter, (gpointer*) &aux, NULL))
             {
               if (!g_str_has_prefix (aux, event_id))
                 continue;
@@ -601,15 +640,15 @@ on_client_view_objects_modified_cb (ECalClientView *view,
                                                            &recurrences_data);
 
 #if GCAL_ENABLE_TRACE
-          {
-            g_autofree gchar *range_str = gcal_range_to_string (range);
+            {
+              g_autofree gchar *range_str = gcal_range_to_string (range);
 
-            GCAL_TRACE_MSG ("Component %s (%s) added %d instance(s) between %s",
-                            i_cal_component_get_summary (icomponent),
-                            i_cal_component_get_uid (icomponent),
-                            expanded_events->len - old_size,
-                            range_str);
-          }
+              GCAL_TRACE_MSG ("Component %s (%s) added %d instance(s) between %s",
+                              i_cal_component_get_summary (icomponent),
+                              i_cal_component_get_uid (icomponent),
+                              expanded_events->len - old_size,
+                              range_str);
+            }
 #endif
         }
 
@@ -649,8 +688,8 @@ on_client_view_objects_modified_cb (ECalClientView *view,
 }
 
 static void
-on_client_view_objects_removed_cb (ECalClientView *view,
-                                   const GSList *objects,
+on_client_view_objects_removed_cb (ECalClientView      *view,
+                                   const GSList        *objects,
                                    GcalCalendarMonitor *self)
 {
   g_autoptr (GPtrArray) event_ids = NULL;
@@ -695,7 +734,7 @@ on_client_view_objects_removed_cb (ECalClientView *view,
           G_RW_LOCK_READER_AUTO_LOCK (&self->shared.lock, reader_locker);
 
           g_hash_table_iter_init (&iter, self->shared.events);
-          while (g_hash_table_iter_next (&iter, (gpointer *) &aux, NULL))
+          while (g_hash_table_iter_next (&iter, (gpointer*) &aux, NULL))
             {
               if (!g_str_equal (aux, event_id) && g_str_has_prefix (aux, event_id))
                 g_ptr_array_add (event_ids, g_strdup (aux));
@@ -712,8 +751,8 @@ on_client_view_objects_removed_cb (ECalClientView *view,
 }
 
 static void
-on_client_view_complete_cb (ECalClientView *view,
-                            const GError *error,
+on_client_view_complete_cb (ECalClientView      *view,
+                            const GError        *error,
                             GcalCalendarMonitor *self)
 {
   g_autoptr (GPtrArray) events_to_add = NULL;
@@ -835,19 +874,19 @@ remove_view (GcalCalendarMonitor *self)
 
 typedef struct
 {
-  GSource parent;
+  GSource              parent;
   GcalCalendarMonitor *monitor;
-  GMainLoop *mainloop;
+  GMainLoop           *mainloop;
 } MessageQueueSource;
 
 static gboolean
 message_queue_source_prepare (GSource *source,
-                              gint *timeout)
+                              gint    *timeout)
 {
   GcalCalendarMonitor *self;
   MessageQueueSource *queue_source;
 
-  queue_source = (MessageQueueSource *) source;
+  queue_source = (MessageQueueSource*) source;
   self = queue_source->monitor;
 
   /*
@@ -863,9 +902,9 @@ message_queue_source_prepare (GSource *source,
 }
 
 static gboolean
-message_queue_source_dispatch (GSource *source,
-                               GSourceFunc callback,
-                               gpointer user_data)
+message_queue_source_dispatch (GSource     *source,
+                               GSourceFunc  callback,
+                               gpointer     user_data)
 {
   GcalCalendarMonitor *self;
   MessageQueueSource *queue_source;
@@ -873,7 +912,7 @@ message_queue_source_dispatch (GSource *source,
 
   GCAL_ENTRY;
 
-  queue_source = (MessageQueueSource *) source;
+  queue_source = (MessageQueueSource*) source;
   self = queue_source->monitor;
   event = GPOINTER_TO_INT (g_async_queue_pop (self->messages));
 
@@ -905,23 +944,24 @@ message_queue_source_dispatch (GSource *source,
   GCAL_RETURN (G_SOURCE_CONTINUE);
 }
 
-static GSourceFuncs monitor_queue_source_funcs = {
+static GSourceFuncs monitor_queue_source_funcs =
+{
   message_queue_source_prepare,
   NULL,
   message_queue_source_dispatch,
   NULL,
 };
 
-static MessageQueueSource *
+static MessageQueueSource*
 views_monitor_source_new (GcalCalendarMonitor *self,
-                          GMainLoop *mainloop)
+                          GMainLoop           *mainloop)
 {
   MessageQueueSource *queue_source;
   GSource *source;
 
   /* Prepare the message queue source */
   source = g_source_new (&monitor_queue_source_funcs, sizeof (MessageQueueSource));
-  queue_source = (MessageQueueSource *) source;
+  queue_source = (MessageQueueSource*) source;
   queue_source->monitor = self;
   queue_source->mainloop = mainloop;
   g_source_set_name (source, "Message Queue Source");
@@ -944,7 +984,7 @@ calendar_view_thread_func (gpointer data)
 
   /* Events source */
   queue_source = views_monitor_source_new (self, mainloop);
-  g_source_attach ((GSource *) queue_source, self->thread_context);
+  g_source_attach ((GSource*) queue_source, self->thread_context);
 
   g_main_loop_run (mainloop);
 
@@ -959,7 +999,7 @@ calendar_view_thread_func (gpointer data)
 
 static void
 notify_view_thread (GcalCalendarMonitor *self,
-                    MonitorThreadEvent event)
+                    MonitorThreadEvent   event)
 {
   g_assert (GCAL_IS_MAIN_THREAD ());
 
@@ -985,7 +1025,7 @@ maybe_spawn_view_thread (GcalCalendarMonitor *self)
 
 static void
 remove_events_outside_range (GcalCalendarMonitor *self,
-                             GcalRange *range)
+                             GcalRange           *range)
 {
   g_autoptr (GPtrArray) events_to_remove = NULL;
   GHashTableIter iter;
@@ -998,11 +1038,12 @@ remove_events_outside_range (GcalCalendarMonitor *self,
 
   G_RW_LOCK_WRITER_AUTO_LOCK (&self->shared.lock, writer_locker);
 
-  events_to_remove = g_ptr_array_new_full (g_hash_table_size (self->shared.events),
-                                           g_object_unref);
+  events_to_remove = g_ptr_array_new_null_terminated (g_hash_table_size (self->shared.events),
+                                                      g_object_unref,
+                                                      TRUE);
 
   g_hash_table_iter_init (&iter, self->shared.events);
-  while (g_hash_table_iter_next (&iter, NULL, (gpointer *) &event))
+  while (g_hash_table_iter_next (&iter, NULL, (gpointer*) &event))
     {
       GcalRange *event_range = gcal_event_get_range (event);
 
@@ -1014,29 +1055,25 @@ remove_events_outside_range (GcalCalendarMonitor *self,
     }
 
   if (events_to_remove->len > 0)
-    self->listener->remove_events (self, events_to_remove, self->listener_user_data);
+    gcal_event_list_remove_events (self->event_list, (GcalEvent **) events_to_remove->pdata);
 }
 
 static void
 remove_all_events (GcalCalendarMonitor *self)
 {
-  g_autoptr (GPtrArray) events_to_remove = NULL;
-
   g_assert (GCAL_IS_MAIN_THREAD ());
 
   GCAL_TRACE_MSG ("Removing all events from view");
 
   G_RW_LOCK_WRITER_AUTO_LOCK (&self->shared.lock, writer_locker);
 
-  events_to_remove = g_hash_table_steal_all_values (self->shared.events);
-
-  if (events_to_remove->len > 0)
-    self->listener->remove_events (self, events_to_remove, self->listener_user_data);
+  g_hash_table_remove_all (self->shared.events);
+  gcal_event_list_remove_all_events (self->event_list);
 }
 
 static void
 set_complete (GcalCalendarMonitor *self,
-              gboolean complete)
+              gboolean             complete)
 {
   g_assert (GCAL_IS_MAIN_THREAD ());
 
@@ -1048,6 +1085,7 @@ set_complete (GcalCalendarMonitor *self,
   self->complete = complete;
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_COMPLETE]);
 }
+
 
 /*
  * Callbacks
@@ -1070,7 +1108,7 @@ add_events_to_timeline_in_idle_cb (gpointer user_data)
   events = idle_data->events;
   g_assert (idle_data->event_ids == NULL);
 
-  events_to_add = g_ptr_array_sized_new (events->len);
+  events_to_add = g_ptr_array_new_null_terminated (events->len, NULL, TRUE);
 
   G_RW_LOCK_WRITER_AUTO_LOCK (&self->shared.lock, writer_locker);
   for (guint i = 0; i < events->len; i++)
@@ -1089,7 +1127,7 @@ add_events_to_timeline_in_idle_cb (gpointer user_data)
     }
 
   if (events_to_add->len > 0)
-    self->listener->add_events (self, events_to_add, self->listener_user_data);
+    gcal_event_list_add_events (self->event_list, (GcalEvent **) events_to_add->pdata);
 
   GCAL_RETURN (G_SOURCE_REMOVE);
 }
@@ -1112,8 +1150,8 @@ update_events_in_idle_cb (gpointer user_data)
   events = g_steal_pointer (&idle_data->events);
   g_assert (idle_data->event_ids == NULL);
 
-  old_events = g_ptr_array_new_full (events->len, g_object_unref);
-  new_events = g_ptr_array_sized_new (events->len);
+  old_events = g_ptr_array_new_null_terminated (events->len, g_object_unref, TRUE);
+  new_events = g_ptr_array_new_null_terminated (events->len, NULL, TRUE);
 
   G_RW_LOCK_WRITER_AUTO_LOCK (&self->shared.lock, writer_locker);
   for (guint i = 0; i < events->len; i++)
@@ -1128,8 +1166,8 @@ update_events_in_idle_cb (gpointer user_data)
 
       if (g_hash_table_steal_extended (self->shared.events,
                                        event_id,
-                                       (gpointer *) &old_event_id,
-                                       (gpointer *) &old_event))
+                                       (gpointer*) &old_event_id,
+                                       (gpointer*) &old_event))
         {
           g_hash_table_insert (self->shared.events, g_strdup (event_id), g_object_ref (event));
           g_ptr_array_add (old_events, g_steal_pointer (&old_event));
@@ -1140,7 +1178,10 @@ update_events_in_idle_cb (gpointer user_data)
   g_assert (old_events->len == new_events->len);
 
   if (new_events->len > 0)
-    self->listener->update_events (self, old_events, new_events, self->listener_user_data);
+    {
+      gcal_event_list_remove_events (self->event_list, (GcalEvent **) old_events->pdata);
+      gcal_event_list_add_events (self->event_list, (GcalEvent **) new_events->pdata);
+    }
 
   GCAL_RETURN (G_SOURCE_REMOVE);
 }
@@ -1162,7 +1203,7 @@ remove_events_from_timeline_in_idle_cb (gpointer user_data)
   event_ids = g_steal_pointer (&idle_data->event_ids);
   g_assert (idle_data->events == NULL);
 
-  events_to_remove = g_ptr_array_new_full (event_ids->len, g_object_unref);
+  events_to_remove = g_ptr_array_new_null_terminated (event_ids->len, g_object_unref, TRUE);
 
   G_RW_LOCK_WRITER_AUTO_LOCK (&self->shared.lock, writer_locker);
 
@@ -1183,14 +1224,14 @@ remove_events_from_timeline_in_idle_cb (gpointer user_data)
     }
 
   if (events_to_remove->len > 0)
-    self->listener->remove_events (self, events_to_remove, self->listener_user_data);
+    gcal_event_list_remove_events (self->event_list, (GcalEvent **) events_to_remove->pdata);
 
   GCAL_RETURN (G_SOURCE_REMOVE);
 }
 
 static void
-on_calendar_visible_changed_cb (GcalCalendar *calendar,
-                                GParamSpec *pspec,
+on_calendar_visible_changed_cb (GcalCalendar        *calendar,
+                                GParamSpec          *pspec,
                                 GcalCalendarMonitor *self)
 {
   if (gcal_calendar_get_visible (calendar))
@@ -1224,6 +1265,7 @@ complete_in_idle_cb (gpointer user_data)
   GCAL_RETURN (G_SOURCE_REMOVE);
 }
 
+
 /*
  * GObject overrides
  */
@@ -1231,7 +1273,7 @@ complete_in_idle_cb (gpointer user_data)
 static void
 gcal_calendar_monitor_dispose (GObject *object)
 {
-  GcalCalendarMonitor *self = (GcalCalendarMonitor *) object;
+  GcalCalendarMonitor *self = (GcalCalendarMonitor *)object;
 
   g_cancellable_cancel (self->cancellable);
   notify_view_thread (self, QUIT);
@@ -1252,8 +1294,9 @@ gcal_calendar_monitor_dispose (GObject *object)
 static void
 gcal_calendar_monitor_finalize (GObject *object)
 {
-  GcalCalendarMonitor *self = (GcalCalendarMonitor *) object;
+  GcalCalendarMonitor *self = (GcalCalendarMonitor *)object;
 
+  g_clear_object (&self->event_list);
   g_clear_object (&self->calendar);
   g_clear_pointer (&self->thread_context, g_main_context_unref);
   g_clear_pointer (&self->main_context, g_main_context_unref);
@@ -1266,9 +1309,9 @@ gcal_calendar_monitor_finalize (GObject *object)
 }
 
 static void
-gcal_calendar_monitor_get_property (GObject *object,
-                                    guint prop_id,
-                                    GValue *value,
+gcal_calendar_monitor_get_property (GObject    *object,
+                                    guint       prop_id,
+                                    GValue     *value,
                                     GParamSpec *pspec)
 {
   GcalCalendarMonitor *self = GCAL_CALENDAR_MONITOR (object);
@@ -1289,10 +1332,10 @@ gcal_calendar_monitor_get_property (GObject *object,
 }
 
 static void
-gcal_calendar_monitor_set_property (GObject *object,
-                                    guint prop_id,
+gcal_calendar_monitor_set_property (GObject      *object,
+                                    guint         prop_id,
                                     const GValue *value,
-                                    GParamSpec *pspec)
+                                    GParamSpec   *pspec)
 {
   GcalCalendarMonitor *self = GCAL_CALENDAR_MONITOR (object);
 
@@ -1342,28 +1385,21 @@ gcal_calendar_monitor_init (GcalCalendarMonitor *self)
   self->main_context = g_main_context_ref_thread_default ();
   self->messages = g_async_queue_new ();
   self->complete = FALSE;
+  self->event_list = gcal_event_list_new ();
 
   g_rw_lock_init (&self->shared.lock);
+
+  g_signal_connect_swapped (self->event_list, "items-changed", G_CALLBACK (g_list_model_items_changed), self);
 }
 
-GcalCalendarMonitor *
-gcal_calendar_monitor_new (GcalCalendar *calendar,
-                           const GcalCalendarMonitorListener *listener,
-                           gpointer user_data)
+GcalCalendarMonitor*
+gcal_calendar_monitor_new (GcalCalendar *calendar)
 {
-  g_autoptr (GcalCalendarMonitor) monitor = NULL;
-
   g_assert (calendar != NULL && GCAL_IS_CALENDAR (calendar));
-  g_assert (listener != NULL);
 
-  monitor = g_object_new (GCAL_TYPE_CALENDAR_MONITOR,
-                          "calendar", calendar,
-                          NULL);
-
-  monitor->listener = listener;
-  monitor->listener_user_data = user_data;
-
-  return g_steal_pointer (&monitor);
+  return g_object_new (GCAL_TYPE_CALENDAR_MONITOR,
+                       "calendar", calendar,
+                       NULL);
 }
 
 /**
@@ -1377,7 +1413,7 @@ gcal_calendar_monitor_new (GcalCalendar *calendar,
  */
 void
 gcal_calendar_monitor_set_range (GcalCalendarMonitor *self,
-                                 GcalRange *range)
+                                 GcalRange           *range)
 {
   g_autoptr (GRWLockWriterLocker) writer_locker = NULL;
   gboolean range_changed;
@@ -1389,9 +1425,9 @@ gcal_calendar_monitor_set_range (GcalCalendarMonitor *self,
   writer_locker = g_rw_lock_writer_locker_new (&self->shared.lock);
 
   range_changed =
-      !self->shared.range ||
-      !range ||
-      gcal_range_calculate_overlap (self->shared.range, range, NULL) != GCAL_RANGE_EQUAL;
+    !self->shared.range ||
+    !range ||
+    gcal_range_calculate_overlap (self->shared.range, range, NULL) != GCAL_RANGE_EQUAL;
 
   if (!range_changed)
     GCAL_RETURN ();
@@ -1423,9 +1459,9 @@ gcal_calendar_monitor_set_range (GcalCalendarMonitor *self,
  *
  * Returns: (transfer full)(nullable): a #GcalEvent, or %NULL
  */
-GcalEvent *
+GcalEvent*
 gcal_calendar_monitor_get_cached_event (GcalCalendarMonitor *self,
-                                        const gchar *event_id)
+                                        const gchar         *event_id)
 {
   GcalEvent *event;
 
@@ -1441,7 +1477,7 @@ gcal_calendar_monitor_get_cached_event (GcalCalendarMonitor *self,
 
 void
 gcal_calendar_monitor_set_filter (GcalCalendarMonitor *self,
-                                  const gchar *filter)
+                                  const gchar         *filter)
 {
   g_return_if_fail (GCAL_IS_CALENDAR_MONITOR (self));
 
@@ -1465,3 +1501,4 @@ gcal_calendar_monitor_is_complete (GcalCalendarMonitor *self)
 
   return self->complete;
 }
+

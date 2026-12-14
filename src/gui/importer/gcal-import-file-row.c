@@ -20,8 +20,8 @@
 
 #define G_LOG_DOMAIN "GcalImportFileRow"
 
-#include "gcal-import-file-row.h"
 #include "config.h"
+#include "gcal-import-file-row.h"
 #include "gcal-importer.h"
 #include "gcal-utils.h"
 
@@ -29,29 +29,26 @@
 
 struct _GcalImportFileRow
 {
-  AdwBin parent;
+  AdwBin              parent;
 
-  GtkListBox *events_listbox;
-  GtkSizeGroup *title_sizegroup;
+  GtkListBox         *events_listbox;
+  GtkSizeGroup       *title_sizegroup;
 
-  GCancellable *cancellable;
-  GFile *file;
-  GPtrArray *ical_components;
-  GPtrArray *ical_timezones;
-
-  GcalContext *context;
+  GCancellable       *cancellable;
+  GFile              *file;
+  GPtrArray          *ical_components;
+  GPtrArray          *ical_timezones;
 };
 
-static void read_calendar_finished_cb (GObject *source_object,
-                                       GAsyncResult *res,
-                                       gpointer user_data);
+static void          read_calendar_finished_cb                   (GObject            *source_object,
+                                                                  GAsyncResult       *res,
+                                                                  gpointer            user_data);
 
 G_DEFINE_TYPE (GcalImportFileRow, gcal_import_file_row, ADW_TYPE_BIN)
 
 enum
 {
   PROP_0,
-  PROP_CONTEXT,
   PROP_FILE,
   N_PROPS,
 };
@@ -62,12 +59,9 @@ enum
   N_SIGNALS,
 };
 
-static guint signals[N_SIGNALS] = {
-  0,
-};
-static GParamSpec *properties[N_PROPS] = {
-  NULL,
-};
+static guint signals[N_SIGNALS] = { 0, };
+static GParamSpec *properties[N_PROPS] = { NULL, };
+
 
 /*
  * Auxiliary methods
@@ -75,10 +69,10 @@ static GParamSpec *properties[N_PROPS] = {
 
 static void
 add_grid_row (GcalImportFileRow *self,
-              GtkGrid *grid,
-              gint row,
-              const gchar *title,
-              const gchar *value)
+              GtkGrid           *grid,
+              gint               row,
+              const gchar       *title,
+              const gchar       *value)
 {
   GtkWidget *title_label;
   GtkWidget *value_label;
@@ -112,9 +106,10 @@ add_grid_row (GcalImportFileRow *self,
 
 static void
 fill_grid_with_event_data (GcalImportFileRow *self,
-                           GtkGrid *grid,
-                           ICalComponent *ical_component)
+                           GtkGrid           *grid,
+                           ICalComponent     *ical_component)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   g_autofree gchar *start_string = NULL;
   g_autofree gchar *description = NULL;
   g_autofree gchar *end_string = NULL;
@@ -134,7 +129,7 @@ fill_grid_with_event_data (GcalImportFileRow *self,
     {
       start_local = g_date_time_to_local (start);
 
-      switch (gcal_context_get_time_format (self->context))
+      switch (gcal_context_get_time_format (context))
         {
         case GCAL_TIME_FORMAT_24H:
           start_string = g_date_time_format (start_local, "%x %R");
@@ -160,7 +155,7 @@ fill_grid_with_event_data (GcalImportFileRow *self,
     {
       end_local = g_date_time_to_local (end);
 
-      switch (gcal_context_get_time_format (self->context))
+      switch (gcal_context_get_time_format (context))
         {
         case GCAL_TIME_FORMAT_24H:
           end_string = g_date_time_format (end_local, "%x %R");
@@ -175,15 +170,13 @@ fill_grid_with_event_data (GcalImportFileRow *self,
         }
     }
 
-  gcal_utils_extract_google_section (i_cal_component_get_description (ical_component),
-                                     &description,
-                                     NULL);
+  gcal_utils_extract_meeting_url (i_cal_component_get_description (ical_component), &description, NULL);
 
-  add_grid_row (self, grid, row++, _ ("Title"), i_cal_component_get_summary (ical_component));
-  add_grid_row (self, grid, row++, _ ("Location"), i_cal_component_get_location (ical_component));
-  add_grid_row (self, grid, row++, _ ("Starts"), start_string);
-  add_grid_row (self, grid, row++, _ ("Ends"), end_string);
-  add_grid_row (self, grid, row++, _ ("Description"), description);
+  add_grid_row (self, grid, row++, _("Title"), i_cal_component_get_summary (ical_component));
+  add_grid_row (self, grid, row++, _("Location"), i_cal_component_get_location (ical_component));
+  add_grid_row (self, grid, row++, _("Starts"), start_string);
+  add_grid_row (self, grid, row++, _("Ends"), end_string);
+  add_grid_row (self, grid, row++, _("Description"), description);
 
   g_clear_object (&ical_start);
   g_clear_object (&ical_end);
@@ -191,7 +184,7 @@ fill_grid_with_event_data (GcalImportFileRow *self,
 
 static void
 add_events_to_listbox (GcalImportFileRow *self,
-                       GPtrArray *events)
+                       GPtrArray         *events)
 {
   guint i;
 
@@ -224,7 +217,7 @@ add_events_to_listbox (GcalImportFileRow *self,
     }
 }
 
-static GPtrArray *
+static GPtrArray*
 filter_event_components (ICalComponent *component)
 {
   g_autoptr (GPtrArray) event_components = NULL;
@@ -244,7 +237,7 @@ filter_event_components (ICalComponent *component)
   return g_steal_pointer (&event_components);
 }
 
-static GPtrArray *
+static GPtrArray*
 filter_timezones (ICalComponent *component)
 {
   g_autoptr (GPtrArray) timezones = NULL;
@@ -262,7 +255,7 @@ filter_timezones (ICalComponent *component)
       ICalComponent *clone = i_cal_component_clone (aux);
 
       if (i_cal_timezone_set_component (zone, clone))
-        g_ptr_array_add (timezones, g_steal_pointer (&zone));
+         g_ptr_array_add (timezones, g_steal_pointer (&zone));
 
       g_clear_object (&clone);
       g_clear_object (&zone);
@@ -284,14 +277,15 @@ setup_file (GcalImportFileRow *self)
                              self);
 }
 
+
 /*
  * Callbacks
  */
 
 static void
-read_calendar_finished_cb (GObject *source_object,
+read_calendar_finished_cb (GObject      *source_object,
                            GAsyncResult *res,
-                           gpointer user_data)
+                           gpointer      user_data)
 {
   g_autoptr (GPtrArray) event_components = NULL;
   g_autoptr (GPtrArray) timezones = NULL;
@@ -317,6 +311,7 @@ read_calendar_finished_cb (GObject *source_object,
   g_signal_emit (self, signals[FILE_LOADED], 0, event_components);
 }
 
+
 /*
  * GObject overrides
  */
@@ -324,11 +319,10 @@ read_calendar_finished_cb (GObject *source_object,
 static void
 gcal_import_file_row_finalize (GObject *object)
 {
-  GcalImportFileRow *self = (GcalImportFileRow *) object;
+  GcalImportFileRow *self = (GcalImportFileRow *)object;
 
   g_cancellable_cancel (self->cancellable);
   g_clear_object (&self->cancellable);
-  g_clear_object (&self->context);
   g_clear_object (&self->file);
   g_clear_pointer (&self->ical_components, g_ptr_array_unref);
   g_clear_pointer (&self->ical_timezones, g_ptr_array_unref);
@@ -337,19 +331,15 @@ gcal_import_file_row_finalize (GObject *object)
 }
 
 static void
-gcal_import_file_row_get_property (GObject *object,
-                                   guint prop_id,
-                                   GValue *value,
+gcal_import_file_row_get_property (GObject    *object,
+                                   guint       prop_id,
+                                   GValue     *value,
                                    GParamSpec *pspec)
 {
   GcalImportFileRow *self = GCAL_IMPORT_FILE_ROW (object);
 
   switch (prop_id)
     {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
     case PROP_FILE:
       g_value_set_object (value, self->file);
       break;
@@ -360,20 +350,15 @@ gcal_import_file_row_get_property (GObject *object,
 }
 
 static void
-gcal_import_file_row_set_property (GObject *object,
-                                   guint prop_id,
+gcal_import_file_row_set_property (GObject      *object,
+                                   guint         prop_id,
                                    const GValue *value,
-                                   GParamSpec *pspec)
+                                   GParamSpec   *pspec)
 {
   GcalImportFileRow *self = GCAL_IMPORT_FILE_ROW (object);
 
   switch (prop_id)
     {
-    case PROP_CONTEXT:
-      g_assert (self->context == NULL);
-      self->context = g_value_dup_object (value);
-      break;
-
     case PROP_FILE:
       g_assert (self->file == NULL);
       self->file = g_value_dup_object (value);
@@ -404,12 +389,6 @@ gcal_import_file_row_class_init (GcalImportFileRowClass *klass)
                                        1,
                                        G_TYPE_PTR_ARRAY);
 
-  properties[PROP_CONTEXT] = g_param_spec_object ("context",
-                                                  "Context",
-                                                  "Context",
-                                                  GCAL_TYPE_CONTEXT,
-                                                  G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
   properties[PROP_FILE] = g_param_spec_object ("file",
                                                "An ICS file",
                                                "An ICS file",
@@ -418,7 +397,7 @@ gcal_import_file_row_class_init (GcalImportFileRowClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/gui/importer/gcal-import-file-row.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/gui/importer/gcal-import-file-row.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalImportFileRow, events_listbox);
 }
@@ -431,23 +410,21 @@ gcal_import_file_row_init (GcalImportFileRow *self)
   gtk_widget_init_template (GTK_WIDGET (self));
 }
 
-GtkWidget *
-gcal_import_file_row_new (GcalContext *context,
-                          GFile *file,
+GtkWidget*
+gcal_import_file_row_new (GFile        *file,
                           GtkSizeGroup *title_sizegroup)
 {
   GcalImportFileRow *self;
 
   self = g_object_new (GCAL_TYPE_IMPORT_FILE_ROW,
-                       "context", context,
                        "file", file,
                        NULL);
   self->title_sizegroup = title_sizegroup;
 
-  return (GtkWidget *) self;
+  return (GtkWidget*) self;
 }
 
-GPtrArray *
+GPtrArray*
 gcal_import_file_row_get_ical_components (GcalImportFileRow *self)
 {
   g_return_val_if_fail (GCAL_IS_IMPORT_FILE_ROW (self), NULL);
@@ -455,7 +432,7 @@ gcal_import_file_row_get_ical_components (GcalImportFileRow *self)
   return self->ical_components;
 }
 
-GPtrArray *
+GPtrArray*
 gcal_import_file_row_get_timezones (GcalImportFileRow *self)
 {
   g_return_val_if_fail (GCAL_IS_IMPORT_FILE_ROW (self), NULL);

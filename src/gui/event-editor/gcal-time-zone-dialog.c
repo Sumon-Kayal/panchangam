@@ -249,7 +249,7 @@ gcal_time_zone_dialog_class_init (GcalTimeZoneDialogClass *klass)
                                               G_TYPE_NONE,
                                               0);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/event-editor/gcal-time-zone-dialog.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/event-editor/gcal-time-zone-dialog.ui");
 
   gtk_widget_class_bind_template_child (widget_class, GcalTimeZoneDialog, stack);
   gtk_widget_class_bind_template_child (widget_class, GcalTimeZoneDialog, empty_search);

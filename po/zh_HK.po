@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-calendar master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2013-09-30 19:28+0800\n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2013-09-30 19:28+0800\n"
 "Last-Translator: Cheng-Chia Tseng <pswo10680@gmail.com>\n"
 "Language-Team: Chinese (Hong Kong) <community@linuxhall.org>\n"
@@ -17,266 +17,1943 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 1.5.4\n"
 
-#: ../data/gnome-calendar.desktop.in.in.h:1 ../src/gcal-application.c:158
-#: ../src/gcal-application.c:396
-msgid "Calendar"
-msgstr "行事曆"
+#: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
 
-#: ../data/gnome-calendar.desktop.in.in.h:2
-msgid "Access, and manage calendar"
+#: data/org.mint.calendar.ce.desktop.in.in:4
+#, fuzzy
+#| msgid "Access, and manage calendar"
+msgid "Access and manage your calendars"
 msgstr "存取、管理行事曆"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:1
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr ""
+
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "視窗最大化"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:2
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "視窗最大化狀態"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:3
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "視窗大小"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:4
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "視窗大小 (闊度和高度)。"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:5
-msgid "Window position"
-msgstr "視窗位置"
-
-#: ../data/org.gnome.calendar.gschema.xml.in.h:6
-msgid "Window position (x and y)."
-msgstr "視窗位置 (x 與 y)。"
-
-#: ../data/org.gnome.calendar.gschema.xml.in.h:7
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "使用中檢視的類型"
 
-#: ../data/org.gnome.calendar.gschema.xml.in.h:8
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr "使用中視窗檢視的類型，預設值為：月次檢視"
 
-#: ../src/gcal-application.c:87
-msgid "Display version number"
-msgstr "顯示版本號碼"
+#: data/org.mint.calendar.ce.gschema.xml.in:21
+msgid "Weather Service Configuration"
+msgstr ""
 
-#: ../src/gcal-application.c:204
-msgid "Unable to initialize GtkClutter"
-msgstr "無法初始化 GtkClutter。"
+#: data/org.mint.calendar.ce.gschema.xml.in:22
+msgid ""
+"Whether weather reports are shown, automatic locations are used and a "
+"location-name"
+msgstr ""
 
-#: ../src/gcal-application.c:245
-msgid "- Calendar management"
-msgstr "- 行事曆管理"
+#: data/org.mint.calendar.ce.gschema.xml.in:26
+msgid "Zoom level of the week grid"
+msgstr ""
 
-#: ../src/gcal-application.c:300
-msgid "Weeks"
-msgstr "週"
+#: data/org.mint.calendar.ce.gschema.xml.in:27
+msgid "The current zoom level of the week grid"
+msgstr ""
 
-#: ../src/gcal-application.c:301
-msgid "Months"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
+msgid "Manage your schedule"
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
+msgid ""
+"GNOME Calendar is an elegant tool to help you plan and stay on top of your "
+"schedule for upcoming days and weeks, whether your months are filled with "
+"meetings and appointments, public events, travel logistics, or other "
+"commitments in your life."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
+msgid ""
+"Easily create and manage unlimited calendars and events with GNOME "
+"Calendar's infinite scrolling month view, week timetable, and scheduling "
+"list view."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
+msgid ""
+"Integrating the latest GNOME technologies and design best practices, GNOME "
+"Calendar builds on top of the mature Evolution data server to manage large "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"your events across multiple devices and platforms. GNOME Calendar also "
+"supports local and offline calendaring, so you can use it anywhere and "
+"anytime while travelling (or after civilization's collapse.)"
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+msgid "Day view"
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
+#, fuzzy
+#| msgid "Month"
+msgid "Month view"
 msgstr "月"
 
-#: ../src/gcal-application.c:302
-msgid "Years"
-msgstr "年"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
+#, fuzzy
+#| msgid "Week"
+msgid "Week view"
+msgstr "週"
 
-#: ../src/gcal-application.c:304
-msgid "View as"
-msgstr "檢視方式"
+#. Translators: %1$s is the start date and %2$s is the end date.
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
+#: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
+#, c-format
+msgid "%1$s – %2$s"
+msgstr ""
 
-#: ../src/gcal-application.c:312
-msgid "About"
-msgstr "關於"
+#. * Translators: %1$s is the start date, %2$s is the start time,
+#. * %3$s is the end date, and %4$s is the end time.
+#: src/core/gcal-event.c:1945
+#, c-format
+msgid "%1$s %2$s – %3$s %4$s"
+msgstr ""
 
-#: ../src/gcal-application.c:320
-msgid "Quit"
-msgstr "退出"
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
+#: src/core/gcal-event.c:1961
+#, c-format
+msgid "%1$s, %2$s – %3$s"
+msgstr ""
 
-#: ../src/gcal-application.c:384
-msgid "Copyright © %Id The Calendar authors"
-msgstr "著作權所有 © %Id The Calendar 作者羣"
+#: src/gui/calendar-management/calendar-row.blp:20
+#, fuzzy
+#| msgid "Calendar"
+msgid "Read-Only Calendar"
+msgstr "行事曆"
 
-#: ../src/gcal-application.c:390
-msgid "Copyright © %Id–%Id The Calendar authors"
-msgstr "著作權所有 © %Id–%Id The Calendar 作者羣"
+#: src/gui/calendar-management/calendar-row.blp:29
+#, fuzzy
+#| msgid "Calendar"
+msgid "Display Calendar"
+msgstr "行事曆"
 
-#: ../src/gcal-application.c:403
-msgid "translator-credits"
-msgstr "Cheng-Chia Tseng <pswo10680@gmail.com>, 2013."
+#: src/gui/calendar-management/calendar-row.blp:39
+#, fuzzy
+#| msgid "Calendar"
+msgid "Edit calendar"
+msgstr "行事曆"
 
-#: ../src/gcal-date-entry.c:162
-msgid "Change the date"
-msgstr "更改日期"
+#: src/gui/calendar-management/gcal-calendar-management-dialog.blp:5
+#, fuzzy
+#| msgid "Calendar"
+msgid "Calendar Settings"
+msgstr "行事曆"
 
-#: ../src/gcal-edit-dialog.c:156
-msgid "Event Details"
-msgstr "事件細節"
+#: src/gui/calendar-management/gcal-calendars-page.blp:5
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
+#, fuzzy
+#| msgid "Calendar"
+msgid "Calendars"
+msgstr "行事曆"
 
-#. Summary, title
-#: ../src/gcal-edit-dialog.c:171
-msgid "Title"
-msgstr "標題"
+#: src/gui/calendar-management/gcal-calendars-page.blp:37
+#, fuzzy
+#| msgid "Calendar"
+msgid "_Add Calendar"
+msgstr "行事曆"
 
-#. Start date and time
-#: ../src/gcal-edit-dialog.c:199
-msgid "Starts"
-msgstr "開始於"
+#. Create the new toast
+#. TRANSLATORS: %s is a calendar name.
+#: src/gui/calendar-management/gcal-calendars-page.c:349
+#, c-format
+msgid "Calendar “%s” removed"
+msgstr ""
 
-#: ../src/gcal-edit-dialog.c:215
-msgid "All day"
-msgstr "整日"
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
+msgid "_Undo"
+msgstr ""
 
-#. End date and time
-#: ../src/gcal-edit-dialog.c:221
-msgid "Ends"
-msgstr "結束於"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:5
+#, fuzzy
+#| msgid "Calendar"
+msgid "Edit Calendar"
+msgstr "行事曆"
 
-#. Location, location, location
-#: ../src/gcal-edit-dialog.c:238
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:19
+msgid "Account"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:27
+msgid "Open in Settings"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
 msgid "Location"
 msgstr "位置"
 
-#. Notes, description
-#: ../src/gcal-edit-dialog.c:252
-msgid "Notes"
-msgstr "備註"
-
-#. done button
-#. done
-#: ../src/gcal-edit-dialog.c:310 ../src/gcal-searchbar.c:158
-#: ../src/gcal-toolbar.c:611
-msgid "Done"
-msgstr "完成"
-
-#: ../src/gcal-event-overlay.c:152 ../src/gcal-event-overlay.c:457
-#: ../src/gcal-toolbar.c:291
-msgid "New Event"
-msgstr "新事件"
-
-#: ../src/gcal-event-overlay.c:162
-msgid "Create"
-msgstr "建立"
-
-#: ../src/gcal-event-overlay.c:171
-msgid "More details"
-msgstr "更多細節"
-
-#: ../src/gcal-event-overlay.c:185
-msgid "What (e.g. Alien Invasion)"
-msgstr "什麼事 (例：外星人入侵)"
-
-#: ../src/gcal-event-overlay.c:507
-#, c-format
-msgid "New Event on %s"
-msgstr "%s 的新事件"
-
-#: ../src/gcal-event-overlay.c:524
-#, c-format
-msgid "New Event from %s to %s"
-msgstr "從 %s 到 %s 的新事件"
-
-#: ../src/gcal-manager.c:1506
-msgid "Notification"
-msgstr "通知"
-
-#: ../src/gcal-manager.c:1508
-msgid "Email"
-msgstr "電子郵件"
-
-#: ../src/gcal-manager.c:1522
-msgid "days"
-msgstr "天"
-
-#: ../src/gcal-manager.c:1528
-msgid "weeks"
-msgstr "週"
-
-#: ../src/gcal-manager.c:1534
-msgid "hours"
-msgstr "小時"
-
-#: ../src/gcal-manager.c:1540
-msgid "minutes"
-msgstr "分鐘"
-
-#: ../src/gcal-manager.c:1552
-msgid "before"
-msgstr "前"
-
-#. Here translators should put the widgest letter in their alphabet, this
-#. * taken to make it align with week-view header, which is the larger for now
-#: ../src/gcal-month-view.c:1026 ../src/gcal-week-view.c:1083
-#: ../src/gcal-year-view.c:925
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:20
 #, fuzzy
-msgid "WWW 99 - WWW 99"
-msgstr "WWW 99 - WWW 99"
+#| msgid "Calendar"
+msgid "Calendar Name"
+msgstr "行事曆"
 
-#: ../src/gcal-searchbar.c:179
-msgid "Search..."
-msgstr "搜尋..."
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:25
+msgid "Color"
+msgstr ""
 
-#: ../src/gcal-time-entry.c:126
-msgid "Change the time"
-msgstr "更改時間"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:74
+#, fuzzy
+#| msgid "Calendar"
+msgid "_Display Calendar"
+msgstr "行事曆"
 
-#. day
-#: ../src/gcal-toolbar.c:317
-msgid "Day"
-msgstr "日"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:82
+#, fuzzy
+#| msgid "Calendar"
+msgid "_Export Calendar"
+msgstr "行事曆"
 
-#. week
-#: ../src/gcal-toolbar.c:334 ../src/gcal-week-view.c:1097
-msgid "Week"
-msgstr "週"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
+#, fuzzy
+#| msgid "Calendar"
+msgid "_Remove Calendar"
+msgstr "行事曆"
 
-#. month
-#: ../src/gcal-toolbar.c:351
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:174
+#, fuzzy
+#| msgid "Calendar"
+msgid "Calendar URL"
+msgstr "行事曆"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:192
+msgid "On This Computer"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:338
+#, fuzzy
+#| msgid "Calendar"
+msgid "Export Calendar"
+msgstr "行事曆"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:5
+#, fuzzy
+#| msgid "Calendar"
+msgid "New Calendar"
+msgstr "行事曆"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:17
+msgid "Create a Local Calendar"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:42
+msgid "Connect to an Online Calendar"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:50
+msgid ""
+"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
+"be updated by the provider will be added as read-only."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:111
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
+#, fuzzy
+#| msgid "Calendar"
+msgctxt "button"
+msgid "Add Calendar"
+msgstr "行事曆"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:145
+msgid "Credentials"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
+msgid "User"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:155
+msgid "Password"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
+msgid "_Cancel"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:166
+msgid "_Connect"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:109
+#, fuzzy, c-format
+#| msgid "Calendar"
+msgid "Add Calendar"
+msgid_plural "Add %1$u Calendars"
+msgstr[0] "行事曆"
+msgstr[1] "行事曆"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:324
+msgid "The URL you have entered appears to be invalid."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:379
+msgid "A valid user and password are required to connect to this calendar."
+msgstr ""
+
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "行事曆"
+
+#: src/gui/common/gcal-calendar-row.c:74
+msgid "This calendar is hidden"
+msgstr ""
+
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
 msgid "Month"
 msgstr "月"
 
-#. year
-#: ../src/gcal-toolbar.c:368
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+msgid "Previous Month"
+msgstr ""
+
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+#, fuzzy
+#| msgid "Month"
+msgid "Next Month"
+msgstr "月"
+
+#: src/gui/common/gcal-date-chooser.blp:34
 msgid "Year"
 msgstr "年"
 
-#. list
-#: ../src/gcal-toolbar.c:385
-msgid "List"
-msgstr "清單"
+#: src/gui/common/gcal-date-chooser.blp:35
+msgid "Previous Year"
+msgstr ""
 
-#: ../src/gcal-toolbar.c:465
-msgid "Back"
-msgstr "返回"
+#: src/gui/common/gcal-date-chooser.blp:36
+#, fuzzy
+#| msgid "Year"
+msgid "Next Year"
+msgstr "年"
 
-#. reset morphing edit_button
-#: ../src/gcal-toolbar.c:486 ../src/gcal-toolbar.c:498
-#: ../src/gcal-toolbar.c:616
-msgid "Edit"
+#. Translators: Calendar grid abbreviation for Sunday.
+#. *
+#. * NOTE: These grid abbreviations are always shown together
+#. * and in order, e.g. "S M T W T F S".
+#. *
+#. * Please make sure these abbreviations match GNOME Shell's
+#. * abbreviations for your language.
+#: src/gui/common/gcal-date-chooser.c:333
+msgctxt "grid sunday"
+msgid "S"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Monday
+#: src/gui/common/gcal-date-chooser.c:338
+#, fuzzy
+#| msgid "AM"
+msgctxt "grid monday"
+msgid "M"
+msgstr "上午"
+
+#. Translators: Calendar grid abbreviation for Tuesday
+#: src/gui/common/gcal-date-chooser.c:343
+msgctxt "grid tuesday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Wednesday
+#: src/gui/common/gcal-date-chooser.c:348
+msgctxt "grid wednesday"
+msgid "W"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Thursday
+#: src/gui/common/gcal-date-chooser.c:353
+msgctxt "grid thursday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Friday
+#: src/gui/common/gcal-date-chooser.c:358
+msgctxt "grid friday"
+msgid "F"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Saturday
+#: src/gui/common/gcal-date-chooser.c:363
+msgctxt "grid saturday"
+msgid "S"
+msgstr ""
+
+#: src/gui/event-editor/gcal-alarm-row.blp:8
+msgid "Remove Alarm"
+msgstr ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:88
+#, c-format
+msgid "%1$u day, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:92
+#, c-format
+msgid "%1$u day, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:98
+#, c-format
+msgid "%1$u days, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:102
+#, c-format
+msgid "%1$u days, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:117
+#, c-format
+msgid "%1$u day and %2$u hour before"
+msgid_plural "%1$u day and %2$u hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:121
+#, c-format
+msgid "%1$u days and %2$u hour before"
+msgid_plural "%1$u days and %2$u hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:137
+#, c-format
+msgid "%1$u day and %2$u minute before"
+msgid_plural "%1$u day and %2$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:141
+#, c-format
+msgid "%1$u days and %2$u minute before"
+msgid_plural "%1$u days and %2$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:151
+#, c-format
+msgid "%1$u day before"
+msgid_plural "%1$u days before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:169
+#, c-format
+msgid "%1$u hour and %2$u minute before"
+msgid_plural "%1$u hour and %2$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:173
+#, c-format
+msgid "%1$u hours and %2$u minute before"
+msgid_plural "%1$u hours and %2$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:183
+#, c-format
+msgid "%1$u hour before"
+msgid_plural "%1$u hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:195
+#, c-format
+msgid "%1$u minute before"
+msgid_plural "%1$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:202
+#, fuzzy
+#| msgid "Event Details"
+msgid "Event start time"
+msgstr "事件細節"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+msgid "Not responded"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
+msgid "Copy email"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-row.c:108
+msgid "Delegated to: "
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-row.c:124
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "位置"
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
+#, c-format
+msgid "%1$u accepted"
+msgid_plural "%1$u accepted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#, c-format
+msgid "%1$u maybe"
+msgid_plural "%1$u maybe"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
+#, c-format
+msgid "%1$u declined"
+msgid_plural "%1$u declined"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
+#, c-format
+msgid "%1$u delegated"
+msgid_plural "%1$u delegated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
+#, c-format
+msgid "%1$u not responded"
+msgid_plural "%1$u not responded"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendees-section.blp:15
+msgid "Resources"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-chooser-row.blp:12
+#, fuzzy
+#| msgid "Edit"
+msgid "Edit Date"
 msgstr "編輯"
 
-#: ../src/gcal-week-view.c:1283
+#: src/gui/event-editor/gcal-date-chooser-row.blp:33
+#, fuzzy
+#| msgid "Edit"
+msgid "Edit date"
+msgstr "編輯"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:6
+msgid "Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:12
+msgid "Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:22
+#, fuzzy
+#| msgid "Edit"
+msgid "Edit Time"
+msgstr "編輯"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:55
+msgid ":"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
+#: src/gui/views/gcal-week-hour-bar.c:57
 msgid "AM"
 msgstr "上午"
 
-#: ../src/gcal-week-view.c:1283
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/views/gcal-week-hour-bar.c:57
 msgid "PM"
 msgstr "下午"
 
-#: ../src/gcal-week-view.c:1286 ../src/gcal-week-view.c:1358
-msgid "Midnight"
-msgstr "午夜"
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
+#, fuzzy
+#| msgid "Change the time"
+msgid "Change Timezone"
+msgstr "更改時間"
 
-#: ../src/gcal-week-view.c:1288 ../src/gcal-week-view.c:1361
-msgid "Noon"
-msgstr "中午"
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
+#, fuzzy
+#| msgid "Edit"
+msgid "Edit time"
+msgstr "編輯"
 
-#: ../src/gcal-window.c:1378
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
+#. * and "%2$s" is the timezone offset (e.g. UTC-3).
+#: src/gui/event-editor/gcal-date-time-chooser.c:144
+#, c-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Done"
+msgid "_Done"
+msgstr "完成"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
+msgid "This event is in a read-only calendar. It cannot be edited or deleted."
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
+msgid "Reminders"
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
+#, fuzzy
+#| msgid "New Event"
+msgid "_Delete Event"
+msgstr "新事件"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+msgid "_Save"
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:155
+msgid "New Event"
+msgstr "新事件"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:157
+msgid "Event Details"
+msgstr "事件細節"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:159
+#, fuzzy
+#| msgid "New Event"
+msgid "Edit Event"
+msgstr "新事件"
+
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "備註"
+
+#: src/gui/event-editor/gcal-organizer-row.blp:5
+msgid "Organizer"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:15
+msgid "Add Reminder"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:40
+#, fuzzy
+#| msgid "Event Details"
+msgid "Event start"
+msgstr "事件細節"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:45
+#, fuzzy
+#| msgid "minutes"
+msgid "5 Minutes"
+msgstr "分鐘"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:50
+#, fuzzy
+#| msgid "minutes"
+msgid "10 Minutes"
+msgstr "分鐘"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:55
+#, fuzzy
+#| msgid "minutes"
+msgid "15 Minutes"
+msgstr "分鐘"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:60
+#, fuzzy
+#| msgid "minutes"
+msgid "30 Minutes"
+msgstr "分鐘"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:65
+msgid "1 Hour"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:70
+msgid "1 Day"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:75
+msgid "2 Days"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:80
+msgid "3 Days"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:85
+#, fuzzy
+#| msgid "Week"
+msgid "1 Week"
+msgstr "週"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:16
+#, fuzzy
+#| msgid "All day"
+msgid "_All Day"
+msgstr "整日"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Date"
+msgstr "開始於"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
+msgid "End Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:37
+msgid "_Time Slot"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:47
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Time"
+msgstr "開始於"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:54
+msgid "End Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:67
+msgid "Repeat"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:72
+msgid "No Repeat"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:73
+msgid "Daily"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:74
+msgid "Monday – Friday"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:75
+#, fuzzy
+#| msgid "Week"
+msgid "Weekly"
+msgstr "週"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:76
+#, fuzzy
+#| msgid "Month"
+msgid "Monthly"
+msgstr "月"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:77
+#, fuzzy
+#| msgid "Year"
+msgid "Yearly"
+msgstr "年"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:85
+msgid "End Repeat"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:90
+msgid "Forever"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
+msgid "Number of Occurrences"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:92
+msgid "Until Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:115
+msgid "End Repeat Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
+msgid "Title"
+msgstr "標題"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:5
+msgid "Select Timezone"
+msgstr ""
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:16
+#, fuzzy
+#| msgid "Location"
+msgid "Search Locations"
+msgstr "位置"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:29
+msgid "Search for a Timezone"
+msgstr ""
+
+#. Translators: "%1$s" is the city / region name, and
+#. * "%2$s" is the country name (already localized).
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
+#, c-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: src/gui/gcal-application.c:58
+msgid "Quit Panchangam"
+msgstr "結束 Panchangam"
+
+#: src/gui/gcal-application.c:63
+msgid "Display version number"
+msgstr "顯示版本號碼"
+
+#: src/gui/gcal-application.c:68
+msgid "Enable debug messages"
+msgstr ""
+
+#: src/gui/gcal-application.c:73
+msgid "Open calendar on the passed date"
+msgstr ""
+
+#: src/gui/gcal-application.c:78
+msgid "Open calendar showing the passed event"
+msgstr ""
+
+#: src/gui/gcal-application.c:144
+#, fuzzy, c-format
+#| msgid "Copyright © %Id–%Id The Calendar authors"
+msgid "Copyright © 2012–%d The Calendar authors"
+msgstr "著作權所有 © %Id–%Id The Calendar 作者羣"
+
+#: src/gui/gcal-application.c:239
+msgid "translator-credits"
+msgstr "Cheng-Chia Tseng <pswo10680@gmail.com>, 2013."
+
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
+msgid "Weather"
+msgstr ""
+
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
+
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
+
+#. * Translators: %OB is the month name and %Y is the year.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-calendar-navigation-button.c:106
+msgid "%OB %Y"
+msgstr ""
+
+#: src/gui/gcal-event-popover.blp:59
+msgid ""
+"<b>This event is part of a read-only calendar</b>\n"
+"    You cannot delete or change this event."
+msgstr ""
+
+#: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
+msgid "Export Event"
+msgstr ""
+
+#: src/gui/gcal-event-popover.blp:104
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "No event notes"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-event-popover.blp:170
+#, fuzzy
+#| msgid "Location"
+msgid "Open Location"
+msgstr "位置"
+
+#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:199
+msgid "January"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:200
+msgid "February"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:201
+msgid "March"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:202
+msgid "April"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:203
+#, fuzzy
+#| msgid "Day"
+msgid "May"
+msgstr "日"
+
+#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:204
+msgid "June"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:205
+msgid "July"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:206
+msgid "August"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:207
+msgid "September"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:208
+msgid "October"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:209
+msgid "November"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:210
+msgid "December"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:161
+#, c-format
+msgid "Today %s"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:165
+#, c-format
+msgid "Tomorrow %s"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:169
+#, c-format
+msgid "Yesterday %s"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, and %3$ is the hour. This format string results in dates
+#. * like "November 21, 22:00".
+#: src/gui/gcal-event-popover.c:178
+#, c-format
+msgid "%1$s %2$d, %3$s"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$d is the year, and %4$s is the hour. This format string
+#. * results in dates like "November 21, 2020, 22:00".
+#: src/gui/gcal-event-popover.c:190
+#, c-format
+msgid "%1$s %2$d, %3$d, %4$s"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
+#: src/gui/views/gcal-agenda-view-day-row.c:77
+msgid "Today"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
+msgid "Tomorrow"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
+msgid "Yesterday"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), and %2$d is
+#. * the day of month. This format string results in dates like
+#. * "November 21".
+#: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
+#, c-format
+msgid "%1$s %2$d"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, and %3$d is the year. This format string results in dates
+#. * like "November 21, 2020".
+#: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
+#, c-format
+msgid "%1$s %2$d, %3$d"
+msgstr ""
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Today, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:264
+#, c-format
+msgid "Today, %1$s – %2$s"
+msgstr ""
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:272
+#, c-format
+msgid "Tomorrow, %1$s – %2$s"
+msgstr ""
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:280
+#, c-format
+msgid "Yesterday, %1$s – %2$s"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$s is the start hour, and %4$s is the end hour. This
+#. * format string results in dates like "November 21, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:289
+#, c-format
+msgid "%1$s %2$d, %3$s – %4$s"
+msgstr ""
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
+#. * end hour. This format string results in dates like:
+#. *
+#. * "November 21, 2021, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:304
+#, c-format
+msgid "%1$s %2$d, %3$d, %4$s – %5$s"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:369
+msgid "View Additional Details"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:374
+msgid "Edit Additional Details"
+msgstr ""
+
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
+#: src/gui/gcal-event-widget.c:384
+#, c-format
+msgid ""
+"\n"
+"\n"
+"On %s"
+msgstr ""
+
+#. Translators: %s is a URL informed as the location of the event
+#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
+#: src/gui/gcal-event-widget.c:398 src/gui/gcal-event-widget.c:404
+#, c-format
+msgid ""
+"\n"
+"\n"
+"At %s"
+msgstr ""
+
+#. * Translators: %a is the abbreviated day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-event-widget.c:465
+msgid "%a %B %d"
+msgstr ""
+
+#: src/gui/gcal-meeting-row.blp:34
+msgid "_Join"
+msgstr ""
+
+#: src/gui/gcal-meeting-row.c:75
+msgid "Unknown Service"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.blp:85
+#, fuzzy
+#| msgid "Event Details"
+msgid "_Edit Details"
+msgstr "事件細節"
+
+#: src/gui/gcal-quick-add-popover.blp:97
+#, fuzzy
+#| msgid "New Event"
+msgid "_Save Event"
+msgstr "新事件"
+
+#: src/gui/gcal-quick-add-popover.c:177
+msgid "from next Monday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:178
+msgid "from next Tuesday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:179
+msgid "from next Wednesday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:180
+msgid "from next Thursday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:181
+msgid "from next Friday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:182
+msgid "from next Saturday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:183
+msgid "from next Sunday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:188
+msgid "to next Monday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:189
+msgid "to next Tuesday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:190
+msgid "to next Wednesday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:191
+msgid "to next Thursday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:192
+msgid "to next Friday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:193
+msgid "to next Saturday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:194
+msgid "to next Sunday"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:218
+#, c-format
+msgid "from Today"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:222
+#, c-format
+msgid "from Tomorrow"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:226
+#, c-format
+msgid "from Yesterday"
+msgstr ""
+
+#. Translators:
+#. * this is the format string for representing a date consisting of a month
+#. * name and a date of month.
+#: src/gui/gcal-quick-add-popover.c:244
+#, c-format
+msgid "from %1$s %2$s"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:253
+#, c-format
+msgid "to Today"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:257
+#, c-format
+msgid "to Tomorrow"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.c:261
+#, c-format
+msgid "to Yesterday"
+msgstr ""
+
+#. Translators:
+#. * this is the format string for representing a date consisting of a month
+#. * name and a date of month.
+#: src/gui/gcal-quick-add-popover.c:279
+#, c-format
+msgid "to %1$s %2$s"
+msgstr ""
+
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
+#: src/gui/gcal-quick-add-popover.c:285
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event %1$s %2$s"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:302
+#, fuzzy, c-format
+#| msgid "New Event"
+msgid "New Event Today"
+msgstr "新事件"
+
+#: src/gui/gcal-quick-add-popover.c:306
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event Tomorrow"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:310
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event Yesterday"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:316
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Monday"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:317
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Tuesday"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:318
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Wednesday"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:319
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Thursday"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:320
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Friday"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:321
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Saturday"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:322
+#, fuzzy
+#| msgid "New Event on %s"
+msgid "New Event next Sunday"
+msgstr "%s 的新事件"
+
+#. Translators: %d is the numeric day of month
+#: src/gui/gcal-quick-add-popover.c:334
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on January %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:335
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on February %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:336
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on March %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:337
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on April %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:338
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on May %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:339
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on June %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:340
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on July %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:341
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on August %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:342
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on September %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:343
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on October %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:344
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on November %d"
+msgstr "%s 的新事件"
+
+#: src/gui/gcal-quick-add-popover.c:345
+#, fuzzy, c-format
+#| msgid "New Event on %s"
+msgid "New Event on December %d"
+msgstr "%s 的新事件"
+
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
+#: src/gui/gcal-quick-add-popover.c:415
+#, c-format
+msgid "%1$s, %2$s – %3$s"
+msgstr ""
+
+#: src/gui/gcal-search-button.blp:26
+#, fuzzy
+#| msgid "New Event"
+msgid "Search Events"
+msgstr "新事件"
+
+#: src/gui/gcal-search-button.blp:44
+msgid "Search events"
+msgstr ""
+
+#: src/gui/gcal-search-button.c:169
+msgid "No results found"
+msgstr ""
+
+#: src/gui/gcal-search-button.c:169
+#, c-format
+msgid "One result found"
+msgid_plural "%u results found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/gcal-sync-indicator.blp:20
+msgctxt "tooltip"
+msgid "Synchronizing Remote Calendars"
+msgstr ""
+
+#: src/gui/gcal-weather-settings.blp:17
+msgid "Show Weather"
+msgstr ""
+
+#: src/gui/gcal-weather-settings.blp:31
+#, fuzzy
+#| msgid "Location"
+msgid "Automatic Location"
+msgstr "位置"
+
+#: src/gui/gcal-weather-settings.blp:40
+msgid "Search locations"
+msgstr ""
+
+#: src/gui/gcal-window.blp:126
+msgid "Drop Event Files to Import"
+msgstr ""
+
+#: src/gui/gcal-window.blp:178
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/gcal-window.blp:203
+msgid "Main Menu"
+msgstr ""
+
+#: src/gui/gcal-window.blp:209
+#, fuzzy
+#| msgid "Search..."
+msgctxt "tooltip"
+msgid "Search"
+msgstr "搜尋..."
+
+#: src/gui/gcal-window.blp:224
+#, fuzzy
+#| msgid "Month"
+msgid "_Month"
+msgstr "月"
+
+#: src/gui/gcal-window.blp:238
+#, fuzzy
+#| msgid "Week"
+msgid "_Week"
+msgstr "週"
+
+#: src/gui/gcal-window.blp:251
+msgid "_Agenda"
+msgstr ""
+
+#: src/gui/gcal-window.blp:286
+msgid "_Today"
+msgstr ""
+
+#: src/gui/gcal-window.blp:290
+msgid "Go to Today"
+msgstr ""
+
+#: src/gui/gcal-window.blp:306
+#, fuzzy
+#| msgid "New Event"
+msgctxt "tooltip"
+msgid "Add Event"
+msgstr "新事件"
+
+#: src/gui/gcal-window.blp:312
+#, fuzzy
+#| msgid "Calendar"
+msgid "Manage Calendars"
+msgstr "行事曆"
+
+#: src/gui/gcal-window.blp:374
+msgid "_Synchronize Calendars"
+msgstr ""
+
+#: src/gui/gcal-window.blp:381
+msgid "_Date & Time Settings…"
+msgstr ""
+
+#: src/gui/gcal-window.blp:386
+msgid "_Online Accounts…"
+msgstr ""
+
+#: src/gui/gcal-window.blp:401
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: src/gui/gcal-window.blp:406
+msgid "_About Panchangam"
+msgstr "關於 Panchangam(_A)"
+
+#: src/gui/gcal-window.c:251
+msgid "Previous Week"
+msgstr ""
+
+#: src/gui/gcal-window.c:282
+#, fuzzy
+#| msgid "Week"
+msgid "Next Week"
+msgstr "週"
+
+#: src/gui/gcal-window.c:408
+msgid "Week"
+msgstr "週"
+
+#: src/gui/gcal-window.c:414
+msgid "Agenda"
+msgstr ""
+
+#: src/gui/gcal-window.c:1063
+#, fuzzy
+#| msgid "Event deleted"
+msgid "Another event deleted"
+msgstr "事件已刪除"
+
+#: src/gui/gcal-window.c:1063
 msgid "Event deleted"
 msgstr "事件已刪除"
 
-#: ../src/gcal-year-view.c:929
+#: src/gui/gcal-window.c:1128
+msgid "Could not import some files: Not ICS files"
+msgstr ""
+
+#: src/gui/gcal-window.c:1133
+#, c-format
+msgid "Could not import “%s”: Not an ICS file"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:5
+msgid "Import Files…"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:25
+msgid "_Import"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:51
+#, fuzzy
+#| msgid "Calendar"
+msgid "C_alendar"
+msgstr "行事曆"
+
+#: src/gui/importer/gcal-import-dialog.c:328
+#, c-format
+msgid "Import %d event"
+msgid_plural "Import %d events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/importer/gcal-import-file-row.c:177
+msgid "Starts"
+msgstr "開始於"
+
+#: src/gui/importer/gcal-import-file-row.c:178
+msgid "Ends"
+msgstr "結束於"
+
+#: src/gui/importer/gcal-import-file-row.c:179
+msgid "Description"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:34
+msgid "No error"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:37
+msgid "Bad argument to function"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:41
+msgid "Failed to allocate a new object in memory"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:44
+msgid "File is malformed, invalid, or corrupted"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:47
+msgid "Failed to parse the calendar contents"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:50
+msgid "Failed to read file"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:57
+msgid "Internal error"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:112
+msgid "File is not an iCalendar (.ics) file"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:14
+msgctxt "shortcut window"
+msgid "Open Main Menu"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:19
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:24
+#, fuzzy
+#| msgid "New Event"
+msgctxt "shortcut window"
+msgid "New Event"
+msgstr "新事件"
+
+#: src/gui/shortcuts-dialog.blp:29
+#, fuzzy
+#| msgid "Calendar"
+msgctxt "shortcut window"
+msgid "Manage Calendars"
+msgstr "行事曆"
+
+#: src/gui/shortcuts-dialog.blp:34
+msgctxt "shortcut window"
+msgid "Synchronize Calendars"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:39
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:44
+#, fuzzy
+#| msgid "Search..."
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "搜尋..."
+
+#: src/gui/shortcuts-dialog.blp:49
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:54
+msgctxt "shortcut window"
+msgid "Shortcuts"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:60
+#, fuzzy
+#| msgid "Notification"
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr "通知"
+
+#: src/gui/shortcuts-dialog.blp:63
+#, fuzzy
+#| msgid "Back"
+msgctxt "shortcut window"
+msgid "Go Back"
+msgstr "返回"
+
+#: src/gui/shortcuts-dialog.blp:68
+msgctxt "shortcut window"
+msgid "Go Forward"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:73
+msgctxt "shortcut window"
+msgid "Show Today"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:78
+msgctxt "shortcut window"
+msgid "Next View"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:83
+msgctxt "shortcut window"
+msgid "Previous View"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:89
+#, fuzzy
+#| msgid "View as"
+msgctxt "shortcut window"
+msgid "View"
+msgstr "檢視方式"
+
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgid "Month"
+msgctxt "shortcut window"
+msgid "Month View"
+msgstr "月"
+
+#: src/gui/shortcuts-dialog.blp:97
+#, fuzzy
+#| msgid "Week"
+msgctxt "shortcut window"
+msgid "Week View"
+msgstr "週"
+
+#: src/gui/views/gcal-agenda-view-day-row.blp:25
+#, fuzzy
+#| msgid "New Event"
+msgid "No events"
+msgstr "新事件"
+
+#. * Translators: %A is the full day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/views/gcal-agenda-view-day-row.c:89
+msgid "%A %B %d"
+msgstr ""
+
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "New Event"
+msgid "All Events"
+msgstr "新事件"
+
+#: src/gui/views/gcal-month-popover.blp:58
+#, fuzzy
+#| msgid "New Event"
+msgid "New Event…"
+msgstr "新事件"
+
+#: src/gui/views/gcal-week-header.c:473
 #, fuzzy, c-format
-msgid "Year %d"
-msgstr "%d 年"
+#| msgid "New Event"
+msgid "Other event"
+msgid_plural "Other %d events"
+msgstr[0] "新事件"
+msgstr[1] "新事件"
+
+#: src/gui/views/gcal-week-view.c:235
+msgid "Hide Additional Events"
+msgstr ""
+
+#: src/gui/views/gcal-week-view.c:237
+msgid "Show Additional Events"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1318
+msgid "Modify Multiple Events?"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1319
+msgid ""
+"The event you are trying to modify is recurring. The changes you have "
+"selected should be applied to:"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1323
+msgid "_Only This Event"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1329
+msgid "_Subsequent Events"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1332
+#, fuzzy
+#| msgid "New Event"
+msgid "_All Events"
+msgstr "新事件"
+
+#. Conferencing
+#: src/utils/gcal-utils.c:1435
+msgid "BlueJeans"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
+msgid "BigBlueButton"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1438
+msgid "Google Meet"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
+msgid "Jitsi"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1441
+msgid "Uber Conference"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1442
+msgid "GNOME Meet"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1443
+msgid "Microsoft Teams"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1444
+msgid "Whereby"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1445
+msgid "Webex"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1446
+msgid "Zoom"
+msgstr ""
+
+#. Map
+#: src/utils/gcal-utils.c:1449
+#, fuzzy
+#| msgid "View as"
+msgid "View Map"
+msgstr "檢視方式"
+
+#: src/utils/gcal-utils.c:1450
+msgid "OpenStreetMap"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
+msgid "Google Maps"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1453
+msgid "Bing Maps"
+msgstr ""
+
+#~ msgid "Window position"
+#~ msgstr "視窗位置"
+
+#~ msgid "Window position (x and y)."
+#~ msgstr "視窗位置 (x 與 y)。"
+
+#~ msgid "Unable to initialize GtkClutter"
+#~ msgstr "無法初始化 GtkClutter。"
+
+#~ msgid "- Calendar management"
+#~ msgstr "- 行事曆管理"
+
+#~ msgid "Weeks"
+#~ msgstr "週"
+
+#~ msgid "Months"
+#~ msgstr "月"
+
+#~ msgid "Years"
+#~ msgstr "年"
+
+#~ msgid "About"
+#~ msgstr "關於"
+
+#~ msgid "Quit"
+#~ msgstr "退出"
+
+#~ msgid "Copyright © %Id The Calendar authors"
+#~ msgstr "著作權所有 © %Id The Calendar 作者羣"
+
+#~ msgid "Change the date"
+#~ msgstr "更改日期"
+
+#~ msgid "Create"
+#~ msgstr "建立"
+
+#~ msgid "More details"
+#~ msgstr "更多細節"
+
+#~ msgid "What (e.g. Alien Invasion)"
+#~ msgstr "什麼事 (例：外星人入侵)"
+
+#, c-format
+#~ msgid "New Event from %s to %s"
+#~ msgstr "從 %s 到 %s 的新事件"
+
+#~ msgid "Email"
+#~ msgstr "電子郵件"
+
+#~ msgid "days"
+#~ msgstr "天"
+
+#~ msgid "weeks"
+#~ msgstr "週"
+
+#~ msgid "hours"
+#~ msgstr "小時"
+
+#~ msgid "before"
+#~ msgstr "前"
+
+#, fuzzy
+#~ msgid "WWW 99 - WWW 99"
+#~ msgstr "WWW 99 - WWW 99"
+
+#~ msgid "List"
+#~ msgstr "清單"
+
+#~ msgid "Midnight"
+#~ msgstr "午夜"
+
+#~ msgid "Noon"
+#~ msgstr "中午"
+
+#, fuzzy, c-format
+#~ msgid "Year %d"
+#~ msgstr "%d 年"

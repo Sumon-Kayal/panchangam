@@ -1,13 +1,19 @@
 # Building from Source
 
-This covers building Mint Calendar CE yourself — either a local dev build, or
+This covers building Panchangam yourself — either a local dev build, or
 a `.deb` for Linux Mint Cinnamon. For coding style, see [HACKING.md](HACKING.md); for the
 contribution process, including how AI-assisted contributions are handled, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+The supported release and maintenance scope is defined in [SUPPORT.md](SUPPORT.md). Cinnamon on Mint 22.x is the primary desktop target; Ubuntu 24.04 is the CI base only.
+
+## GNOME 51.0 port status
+
+Panchangam v1.5 imports the upstream 51.0 core, UI, tests and updated translations, with targeted compatibility adaptations. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The Noble dependency floor is unchanged. Commit `c0b2eba` passed package and ASan/UBSan CI on Noble; later changes require fresh checks.
+
 ## Version requirements
 
-This tree is rebased onto upstream GNOME Calendar's tagged **v50.0 stable** release (it
+The previous compatibility base was upstream GNOME Calendar's tagged **v50.0 stable** release (it
 previously tracked upstream's `main` branch mid-development, at `51.beta` — see
 [debian/changelog](debian/changelog)). v50.0 itself needs GTK4 `>= 4.21.2` / libadwaita
 `>= 1.8~alpha` — newer than Linux Mint 22 / Ubuntu 24.04 (Noble) ship out of the box. Two
@@ -17,7 +23,7 @@ things were tried and ruled out before landing on the current approach:
 an _old_ GTK4 to ancient LTS releases, not providing a current one for Noble), and building on
 Ubuntu 26.04 instead worked but meant the resulting `.deb` couldn't install on actual Mint 22.
 
-**Current approach: the v50.0 feature set is ported down to Mint 22 / Ubuntu 24.04's real
+**Current approach: the 51.0 feature set is adapted to Mint 22 / Ubuntu 24.04's real
 libraries**, instead of chasing a newer base:
 
 | Dependency | Required                                                  | Ships in Mint 22 / Ubuntu 24.04 (Noble)?       |
@@ -34,6 +40,8 @@ lives in [`meson.build`](meson.build)'s `dependency()` calls and in
 [`debian/control`](debian/control)'s `Build-Depends`; both are kept in sync.
 
 ## Compatibility fixes from the v50.0 base
+
+These historical fixes remain relevant to the 51.0 port. In addition, 51.0 requires replacing the preferences-page banner and separate-rows properties, adapting the all-day/time-slot view switcher, and translating modern CSS custom properties, media queries and color functions into GTK 4.14-compatible symbolic colors and separate dark/high-contrast styles. New core and view APIs are imported as a coordinated set.
 
 Getting the v50.0 feature set to build against this older GTK4/libadwaita floor took real
 per-widget compatibility fixes, not just lowering the version numbers — several libadwaita
@@ -89,7 +97,7 @@ Since `blueprint-compiler` only runs at build time — it compiles `.blp` to `.u
 nothing about which version did that compiling is retained in the installed app — there's no
 need to match it to the target system the way GTK4/libadwaita do. Fixed the way
 blueprint-compiler's own docs recommend for exactly this situation: a meson wrap
-(`subprojects/blueprint-compiler.wrap`) pins a known-good version (v0.16.0) fetched from
+(`subprojects/blueprint-compiler.wrap`) previously pinned v0.16.0; v1.5 pins commit `04ef0944db56ab01307a29aaa7303df6067cb3c0` fetched from
 GNOME's GitLab, and every `find_program('blueprint-compiler', ...)` call across `src/gui/`'s
 `meson.build` files now requires `>= 0.14.0`, so meson automatically falls back to building
 the pinned version whenever the system one is too old. Also added `git` (to fetch the wrap)
@@ -109,7 +117,7 @@ One real consequence: the build now needs network access to fetch the wrap subpr
 plain `meson setup`, this happens automatically on first configure. `dpkg-buildpackage` is
 different: it runs meson with `--wrap-mode=nodownload` (a deliberate safety default, so package
 builds can't reach out to arbitrary git URLs mid-build), which blocks the automatic fetch —
-`nodownload` only blocks _downloading_, not _using_ a wrap already on disk. `release-deb.yml`
+`nodownload` only blocks _downloading_, not _using_ a wrap already on disk. `build-debug-release.yml`
 handles this with an explicit `meson subprojects download` step before `dpkg-buildpackage` runs,
 while the job still has network access; do the same locally before a `.deb` build (`## Debian
 package build` below), or run it once and vendor the resulting `subprojects/blueprint-compiler/`
@@ -124,10 +132,10 @@ settings rather than silently sharing one GSettings key space.
 
 ## Independent package identity and coexistence
 
-Mint Calendar CE is intended to be installable alongside Linux Mint's original
+Panchangam is intended to be installable alongside Linux Mint's original
 `gnome-calendar` package. System-visible identities are deliberately separate:
 
-| Resource               | Original GNOME Calendar                  | Mint Calendar CE                           |
+| Resource               | Original GNOME Calendar                  | Panchangam                           |
 | ---------------------- | ---------------------------------------- | ------------------------------------------ |
 | Binary                 | `gnome-calendar`                         | `mint-calendar-ce`                         |
 | Application ID         | `org.gnome.Calendar`                     | `org.mint.calendar.ce`                     |
@@ -140,9 +148,7 @@ Mint Calendar CE is intended to be installable alongside Linux Mint's original
 | gettext domain         | `gnome-calendar`                         | `mint-calendar-ce`                         |
 | Private data directory | `gnome-calendar`                         | `mint-calendar-ce`                         |
 
-The internal `gcal_*` C symbols and embedded `/org/gnome/calendar/...` resource
-paths are not mechanically renamed. They are internal implementation/resource
-identifiers and do not by themselves create Debian filesystem ownership conflicts.
+Internal `gcal_*` C symbols retain their upstream names. Embedded UI resource prefixes and corresponding template lookups use `/org/mint/calendar/ce/`.
 
 ### Search-provider profile paths
 
@@ -169,10 +175,10 @@ sudo apt install ./mint-calendar-ce_*.deb
 Compare the package file lists:
 
 ```sh
-dpkg -L gnome-calendar | grep -v '/$' | sort > /tmp/gnome-calendar-sorted.txt
-dpkg -L mint-calendar-ce | grep -v '/$' | sort > /tmp/mint-calendar-ce-sorted.txt
+dpkg -L gnome-calendar | while IFS= read -r p; do [ -d "$p" ] && [ ! -L "$p" ] || printf '%s\n' "$p"; done | LC_ALL=C sort -u > /tmp/gnome-calendar-sorted.txt
+dpkg -L mint-calendar-ce | while IFS= read -r p; do [ -d "$p" ] && [ ! -L "$p" ] || printf '%s\n' "$p"; done | LC_ALL=C sort -u > /tmp/mint-calendar-ce-sorted.txt
 
-comm -12 /tmp/gnome-calendar-sorted.txt /tmp/mint-calendar-ce-sorted.txt
+LC_ALL=C comm -12 /tmp/gnome-calendar-sorted.txt /tmp/mint-calendar-ce-sorted.txt
 ```
 
 Expected output: **nothing**.
@@ -188,7 +194,7 @@ For local development or testing, without producing a `.deb`:
 ```sh
 meson setup builddir
 ninja -C builddir
-meson test -C builddir
+xvfb-run -a meson test -C builddir --no-suite blueprint-compiler --print-errorlogs
 ```
 
 Install into a prefix with `ninja -C builddir install`, or run uninstalled via
@@ -199,7 +205,7 @@ A few build options worth knowing about (see [`meson_options.txt`](meson_options
 full list):
 
 ```sh
-# Development profile build (installs alongside a stable version, distinct app ID/icon)
+# Development profile build (distinct app ID/icon; use a separate prefix for installation)
 meson setup builddir -Dprofile=development
 
 # Enable extra debugging/tracing output
@@ -266,38 +272,32 @@ v50.0 checkout to confirm the compatibility fixes above are complete and nothing
 dropped in the process. The GTK4/libadwaita version floor is now confirmed satisfiable on
 Mint 22 / Ubuntu 24.04 directly (table above, checked against Ubuntu's package archive).
 
-### What CI actually verifies
+### Supported target and CI base
 
-Three workflows build this tree; each covers different ground:
+Linux Mint 22.x (Ubuntu 24.04 Noble base) is the sole supported release target. All jobs, including publishing, use the explicit `ubuntu-24.04` runner and verify `/etc/os-release` before performing work. There is no rolling runner, alternate Ubuntu base, PPA, or cross-distribution build matrix. Ubuntu Noble is the CI build environment, not a claim of standalone Ubuntu desktop support.
 
-- **`build-debug-release.yml`** (every push/PR) and **`release-deb.yml`** (tag pushes) both run
-  the full `dpkg-buildpackage -us -uc -b` path. `debian/rules` defines
-  `override_dh_auto_test: xvfb-run -a dh_auto_test -- --no-suite blueprint-compiler`, so this
-  implicitly runs the project's `meson test` suite (under a virtual display, so the GTK4 tests
-  that need one still run headless) as part of that same build step — excluding only the
-  vendored blueprint-compiler subproject's own tests. A green "Build binary package" step means
-  the build compiled *and* the test suite passed; a test failure fails that step. Neither
-  workflow currently breaks the test result out into its own labeled step, so it isn't
-  independently visible in the Actions UI the way the checks below are — worth adding as an
-  explicit step if that visibility matters.
-- **`build-debug-release.yml`** additionally runs, as distinct labeled steps after the build:
-  package metadata inspection, a real ownership-conflict check against an installed
-  `gnome-calendar` package (`dpkg-query -L` diffed against the built `.deb`'s contents), a check
-  that every expected CE identity path is present, a check that no `org.gnome.Calendar`-named
-  path leaked into the package, and `lintian`.
-- **`codeql.yml`** runs a separate, simpler `meson setup && ninja` build — no
-  `dpkg-buildpackage`, no tests, no packaging, just enough of a build for CodeQL to trace C
-  compilation. This is the job that first caught the blueprint-compiler version gap during
-  development, failing at the very first `.blp`-compiling step before any C had compiled. That
-  gap is fixed now (the wrap + version-checked `find_program()` above), and all three workflows
-  pre-fetch the wrap via `meson subprojects download` before it's needed.
+### What CI verifies
+
+- `build-debug-release.yml` builds the package, runs the Meson tests under Xvfb, checks exact non-directory ownership paths, verifies CE identity, installs both packages, smoke-tests CE startup in a private D-Bus session, removes CE, and runs Lintian. It alone publishes tagged releases after checking the package version and generating SHA-256 checksums.
+- `codeql.yml` traces the manual Meson/Ninja compilation on Ubuntu 24.04.
+- `memory-sanitizers.yml` runs the test suite with ASan and UBSan (leak detection disabled for external library noise).
+- `reproducibility.yml` is manually dispatched and compares two clean builds on the same runner.
+- `weekly-sanitizer.yml` formats tracked C source; it is not a runtime memory sanitizer.
+- The package artifact is `mint-calendar-ce-mint22-noble-deb`. Tagged releases use the package version as the tag (for example `v1.5`) and include `SHA256SUMS`. Verify downloaded assets with `sha256sum -c SHA256SUMS` from the download directory.
+- Blueprint compiler commit `04ef0944db56ab01307a29aaa7303df6067cb3c0` is pinned in the wrap. v1.5 uses explicit closure return-type casts.
 
 ### What's still manual
 
-All three workflows run on GitHub-hosted `ubuntu-24.04` runners, not a real Linux Mint 22
-system. The remaining release gate is exercising the built `.deb` there: install it alongside a
-real `gnome-calendar` package and confirm desktop/D-Bus activation, search integration, and a
-clean uninstall, per [Coexistence test](#coexistence-test) above. Give the
-`gtk_filter_list_model_set_watch_items()` backport in `gcal-utils.c` particular attention during
-that pass — it's new code written for this port, not a straight widget substitution like the
-rest of the compatibility list above, so it hasn't had real-world exercise yet.
+CI uses Ubuntu 24.04 rather than Linux Mint 22; its installed GNOME Calendar package is the Ubuntu version, not Mint's patched package. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search, saved Week/Month view after narrow-window resizing, and clean uninstall on a real Mint installation. CI success does not replace that release gate. Record the exact Mint point release, desktop and architecture tested; do not claim coverage of untested variants.
+
+## Translation maintenance
+
+Panchangam preserves the upstream gettext domain and translator credits. To regenerate the catalogue template from the current source, merge it into all registered locales and validate the resulting PO files on Noble, install `gettext` and `python3-polib` in addition to the normal build dependencies, then run:
+
+```sh
+meson subprojects download
+meson setup builddir
+/usr/bin/python3 po/sync-catalogues.py --build-dir builddir
+```
+
+The script checks the locale inventory, refreshes source references through the Meson gettext target, merges all catalogues, checks formatting with GNU msgfmt and prints per-locale coverage. `po/branding-translations.json` contains AI-drafted short branding labels; they are not certified native-speaker translations. The remaining untranslated or fuzzy upstream messages are retained for community review rather than silently marked complete. The synchronization workflow is restricted to the maintainer's existing edit-2 branch; manual runs are validation/report-only. Review the generated catalogue changes before release.

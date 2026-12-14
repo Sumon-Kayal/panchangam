@@ -18,12 +18,11 @@
 
 #define G_LOG_DOMAIN "GcalManager"
 
-#include "gcal-manager.h"
 #include "gcal-application.h"
-#include "gcal-context.h"
 #include "gcal-debug.h"
-#include "gcal-timeline-subscriber.h"
+#include "gcal-manager.h"
 #include "gcal-timeline.h"
+#include "gcal-timeline-subscriber.h"
 #include "gcal-utils.h"
 
 #include <libedataserverui4/libedataserverui4.h>
@@ -41,41 +40,39 @@
 
 typedef struct
 {
-  GcalEvent *event;
-  GcalManager *manager;
+  GcalEvent          *event;
+  GcalManager        *manager;
 } AsyncOpsData;
 
 typedef struct
 {
-  gchar *event_uid;
-  GcalCalendar *calendar;
-  GcalCalendar *new_calendar;
-  ECalComponent *new_component;
-  GcalManager *manager;
+  gchar              *event_uid;
+  GcalCalendar       *calendar;
+  GcalCalendar       *new_calendar;
+  ECalComponent      *new_component;
+  GcalManager        *manager;
 } MoveEventData;
 
 struct _GcalManager
 {
-  GObject parent;
+  GObject             parent;
 
   /**
    * The list of clients we are managing.
    * Each value is of type GCalStoreUnit
    * And each key is the source uid
    */
-  GHashTable *clients;
-  GListStore *calendars_model;
+  GHashTable         *clients;
+  GListStore         *calendars_model;
 
-  ESourceRegistry *source_registry;
+  ESourceRegistry    *source_registry;
   ECredentialsPrompter *credentials_prompter;
 
-  GCancellable *async_ops;
+  GCancellable       *async_ops;
 
-  gint clients_synchronizing;
+  gint                clients_synchronizing;
 
-  GcalTimeline *timeline;
-
-  GcalContext *context;
+  GcalTimeline       *timeline;
 };
 
 G_DEFINE_TYPE (GcalManager, gcal_manager, G_TYPE_OBJECT)
@@ -83,7 +80,6 @@ G_DEFINE_TYPE (GcalManager, gcal_manager, G_TYPE_OBJECT)
 enum
 {
   PROP_0,
-  PROP_CONTEXT,
   PROP_DEFAULT_CALENDAR,
   PROP_SYNCHRONIZING,
   NUM_PROPS
@@ -97,12 +93,8 @@ enum
   NUM_SIGNALS
 };
 
-static guint signals[NUM_SIGNALS] = {
-  0,
-};
-static GParamSpec *properties[NUM_PROPS] = {
-  NULL,
-};
+static guint       signals[NUM_SIGNALS] = { 0, };
+static GParamSpec *properties[NUM_PROPS] = { NULL, };
 
 static void
 free_async_ops_data (AsyncOpsData *data)
@@ -112,8 +104,8 @@ free_async_ops_data (AsyncOpsData *data)
 }
 
 static void
-remove_source (GcalManager *self,
-               ESource *source)
+remove_source (GcalManager  *self,
+               ESource      *source)
 {
   g_autoptr (GcalCalendar) calendar = NULL;
   guint position;
@@ -147,7 +139,7 @@ remove_source (GcalManager *self,
 
 static void
 source_changed (GcalManager *self,
-                ESource *source)
+                ESource     *source)
 {
   GcalCalendar *calendar;
 
@@ -164,9 +156,9 @@ source_changed (GcalManager *self,
 }
 
 static void
-on_collection_source_refreshed (GObject *source_object,
+on_collection_source_refreshed (GObject      *source_object,
                                 GAsyncResult *result,
-                                gpointer user_data)
+                                gpointer      user_data)
 {
   GcalManager *self = GCAL_MANAGER (user_data);
   GError *error = NULL;
@@ -189,9 +181,9 @@ on_collection_source_refreshed (GObject *source_object,
 }
 
 static void
-on_client_refreshed (GObject *source_object,
+on_client_refreshed (GObject      *source_object,
                      GAsyncResult *result,
-                     gpointer user_data)
+                     gpointer      user_data)
 {
   GcalManager *self = GCAL_MANAGER (user_data);
   GError *error = NULL;
@@ -220,7 +212,7 @@ on_client_refreshed (GObject *source_object,
 static gint
 sort_calendar_by_name_cb (gconstpointer a,
                           gconstpointer b,
-                          gpointer user_data)
+                          gpointer      user_data)
 {
   GcalCalendar *calendar_a = GCAL_CALENDAR ((gpointer) a);
   GcalCalendar *calendar_b = GCAL_CALENDAR ((gpointer) b);
@@ -240,20 +232,19 @@ sort_calendar_by_name_cb (gconstpointer a,
 
 static void
 on_calendar_name_changed_cb (GcalCalendar *calendar,
-                             GParamSpec *pspec,
-                             GcalManager *self)
+                             GParamSpec   *pspec,
+                             GcalManager  *self)
 {
   g_list_store_sort (self->calendars_model, sort_calendar_by_name_cb, NULL);
 }
 
 static void
-on_calendar_created_cb (GObject *source_object,
+on_calendar_created_cb (GObject      *source_object,
                         GAsyncResult *result,
-                        gpointer user_data)
+                        gpointer      user_data)
 {
   g_autoptr (ESource) default_source = NULL;
   g_autoptr (GError) error = NULL;
-  ESourceRefresh *refresh_extension;
   ESourceOffline *offline_extension;
   GcalCalendar *calendar;
   GcalManager *self;
@@ -301,11 +292,6 @@ on_calendar_created_cb (GObject *source_object,
   offline_extension = e_source_get_extension (source, E_SOURCE_EXTENSION_OFFLINE);
   e_source_offline_set_stay_synchronized (offline_extension, TRUE);
 
-  /* And also make sure the source is periodically updated */
-  refresh_extension = e_source_get_extension (source, E_SOURCE_EXTENSION_REFRESH);
-  e_source_refresh_set_enabled (refresh_extension, TRUE);
-  e_source_refresh_set_interval_minutes (refresh_extension, 30);
-
   e_source_registry_commit_source (self->source_registry,
                                    source,
                                    NULL,
@@ -321,7 +307,7 @@ on_calendar_created_cb (GObject *source_object,
 
 static void
 load_source (GcalManager *self,
-             ESource *source)
+             ESource     *source)
 {
   g_autoptr (ESource) parent = NULL;
 
@@ -343,10 +329,10 @@ load_source (GcalManager *self,
 }
 
 static gboolean
-transform_e_source_to_gcal_calendar_cb (GBinding *binding,
+transform_e_source_to_gcal_calendar_cb (GBinding     *binding,
                                         const GValue *from_value,
-                                        GValue *to_value,
-                                        gpointer user_data)
+                                        GValue       *to_value,
+                                        gpointer      user_data)
 {
   GcalCalendar *calendar;
   GcalManager *self;
@@ -362,9 +348,9 @@ transform_e_source_to_gcal_calendar_cb (GBinding *binding,
 }
 
 static void
-on_event_created (GObject *source_object,
+on_event_created (GObject      *source_object,
                   GAsyncResult *result,
-                  gpointer user_data)
+                  gpointer      user_data)
 {
   AsyncOpsData *data;
   ECalClient *client;
@@ -373,7 +359,7 @@ on_event_created (GObject *source_object,
 
   GCAL_ENTRY;
 
-  data = (AsyncOpsData *) user_data;
+  data = (AsyncOpsData*) user_data;
   client = E_CAL_CLIENT (source_object);
   new_uid = NULL;
   error = NULL;
@@ -408,17 +394,17 @@ on_event_created (GObject *source_object,
  *
  **/
 static void
-on_event_updated (GObject *source_object,
+on_event_updated (GObject      *source_object,
                   GAsyncResult *result,
-                  gpointer user_data)
+                  gpointer      user_data)
 {
   GError *error = NULL;
 
   GCAL_ENTRY;
 
-  if (!e_cal_client_modify_object_finish (E_CAL_CLIENT (source_object),
-                                          result,
-                                          &error))
+  if (! e_cal_client_modify_object_finish (E_CAL_CLIENT (source_object),
+                                           result,
+                                           &error))
     {
       g_warning ("Error updating component: %s", error->message);
       g_error_free (error);
@@ -439,9 +425,9 @@ on_event_updated (GObject *source_object,
  *
  **/
 static void
-on_event_removed (GObject *source_object,
+on_event_removed (GObject      *source_object,
                   GAsyncResult *result,
-                  gpointer user_data)
+                  gpointer      user_data)
 {
   ECalClient *client;
   GcalEvent *event;
@@ -469,9 +455,9 @@ on_event_removed (GObject *source_object,
 }
 
 static void
-show_source_error (const gchar *where,
-                   const gchar *what,
-                   ESource *source,
+show_source_error (const gchar  *where,
+                   const gchar  *what,
+                   ESource      *source,
                    const GError *error)
 {
   if (!error || g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
@@ -482,9 +468,9 @@ show_source_error (const gchar *where,
 }
 
 static void
-source_invoke_authenticate_cb (GObject *source_object,
+source_invoke_authenticate_cb (GObject      *source_object,
                                GAsyncResult *result,
-                               gpointer user_data)
+                               gpointer      user_data)
 {
   ESource *source = E_SOURCE (source_object);
   GError *error = NULL;
@@ -503,9 +489,9 @@ source_invoke_authenticate_cb (GObject *source_object,
 }
 
 static void
-source_trust_prompt_done_cb (GObject *source_object,
+source_trust_prompt_done_cb (GObject      *source_object,
                              GAsyncResult *result,
-                             gpointer user_data)
+                             gpointer      user_data)
 {
   ETrustPromptResponse response = E_TRUST_PROMPT_RESPONSE_UNKNOWN;
   ESource *source = E_SOURCE (source_object);
@@ -530,13 +516,13 @@ source_trust_prompt_done_cb (GObject *source_object,
 }
 
 static void
-source_credentials_required_cb (ESourceRegistry *registry,
-                                ESource *source,
+source_credentials_required_cb (ESourceRegistry         *registry,
+                                ESource                 *source,
                                 ESourceCredentialsReason reason,
-                                const gchar *certificate_pem,
-                                GTlsCertificateFlags certificate_errors,
-                                const GError *op_error,
-                                GcalManager *self)
+                                const gchar             *certificate_pem,
+                                GTlsCertificateFlags     certificate_errors,
+                                const GError            *op_error,
+                                GcalManager             *self)
 {
   ECredentialsPrompter *credentials_prompter;
 
@@ -570,9 +556,9 @@ source_credentials_required_cb (ESourceRegistry *registry,
 }
 
 static void
-source_get_last_credentials_required_arguments_cb (GObject *source_object,
+source_get_last_credentials_required_arguments_cb (GObject      *source_object,
                                                    GAsyncResult *result,
-                                                   gpointer user_data)
+                                                   gpointer      user_data)
 {
   GcalManager *self = user_data;
   ESource *source;
@@ -589,7 +575,7 @@ source_get_last_credentials_required_arguments_cb (GObject *source_object,
   source = E_SOURCE (source_object);
 
   if (!e_source_get_last_credentials_required_arguments_finish (source, result, &reason,
-                                                                &certificate_pem, &certificate_errors, &op_error, &error))
+          &certificate_pem, &certificate_errors, &op_error, &error))
     {
       /* Can be cancelled only if the manager is disposing/disposed */
       if (error && !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
@@ -613,17 +599,11 @@ source_get_last_credentials_required_arguments_cb (GObject *source_object,
 static void
 gcal_manager_finalize (GObject *object)
 {
-  GcalManager *self = GCAL_MANAGER (object);
+  GcalManager *self =GCAL_MANAGER (object);
 
   GCAL_ENTRY;
 
   g_clear_object (&self->timeline);
-
-  if (self->context)
-    {
-      g_object_remove_weak_pointer (G_OBJECT (self->context), (gpointer *) &self->context);
-      self->context = NULL;
-    }
 
   g_clear_object (&self->calendars_model);
   g_clear_pointer (&self->clients, g_hash_table_destroy);
@@ -634,10 +614,10 @@ gcal_manager_finalize (GObject *object)
 }
 
 static void
-gcal_manager_set_property (GObject *object,
-                           guint property_id,
+gcal_manager_set_property (GObject      *object,
+                           guint         property_id,
                            const GValue *value,
-                           GParamSpec *pspec)
+                           GParamSpec   *pspec)
 {
   GcalManager *self = GCAL_MANAGER (object);
 
@@ -645,12 +625,6 @@ gcal_manager_set_property (GObject *object,
 
   switch (property_id)
     {
-    case PROP_CONTEXT:
-      g_assert (self->context == NULL);
-      self->context = g_value_get_object (value);
-      g_object_add_weak_pointer (G_OBJECT (self->context), (gpointer *) &self->context);
-      break;
-
     case PROP_DEFAULT_CALENDAR:
       gcal_manager_set_default_calendar (self, g_value_get_object (value));
       break;
@@ -667,9 +641,9 @@ gcal_manager_set_property (GObject *object,
 }
 
 static void
-gcal_manager_get_property (GObject *object,
-                           guint property_id,
-                           GValue *value,
+gcal_manager_get_property (GObject    *object,
+                           guint       property_id,
+                           GValue     *value,
                            GParamSpec *pspec)
 {
   GcalManager *self = GCAL_MANAGER (object);
@@ -678,10 +652,6 @@ gcal_manager_get_property (GObject *object,
 
   switch (property_id)
     {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
     case PROP_DEFAULT_CALENDAR:
       g_value_set_object (value, gcal_manager_get_default_calendar (self));
       break;
@@ -705,17 +675,6 @@ gcal_manager_class_init (GcalManagerClass *klass)
   object_class->finalize = gcal_manager_finalize;
   object_class->set_property = gcal_manager_set_property;
   object_class->get_property = gcal_manager_get_property;
-
-  /**
-   * GcalManager:context:
-   *
-   * The #GcalContext.
-   */
-  properties[PROP_CONTEXT] = g_param_spec_object ("context",
-                                                  "Data context",
-                                                  "Data context",
-                                                  GCAL_TYPE_CONTEXT,
-                                                  G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   /**
    * GcalManager:default-calendar:
@@ -776,17 +735,15 @@ gcal_manager_init (GcalManager *self)
 /* Public API */
 /**
  * gcal_manager_new:
- * @context: a #GcalContext
  *
  * Creates a new #GcalManager.
  *
  * Returns: (transfer full): a newly created #GcalManager
  */
-GcalManager *
-gcal_manager_new (GcalContext *context)
+GcalManager*
+gcal_manager_new (void)
 {
   return g_object_new (GCAL_TYPE_MANAGER,
-                       "context", context,
                        NULL);
 }
 
@@ -801,7 +758,7 @@ gcal_manager_new (GcalContext *context)
  *
  * Returns: (nullable)(transfer full): an #ESource, or %NULL.
  */
-ESource *
+ESource*
 gcal_manager_get_source (GcalManager *self,
                          const gchar *uid)
 {
@@ -810,7 +767,7 @@ gcal_manager_get_source (GcalManager *self,
   return e_source_registry_ref_source (self->source_registry, uid);
 }
 
-GList *
+GList*
 gcal_manager_get_calendars (GcalManager *self)
 {
   g_return_val_if_fail (GCAL_IS_MANAGER (self), NULL);
@@ -827,7 +784,7 @@ gcal_manager_get_calendars (GcalManager *self)
  *
  * Returns: (transfer none): a #GListModel with all available #GcalCalendar
  */
-GListModel *
+GListModel*
 gcal_manager_get_calendars_model (GcalManager *self)
 {
   g_return_val_if_fail (GCAL_IS_MANAGER (self), NULL);
@@ -841,7 +798,7 @@ gcal_manager_get_calendars_model (GcalManager *self)
  *
  * Returns: (transfer none): a #GcalCalendar.
  */
-GcalCalendar *
+GcalCalendar*
 gcal_manager_get_default_calendar (GcalManager *self)
 {
   g_autoptr (ESource) default_source = NULL;
@@ -860,7 +817,7 @@ gcal_manager_get_default_calendar (GcalManager *self)
  * Sets the default calendar.
  */
 void
-gcal_manager_set_default_calendar (GcalManager *self,
+gcal_manager_set_default_calendar (GcalManager  *self,
                                    GcalCalendar *calendar)
 {
   g_return_if_fail (GCAL_IS_MANAGER (self));
@@ -880,7 +837,7 @@ gcal_manager_set_default_calendar (GcalManager *self,
  *
  * Returns: (transfer none): a #GcalTimeline
  */
-GcalTimeline *
+GcalTimeline*
 gcal_manager_get_timeline (GcalManager *self)
 {
   g_return_val_if_fail (GCAL_IS_MANAGER (self), NULL);
@@ -901,7 +858,7 @@ gcal_manager_get_timeline (GcalManager *self)
  * Returns: (nullable)(transfer full): unique identifier of calendar's source, or
  * %NULL.
  */
-gchar *
+gchar*
 gcal_manager_add_source (GcalManager *self,
                          const gchar *name,
                          const gchar *backend,
@@ -953,7 +910,7 @@ gcal_manager_add_source (GcalManager *self,
  */
 void
 gcal_manager_save_source (GcalManager *self,
-                          ESource *source)
+                          ESource     *source)
 {
   GError *error = NULL;
 
@@ -984,8 +941,8 @@ gcal_manager_save_source (GcalManager *self,
 void
 gcal_manager_refresh (GcalManager *self)
 {
-  g_autolist (ESource) collections = NULL;
-  g_autoptr (GList) clients = NULL;
+  g_autolist(ESource) collections = NULL;
+  g_autoptr(GList) clients = NULL;
 
   GCAL_ENTRY;
 
@@ -1044,7 +1001,7 @@ gcal_manager_refresh (GcalManager *self)
  */
 void
 gcal_manager_create_event (GcalManager *self,
-                           GcalEvent *event)
+                           GcalEvent   *event)
 {
   ICalComponent *new_event_icalcomp;
   ECalComponent *component;
@@ -1084,9 +1041,9 @@ gcal_manager_create_event (GcalManager *self,
  * Saves all changes made to @event persistently.
  */
 void
-gcal_manager_update_event (GcalManager *self,
-                           GcalEvent *event,
-                           GcalRecurrenceModType mod)
+gcal_manager_update_event (GcalManager           *self,
+                           GcalEvent             *event,
+                           GcalRecurrenceModType  mod)
 {
   ECalComponent *component;
   GcalCalendar *calendar;
@@ -1119,9 +1076,9 @@ gcal_manager_update_event (GcalManager *self,
  * Deletes @event.
  */
 void
-gcal_manager_remove_event (GcalManager *self,
-                           GcalEvent *event,
-                           GcalRecurrenceModType mod)
+gcal_manager_remove_event (GcalManager           *self,
+                           GcalEvent             *event,
+                           GcalRecurrenceModType  mod)
 {
   ECalComponent *component;
   GcalCalendar *calendar;
@@ -1168,8 +1125,8 @@ gcal_manager_remove_event (GcalManager *self,
  */
 void
 gcal_manager_move_event_to_source (GcalManager *self,
-                                   GcalEvent *event,
-                                   ESource *dest)
+                                   GcalEvent   *event,
+                                   ESource     *dest)
 {
   ECalComponent *ecomponent;
   ECalComponent *clone;
@@ -1241,34 +1198,6 @@ gcal_manager_move_event_to_source (GcalManager *self,
 }
 
 /**
- * gcal_manager_get_events:
- * @self: a #GcalManager
- * @start_date: the start of the dete range
- * @end_date: the end of the dete range
- *
- * Returns a list with #GcalEvent objects owned by the caller,
- * the list and the objects. The components inside the list are
- * owned by the caller as well.
- *
- * Returns: (nullable)(transfer full)(content-type GcalEvent):a #GList
- */
-GPtrArray *
-gcal_manager_get_events (GcalManager *self,
-                         GDateTime *start_date,
-                         GDateTime *end_date)
-{
-  g_autoptr (GPtrArray) events_at_range = NULL;
-
-  GCAL_ENTRY;
-
-  g_return_val_if_fail (GCAL_IS_MANAGER (self), NULL);
-
-  events_at_range = gcal_timeline_get_events_at_range (self->timeline, start_date, end_date);
-
-  GCAL_RETURN (g_steal_pointer (&events_at_range));
-}
-
-/**
  * gcal_manager_get_synchronizing:
  * @self: a #GcalManager
  *
@@ -1293,7 +1222,7 @@ gcal_manager_startup (GcalManager *self)
 
   GCAL_ENTRY;
 
-  self->timeline = gcal_timeline_new (self->context);
+  self->timeline = gcal_timeline_new_augmented (2.0);
   self->clients = g_hash_table_new_full ((GHashFunc) e_source_hash,
                                          (GEqualFunc) e_source_equal,
                                          g_object_unref,
@@ -1359,7 +1288,7 @@ gcal_manager_startup (GcalManager *self)
       cred_source = e_source_credentials_provider_ref_credentials_source (credentials_provider, source);
 
       if (cred_source && !e_source_equal (source, cred_source))
-        {
+	{
           e_credentials_prompter_set_auto_prompt_disabled_for (self->credentials_prompter, cred_source, FALSE);
 
           /* Only consider SSL errors */

@@ -18,45 +18,40 @@
 
 #define G_LOG_DOMAIN "GcalMonthPopover"
 
-#include "gcal-month-popover.h"
 #include "gcal-context.h"
 #include "gcal-debug.h"
 #include "gcal-event-widget.h"
+#include "gcal-month-popover.h"
 #include "gcal-utils.h"
 
 #include <adwaita.h>
 
-#define RATIO_TO_RELATIVE 1.25
-#define MIN_WIDTH 250
+#define RATIO_TO_RELATIVE  1.25
+#define MIN_WIDTH          250
 
 struct _GcalMonthPopover
 {
-  GtkWidget parent;
+  GtkWidget           parent;
 
-  GtkLabel *day_label;
-  GtkListBox *listbox;
-  GtkWidget *main_box;
-  GtkButton *new_event_button;
+  GtkLabel           *day_label;
+  GtkListBox         *listbox;
+  GtkWidget          *main_box;
+  GtkButton          *new_event_button;
 
-  GcalContext *context;
+  GDateTime          *date;
+  GcalRange          *range;
+  AdwAnimation       *animation;
 
-  GDateTime *date;
-  AdwAnimation *animation;
+  GtkFilterListModel *filtered_events;
+  GListModel         *events;
 
   GSimpleActionGroup *action_group;
 };
 
-static void event_activated_cb (GcalEventWidget *event_widget,
-                                GcalMonthPopover *self);
+static void          event_activated_cb                          (GcalEventWidget    *event_widget,
+                                                                  GcalMonthPopover   *self);
 
 G_DEFINE_TYPE (GcalMonthPopover, gcal_month_popover, GTK_TYPE_WIDGET)
-
-enum
-{
-  PROP_0,
-  PROP_CONTEXT,
-  N_PROPS,
-};
 
 enum
 {
@@ -65,94 +60,17 @@ enum
   LAST_SIGNAL,
 };
 
-static guint signals[LAST_SIGNAL] = {
-  0,
-};
-static GParamSpec *properties[N_PROPS] = {
-  NULL,
-};
+static guint signals[LAST_SIGNAL] = { 0, };
+
 
 /*
  * Auxiliary functions
  */
 
-static void
-update_event_list (GcalMonthPopover *self)
-{
-  g_autoptr (GDateTime) start_dt = NULL;
-  g_autoptr (GDateTime) end_dt = NULL;
-  g_autoptr (GPtrArray) events = NULL;
-  GtkWidget *child;
-  guint i;
-
-  while ((child = gtk_widget_get_first_child (GTK_WIDGET (self->listbox))) != NULL)
-    gtk_list_box_remove (self->listbox, child);
-
-  if (!self->date)
-    return;
-
-  start_dt = g_date_time_new_local (g_date_time_get_year (self->date),
-                                    g_date_time_get_month (self->date),
-                                    g_date_time_get_day_of_month (self->date),
-                                    0, 0, 0);
-  end_dt = g_date_time_add_days (start_dt, 1);
-
-  events = gcal_manager_get_events (gcal_context_get_manager (self->context), start_dt, end_dt);
-
-  for (i = 0; events && i < events->len; i++)
-    {
-      g_autoptr (GDateTime) event_start = NULL;
-      g_autoptr (GDateTime) event_end = NULL;
-      g_autoptr (GTimeZone) tz = NULL;
-      GtkWidget *event_widget;
-      GcalEvent *event;
-      GtkWidget *row;
-
-      event = g_ptr_array_index (events, i);
-
-      if (gcal_event_get_all_day (event))
-        tz = g_time_zone_new_utc ();
-      else
-        tz = g_time_zone_new_local ();
-
-      event_start = g_date_time_new (tz,
-                                     g_date_time_get_year (start_dt),
-                                     g_date_time_get_month (start_dt),
-                                     g_date_time_get_day_of_month (start_dt),
-                                     0, 0, 0);
-
-      event_end = g_date_time_add_days (event_start, 1);
-
-      event_widget = gcal_event_widget_new (self->context, event);
-      gtk_widget_set_focusable (event_widget, FALSE);
-      gcal_event_widget_set_date_start (GCAL_EVENT_WIDGET (event_widget), event_start);
-      gcal_event_widget_set_date_end (GCAL_EVENT_WIDGET (event_widget), event_end);
-
-      row = gtk_list_box_row_new ();
-      gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), event_widget);
-
-      gtk_list_box_append (self->listbox, row);
-
-      gtk_accessible_update_property (GTK_ACCESSIBLE (row),
-                                      GTK_ACCESSIBLE_PROPERTY_HAS_POPUP, TRUE,
-                                      -1);
-
-      gtk_accessible_update_relation (GTK_ACCESSIBLE (row),
-                                      GTK_ACCESSIBLE_RELATION_LABELLED_BY, event_widget, NULL,
-                                      -1);
-
-      g_signal_connect_object (event_widget,
-                               "activate",
-                               G_CALLBACK (event_activated_cb),
-                               self,
-                               0);
-    }
-}
-
-static GskTransform *
+static GskTransform*
 create_transform (GcalMonthPopover *self,
-                  gint width,
-                  gint height)
+                  gint              width,
+                  gint              height)
 {
   graphene_point_t offset;
   GskTransform *transform;
@@ -175,27 +93,89 @@ create_transform (GcalMonthPopover *self,
   return g_steal_pointer (&transform);
 }
 
+
 /*
  * GtkListBox functions
  */
 
-static gint
-sort_func (GtkListBoxRow *a,
-           GtkListBoxRow *b,
-           gpointer user_data)
+static GtkWidget *
+create_event_widget_func (gpointer item,
+                          gpointer user_data)
 {
-  GcalEventWidget *event_a;
-  GcalEventWidget *event_b;
+  g_autoptr (GDateTime) event_start = NULL;
+  g_autoptr (GDateTime) event_end = NULL;
+  g_autoptr (GDateTime) start_dt = NULL;
+  g_autoptr (GTimeZone) tz = NULL;
+  GcalMonthPopover *self;
+  GtkWidget *event_widget;
+  GcalEvent *event;
+  GtkWidget *row;
 
-  event_a = GCAL_EVENT_WIDGET (gtk_list_box_row_get_child (a));
-  event_b = GCAL_EVENT_WIDGET (gtk_list_box_row_get_child (b));
+  g_assert (GCAL_IS_EVENT (item));
+  g_assert (GCAL_IS_MONTH_POPOVER (user_data));
 
-  return gcal_event_widget_sort_events (event_a, event_b);
+  event = item;
+  self = user_data;
+
+  if (gcal_event_get_all_day (event))
+    tz = g_time_zone_new_utc ();
+  else
+    tz = g_time_zone_new_local ();
+
+  start_dt = gcal_range_get_start (self->range);
+  event_start = g_date_time_new (tz,
+                                 g_date_time_get_year (start_dt),
+                                 g_date_time_get_month (start_dt),
+                                 g_date_time_get_day_of_month (start_dt),
+                                 0, 0, 0);
+
+
+  event_end = g_date_time_add_days (event_start, 1);
+
+  event_widget = gcal_event_widget_new (event);
+  gtk_widget_set_focusable (event_widget, FALSE);
+  gcal_event_widget_set_date_start (GCAL_EVENT_WIDGET (event_widget), event_start);
+  gcal_event_widget_set_date_end (GCAL_EVENT_WIDGET (event_widget), event_end);
+
+  row = gtk_list_box_row_new ();
+  gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), event_widget);
+
+  gtk_accessible_update_property (GTK_ACCESSIBLE (row),
+                                  GTK_ACCESSIBLE_PROPERTY_HAS_POPUP, TRUE,
+                                  -1);
+
+  gtk_accessible_update_relation (GTK_ACCESSIBLE (row),
+                                  GTK_ACCESSIBLE_RELATION_LABELLED_BY, event_widget, NULL,
+                                  -1);
+
+  g_signal_connect_object (event_widget,
+                           "activate",
+                           G_CALLBACK (event_activated_cb),
+                           self,
+                           0);
+
+  return g_steal_pointer (&row);
 }
 
 static gboolean
-repeat_direction (GtkWidget *widget,
-                  GtkDirectionType direction)
+filter_by_range_cb (gpointer item,
+                    gpointer user_data)
+{
+  GcalMonthPopover *self = user_data;
+  GcalEvent *event = item;
+
+  g_assert (GCAL_IS_EVENT (event));
+  g_assert (GCAL_IS_MONTH_POPOVER (self));
+
+  if (!self->range)
+    return FALSE;
+
+  return gcal_event_overlaps (event, self->range);
+}
+
+static gboolean
+repeat_direction (GtkWidget        *widget,
+                  GtkDirectionType  direction)
 {
   GtkWidget *child;
 
@@ -210,13 +190,14 @@ repeat_direction (GtkWidget *widget,
   return TRUE;
 }
 
+
 /*
  * Callbacks
  */
 
 static void
-on_list_box_row_activated_cb (GtkListBox *list_box,
-                              GtkListBoxRow *row,
+on_list_box_row_activated_cb (GtkListBox     *list_box,
+                              GtkListBoxRow  *row,
                               GcalMonthPopover *self)
 {
   GtkWidget *child = gtk_list_box_row_get_child (row);
@@ -227,7 +208,7 @@ on_list_box_row_activated_cb (GtkListBox *list_box,
 }
 
 static void
-animation_cb (gdouble value,
+animation_cb (gdouble  value,
               gpointer user_data)
 {
   GcalMonthPopover *self = GCAL_MONTH_POPOVER (user_data);
@@ -237,15 +218,18 @@ animation_cb (gdouble value,
 }
 
 static void
-on_animation_done_cb (AdwAnimation *animation,
+on_animation_done_cb (AdwAnimation     *animation,
                       GcalMonthPopover *self)
 {
   if (adw_animation_get_value (animation) == 0.0)
-    gtk_widget_set_visible (GTK_WIDGET (self), FALSE);
+    {
+      gtk_widget_set_visible (GTK_WIDGET (self), FALSE);
+      gtk_filter_list_model_set_model (self->filtered_events, NULL);
+    }
 }
 
 static void
-event_activated_cb (GcalEventWidget *event_widget,
+event_activated_cb (GcalEventWidget  *event_widget,
                     GcalMonthPopover *self)
 {
   g_signal_emit (self, signals[EVENT_ACTIVATED], 0, event_widget);
@@ -258,21 +242,21 @@ close_button_clicked_cb (GcalMonthPopover *self)
 }
 
 static void
-new_event_button_clicked_cb (GtkWidget *button,
+new_event_button_clicked_cb (GtkWidget        *button,
                              GcalMonthPopover *self)
 {
   GCAL_ENTRY;
 
   gcal_month_popover_popdown (self);
-  gtk_widget_activate_action (GTK_WIDGET (self), "win.new-event", NULL);
+  gtk_widget_activate_action (GTK_WIDGET (self),  "win.new-event",  NULL);
 
   GCAL_EXIT;
 }
 
 static void
 on_month_popover_popdown_activated_cb (GSimpleAction *action,
-                                       GVariant *param,
-                                       gpointer user_data)
+                                       GVariant      *param,
+                                       gpointer       user_data)
 {
   GcalMonthPopover *self = (GcalMonthPopover *) user_data;
 
@@ -281,18 +265,19 @@ on_month_popover_popdown_activated_cb (GSimpleAction *action,
   gcal_month_popover_popdown (self);
 }
 
+
 /*
  * GtkWidget overrides
  */
 
 static void
-gcal_month_popover_measure (GtkWidget *widget,
-                            GtkOrientation orientation,
-                            gint for_size,
-                            gint *minimum,
-                            gint *natural,
-                            gint *minimum_baseline,
-                            gint *natural_baseline)
+gcal_month_popover_measure (GtkWidget      *widget,
+                            GtkOrientation  orientation,
+                            gint            for_size,
+                            gint           *minimum,
+                            gint           *natural,
+                            gint           *minimum_baseline,
+                            gint           *natural_baseline)
 {
   GtkWidget *child;
 
@@ -327,9 +312,9 @@ gcal_month_popover_measure (GtkWidget *widget,
 }
 static void
 gcal_month_popover_size_allocate (GtkWidget *widget,
-                                  gint width,
-                                  gint height,
-                                  gint baseline)
+                                  gint       width,
+                                  gint       height,
+                                  gint       baseline)
 {
   GcalMonthPopover *self = GCAL_MONTH_POPOVER (widget);
   g_autoptr (GskTransform) transform = NULL;
@@ -349,8 +334,8 @@ gcal_month_popover_size_allocate (GtkWidget *widget,
 }
 
 static gboolean
-gcal_month_popover_focus (GtkWidget *widget,
-                          GtkDirectionType direction)
+gcal_month_popover_focus (GtkWidget        *widget,
+                          GtkDirectionType  direction)
 {
   GtkWidget *child = gtk_widget_get_focus_child (widget);
 
@@ -372,56 +357,21 @@ gcal_month_popover_focus (GtkWidget *widget,
     }
 }
 
+
 /*
  * GObject overrides
  */
 
 static void
-gcal_month_popover_get_property (GObject *object,
-                                 guint prop_id,
-                                 GValue *value,
-                                 GParamSpec *pspec)
-{
-  GcalMonthPopover *self = GCAL_MONTH_POPOVER (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
-}
-
-static void
-gcal_month_popover_set_property (GObject *object,
-                                 guint prop_id,
-                                 const GValue *value,
-                                 GParamSpec *pspec)
-{
-  GcalMonthPopover *self = GCAL_MONTH_POPOVER (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      self->context = g_value_dup_object (value);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
-}
-
-static void
 gcal_month_popover_dispose (GObject *object)
 {
-  GcalMonthPopover *self = (GcalMonthPopover *) object;
+  GcalMonthPopover *self = (GcalMonthPopover *)object;
 
   g_clear_pointer (&self->main_box, gtk_widget_unparent);
 
   g_clear_object (&self->action_group);
+  g_clear_object (&self->filtered_events);
+  g_clear_object (&self->events);
 
   G_OBJECT_CLASS (gcal_month_popover_parent_class)->dispose (object);
 }
@@ -433,25 +383,15 @@ gcal_month_popover_class_init (GcalMonthPopoverClass *klass)
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
   object_class->dispose = gcal_month_popover_dispose;
-  object_class->get_property = gcal_month_popover_get_property;
-  object_class->set_property = gcal_month_popover_set_property;
 
   widget_class->measure = gcal_month_popover_measure;
   widget_class->size_allocate = gcal_month_popover_size_allocate;
   widget_class->focus = gcal_month_popover_focus;
 
-  properties[PROP_CONTEXT] = g_param_spec_object ("context",
-                                                  "Context",
-                                                  "Context",
-                                                  GCAL_TYPE_CONTEXT,
-                                                  G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
-  g_object_class_install_properties (object_class, N_PROPS, properties);
-
   signals[EVENT_ACTIVATED] = g_signal_new ("event-activated",
                                            GCAL_TYPE_MONTH_POPOVER,
                                            G_SIGNAL_RUN_FIRST,
-                                           0, NULL, NULL, NULL,
+                                           0,  NULL, NULL, NULL,
                                            G_TYPE_NONE,
                                            1,
                                            GCAL_TYPE_EVENT_WIDGET);
@@ -459,11 +399,11 @@ gcal_month_popover_class_init (GcalMonthPopoverClass *klass)
   signals[CLOSED] = g_signal_new ("closed",
                                   GCAL_TYPE_MONTH_POPOVER,
                                   G_SIGNAL_RUN_FIRST,
-                                  0, NULL, NULL, NULL,
+                                  0,  NULL, NULL, NULL,
                                   G_TYPE_NONE,
                                   0, NULL);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/views/gcal-month-popover.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/views/gcal-month-popover.ui");
 
   gtk_widget_class_bind_template_callback (widget_class, close_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, new_event_button_clicked_cb);
@@ -481,8 +421,10 @@ static void
 gcal_month_popover_init (GcalMonthPopover *self)
 {
   static const GActionEntry actions[] = {
-    { "popdown", on_month_popover_popdown_activated_cb },
+    {"popdown", on_month_popover_popdown_activated_cb },
   };
+
+  self->filtered_events = gtk_filter_list_model_new (NULL, GTK_FILTER (gtk_custom_filter_new (filter_by_range_cb, self, NULL)));
 
   self->action_group = g_simple_action_group_new ();
   g_action_map_add_action_entries (G_ACTION_MAP (self->action_group),
@@ -496,7 +438,11 @@ gcal_month_popover_init (GcalMonthPopover *self)
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  gtk_list_box_set_sort_func (GTK_LIST_BOX (self->listbox), sort_func, NULL, NULL);
+  gtk_list_box_bind_model (self->listbox,
+                           G_LIST_MODEL (self->filtered_events),
+                           create_event_widget_func,
+                           self,
+                           NULL);
 
   self->animation = adw_timed_animation_new (GTK_WIDGET (self),
                                              0.0,
@@ -506,7 +452,7 @@ gcal_month_popover_init (GcalMonthPopover *self)
   g_signal_connect (self->animation, "done", G_CALLBACK (on_animation_done_cb), self);
 }
 
-GtkWidget *
+GtkWidget*
 gcal_month_popover_new (void)
 {
   return g_object_new (GCAL_TYPE_MONTH_POPOVER, NULL);
@@ -519,13 +465,13 @@ gcal_month_popover_popup (GcalMonthPopover *self)
 
   GCAL_ENTRY;
 
+  gtk_filter_list_model_set_model (self->filtered_events, self->events);
+
   gtk_widget_set_visible (GTK_WIDGET (self), TRUE);
 
   adw_timed_animation_set_reverse (ADW_TIMED_ANIMATION (self->animation), FALSE);
   adw_timed_animation_set_easing (ADW_TIMED_ANIMATION (self->animation), ADW_EASE_OUT_EXPO);
   adw_animation_play (self->animation);
-
-  update_event_list (self);
 
   gtk_widget_grab_focus (GTK_WIDGET (self->new_event_button));
 
@@ -548,7 +494,7 @@ gcal_month_popover_popdown (GcalMonthPopover *self)
   GCAL_EXIT;
 }
 
-GDateTime *
+GDateTime*
 gcal_month_popover_get_date (GcalMonthPopover *self)
 {
   g_return_val_if_fail (GCAL_IS_MONTH_POPOVER (self), NULL);
@@ -558,24 +504,52 @@ gcal_month_popover_get_date (GcalMonthPopover *self)
 
 void
 gcal_month_popover_set_date (GcalMonthPopover *self,
-                             GDateTime *date)
+                             GDateTime        *date)
 {
+  GtkFilter *custom_filter;
+
   g_return_if_fail (GCAL_IS_MONTH_POPOVER (self));
 
   if (date && self->date && gcal_date_time_compare_date (self->date, date) == 0)
     return;
 
   gcal_clear_date_time (&self->date);
+  g_clear_pointer (&self->range, gcal_range_unref);
 
   if (date)
     {
+      g_autoptr (GDateTime) start_dt = NULL;
+      g_autoptr (GDateTime) end_dt = NULL;
       g_autofree gchar *label = NULL;
 
       self->date = g_date_time_ref (date);
+
+      start_dt = g_date_time_new_local (g_date_time_get_year (self->date),
+                                        g_date_time_get_month (self->date),
+                                        g_date_time_get_day_of_month (self->date),
+                                        0, 0, 0);
+      end_dt = g_date_time_add_days (start_dt, 1);
+
+      self->range = gcal_range_new (start_dt, end_dt, GCAL_RANGE_DEFAULT);
 
       label = g_strdup_printf ("%d", g_date_time_get_day_of_month (date));
       gtk_label_set_label (self->day_label, label);
     }
 
-  update_event_list (self);
+  custom_filter = gtk_filter_list_model_get_filter (self->filtered_events);
+  g_assert (GTK_IS_CUSTOM_FILTER (custom_filter));
+  gtk_filter_changed (custom_filter, GTK_FILTER_CHANGE_DIFFERENT);
+}
+
+void
+gcal_month_popover_set_model (GcalMonthPopover *self,
+                              GListModel       *model)
+{
+  g_assert (GCAL_IS_MONTH_POPOVER (self));
+
+  if (!g_set_object (&self->events, model))
+    return;
+
+  if (gtk_widget_get_visible (GTK_WIDGET (self)))
+    gtk_filter_list_model_set_model (self->filtered_events, model);
 }

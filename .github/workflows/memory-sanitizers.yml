@@ -1,0 +1,40 @@
+name: Memory sanitizers
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sanitize:
+    runs-on: ubuntu-24.04
+    env:
+      ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - name: Verify Linux Mint 22 build base (Ubuntu Noble)
+        shell: bash
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "${VERSION_CODENAME:-}" = noble
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential devscripts equivs dbus-x11
+          sudo mk-build-deps --install --remove --tool="apt-get -y --no-install-recommends" debian/control
+      - name: Build with ASan and UBSan
+        run: |
+          meson subprojects download
+          meson setup builddir -Db_sanitize=address,undefined -Db_lundef=false -Dbuildtype=debug
+          meson compile -C builddir
+      - name: Run tests
+        run: dbus-run-session -- xvfb-run -a meson test -C builddir --no-suite blueprint-compiler --print-errorlogs

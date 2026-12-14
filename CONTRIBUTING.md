@@ -1,7 +1,11 @@
 # Contributing
 
-When contributing to the development of Mint Calendar CE, please first discuss the change you wish to
+When contributing to the development of Panchangam, please first discuss the change you wish to
 make via issue, email, or any other method with the maintainers before making a change.
+
+## Scope of contributions
+
+Read [SUPPORT.md](SUPPORT.md) and [BUILD.md](BUILD.md). Contributions must preserve the Mint 22.x / Noble dependency floor. Prioritize fixes, security, stability and compatible backports. Newer Mint releases, LMDE and other distributions are out of scope. Include the tested OS, desktop, architecture, commit and test results; distinguish Noble CI from real Mint testing. Update relevant documentation and tests with behavioral changes.
 
 ## Code of Conduct
 
@@ -18,7 +22,7 @@ If you use AI tooling as part of a contribution, say so in the pull request desc
 - Which tool(s) you used, and roughly how (e.g. "drafted the initial patch with an LLM, then
   hand-edited the recurrence-handling logic").
 - What you personally reviewed, tested, or verified before submitting. AI-assisted contributions
-  are held to the same bar as any other: they must build, must pass `meson test -C <builddir>`,
+  are held to the same bar as any other: they must build, must pass `xvfb-run -a meson test -C <builddir> --no-suite blueprint-compiler --print-errorlogs`,
   and you should understand and be able to discuss them in review.
 - Any part you're less confident about, so reviewers know where to look closely.
 
@@ -30,7 +34,7 @@ the maintainer(s). Disclosure doesn't guarantee acceptance; it's what keeps revi
 
 ## Pull Request Process
 
-1. Ensure your code compiles and doesn't break anything. Run `meson test -C <builddir>` before creating
+1. Ensure your code compiles and doesn't break anything. Run `xvfb-run -a meson test -C <builddir> --no-suite blueprint-compiler --print-errorlogs` before creating
    the pull request.
 2. If you're adding new API, it must be properly documented.
 3. The commit message is formatted as follows:
@@ -50,7 +54,7 @@ the maintainer(s). Disclosure doesn't guarantee acceptance; it's what keeps revi
 
 ## About the upstream codebase
 
-Mint Calendar CE inherits its codebase from GNOME Calendar; learn more by reading our [HACKING.md](HACKING.md) file.
+Panchangam inherits its codebase from GNOME Calendar; learn more by reading our [HACKING.md](HACKING.md) file.
 
 ### Attribution
 

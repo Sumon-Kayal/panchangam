@@ -20,43 +20,34 @@
 
 #define G_LOG_DOMAIN "GcalScheduleSection"
 
-#include "gcal-schedule-section.h"
 #include "gcal-context.h"
-#include "gcal-date-chooser-row.h"
 #include "gcal-date-selector.h"
+#include "gcal-date-chooser-row.h"
 #include "gcal-date-time-chooser.h"
 #include "gcal-debug.h"
-#include "gcal-event-editor-section.h"
-#include "gcal-event-schedule.h"
 #include "gcal-event.h"
+#include "gcal-event-schedule.h"
 #include "gcal-recurrence.h"
+#include "gcal-schedule-section.h"
 #include "gcal-utils.h"
 
 #include <glib/gi18n.h>
 
 struct _GcalScheduleSection
 {
-  GtkBox parent;
+  GcalEventEditorSection parent;
 
   GcalEventSchedule *values;
 
-  GtkToggleButton *all_day_toggle;
-  GtkToggleButton *time_slot_toggle;
-  AdwPreferencesGroup *start_date_group;
-  GcalDateChooserRow *start_date_row;
-  AdwPreferencesGroup *end_date_group;
-  GcalDateChooserRow *end_date_row;
+  AdwViewStack        *schedule_type_stack;
+  GcalDateChooserRow  *start_date_row;
+  GcalDateChooserRow  *end_date_row;
   GcalDateTimeChooser *start_date_time_chooser;
   GcalDateTimeChooser *end_date_time_chooser;
-  GtkWidget *number_of_occurrences_spin;
-  GtkWidget *repeat_combo;
-  GtkWidget *repeat_duration_combo;
-  GtkWidget *until_date_selector;
-
-  GcalContext *context;
-  GcalEvent *event;
-
-  GcalEventEditorFlags flags;
+  GtkWidget           *number_of_occurrences_spin;
+  GtkWidget           *repeat_combo;
+  GtkWidget           *repeat_duration_combo;
+  GtkWidget           *until_date_selector;
 };
 
 /* Desired state of the widgets, computed from GcalEventSchedule.
@@ -79,8 +70,7 @@ typedef struct
   GDateTime *date_time_start;
   GDateTime *date_time_end;
 
-  struct
-  {
+  struct {
     gboolean duration_combo_visible;
     gboolean number_of_occurrences_visible;
     gboolean until_date_visible;
@@ -95,39 +85,30 @@ static void widget_state_free (WidgetState *state);
 
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (WidgetState, widget_state_free);
 
-static void gcal_event_editor_section_iface_init (GcalEventEditorSectionInterface *iface);
+G_DEFINE_FINAL_TYPE (GcalScheduleSection, gcal_schedule_section, GCAL_TYPE_EVENT_EDITOR_SECTION)
 
-G_DEFINE_TYPE_WITH_CODE (GcalScheduleSection, gcal_schedule_section, GTK_TYPE_BOX, G_IMPLEMENT_INTERFACE (GCAL_TYPE_EVENT_EDITOR_SECTION, gcal_event_editor_section_iface_init))
+static void          on_start_date_changed_cb                    (GtkWidget          *widget,
+                                                                  GParamSpec         *pspec,
+                                                                  GcalScheduleSection *self);
 
-enum
-{
-  PROP_0,
-  PROP_CONTEXT,
-  N_PROPS
-};
+static void          on_end_date_changed_cb                      (GtkWidget          *widget,
+                                                                  GParamSpec         *pspec,
+                                                                  GcalScheduleSection *self);
 
-static void on_start_date_changed_cb (GtkWidget *widget,
-                                      GParamSpec *pspec,
-                                      GcalScheduleSection *self);
+static void          on_start_date_time_changed_cb               (GtkWidget          *widget,
+                                                                  GParamSpec         *pspec,
+                                                                  GcalScheduleSection *self);
 
-static void on_end_date_changed_cb (GtkWidget *widget,
-                                    GParamSpec *pspec,
-                                    GcalScheduleSection *self);
+static void          on_end_date_time_changed_cb                 (GtkWidget          *widget,
+                                                                  GParamSpec         *pspec,
+                                                                  GcalScheduleSection *self);
 
-static void on_start_date_time_changed_cb (GtkWidget *widget,
-                                           GParamSpec *pspec,
-                                           GcalScheduleSection *self);
+static void          on_schedule_type_changed_cb                 (GtkWidget           *widget,
+                                                                  GParamSpec          *pspec,
+                                                                  GcalScheduleSection *self);
 
-static void on_end_date_time_changed_cb (GtkWidget *widget,
-                                         GParamSpec *pspec,
-                                         GcalScheduleSection *self);
-
-static void on_schedule_type_changed_cb (GtkWidget *widget,
-                                         GParamSpec *pspec,
-                                         GcalScheduleSection *self);
-
-static void on_number_of_occurrences_changed_cb (GcalScheduleSection *self);
-static void on_until_date_changed_cb (GcalScheduleSection *self);
+static void          on_number_of_occurrences_changed_cb         (GcalScheduleSection *self);
+static void          on_until_date_changed_cb                    (GcalScheduleSection *self);
 
 static WidgetState *
 widget_state_from_values (const GcalEventSchedule *values)
@@ -237,8 +218,10 @@ widget_state_free (WidgetState *state)
 static gboolean
 all_day_selected (GcalScheduleSection *self)
 {
-  return gtk_toggle_button_get_active (self->all_day_toggle);
+  const gchar *active = adw_view_stack_get_visible_child_name (self->schedule_type_stack);
+  return g_strcmp0 (active, "all-day") == 0;
 }
+
 
 static void
 block_date_signals (GcalScheduleSection *self)
@@ -274,21 +257,15 @@ remove_recurrence_properties (GcalEvent *event)
 
 static void
 update_widgets (GcalScheduleSection *self,
-                WidgetState *state)
+                WidgetState         *state)
 {
-  g_signal_handlers_block_by_func (self->all_day_toggle, on_schedule_type_changed_cb, self);
-  g_signal_handlers_block_by_func (self->time_slot_toggle, on_schedule_type_changed_cb, self);
+  g_signal_handlers_block_by_func (self->schedule_type_stack, on_schedule_type_changed_cb, self);
   g_signal_handlers_block_by_func (self->number_of_occurrences_spin, on_number_of_occurrences_changed_cb, self);
   g_signal_handlers_block_by_func (self->until_date_selector, on_until_date_changed_cb, self);
   block_date_signals (self);
 
-  gtk_toggle_button_set_active (state->schedule_type_all_day ? self->all_day_toggle : self->time_slot_toggle,
-                                TRUE);
-
-  gtk_widget_set_visible (GTK_WIDGET (self->start_date_group), state->date_widgets_visible);
-  gtk_widget_set_visible (GTK_WIDGET (self->end_date_group), state->date_widgets_visible);
-  gtk_widget_set_visible (GTK_WIDGET (self->start_date_time_chooser), state->date_time_widgets_visible);
-  gtk_widget_set_visible (GTK_WIDGET (self->end_date_time_chooser), state->date_time_widgets_visible);
+  adw_view_stack_set_visible_child_name (self->schedule_type_stack,
+                                         state->schedule_type_all_day ? "all-day" : "time-slot");
 
   gcal_date_time_chooser_set_time_format (self->start_date_time_chooser, state->time_format);
   gcal_date_time_chooser_set_time_format (self->end_date_time_chooser, state->time_format);
@@ -328,8 +305,7 @@ update_widgets (GcalScheduleSection *self,
   unblock_date_signals (self);
   g_signal_handlers_unblock_by_func (self->until_date_selector, on_until_date_changed_cb, self);
   g_signal_handlers_unblock_by_func (self->number_of_occurrences_spin, on_number_of_occurrences_changed_cb, self);
-  g_signal_handlers_unblock_by_func (self->all_day_toggle, on_schedule_type_changed_cb, self);
-  g_signal_handlers_unblock_by_func (self->time_slot_toggle, on_schedule_type_changed_cb, self);
+  g_signal_handlers_unblock_by_func (self->schedule_type_stack, on_schedule_type_changed_cb, self);
 }
 
 /* Recomputes and sets the widget state.  Assumes self->values has already been updated. */
@@ -348,19 +324,50 @@ static void
 update_from_event_schedule (GcalScheduleSection *self,
                             GcalEventSchedule *values)
 {
+  GcalEvent *event;
+
+  GCAL_ENTRY;
+
+  event = gcal_event_editor_section_get_event (GCAL_EVENT_EDITOR_SECTION (self));
+
   gcal_event_schedule_free (self->values);
   self->values = values;
 
+  gcal_event_set_all_day (event, self->values->curr.all_day);
+  gcal_event_set_date_start (event, self->values->curr.date_start);
+  gcal_event_set_date_end (event, self->values->curr.date_end);
+
+  /* Only apply the new recurrence if it's different from the old one.
+   * We don't unconditionally set the recurrence since remove_recurrence_properties()
+   * will actually remove all the rrules, not just *a* unique one.
+   *
+   * That is, here we allow for future support for more than one rrule
+   * in the event, given the current capabilities of gnome-calendar.
+   *
+   */
+  if (!gcal_recurrence_is_equal (self->values->curr.recur, gcal_event_get_recurrence (event)))
+    {
+      remove_recurrence_properties (event);
+
+      if (self->values->curr.recur)
+        {
+          gcal_event_set_recurrence (event, self->values->curr.recur);
+        }
+    }
+
   refresh (self);
+
+  GCAL_EXIT;
 }
+
 
 /*
  * Callbacks
  */
 
 static void
-on_schedule_type_changed_cb (GtkWidget *widget,
-                             GParamSpec *pspec,
+on_schedule_type_changed_cb (GtkWidget           *widget,
+                             GParamSpec          *pspec,
                              GcalScheduleSection *self)
 {
   gboolean all_day = all_day_selected (self);
@@ -369,8 +376,8 @@ on_schedule_type_changed_cb (GtkWidget *widget,
 }
 
 static void
-on_start_date_changed_cb (GtkWidget *widget,
-                          GParamSpec *pspec,
+on_start_date_changed_cb (GtkWidget           *widget,
+                          GParamSpec          *pspec,
                           GcalScheduleSection *self)
 {
   GDateTime *start = gcal_date_chooser_row_get_date (self->start_date_row);
@@ -379,8 +386,8 @@ on_start_date_changed_cb (GtkWidget *widget,
 }
 
 static void
-on_end_date_changed_cb (GtkWidget *widget,
-                        GParamSpec *pspec,
+on_end_date_changed_cb (GtkWidget           *widget,
+                        GParamSpec          *pspec,
                         GcalScheduleSection *self)
 {
   GDateTime *end = gcal_date_chooser_row_get_date (self->end_date_row);
@@ -389,8 +396,8 @@ on_end_date_changed_cb (GtkWidget *widget,
 }
 
 static void
-on_start_date_time_changed_cb (GtkWidget *widget,
-                               GParamSpec *pspec,
+on_start_date_time_changed_cb (GtkWidget           *widget,
+                               GParamSpec          *pspec,
                                GcalScheduleSection *self)
 {
   GDateTime *start = gcal_date_time_chooser_get_date_time (self->start_date_time_chooser);
@@ -399,8 +406,8 @@ on_start_date_time_changed_cb (GtkWidget *widget,
 }
 
 static void
-on_end_date_time_changed_cb (GtkWidget *widget,
-                             GParamSpec *pspec,
+on_end_date_time_changed_cb (GtkWidget           *widget,
+                             GParamSpec          *pspec,
                              GcalScheduleSection *self)
 {
   GDateTime *end = gcal_date_time_chooser_get_date_time (self->end_date_time_chooser);
@@ -445,8 +452,8 @@ get_recurrence_frequency (GcalScheduleSection *self)
 }
 
 static void
-on_repeat_duration_changed_cb (GtkWidget *widget,
-                               GParamSpec *pspec,
+on_repeat_duration_changed_cb (GtkWidget           *widget,
+                               GParamSpec          *pspec,
                                GcalScheduleSection *self)
 {
   if (get_recurrence_frequency (self) != GCAL_RECURRENCE_NO_REPEAT)
@@ -458,8 +465,8 @@ on_repeat_duration_changed_cb (GtkWidget *widget,
 }
 
 static void
-on_repeat_type_changed_cb (GtkWidget *widget,
-                           GParamSpec *pspec,
+on_repeat_type_changed_cb (GtkWidget           *widget,
+                           GParamSpec          *pspec,
                            GcalScheduleSection *self)
 {
   GcalRecurrenceFrequency frequency = get_recurrence_frequency (self);
@@ -470,12 +477,16 @@ on_repeat_type_changed_cb (GtkWidget *widget,
 static void
 on_time_format_changed_cb (GcalScheduleSection *self)
 {
-  if (self->event)
+  GcalContext *context;
+
+  if (gcal_event_editor_section_get_event (GCAL_EVENT_EDITOR_SECTION (self)))
     {
+      context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+
       /* Apparently we can be notified that the time format changed, even when
        * there has not been an event set yet.  This breaks the code downstream.
        */
-      GcalTimeFormat time_format = gcal_context_get_time_format (self->context);
+      GcalTimeFormat time_format = gcal_context_get_time_format (context);
 
       GcalEventSchedule *updated = gcal_event_schedule_set_time_format (self->values, time_format);
 
@@ -483,155 +494,28 @@ on_time_format_changed_cb (GcalScheduleSection *self)
     }
 }
 
-/*
- * GcalEventEditorSection interface
- */
 
 /*
- * Sets the event of the schedule section.
- *
- * If the event is not a new event, the event date start and date end timezones are kept and displayed to the user.
- *
- * If the event is a new event, the event date start and date end timezones are forgotten. The results of
- * g_date_time_get_year, g_date_time_get_month, g_date_time_get_day_of_month, g_date_time_get_hour and
- * g_date_time_get_minute are used for the date row and the date time chooser.
- * The date row timezone is set to UTC (as all day events use the UTC timezone).
- * The date time chooser timezone is set to local.
+ * GtkWidget overrides
  */
+
 static void
-gcal_schedule_section_set_event (GcalEventEditorSection *section,
-                                 GcalEvent *event,
-                                 GcalEventEditorFlags flags)
+gcal_schedule_section_event_set_cb (GcalEventEditorSection *section,
+                                    GcalEvent              *event)
 {
-  GcalScheduleSection *self;
+  GcalScheduleSection *self = GCAL_SCHEDULE_SECTION (section);
   GcalTimeFormat time_format;
+  GcalContext *context;
 
-  GCAL_ENTRY;
+  context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
 
-  self = GCAL_SCHEDULE_SECTION (section);
-
-  g_set_object (&self->event, event);
-  self->flags = flags;
-
-  time_format = gcal_context_get_time_format (self->context);
+  time_format = gcal_context_get_time_format (context);
   self->values = gcal_event_schedule_from_event (event, time_format);
 
-  if (!event)
-    GCAL_RETURN ();
-
-  refresh (self);
-
-  GCAL_EXIT;
+  if (event)
+    refresh (self);
 }
 
-static void
-gcal_schedule_section_apply_to_event (GcalScheduleSection *self,
-                                      GcalEvent *event)
-{
-  GCAL_ENTRY;
-
-  gcal_event_set_all_day (event, self->values->curr.all_day);
-  gcal_event_set_date_start (event, self->values->curr.date_start);
-  gcal_event_set_date_end (event, self->values->curr.date_end);
-
-  /* Only apply the new recurrence if it's different from the old one.
-   * We don't unconditionally set the recurrence since remove_recurrence_properties()
-   * will actually remove all the rrules, not just *a* unique one.
-   *
-   * That is, here we allow for future support for more than one rrule
-   * in the event, given the current capabilities of gnome-calendar.
-   *
-   */
-  if (!gcal_recurrence_is_equal (self->values->curr.recur, gcal_event_get_recurrence (event)))
-    {
-      remove_recurrence_properties (event);
-
-      if (self->values->curr.recur)
-        {
-          gcal_event_set_recurrence (event, self->values->curr.recur);
-        }
-    }
-
-  GCAL_EXIT;
-}
-
-static void
-gcal_schedule_section_apply (GcalEventEditorSection *section)
-{
-  GcalScheduleSection *self = GCAL_SCHEDULE_SECTION (section);
-
-  GCAL_ENTRY;
-
-  gcal_schedule_section_apply_to_event (self, self->event);
-
-  gcal_event_schedule_free (self->values);
-
-  GcalTimeFormat time_format = gcal_context_get_time_format (self->context);
-  self->values = gcal_event_schedule_from_event (self->event, time_format);
-
-  GCAL_EXIT;
-}
-
-static gboolean
-recurrence_changed (const GcalEventSchedule *values)
-{
-  return !gcal_recurrence_is_equal (values->orig.recur, values->curr.recur);
-}
-
-static gboolean
-day_changed (const GcalEventSchedule *values)
-{
-  return (gcal_date_time_compare_date (values->curr.date_start, values->orig.date_start) < 0 ||
-          gcal_date_time_compare_date (values->curr.date_end, values->orig.date_end) > 0);
-}
-
-static gboolean
-values_changed (const GcalEventSchedule *values)
-{
-  const GcalScheduleValues *orig = &values->orig;
-  const GcalScheduleValues *curr = &values->curr;
-
-  if (orig->all_day != curr->all_day)
-    return TRUE;
-
-  GTimeZone *orig_start_tz, *orig_end_tz, *start_tz, *end_tz;
-  orig_start_tz = g_date_time_get_timezone (orig->date_start);
-  orig_end_tz = g_date_time_get_timezone (orig->date_end);
-  start_tz = g_date_time_get_timezone (curr->date_start);
-  end_tz = g_date_time_get_timezone (curr->date_end);
-
-  if (!g_date_time_equal (orig->date_start, curr->date_start))
-    return TRUE;
-
-  if (g_strcmp0 (g_time_zone_get_identifier (start_tz), g_time_zone_get_identifier (orig_start_tz)) != 0)
-    return TRUE;
-
-  if (!g_date_time_equal (orig->date_end, curr->date_end))
-    return TRUE;
-
-  if (g_strcmp0 (g_time_zone_get_identifier (end_tz), g_time_zone_get_identifier (orig_end_tz)) != 0)
-    return TRUE;
-
-  return recurrence_changed (values);
-}
-
-static gboolean
-gcal_schedule_section_changed (GcalEventEditorSection *section)
-{
-  GcalScheduleSection *self = GCAL_SCHEDULE_SECTION (section);
-
-  GCAL_ENTRY;
-
-  GCAL_RETURN (values_changed (self->values));
-}
-
-static void
-gcal_event_editor_section_iface_init (GcalEventEditorSectionInterface *iface)
-{
-  iface->set_event = gcal_schedule_section_set_event;
-  iface->apply = gcal_schedule_section_apply;
-  iface->changed = gcal_schedule_section_changed;
-}
 
 /*
  * GObject overrides
@@ -640,57 +524,11 @@ gcal_event_editor_section_iface_init (GcalEventEditorSectionInterface *iface)
 static void
 gcal_schedule_section_finalize (GObject *object)
 {
-  GcalScheduleSection *self = (GcalScheduleSection *) object;
+  GcalScheduleSection *self = (GcalScheduleSection *)object;
 
   g_clear_pointer (&self->values, gcal_event_schedule_free);
-  g_clear_object (&self->context);
-  g_clear_object (&self->event);
 
   G_OBJECT_CLASS (gcal_schedule_section_parent_class)->finalize (object);
-}
-
-static void
-gcal_schedule_section_get_property (GObject *object,
-                                    guint prop_id,
-                                    GValue *value,
-                                    GParamSpec *pspec)
-{
-  GcalScheduleSection *self = GCAL_SCHEDULE_SECTION (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
-}
-
-static void
-gcal_schedule_section_set_property (GObject *object,
-                                    guint prop_id,
-                                    const GValue *value,
-                                    GParamSpec *pspec)
-{
-  GcalScheduleSection *self = GCAL_SCHEDULE_SECTION (object);
-
-  switch (prop_id)
-    {
-    case PROP_CONTEXT:
-      g_assert (self->context == NULL);
-      self->context = g_value_dup_object (value);
-      g_signal_connect_object (self->context,
-                               "notify::time-format",
-                               G_CALLBACK (on_time_format_changed_cb),
-                               self,
-                               G_CONNECT_SWAPPED);
-      break;
-
-    default:
-      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-    }
 }
 
 static void
@@ -698,22 +536,18 @@ gcal_schedule_section_class_init (GcalScheduleSectionClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
+  GcalEventEditorSectionClass *section_class = GCAL_EVENT_EDITOR_SECTION_CLASS (klass);
 
   g_type_ensure (GCAL_TYPE_DATE_TIME_CHOOSER);
 
   object_class->finalize = gcal_schedule_section_finalize;
-  object_class->get_property = gcal_schedule_section_get_property;
-  object_class->set_property = gcal_schedule_section_set_property;
 
-  g_object_class_override_property (object_class, PROP_CONTEXT, "context");
+  section_class->event_set_cb = gcal_schedule_section_event_set_cb;
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/calendar/ui/event-editor/gcal-schedule-section.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/mint/calendar/ce/ui/event-editor/gcal-schedule-section.ui");
 
-  gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, all_day_toggle);
-  gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, time_slot_toggle);
-  gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, start_date_group);
+  gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, schedule_type_stack);
   gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, start_date_row);
-  gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, end_date_group);
   gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, end_date_row);
   gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, start_date_time_chooser);
   gtk_widget_class_bind_template_child (widget_class, GcalScheduleSection, end_date_time_chooser);
@@ -735,32 +569,20 @@ gcal_schedule_section_class_init (GcalScheduleSectionClass *klass)
 static void
 gcal_schedule_section_init (GcalScheduleSection *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  g_signal_connect (self->all_day_toggle,
-                    "notify::active",
+  g_signal_connect (self->schedule_type_stack,
+                    "notify::visible-child-name",
                     G_CALLBACK (on_schedule_type_changed_cb),
                     self);
-  g_signal_connect (self->time_slot_toggle,
-                    "notify::active",
-                    G_CALLBACK (on_schedule_type_changed_cb),
-                    self);
-}
 
-gboolean
-gcal_schedule_section_recurrence_changed (GcalScheduleSection *self)
-{
-  g_return_val_if_fail (GCAL_IS_SCHEDULE_SECTION (self), FALSE);
-
-  return recurrence_changed (self->values);
-}
-
-gboolean
-gcal_schedule_section_day_changed (GcalScheduleSection *self)
-{
-  g_return_val_if_fail (GCAL_IS_SCHEDULE_SECTION (self), FALSE);
-
-  return day_changed (self->values);
+  g_signal_connect_object (context,
+                           "notify::time-format",
+                           G_CALLBACK (on_time_format_changed_cb),
+                           self,
+                           G_CONNECT_SWAPPED);
 }
 
 static void
@@ -820,17 +642,17 @@ static void
 test_turning_on_recurrence_count_turns_on_its_widget (void)
 {
   /* Start with some configuration */
-  g_autoptr (GcalEventSchedule) values = gcal_event_schedule_with_date_times ("20250411T10:00:00-06:00",
-                                                                              "20250411T11:30:00-06:00",
-                                                                              FALSE);
+  g_autoptr (GcalEventSchedule) values = gcal_event_schedule_with_date_times("20250411T10:00:00-06:00",
+                                                                             "20250411T11:30:00-06:00",
+                                                                             FALSE);
 
   /* Turn on recurrence */
   g_autoptr (GcalEventSchedule) with_recur =
-      gcal_event_schedule_set_recur_frequency (values, GCAL_RECURRENCE_DAILY);
+    gcal_event_schedule_set_recur_frequency (values, GCAL_RECURRENCE_DAILY);
 
   /* Set it to "count" */
   g_autoptr (GcalEventSchedule) with_count =
-      gcal_event_schedule_set_recur_limit_type (with_recur, GCAL_RECURRENCE_COUNT);
+    gcal_event_schedule_set_recur_limit_type (with_recur, GCAL_RECURRENCE_COUNT);
 
   g_autoptr (WidgetState) state = widget_state_from_values (with_count);
   g_assert_true (state->recurrence.duration_combo_visible);
@@ -842,17 +664,17 @@ static void
 test_turning_on_recurrence_until_turns_on_its_widget (void)
 {
   /* Start with some configuration */
-  g_autoptr (GcalEventSchedule) values = gcal_event_schedule_with_date_times ("20250411T10:00:00-06:00",
-                                                                              "20250411T11:30:00-06:00",
-                                                                              FALSE);
+  g_autoptr (GcalEventSchedule) values = gcal_event_schedule_with_date_times("20250411T10:00:00-06:00",
+                                                                             "20250411T11:30:00-06:00",
+                                                                             FALSE);
 
   /* Turn on recurrence */
   g_autoptr (GcalEventSchedule) with_recur =
-      gcal_event_schedule_set_recur_frequency (values, GCAL_RECURRENCE_DAILY);
+    gcal_event_schedule_set_recur_frequency (values, GCAL_RECURRENCE_DAILY);
 
   /* Set it to "count" */
   g_autoptr (GcalEventSchedule) with_until =
-      gcal_event_schedule_set_recur_limit_type (with_recur, GCAL_RECURRENCE_UNTIL);
+    gcal_event_schedule_set_recur_limit_type (with_recur, GCAL_RECURRENCE_UNTIL);
 
   g_autoptr (WidgetState) state = widget_state_from_values (with_until);
   g_assert_true (state->recurrence.duration_combo_visible);

@@ -1,20 +1,15 @@
-:root {
-  --event-border-radius: 6px;
-}
-
 event {
-  background-color: color-mix(in srgb, var(--event-bg-color) 25%, var(--view-bg-color));
-  border-radius: var(--event-border-radius);
-  color: var(--view-fg-color);
+  background-color: @view_bg_color;
+  border-radius: 6px;
+  color: @view_fg_color;
   font-size: 0.9rem;
-  margin: 1px;
   outline: 0 solid transparent;
   outline-offset: 5px;
-  transition: var(--focus-ring-transition);
+  transition: outline-color 200ms, outline-width 200ms, outline-offset 200ms;
 }
 
 event:focus:focus-visible {
-  outline-color: rgb(from var(--accent-color) r g b / var(--dim-opacity));
+  outline-color: alpha(@accent_color, 0.55);
   outline-offset: 0;
   outline-width: 2px;
 }
@@ -25,12 +20,12 @@ event.slanted {
 
 event.slanted-start,
 event.slanted-end:dir(rtl) {
-  border-radius: 0 var(--event-border-radius) var(--event-border-radius) 0;
+  border-radius: 0 6px 6px 0;
 }
 
 event.slanted-end,
 event.slanted-start:dir(rtl) {
-  border-radius: var(--event-border-radius) 0 0 var(--event-border-radius);
+  border-radius: 6px 0 0 6px;
 }
 
 event widget.content {
@@ -38,11 +33,19 @@ event widget.content {
 }
 
 event widget.edge {
-  background-color: var(--event-bg-color);
+  background-color: @accent_bg_color;
   min-width: 6px;
 }
 
 event.slanted widget.edge,
 event.slanted-start widget.edge {
   background-color: transparent;
+}
+
+weekgrid event {
+  margin: 1px;
+}
+
+calendar-view.month-view event {
+  margin: 0 1px 0 1px;
 }

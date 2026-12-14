@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-calendar main\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-calendar/issues\n"
-"POT-Creation-Date: 2023-04-05 15:43+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2023-04-08 09:18+0700\n"
 "Last-Translator: Trần Ngọc Quân <vnwildman@gmail.com>\n"
 "Language-Team: Vietnamese <gnome-vi-list@gnome.org>\n"
@@ -18,90 +18,51 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Gtranslator 3.38.0\n"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:7
-#: data/org.gnome.Calendar.desktop.in.in:3 src/main.c:35
-#: src/gui/gcal-application.c:178 src/gui/gcal-quick-add-popover.ui:135
-#: src/gui/gcal-window.ui:4
-msgid "Calendar"
-msgstr "Lịch"
+#: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:8
-msgid "Calendar for GNOME"
-msgstr "Lịch cho Gnome"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:11
-msgid ""
-"GNOME Calendar is a simple and beautiful calendar application designed to "
-"perfectly fit the GNOME desktop. By reusing the components which the GNOME "
-"desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
-msgstr ""
-"Lịch GNOME là một ứng dụng lịch đơn giản và đẹp được thiết kế để hoàn toàn "
-"phù hợp với môi trường máy tính để bàn GNOME. Bằng cách tái sử dụng các "
-"thành phần mà máy tính để bàn GNOME được xây dựng trên, Lịch tích hợp độc "
-"đáo với hệ sinh thái GNOME."
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:16
-msgid ""
-"We aim to find the perfect balance between nicely crafted features and user-"
-"centred usability. No excess, nothing missing. You’ll feel comfortable using "
-"Calendar, like you’ve been using it for ages!"
-msgstr ""
-"Chúng tôi mong muốn tìm sự cân bằng hoàn hảo giữa các tính năng được chế tạo "
-"độc đáo và khả năng sử dụng lấy người dùng làm trung tâm. Không thừa, không "
-"thiếu gì. Bạn sẽ cảm thấy thoải mái khi sử dụng Lịch, giống như bạn đã sử "
-"dụng nó trong nhiều năm!"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:24
-msgid "Week view"
-msgstr "Xem tuần"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:28
-msgid "Month view"
-msgstr "Xem tháng"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:32
-msgid "Event editor"
-msgstr "Chỉnh sửa sự kiện"
-
-#: data/org.gnome.Calendar.desktop.in.in:4
+#: data/org.mint.calendar.ce.desktop.in.in:4
 msgid "Access and manage your calendars"
 msgstr "Truy cập và quản lý lịch của mình"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:13
-msgid "Calendar;Event;Reminder;"
-msgstr "Calendar;Event;Reminder;Lịch;Lich;Sự kiện;Su kien;Nhắc;Nhac;"
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendar;Event;Reminder;Lịch;Lich;Sự kiện;Su kien;Nhắc;Nhac;Mint;"
 
-#: data/org.gnome.calendar.gschema.xml.in:6
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Cửa sổ đã phóng to"
 
-#: data/org.gnome.calendar.gschema.xml.in:7
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Cửa sổ ở trạng thái phóng to hết cỡ"
 
-#: data/org.gnome.calendar.gschema.xml.in:11
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "Kích cỡ cửa sổ"
 
-#: data/org.gnome.calendar.gschema.xml.in:12
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Kích thước cửa sổ (rộng và cao)."
 
-#: data/org.gnome.calendar.gschema.xml.in:16
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "Kiểu xem hoạt động"
 
-#: data/org.gnome.calendar.gschema.xml.in:17
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr ""
 "Kiểu của xem cửa sổ hiện hoạt động, giá trị mặc định là: dạng xem hàng tháng"
 
-#: data/org.gnome.calendar.gschema.xml.in:21
+#: data/org.mint.calendar.ce.gschema.xml.in:21
 msgid "Weather Service Configuration"
 msgstr "Cấu hình dịch vụ Thời tiết"
 
-#: data/org.gnome.calendar.gschema.xml.in:22
+#: data/org.mint.calendar.ce.gschema.xml.in:22
 msgid ""
 "Whether weather reports are shown, automatic locations are used and a "
 "location-name"
@@ -109,125 +70,230 @@ msgstr ""
 "Có cho hiển thị báo cáo thời tiết, vị trí tự động được sử dụng và tên-địa-"
 "phương"
 
+#: data/org.mint.calendar.ce.gschema.xml.in:26
+msgid "Zoom level of the week grid"
+msgstr ""
+
+#: data/org.mint.calendar.ce.gschema.xml.in:27
+msgid "The current zoom level of the week grid"
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
+#, fuzzy
+#| msgid "Manage your calendars"
+msgid "Manage your schedule"
+msgstr "Quản lý lịch của mình"
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
+msgid ""
+"GNOME Calendar is an elegant tool to help you plan and stay on top of your "
+"schedule for upcoming days and weeks, whether your months are filled with "
+"meetings and appointments, public events, travel logistics, or other "
+"commitments in your life."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
+msgid ""
+"Easily create and manage unlimited calendars and events with GNOME "
+"Calendar's infinite scrolling month view, week timetable, and scheduling "
+"list view."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
+msgid ""
+"Integrating the latest GNOME technologies and design best practices, GNOME "
+"Calendar builds on top of the mature Evolution data server to manage large "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"your events across multiple devices and platforms. GNOME Calendar also "
+"supports local and offline calendaring, so you can use it anywhere and "
+"anytime while travelling (or after civilization's collapse.)"
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+#, fuzzy
+#| msgid "Year view"
+msgid "Day view"
+msgstr "Xem năm"
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
+msgid "Month view"
+msgstr "Xem tháng"
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
+msgid "Week view"
+msgstr "Xem tuần"
+
 #. Translators: %1$s is the start date and %2$s is the end date.
-#. Translators: %1$s is the start date, and %2$s. For example: June 21 - November 29, 2022
-#: src/core/gcal-event.c:1906 src/gui/gcal-event-popover.c:395
-#, c-format
-msgid "%1$s — %2$s"
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
+#: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
+#, fuzzy, c-format
+#| msgid "%1$s — %2$s"
+msgid "%1$s – %2$s"
 msgstr "%1$s — %2$s"
 
-#.
 #. * Translators: %1$s is the start date, %2$s is the start time,
 #. * %3$s is the end date, and %4$s is the end time.
-#.
-#: src/core/gcal-event.c:1914
-#, c-format
-msgid "%1$s %2$s — %3$s %4$s"
+#: src/core/gcal-event.c:1945
+#, fuzzy, c-format
+#| msgid "%1$s %2$s — %3$s %4$s"
+msgid "%1$s %2$s – %3$s %4$s"
 msgstr "%1$s %2$s — %3$s %4$s"
 
-#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end hour
-#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is the end hour
-#: src/core/gcal-event.c:1930 src/gui/gcal-quick-add-popover.c:461
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
+#: src/core/gcal-event.c:1961
 #, c-format
 msgid "%1$s, %2$s – %3$s"
 msgstr "%1$s, %2$s – %3$s"
 
-#: src/gui/calendar-management/gcal-calendar-management-dialog.ui:4
+#: src/gui/calendar-management/calendar-row.blp:20
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "Read-Only Calendar"
+msgstr "Xóa bỏ lịch"
+
+#: src/gui/calendar-management/calendar-row.blp:29
+#, fuzzy
+#| msgid "Display calendar"
+msgid "Display Calendar"
+msgstr "Hiển thị lịch"
+
+#: src/gui/calendar-management/calendar-row.blp:39
+#, fuzzy
+#| msgid "Display calendar"
+msgid "Edit calendar"
+msgstr "Hiển thị lịch"
+
+#: src/gui/calendar-management/gcal-calendar-management-dialog.blp:5
 msgid "Calendar Settings"
 msgstr "Cài đặt Lịch"
 
-#: src/gui/calendar-management/gcal-calendars-page.c:354
-msgid "Manage Calendars"
-msgstr "Quản lý lịch"
-
-#. Update notification label
-#: src/gui/calendar-management/gcal-calendars-page.c:384
-#, c-format
-msgid "Calendar <b>%s</b> removed"
-msgstr "Lịch <b>%s</b> đã được xóa bỏ"
-
-#: src/gui/calendar-management/gcal-calendars-page.ui:24
-msgid "Undo"
-msgstr "Hoàn lại"
-
-#: src/gui/calendar-management/gcal-calendars-page.ui:78
-msgid "Add Calendar…"
-msgstr "Thêm lịch…"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:19
-msgid "Account"
-msgstr "Tài khoản"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:46
-msgid "Settings"
-msgstr "Cài đặt"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:57
-#: src/gui/event-editor/gcal-summary-section.ui:23
-#: src/gui/gcal-event-popover.ui:112
-#: src/gui/importer/gcal-import-file-row.c:151
-msgid "Location"
-msgstr "Địa điểm"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:84
-msgid "Calendar name"
-msgstr "Tên lịch"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:109
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:33
-msgid "Color"
-msgstr "Màu"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:140
-msgid "Display calendar"
-msgstr "Hiển thị lịch"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:152
-msgid "Add new events to this calendar by default"
-msgstr "Thêm sự kiện mới vào lịch này theo mặc định"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:164
-msgid "Remove Calendar"
-msgstr "Xóa bỏ lịch"
-
-#: src/gui/calendar-management/gcal-file-chooser-button.c:51
-msgid "Select a file"
-msgstr "Chọn một tập tin"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.c:516
-msgid "New Calendar"
-msgstr "Lịch mới"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:16
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:22
-msgid "Calendar Name"
-msgstr "Tên lịch"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:61
-msgid "Import a Calendar"
-msgstr "Nhập khẩu lịch"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:78
-msgid ""
-"Alternatively, enter the web address of an online calendar you want to "
-"import, or open a supported calendar file."
-msgstr ""
-"Ngoài ra, hãy nhập địa chỉ web của lịch trực tuyến mà bạn muốn nhập hoặc mở "
-"tệp lịch được hỗ trợ."
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:106
-msgid "Open a File"
-msgstr "Mở tập tin"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:109
-msgid "Calendar files"
-msgstr "Các tập tin lịch"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:142
+#: src/gui/calendar-management/gcal-calendars-page.blp:5
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
 msgid "Calendars"
 msgstr "Lịch"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:166
+#: src/gui/calendar-management/gcal-calendars-page.blp:37
+#, fuzzy
+#| msgid "Add Calendar…"
+msgid "_Add Calendar"
+msgstr "Thêm lịch…"
+
+#. Create the new toast
+#. TRANSLATORS: %s is a calendar name.
+#: src/gui/calendar-management/gcal-calendars-page.c:349
+#, fuzzy, c-format
+#| msgid "Calendar <b>%s</b> removed"
+msgid "Calendar “%s” removed"
+msgstr "Lịch <b>%s</b> đã được xóa bỏ"
+
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
+msgid "_Undo"
+msgstr "_Hủy thao tác"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:5
+#, fuzzy
+#| msgid "Calendar"
+msgid "Edit Calendar"
+msgstr "Lịch"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:19
+msgid "Account"
+msgstr "Tài khoản"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:27
+#, fuzzy
+#| msgid "Calendar Settings"
+msgid "Open in Settings"
+msgstr "Cài đặt Lịch"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
+msgid "Location"
+msgstr "Địa điểm"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:20
+msgid "Calendar Name"
+msgstr "Tên lịch"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:25
+msgid "Color"
+msgstr "Màu"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:74
+#, fuzzy
+#| msgid "Display calendar"
+msgid "_Display Calendar"
+msgstr "Hiển thị lịch"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:82
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "_Export Calendar"
+msgstr "Nhập khẩu lịch"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "_Remove Calendar"
+msgstr "Xóa bỏ lịch"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:174
+#, fuzzy
+#| msgid "Calendar"
+msgid "Calendar URL"
+msgstr "Lịch"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:192
+msgid "On This Computer"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:338
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "Export Calendar"
+msgstr "Nhập khẩu lịch"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:5
+msgid "New Calendar"
+msgstr "Lịch mới"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:17
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "Create a Local Calendar"
+msgstr "Nhập khẩu lịch"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:42
+msgid "Connect to an Online Calendar"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:50
+msgid ""
+"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
+"be updated by the provider will be added as read-only."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:111
 msgid ""
 "If the calendar belongs to one of your online accounts, you can add it "
 "through the <a href=\"GOA\">online account settings</a>."
@@ -235,324 +301,615 @@ msgstr ""
 "Nếu lịch thuộc về một trong các tài khoản trực tuyến của bạn, bạn có thể "
 "thêm nó thông qua <a href=\"GOA\">cài đặt tài khoản trực tuyến</a>."
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:193
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
+#, fuzzy
+#| msgid "Add Calendar…"
+msgctxt "button"
+msgid "Add Calendar"
+msgstr "Thêm lịch…"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:145
 msgid "Credentials"
 msgstr "Giấy ủy nhiệm"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:206
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:297
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:15
-msgid "Cancel"
-msgstr "Thôi"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:214
-msgid "Connect"
-msgstr "Kết nối"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:243
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
 msgid "User"
 msgstr "Tài khoản"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:256
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:155
 msgid "Password"
 msgstr "Mật khẩu"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:301
-#: src/gui/gcal-quick-add-popover.ui:98
-msgid "Add"
-msgstr "Thêm vào"
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
+msgid "_Cancel"
+msgstr "_Thôi"
 
-#: src/gui/event-editor/gcal-alarm-row.c:84
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:166
+#, fuzzy
+#| msgid "Connect"
+msgid "_Connect"
+msgstr "Kết nối"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:109
+#, fuzzy, c-format
+#| msgid "Add Calendar…"
+msgid "Add Calendar"
+msgid_plural "Add %1$u Calendars"
+msgstr[0] "Thêm lịch…"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:324
+msgid "The URL you have entered appears to be invalid."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:379
+msgid "A valid user and password are required to connect to this calendar."
+msgstr ""
+
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "Lịch"
+
+#: src/gui/common/gcal-calendar-row.c:74
+#, fuzzy
+#| msgid "%s (this calendar is read-only)"
+msgid "This calendar is hidden"
+msgstr "%s (lịch này chỉ cho đọc)"
+
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
+#, fuzzy
+#| msgid "_Month"
+msgid "Month"
+msgstr "Thán_g"
+
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Month"
+msgstr "Xem kế trước"
+
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+#, fuzzy
+#| msgid "_Month"
+msgid "Next Month"
+msgstr "Thán_g"
+
+#: src/gui/common/gcal-date-chooser.blp:34
+msgid "Year"
+msgstr "Năm"
+
+#: src/gui/common/gcal-date-chooser.blp:35
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Year"
+msgstr "Xem kế trước"
+
+#: src/gui/common/gcal-date-chooser.blp:36
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgid "Next Year"
+msgstr "Xem kế tiếp"
+
+#. Translators: Calendar grid abbreviation for Sunday.
+#. *
+#. * NOTE: These grid abbreviations are always shown together
+#. * and in order, e.g. "S M T W T F S".
+#. *
+#. * Please make sure these abbreviations match GNOME Shell's
+#. * abbreviations for your language.
+#: src/gui/common/gcal-date-chooser.c:333
+msgctxt "grid sunday"
+msgid "S"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Monday
+#: src/gui/common/gcal-date-chooser.c:338
+#, fuzzy
+#| msgid "AM"
+msgctxt "grid monday"
+msgid "M"
+msgstr "SA"
+
+#. Translators: Calendar grid abbreviation for Tuesday
+#: src/gui/common/gcal-date-chooser.c:343
+msgctxt "grid tuesday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Wednesday
+#: src/gui/common/gcal-date-chooser.c:348
+msgctxt "grid wednesday"
+msgid "W"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Thursday
+#: src/gui/common/gcal-date-chooser.c:353
+msgctxt "grid thursday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Friday
+#: src/gui/common/gcal-date-chooser.c:358
+msgctxt "grid friday"
+msgid "F"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Saturday
+#: src/gui/common/gcal-date-chooser.c:363
+msgctxt "grid saturday"
+msgid "S"
+msgstr ""
+
+#: src/gui/event-editor/gcal-alarm-row.blp:8
+#, fuzzy
+#| msgid "Remove the alarm"
+msgid "Remove Alarm"
+msgstr "Xóa bỏ báo thức"
+
+#: src/gui/event-editor/gcal-alarm-row.c:88
 #, c-format
 msgid "%1$u day, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
 msgstr[0] "%1$u ngày, %2$u giờ và %3$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:88
+#: src/gui/event-editor/gcal-alarm-row.c:92
 #, c-format
 msgid "%1$u day, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
 msgstr[0] "%1$u ngày, %2$u giờ và %3$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:94
+#: src/gui/event-editor/gcal-alarm-row.c:98
 #, c-format
 msgid "%1$u days, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
 msgstr[0] "%1$u ngày, %2$u giờ và %3$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:98
+#: src/gui/event-editor/gcal-alarm-row.c:102
 #, c-format
 msgid "%1$u days, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
 msgstr[0] "%1$u ngày, %2$u giờ và %3$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:113
+#: src/gui/event-editor/gcal-alarm-row.c:117
 #, c-format
 msgid "%1$u day and %2$u hour before"
 msgid_plural "%1$u day and %2$u hours before"
 msgstr[0] "%1$u ngày và %2$u giờ trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:117
+#: src/gui/event-editor/gcal-alarm-row.c:121
 #, c-format
 msgid "%1$u days and %2$u hour before"
 msgid_plural "%1$u days and %2$u hours before"
 msgstr[0] "%1$u ngày và %2$u giờ trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:133
+#: src/gui/event-editor/gcal-alarm-row.c:137
 #, c-format
 msgid "%1$u day and %2$u minute before"
 msgid_plural "%1$u day and %2$u minutes before"
 msgstr[0] "%1$u ngày và %2$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:137
+#: src/gui/event-editor/gcal-alarm-row.c:141
 #, c-format
 msgid "%1$u days and %2$u minute before"
 msgid_plural "%1$u days and %2$u minutes before"
 msgstr[0] "%1$u ngày và %2$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:147
+#: src/gui/event-editor/gcal-alarm-row.c:151
 #, c-format
 msgid "%1$u day before"
 msgid_plural "%1$u days before"
 msgstr[0] "%1$u ngày trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:165
+#: src/gui/event-editor/gcal-alarm-row.c:169
 #, c-format
 msgid "%1$u hour and %2$u minute before"
 msgid_plural "%1$u hour and %2$u minutes before"
 msgstr[0] "%1$u giờ %2$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:169
+#: src/gui/event-editor/gcal-alarm-row.c:173
 #, c-format
 msgid "%1$u hours and %2$u minute before"
 msgid_plural "%1$u hours and %2$u minutes before"
 msgstr[0] "%1$u giờ %2$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:179
+#: src/gui/event-editor/gcal-alarm-row.c:183
 #, c-format
 msgid "%1$u hour before"
 msgid_plural "%1$u hours before"
 msgstr[0] "%1$u giờ trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:191
+#: src/gui/event-editor/gcal-alarm-row.c:195
 #, c-format
 msgid "%1$u minute before"
 msgid_plural "%1$u minutes before"
 msgstr[0] "%1$u phút trước"
 
-#: src/gui/event-editor/gcal-alarm-row.c:198
+#: src/gui/event-editor/gcal-alarm-row.c:202
 msgid "Event start time"
 msgstr "Thời điểm bắt đầu sự kiện"
 
-#: src/gui/event-editor/gcal-alarm-row.ui:11
-msgid "Toggles the sound of the alarm"
-msgstr "Bật/tắt âm thanh cảnh báo"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr ""
 
-#: src/gui/event-editor/gcal-alarm-row.ui:21
-msgid "Remove the alarm"
-msgstr "Xóa bỏ báo thức"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:196
-msgid "Save"
-msgstr "Lưu"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:196
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:86
-msgid "Done"
-msgstr "Đã xong"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:29
-msgid "Click to select the calendar"
-msgstr "Bấm để chọn lịch"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:115
-msgid "Schedule"
-msgstr "Lịch biểu"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+msgid "Not responded"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:127
-msgid "Reminders"
-msgstr "Nhắc nhở"
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
+msgid "Copy email"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:139
-msgid "Notes"
-msgstr "Ghi chú"
-
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:159
-msgid "Delete Event"
+#: src/gui/event-editor/gcal-attendee-row.c:108
+#, fuzzy
+#| msgid "Delete Event"
+msgid "Delegated to: "
 msgstr "Xóa dữ kiện"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:26
-msgid "Add a Reminder…"
-msgstr "Thêm nhắc nhở…"
+#: src/gui/event-editor/gcal-attendee-row.c:124
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "Địa điểm"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:52
-msgid "5 minutes"
-msgstr "5 phút"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:58
-msgid "10 minutes"
-msgstr "10 phút"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:64
-msgid "15 minutes"
-msgstr "15 phút"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:70
-msgid "30 minutes"
-msgstr "30 phút"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:76
-msgid "1 hour"
-msgstr "1 giờ"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:82
-msgid "1 day"
-msgstr "1 ngày"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:88
-msgid "2 days"
-msgstr "2 ngày"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:94
-msgid "3 days"
-msgstr "3 ngày"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:100
-msgid "1 week"
-msgstr "1 tuần"
-
-#. Translators: %A is the weekday name (e.g. Sunday, Monday, etc)
-#: src/gui/event-editor/gcal-schedule-section.c:238
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
 #, c-format
-msgid "Last %A"
-msgstr "%A cuối cùng"
+msgid "%1$u accepted"
+msgid_plural "%1$u accepted"
+msgstr[0] ""
 
-#: src/gui/event-editor/gcal-schedule-section.c:242
-#: src/gui/gcal-event-popover.c:207 src/gui/gcal-event-popover.c:321
-#: src/gui/views/gcal-agenda-view.c:186
-msgid "Yesterday"
-msgstr "Hôm qua"
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#, fuzzy, c-format
+#| msgid "%1$u day before"
+#| msgid_plural "%1$u days before"
+msgid "%1$u maybe"
+msgid_plural "%1$u maybe"
+msgstr[0] "%1$u ngày trước"
 
-#: src/gui/event-editor/gcal-schedule-section.c:246
-#: src/gui/gcal-event-popover.c:199 src/gui/gcal-event-popover.c:313
-#: src/gui/views/gcal-agenda-view.c:182
-msgid "Today"
-msgstr "Hôm nay"
-
-#: src/gui/event-editor/gcal-schedule-section.c:250
-#: src/gui/gcal-event-popover.c:203 src/gui/gcal-event-popover.c:317
-#: src/gui/views/gcal-agenda-view.c:184
-msgid "Tomorrow"
-msgstr "Ngày mai"
-
-#. Translators: %A is the weekday name (e.g. Sunday, Monday, etc)
-#: src/gui/event-editor/gcal-schedule-section.c:255
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
 #, c-format
-msgid "This %A"
-msgstr "%A này"
+msgid "%1$u declined"
+msgid_plural "%1$u declined"
+msgstr[0] ""
 
-#.
-#. * Translators: %1$s is the formatted date (e.g. Today, Sunday, or even 2019-10-11) and %2$s is the
-#. * formatted time (e.g. 03:14 PM, or 21:29)
-#.
-#: src/gui/event-editor/gcal-schedule-section.c:285
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
 #, c-format
-msgid "%1$s, %2$s"
-msgstr "%2$s, %1$s"
+msgid "%1$u delegated"
+msgid_plural "%1$u delegated"
+msgstr[0] ""
 
-#: src/gui/event-editor/gcal-schedule-section.ui:17
-msgid "All Day"
-msgstr "Cả ngày"
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
+#, fuzzy, c-format
+#| msgid "%1$u minute before"
+#| msgid_plural "%1$u minutes before"
+msgid "%1$u not responded"
+msgid_plural "%1$u not responded"
+msgstr[0] "%1$u phút trước"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:34
-#: src/gui/importer/gcal-import-file-row.c:152
-msgid "Starts"
-msgstr "Bắt đầu"
+#: src/gui/event-editor/gcal-attendees-section.blp:15
+msgid "Resources"
+msgstr ""
 
-#: src/gui/event-editor/gcal-schedule-section.ui:77
-#: src/gui/importer/gcal-import-file-row.c:153
-msgid "Ends"
-msgstr "Kết thúc"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:120
-msgid "Repeat"
-msgstr "Lặp lại"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:128
-msgid "No Repeat"
-msgstr "Không lặp lại"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:129
-msgid "Daily"
-msgstr "Mỗi ngày"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:130
-msgid "Monday – Friday"
-msgstr "Thứ hai – sáu"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:131
-msgid "Weekly"
-msgstr "Hàng tuần"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:132
-msgid "Monthly"
-msgstr "Hàng tháng"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:133
-msgid "Yearly"
-msgstr "Hàng năm"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:146
-msgid "End Repeat"
-msgstr "Kết thúc lặp lại"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:154
-msgid "Forever"
-msgstr "Vô hạn"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:155
-msgid "No. of occurrences"
-msgstr "Số lần xảy ra"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:156
-msgid "Until Date"
-msgstr "Đến ngày"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:169
-msgid "Number of Occurrences"
-msgstr "Số lần xảy ra"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:188
-msgid "End Repeat Date"
+#: src/gui/event-editor/gcal-date-chooser-row.blp:12
+#, fuzzy
+#| msgid "End Repeat Date"
+msgid "Edit Date"
 msgstr "Ngày kết thúc lặp"
 
-#: src/gui/event-editor/gcal-summary-section.c:78
-#: src/gui/gcal-quick-add-popover.c:676
-msgid "Unnamed event"
-msgstr "Sự kiện 'Không tên'"
+#: src/gui/event-editor/gcal-date-chooser-row.blp:33
+msgid "Edit date"
+msgstr ""
 
-#: src/gui/event-editor/gcal-summary-section.ui:16
-#: src/gui/importer/gcal-import-file-row.c:150
-msgid "Title"
-msgstr "Tựa đề"
+#: src/gui/event-editor/gcal-date-time-chooser.blp:6
+msgid "Date"
+msgstr ""
 
-#: src/gui/event-editor/gcal-time-selector.ui:22
+#: src/gui/event-editor/gcal-date-time-chooser.blp:12
+msgid "Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:22
+msgid "Edit Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:55
 msgid ":"
 msgstr ":"
 
-#: src/gui/event-editor/gcal-time-selector.ui:46
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "AM"
 msgstr "SA"
 
-#: src/gui/event-editor/gcal-time-selector.ui:47
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "PM"
 msgstr "CH"
 
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
+msgid "Change Timezone"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
+msgid "Edit time"
+msgstr ""
+
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
+#. * and "%2$s" is the timezone offset (e.g. UTC-3).
+#: src/gui/event-editor/gcal-date-time-chooser.c:144
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s"
+msgid "%1$s (%2$s)"
+msgstr "%2$s, %1$s"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Done"
+msgid "_Done"
+msgstr "Đã xong"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
+msgid "This event is in a read-only calendar. It cannot be edited or deleted."
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
+msgid "Reminders"
+msgstr "Nhắc nhở"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Delete Event"
+msgstr "Xóa dữ kiện"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Save"
+msgid "_Save"
+msgstr "Lưu"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:155
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "New event"
+msgid "New Event"
+msgstr "Sự kiện mới"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:157
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "Event Details"
+msgstr "Sửa chi tiết…"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:159
+#, fuzzy
+#| msgid "Delete Event"
+msgid "Edit Event"
+msgstr "Xóa dữ kiện"
+
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: src/gui/event-editor/gcal-organizer-row.blp:5
+msgid "Organizer"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:15
+#, fuzzy
+#| msgid "Add a Reminder…"
+msgid "Add Reminder"
+msgstr "Thêm nhắc nhở…"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:40
+#, fuzzy
+#| msgid "Event start time"
+msgid "Event start"
+msgstr "Thời điểm bắt đầu sự kiện"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:45
+#, fuzzy
+#| msgid "5 minutes"
+msgid "5 Minutes"
+msgstr "5 phút"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:50
+#, fuzzy
+#| msgid "10 minutes"
+msgid "10 Minutes"
+msgstr "10 phút"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:55
+#, fuzzy
+#| msgid "15 minutes"
+msgid "15 Minutes"
+msgstr "15 phút"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:60
+#, fuzzy
+#| msgid "30 minutes"
+msgid "30 Minutes"
+msgstr "30 phút"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:65
+msgid "1 Hour"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:70
+#, fuzzy
+#| msgid "All Day"
+msgid "1 Day"
+msgstr "Cả ngày"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:75
+#, fuzzy
+#| msgid "All Day"
+msgid "2 Days"
+msgstr "Cả ngày"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:80
+#, fuzzy
+#| msgid "All Day"
+msgid "3 Days"
+msgstr "Cả ngày"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:85
+#, fuzzy
+#| msgid "_Week"
+msgid "1 Week"
+msgstr "T_uần"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:16
+#, fuzzy
+#| msgid "All Day"
+msgid "_All Day"
+msgstr "Cả ngày"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Date"
+msgstr "Bắt đầu"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
+#, fuzzy
+#| msgid "End Repeat Date"
+msgid "End Date"
+msgstr "Ngày kết thúc lặp"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:37
+msgid "_Time Slot"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:47
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Time"
+msgstr "Bắt đầu"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:54
+msgid "End Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:67
+msgid "Repeat"
+msgstr "Lặp lại"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:72
+msgid "No Repeat"
+msgstr "Không lặp lại"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:73
+msgid "Daily"
+msgstr "Mỗi ngày"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:74
+msgid "Monday – Friday"
+msgstr "Thứ hai – sáu"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:75
+msgid "Weekly"
+msgstr "Hàng tuần"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:76
+msgid "Monthly"
+msgstr "Hàng tháng"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:77
+msgid "Yearly"
+msgstr "Hàng năm"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:85
+msgid "End Repeat"
+msgstr "Kết thúc lặp lại"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:90
+msgid "Forever"
+msgstr "Vô hạn"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
+msgid "Number of Occurrences"
+msgstr "Số lần xảy ra"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:92
+msgid "Until Date"
+msgstr "Đến ngày"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:115
+msgid "End Repeat Date"
+msgstr "Ngày kết thúc lặp"
+
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
+msgid "Title"
+msgstr "Tựa đề"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:5
+#, fuzzy
+#| msgid "Select a file"
+msgid "Select Timezone"
+msgstr "Chọn một tập tin"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:16
+#, fuzzy
+#| msgid "Location"
+msgid "Search Locations"
+msgstr "Địa điểm"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:29
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Search for events"
+msgid "Search for a Timezone"
+msgstr "Tìm kiếm sự kiện"
+
+#. Translators: "%1$s" is the city / region name, and
+#. * "%2$s" is the country name (already localized).
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
+#, c-format
+msgid "%1$s, %2$s"
+msgstr "%2$s, %1$s"
+
 #: src/gui/gcal-application.c:58
-msgid "Quit GNOME Calendar"
-msgstr "Thoát khỏi Lịch Gnome"
+msgid "Quit Panchangam"
+msgstr "Thoát Panchangam"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -575,306 +932,334 @@ msgstr "Mở lịch hiển thị các sự kiện đã điễn ra"
 msgid "Copyright © 2012–%d The Calendar authors"
 msgstr "Tác quyền © 2012–%d Các tác giả Lịch"
 
-#: src/gui/gcal-application.c:180
-msgid "The GNOME Project"
-msgstr "Dự án GNOME"
-
-#: src/gui/gcal-application.c:189
+#: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr "Nhóm dịch GNOME <gnome-vi-list@gnome.org>"
 
-#: src/gui/gcal-application.c:194 src/gui/gcal-window.ui:283
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
 msgid "Weather"
 msgstr "Thời tiết"
 
-#: src/gui/gcal-calendar-button.ui:6
-msgid "Manage your calendars"
-msgstr "Quản lý lịch của mình"
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:23
-msgid "_Calendars"
-msgstr "Lị_ch"
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:41
-msgctxt "tooltip"
-msgid "Synchronizing remote calendars…"
-msgstr "Đồng bộ với lịch trên mạng…"
+#. * Translators: %OB is the month name and %Y is the year.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-calendar-navigation-button.c:106
+msgid "%OB %Y"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:71
-msgid "_Synchronize Calendars"
-msgstr "Đồng _bộ Lịch"
+#: src/gui/gcal-event-popover.blp:59
+msgid ""
+"<b>This event is part of a read-only calendar</b>\n"
+"    You cannot delete or change this event."
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:75
-msgid "Manage Calendars…"
-msgstr "Quản lý lịch…"
+#: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
+#, fuzzy
+#| msgid "Import %d event"
+#| msgid_plural "Import %d events"
+msgid "Export Event"
+msgstr "Nhập %d sự kiện"
 
-#: src/gui/gcal-event-popover.c:122 src/gui/gcal-quick-add-popover.c:255
+#: src/gui/gcal-event-popover.blp:104
+#, fuzzy
+#| msgid "No events"
+msgid "No event notes"
+msgstr "Không có sự kiện nào"
+
+#: src/gui/gcal-event-popover.blp:170
+#, fuzzy
+#| msgid "Location"
+msgid "Open Location"
+msgstr "Địa điểm"
+
+#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:199
 msgid "January"
 msgstr "Tháng giêng"
 
-#: src/gui/gcal-event-popover.c:123 src/gui/gcal-quick-add-popover.c:256
+#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:200
 msgid "February"
 msgstr "Tháng hai"
 
-#: src/gui/gcal-event-popover.c:124 src/gui/gcal-quick-add-popover.c:257
+#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:201
 msgid "March"
 msgstr "Tháng ba"
 
-#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:258
+#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:202
 msgid "April"
 msgstr "Tháng tư"
 
-#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:259
+#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:203
 msgid "May"
 msgstr "Tháng năm"
 
-#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:260
+#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:204
 msgid "June"
 msgstr "Tháng sáu"
 
-#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:261
+#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:205
 msgid "July"
 msgstr "Tháng bảy"
 
-#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:262
+#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:206
 msgid "August"
 msgstr "Tháng tám"
 
-#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:263
+#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:207
 msgid "September"
 msgstr "Tháng chín"
 
-#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:264
+#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:208
 msgid "October"
 msgstr "Tháng mười"
 
-#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:265
+#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:209
 msgid "November"
 msgstr "Tháng mười một"
 
-#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:266
+#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:210
 msgid "December"
 msgstr "Tháng mười hai"
 
-#: src/gui/gcal-event-popover.c:158
+#: src/gui/gcal-event-popover.c:161
 #, c-format
 msgid "Today %s"
 msgstr "%s hôm nay"
 
-#: src/gui/gcal-event-popover.c:162
+#: src/gui/gcal-event-popover.c:165
 #, c-format
 msgid "Tomorrow %s"
 msgstr "%s ngày mai"
 
-#: src/gui/gcal-event-popover.c:166
+#: src/gui/gcal-event-popover.c:169
 #, c-format
 msgid "Yesterday %s"
 msgstr "%s hôm qua"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$ is the hour. This format string results in dates
 #. * like "November 21, 22:00".
-#.
-#: src/gui/gcal-event-popover.c:175
+#: src/gui/gcal-event-popover.c:178
 #, c-format
 msgid "%1$s %2$d, %3$s"
 msgstr "%3$s, %2$d %1$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, and %4$s is the hour. This format string
 #. * results in dates like "November 21, 2020, 22:00".
-#.
-#: src/gui/gcal-event-popover.c:187
+#: src/gui/gcal-event-popover.c:190
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s"
 msgstr "%4$s, %2$d %1$s, %3$d"
 
-#.
+#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
+#: src/gui/views/gcal-agenda-view-day-row.c:77
+msgid "Today"
+msgstr "Hôm nay"
+
+#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
+msgid "Tomorrow"
+msgstr "Ngày mai"
+
+#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
+msgid "Yesterday"
+msgstr "Hôm qua"
+
 #. * Translators: %1$s is a month name (e.g. November), and %2$d is
 #. * the day of month. This format string results in dates like
 #. * "November 21".
-#.
-#: src/gui/gcal-event-popover.c:216 src/gui/gcal-event-popover.c:330
+#: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
 #, c-format
 msgid "%1$s %2$d"
 msgstr "%2$d %1$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$d is the year. This format string results in dates
 #. * like "November 21, 2020".
-#.
-#: src/gui/gcal-event-popover.c:227 src/gui/gcal-event-popover.c:341
+#: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
 #, c-format
 msgid "%1$s %2$d, %3$d"
 msgstr "%2$d %1$s, %3$d"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Today, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:261
-#, c-format
-msgid "Today, %1$s — %2$s"
+#. * example: "Today, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:264
+#, fuzzy, c-format
+#| msgid "Today, %1$s — %2$s"
+msgid "Today, %1$s – %2$s"
 msgstr "Hôm nay, %1$s — %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:269
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:272
 #, c-format
 msgid "Tomorrow, %1$s – %2$s"
 msgstr "Ngày mai, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:277
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:280
 #, c-format
 msgid "Yesterday, %1$s – %2$s"
 msgstr "Hôm qua, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$s is the start hour, and %4$s is the end hour. This
-#. * format string results in dates like "November 21, 19:00 — 22:00".
-#.
-#: src/gui/gcal-event-popover.c:286
+#. * format string results in dates like "November 21, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:289
 #, c-format
 msgid "%1$s %2$d, %3$s – %4$s"
 msgstr "%2$d %1$s, %3$s – %4$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
 #. * end hour. This format string results in dates like:
 #. *
-#. * "November 21, 2021, 19:00 — 22:00".
-#.
-#: src/gui/gcal-event-popover.c:301
+#. * "November 21, 2021, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:304
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s – %5$s"
 msgstr "%2$d %1$s, %3$d, %4$s – %5$s"
 
-#: src/gui/gcal-event-popover.ui:72
-msgid "No event information"
-msgstr "Không có thông tin sự kiện"
+#: src/gui/gcal-event-popover.c:369
+msgid "View Additional Details"
+msgstr ""
 
-#: src/gui/gcal-event-popover.ui:170
-msgid "Edit…"
-msgstr "Sửa…"
+#: src/gui/gcal-event-popover.c:374
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "Edit Additional Details"
+msgstr "Sửa chi tiết…"
 
-#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
-#: src/gui/gcal-event-widget.c:351
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
+#: src/gui/gcal-event-widget.c:384
 #, c-format
-msgid "At %s"
+msgid ""
+"\n"
+"\n"
+"On %s"
+msgstr ""
+
+#. Translators: %s is a URL informed as the location of the event
+#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
+#: src/gui/gcal-event-widget.c:398 src/gui/gcal-event-widget.c:404
+#, fuzzy, c-format
+#| msgid "At %s"
+msgid ""
+"\n"
+"\n"
+"At %s"
 msgstr "Ở %s"
 
-#: src/gui/gcal-meeting-row.c:67
-msgid "Google Meet"
-msgstr "Google Meet"
+#. * Translators: %a is the abbreviated day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-event-widget.c:465
+#, fuzzy
+#| msgid "%B %d"
+msgid "%a %B %d"
+msgstr "%d %B"
 
-#: src/gui/gcal-meeting-row.c:68
-msgid "Jitsi"
-msgstr "Jitsi"
+#: src/gui/gcal-meeting-row.blp:34
+#, fuzzy
+#| msgid "Join"
+msgid "_Join"
+msgstr "Tham gia"
 
-#: src/gui/gcal-meeting-row.c:69
-msgid "Whereby"
-msgstr "Whereby"
-
-#: src/gui/gcal-meeting-row.c:70
-msgid "Zoom"
-msgstr "Zoom"
-
-#: src/gui/gcal-meeting-row.c:71
-msgid "Microsoft Teams"
-msgstr "Microsoft Teams"
-
-#: src/gui/gcal-meeting-row.c:81
+#: src/gui/gcal-meeting-row.c:75
 msgid "Unknown Service"
 msgstr "Dịch vụ chưa biết"
 
-#. Translators: "Join" as in "Join meeting"
-#: src/gui/gcal-meeting-row.ui:13
-msgid "Join"
-msgstr "Tham gia"
+#: src/gui/gcal-quick-add-popover.blp:85
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "_Edit Details"
+msgstr "Sửa chi tiết…"
 
-#: src/gui/gcal-quick-add-popover.c:118
-#, c-format
-msgid "%s (this calendar is read-only)"
-msgstr "%s (lịch này chỉ cho đọc)"
+#: src/gui/gcal-quick-add-popover.blp:97
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Save Event"
+msgstr "Xóa dữ kiện"
 
-#: src/gui/gcal-quick-add-popover.c:233
+#: src/gui/gcal-quick-add-popover.c:177
 msgid "from next Monday"
 msgstr "từ thứ hai kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:234
+#: src/gui/gcal-quick-add-popover.c:178
 msgid "from next Tuesday"
 msgstr "từ thứ ba kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:235
+#: src/gui/gcal-quick-add-popover.c:179
 msgid "from next Wednesday"
 msgstr "từ thứ tư kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:236
+#: src/gui/gcal-quick-add-popover.c:180
 msgid "from next Thursday"
 msgstr "từ thứ năm kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:237
+#: src/gui/gcal-quick-add-popover.c:181
 msgid "from next Friday"
 msgstr "từ thứ sáu kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:238
+#: src/gui/gcal-quick-add-popover.c:182
 msgid "from next Saturday"
 msgstr "từ thứ bảy kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:239
+#: src/gui/gcal-quick-add-popover.c:183
 msgid "from next Sunday"
 msgstr "từ chủ nhật kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:244
+#: src/gui/gcal-quick-add-popover.c:188
 msgid "to next Monday"
 msgstr "đến thứ hai kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:245
+#: src/gui/gcal-quick-add-popover.c:189
 msgid "to next Tuesday"
 msgstr "đến thứ ba kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:246
+#: src/gui/gcal-quick-add-popover.c:190
 msgid "to next Wednesday"
 msgstr "đến thứ tư kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:247
+#: src/gui/gcal-quick-add-popover.c:191
 msgid "to next Thursday"
 msgstr "đến thứ năm kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:248
+#: src/gui/gcal-quick-add-popover.c:192
 msgid "to next Friday"
 msgstr "đến thứ sáu kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:249
+#: src/gui/gcal-quick-add-popover.c:193
 msgid "to next Saturday"
 msgstr "đến thứ bảy kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:250
+#: src/gui/gcal-quick-add-popover.c:194
 msgid "to next Sunday"
 msgstr "đến chủ nhật kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:275
+#: src/gui/gcal-quick-add-popover.c:218
 #, c-format
 msgid "from Today"
 msgstr "từ hôm nay"
 
-#: src/gui/gcal-quick-add-popover.c:279
+#: src/gui/gcal-quick-add-popover.c:222
 #, c-format
 msgid "from Tomorrow"
 msgstr "từ ngày mai"
 
-#: src/gui/gcal-quick-add-popover.c:283
+#: src/gui/gcal-quick-add-popover.c:226
 #, c-format
 msgid "from Yesterday"
 msgstr "từ hôm qua"
@@ -882,23 +1267,22 @@ msgstr "từ hôm qua"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:301
+#: src/gui/gcal-quick-add-popover.c:244
 #, c-format
 msgid "from %1$s %2$s"
 msgstr "từ %1$s %2$s"
 
-#: src/gui/gcal-quick-add-popover.c:312
+#: src/gui/gcal-quick-add-popover.c:253
 #, c-format
 msgid "to Today"
 msgstr "đến hôm nay"
 
-#: src/gui/gcal-quick-add-popover.c:316
+#: src/gui/gcal-quick-add-popover.c:257
 #, c-format
 msgid "to Tomorrow"
 msgstr "đến ngày mai"
 
-#: src/gui/gcal-quick-add-popover.c:320
+#: src/gui/gcal-quick-add-popover.c:261
 #, c-format
 msgid "to Yesterday"
 msgstr "đến hôm qua"
@@ -906,349 +1290,526 @@ msgstr "đến hôm qua"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:338
+#: src/gui/gcal-quick-add-popover.c:279
 #, c-format
 msgid "to %1$s %2$s"
 msgstr "đến %1$s %2$s"
 
-#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end date (e.g. "to Tomorrow")
-#: src/gui/gcal-quick-add-popover.c:345
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
+#: src/gui/gcal-quick-add-popover.c:285
 #, c-format
 msgid "New Event %1$s %2$s"
 msgstr "Sự kiện mới %1$s %2$s"
 
-#: src/gui/gcal-quick-add-popover.c:362
+#: src/gui/gcal-quick-add-popover.c:302
 #, c-format
 msgid "New Event Today"
 msgstr "Sự kiện mới hôm nay"
 
-#: src/gui/gcal-quick-add-popover.c:366
+#: src/gui/gcal-quick-add-popover.c:306
 #, c-format
 msgid "New Event Tomorrow"
 msgstr "Sự kiện mới ngày mai"
 
-#: src/gui/gcal-quick-add-popover.c:370
+#: src/gui/gcal-quick-add-popover.c:310
 #, c-format
 msgid "New Event Yesterday"
 msgstr "Sự kiện mới hôm qua"
 
-#: src/gui/gcal-quick-add-popover.c:376
+#: src/gui/gcal-quick-add-popover.c:316
 msgid "New Event next Monday"
 msgstr "Sự kiện mới thứ hai kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:377
+#: src/gui/gcal-quick-add-popover.c:317
 msgid "New Event next Tuesday"
 msgstr "Sự kiện mới thứ ba kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:378
+#: src/gui/gcal-quick-add-popover.c:318
 msgid "New Event next Wednesday"
 msgstr "Sự kiện mới thứ tư kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:379
+#: src/gui/gcal-quick-add-popover.c:319
 msgid "New Event next Thursday"
 msgstr "Sự kiện mới thứ năm kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:380
+#: src/gui/gcal-quick-add-popover.c:320
 msgid "New Event next Friday"
 msgstr "Sự kiện mới thứ sáu kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:381
+#: src/gui/gcal-quick-add-popover.c:321
 msgid "New Event next Saturday"
 msgstr "Sự kiện mới thứ bảy kế tiếp"
 
-#: src/gui/gcal-quick-add-popover.c:382
+#: src/gui/gcal-quick-add-popover.c:322
 msgid "New Event next Sunday"
 msgstr "Sự kiện mới chủ nhật kế tiếp"
 
 #. Translators: %d is the numeric day of month
-#: src/gui/gcal-quick-add-popover.c:394
+#: src/gui/gcal-quick-add-popover.c:334
 #, c-format
 msgid "New Event on January %d"
 msgstr "Sự kiện mới vào %d tháng giêng"
 
-#: src/gui/gcal-quick-add-popover.c:395
+#: src/gui/gcal-quick-add-popover.c:335
 #, c-format
 msgid "New Event on February %d"
 msgstr "Sự kiện mới vào %d tháng hai"
 
-#: src/gui/gcal-quick-add-popover.c:396
+#: src/gui/gcal-quick-add-popover.c:336
 #, c-format
 msgid "New Event on March %d"
 msgstr "Sự kiện mới vào %d tháng ba"
 
-#: src/gui/gcal-quick-add-popover.c:397
+#: src/gui/gcal-quick-add-popover.c:337
 #, c-format
 msgid "New Event on April %d"
 msgstr "Sự kiện mới vào %d tháng tư"
 
-#: src/gui/gcal-quick-add-popover.c:398
+#: src/gui/gcal-quick-add-popover.c:338
 #, c-format
 msgid "New Event on May %d"
 msgstr "Sự kiện mới vào %d tháng năm"
 
-#: src/gui/gcal-quick-add-popover.c:399
+#: src/gui/gcal-quick-add-popover.c:339
 #, c-format
 msgid "New Event on June %d"
 msgstr "Sự kiện mới vào %d tháng sáu"
 
-#: src/gui/gcal-quick-add-popover.c:400
+#: src/gui/gcal-quick-add-popover.c:340
 #, c-format
 msgid "New Event on July %d"
 msgstr "Sự kiện mới vào %d tháng bảy"
 
-#: src/gui/gcal-quick-add-popover.c:401
+#: src/gui/gcal-quick-add-popover.c:341
 #, c-format
 msgid "New Event on August %d"
 msgstr "Sự kiện mới vào %d tháng tám"
 
-#: src/gui/gcal-quick-add-popover.c:402
+#: src/gui/gcal-quick-add-popover.c:342
 #, c-format
 msgid "New Event on September %d"
 msgstr "Sự kiện mới vào %d tháng chín"
 
-#: src/gui/gcal-quick-add-popover.c:403
+#: src/gui/gcal-quick-add-popover.c:343
 #, c-format
 msgid "New Event on October %d"
 msgstr "Sự kiện mới vào %d tháng mười"
 
-#: src/gui/gcal-quick-add-popover.c:404
+#: src/gui/gcal-quick-add-popover.c:344
 #, c-format
 msgid "New Event on November %d"
 msgstr "Sự kiện mới vào %d tháng mười một"
 
-#: src/gui/gcal-quick-add-popover.c:405
+#: src/gui/gcal-quick-add-popover.c:345
 #, c-format
 msgid "New Event on December %d"
 msgstr "Sự kiện mới vào %d tháng mười hai"
 
-#: src/gui/gcal-quick-add-popover.ui:87
-msgid "Edit Details…"
-msgstr "Sửa chi tiết…"
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
+#: src/gui/gcal-quick-add-popover.c:415
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s, %2$s – %3$s"
+msgstr "%1$s, %2$s – %3$s"
 
-#: src/gui/gcal-toolbar-end.ui:9
-msgctxt "tooltip"
-msgid "Search for events"
+#: src/gui/gcal-search-button.blp:26
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Search for events"
+msgid "Search Events"
 msgstr "Tìm kiếm sự kiện"
 
-#: src/gui/gcal-toolbar-end.ui:21
-msgctxt "tooltip"
-msgid "Add a new event"
-msgstr "Thêm sự kiện mới"
+#: src/gui/gcal-search-button.blp:44
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Search for events"
+msgid "Search events"
+msgstr "Tìm kiếm sự kiện"
 
-#: src/gui/gcal-weather-settings.ui:17
+#: src/gui/gcal-search-button.c:169
+msgid "No results found"
+msgstr ""
+
+#: src/gui/gcal-search-button.c:169
+#, c-format
+msgid "One result found"
+msgid_plural "%u results found"
+msgstr[0] ""
+
+#: src/gui/gcal-sync-indicator.blp:20
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Synchronizing remote calendars…"
+msgctxt "tooltip"
+msgid "Synchronizing Remote Calendars"
+msgstr "Đồng bộ với lịch trên mạng…"
+
+#: src/gui/gcal-weather-settings.blp:17
 msgid "Show Weather"
 msgstr "Hiện thời tiết"
 
-#: src/gui/gcal-weather-settings.ui:34
+#: src/gui/gcal-weather-settings.blp:31
 msgid "Automatic Location"
 msgstr "Tự tìm địa phương"
 
-#: src/gui/gcal-window.c:714
-msgid "Another event deleted"
-msgstr "Sự kiện khác bị xóa"
+#: src/gui/gcal-weather-settings.blp:40
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Search for events"
+msgid "Search locations"
+msgstr "Tìm kiếm sự kiện"
 
-#: src/gui/gcal-window.c:714
-msgid "Event deleted"
-msgstr "Sự kiện bị xóa"
+#: src/gui/gcal-window.blp:126
+msgid "Drop Event Files to Import"
+msgstr ""
 
-#: src/gui/gcal-window.c:716
-msgid "_Undo"
-msgstr "_Hủy thao tác"
+#: src/gui/gcal-window.blp:178
+msgid "Toggle Sidebar"
+msgstr ""
 
-#: src/gui/gcal-window.ui:117
+#: src/gui/gcal-window.blp:203
 msgid "Main Menu"
 msgstr "Trình đơn chính"
 
-#: src/gui/gcal-window.ui:156 src/gui/gcal-window.ui:189
-msgid "_Today"
-msgstr "Hôm _nay"
-
-#: src/gui/gcal-window.ui:223
-msgid "_Week"
-msgstr "T_uần"
-
-#: src/gui/gcal-window.ui:238
-msgid "_Month"
-msgstr "Thán_g"
-
-#: src/gui/gcal-window.ui:279
-msgid "_Online Accounts…"
-msgstr "Tài kh_oản trực tuyến…"
-
-#: src/gui/gcal-window.ui:291
-msgid "_Keyboard Shortcuts"
-msgstr "_Phím tắt bàn phím"
-
-#: src/gui/gcal-window.ui:295
-msgid "_About Calendar"
-msgstr "_Giới thiệu Lịch"
-
-#: src/gui/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
-msgid "General"
-msgstr "Chung"
-
-#: src/gui/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "New event"
-msgstr "Sự kiện mới"
-
-#: src/gui/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
-msgid "Close window"
-msgstr "Đóng cửa sổ"
-
-#: src/gui/gtk/help-overlay.ui:26
-msgctxt "shortcut window"
+#: src/gui/gcal-window.blp:209
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Search"
+msgctxt "tooltip"
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: src/gui/gtk/help-overlay.ui:32
-msgctxt "shortcut window"
-msgid "Show help"
-msgstr "Hiện trợ giúp"
+#: src/gui/gcal-window.blp:224
+msgid "_Month"
+msgstr "Thán_g"
 
-#: src/gui/gtk/help-overlay.ui:38
-msgctxt "shortcut window"
-msgid "Shortcuts"
-msgstr "Phím tắt"
+#: src/gui/gcal-window.blp:238
+msgid "_Week"
+msgstr "T_uần"
 
-#: src/gui/gtk/help-overlay.ui:46
-msgctxt "shortcut window"
-msgid "Navigation"
-msgstr "Điều hướng"
+#: src/gui/gcal-window.blp:251
+#, fuzzy
+#| msgid "C_alendar"
+msgid "_Agenda"
+msgstr "_Lịch"
 
-#: src/gui/gtk/help-overlay.ui:49
-msgctxt "shortcut window"
-msgid "Go back"
-msgstr "Quay lại"
+#: src/gui/gcal-window.blp:286
+msgid "_Today"
+msgstr "Hôm _nay"
 
-#: src/gui/gtk/help-overlay.ui:55
-msgctxt "shortcut window"
-msgid "Go forward"
-msgstr "Đi tiếp"
+#: src/gui/gcal-window.blp:290
+#, fuzzy
+#| msgid "to Today"
+msgid "Go to Today"
+msgstr "đến hôm nay"
 
-#: src/gui/gtk/help-overlay.ui:61
-msgctxt "shortcut window"
-msgid "Show today"
-msgstr "Hiện hôm nay"
+#: src/gui/gcal-window.blp:306
+#, fuzzy
+#| msgid "Add Event…"
+msgctxt "tooltip"
+msgid "Add Event"
+msgstr "Thêm sự kiện…"
 
-#: src/gui/gtk/help-overlay.ui:67
-msgctxt "shortcut window"
-msgid "Next view"
-msgstr "Xem kế tiếp"
+#: src/gui/gcal-window.blp:312
+msgid "Manage Calendars"
+msgstr "Quản lý lịch"
 
-#: src/gui/gtk/help-overlay.ui:73
-msgctxt "shortcut window"
-msgid "Previous view"
+#: src/gui/gcal-window.blp:374
+msgid "_Synchronize Calendars"
+msgstr "Đồng _bộ Lịch"
+
+#: src/gui/gcal-window.blp:381
+msgid "_Date & Time Settings…"
+msgstr ""
+
+#: src/gui/gcal-window.blp:386
+msgid "_Online Accounts…"
+msgstr "Tài kh_oản trực tuyến…"
+
+#: src/gui/gcal-window.blp:401
+msgid "_Keyboard Shortcuts"
+msgstr "_Phím tắt bàn phím"
+
+#: src/gui/gcal-window.blp:406
+msgid "_About Panchangam"
+msgstr "_Giới thiệu Panchangam"
+
+#: src/gui/gcal-window.c:251
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Week"
 msgstr "Xem kế trước"
 
-#: src/gui/gtk/help-overlay.ui:81
-msgctxt "shortcut window"
-msgid "View"
-msgstr "Xem"
+#: src/gui/gcal-window.c:282
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgid "Next Week"
+msgstr "Xem kế tiếp"
 
-#: src/gui/gtk/help-overlay.ui:84
-msgctxt "shortcut window"
-msgid "Week view"
-msgstr "Xem tuần"
+#: src/gui/gcal-window.c:408
+#, fuzzy
+#| msgid "_Week"
+msgid "Week"
+msgstr "T_uần"
 
-#: src/gui/gtk/help-overlay.ui:90
-msgctxt "shortcut window"
-msgid "Month view"
-msgstr "Xem tháng"
+#: src/gui/gcal-window.c:414
+msgid "Agenda"
+msgstr ""
 
-#: src/gui/importer/gcal-import-dialog.c:396
+#: src/gui/gcal-window.c:1063
+msgid "Another event deleted"
+msgstr "Sự kiện khác bị xóa"
+
+#: src/gui/gcal-window.c:1063
+msgid "Event deleted"
+msgstr "Sự kiện bị xóa"
+
+#: src/gui/gcal-window.c:1128
+msgid "Could not import some files: Not ICS files"
+msgstr ""
+
+#: src/gui/gcal-window.c:1133
+#, c-format
+msgid "Could not import “%s”: Not an ICS file"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:5
+msgid "Import Files…"
+msgstr "Nhập các tập tin…"
+
+#: src/gui/importer/gcal-import-dialog.blp:25
+msgid "_Import"
+msgstr "_Nhập vào"
+
+#: src/gui/importer/gcal-import-dialog.blp:51
+msgid "C_alendar"
+msgstr "_Lịch"
+
+#: src/gui/importer/gcal-import-dialog.c:328
 #, c-format
 msgid "Import %d event"
 msgid_plural "Import %d events"
 msgstr[0] "Nhập %d sự kiện"
 
-#: src/gui/importer/gcal-import-dialog.ui:4
-msgid "Import Files…"
-msgstr "Nhập các tập tin…"
+#: src/gui/importer/gcal-import-file-row.c:177
+msgid "Starts"
+msgstr "Bắt đầu"
 
-#: src/gui/importer/gcal-import-dialog.ui:20 src/utils/gcal-utils.c:1320
-msgid "_Cancel"
-msgstr "_Thôi"
+#: src/gui/importer/gcal-import-file-row.c:178
+msgid "Ends"
+msgstr "Kết thúc"
 
-#: src/gui/importer/gcal-import-dialog.ui:29
-msgid "_Import"
-msgstr "_Nhập vào"
-
-#: src/gui/importer/gcal-import-dialog.ui:50
-msgid "C_alendar"
-msgstr "_Lịch"
-
-#: src/gui/importer/gcal-importer.c:33
-msgid "No error"
-msgstr "Không có lỗi"
-
-#: src/gui/importer/gcal-importer.c:36
-msgid "Bad argument to function"
-msgstr "Đối số sai cho hàm"
-
-#: src/gui/importer/gcal-importer.c:40
-msgid "Failed to allocate a new object in memory"
-msgstr "Gặp lỗi khi phân bổ một đối tượng mới trong bộ nhớ"
-
-#: src/gui/importer/gcal-importer.c:43
-msgid "File is malformed, invalid, or corrupted"
-msgstr "Tập tin sai định dạng, không hợp lệ hoặc bị hỏng"
-
-#: src/gui/importer/gcal-importer.c:46
-msgid "Failed to parse the calendar contents"
-msgstr "Gặp lỗi khi phân tích cú pháp nội dung của lịch"
-
-#: src/gui/importer/gcal-importer.c:49
-msgid "Failed to read file"
-msgstr "Không đọc được tập tin"
-
-#: src/gui/importer/gcal-importer.c:56
-msgid "Internal error"
-msgstr "Lỗi nội bộ"
-
-#: src/gui/importer/gcal-importer.c:94
-msgid "File is not an iCalendar (.ics) file"
-msgstr "Tâp tin không phải là tệp iCalendar (.ics)"
-
-#: src/gui/importer/gcal-import-file-row.c:154
+#: src/gui/importer/gcal-import-file-row.c:179
 msgid "Description"
 msgstr "Mô tả"
 
-#: src/gui/views/gcal-agenda-view.c:366
-msgid "On-going"
-msgstr "Đang diễn ra"
+#: src/gui/importer/gcal-importer.c:34
+msgid "No error"
+msgstr "Không có lỗi"
 
-#: src/gui/views/gcal-agenda-view.ui:19
+#: src/gui/importer/gcal-importer.c:37
+msgid "Bad argument to function"
+msgstr "Đối số sai cho hàm"
+
+#: src/gui/importer/gcal-importer.c:41
+msgid "Failed to allocate a new object in memory"
+msgstr "Gặp lỗi khi phân bổ một đối tượng mới trong bộ nhớ"
+
+#: src/gui/importer/gcal-importer.c:44
+msgid "File is malformed, invalid, or corrupted"
+msgstr "Tập tin sai định dạng, không hợp lệ hoặc bị hỏng"
+
+#: src/gui/importer/gcal-importer.c:47
+msgid "Failed to parse the calendar contents"
+msgstr "Gặp lỗi khi phân tích cú pháp nội dung của lịch"
+
+#: src/gui/importer/gcal-importer.c:50
+msgid "Failed to read file"
+msgstr "Không đọc được tập tin"
+
+#: src/gui/importer/gcal-importer.c:57
+msgid "Internal error"
+msgstr "Lỗi nội bộ"
+
+#: src/gui/importer/gcal-importer.c:112
+msgid "File is not an iCalendar (.ics) file"
+msgstr "Tâp tin không phải là tệp iCalendar (.ics)"
+
+#: src/gui/shortcuts-dialog.blp:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Chung"
+
+#: src/gui/shortcuts-dialog.blp:14
+#, fuzzy
+#| msgid "Main Menu"
+msgctxt "shortcut window"
+msgid "Open Main Menu"
+msgstr "Trình đơn chính"
+
+#: src/gui/shortcuts-dialog.blp:19
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:24
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "New event"
+msgctxt "shortcut window"
+msgid "New Event"
+msgstr "Sự kiện mới"
+
+#: src/gui/shortcuts-dialog.blp:29
+#, fuzzy
+#| msgid "Manage Calendars"
+msgctxt "shortcut window"
+msgid "Manage Calendars"
+msgstr "Quản lý lịch"
+
+#: src/gui/shortcuts-dialog.blp:34
+#, fuzzy
+#| msgid "_Synchronize Calendars"
+msgctxt "shortcut window"
+msgid "Synchronize Calendars"
+msgstr "Đồng _bộ Lịch"
+
+#: src/gui/shortcuts-dialog.blp:39
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Close window"
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr "Đóng cửa sổ"
+
+#: src/gui/shortcuts-dialog.blp:44
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: src/gui/shortcuts-dialog.blp:49
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Show help"
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Hiện trợ giúp"
+
+#: src/gui/shortcuts-dialog.blp:54
+msgctxt "shortcut window"
+msgid "Shortcuts"
+msgstr "Phím tắt"
+
+#: src/gui/shortcuts-dialog.blp:60
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr "Điều hướng"
+
+#: src/gui/shortcuts-dialog.blp:63
+msgctxt "shortcut window"
+msgid "Go Back"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:68
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Go forward"
+msgctxt "shortcut window"
+msgid "Go Forward"
+msgstr "Đi tiếp"
+
+#: src/gui/shortcuts-dialog.blp:73
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Show today"
+msgctxt "shortcut window"
+msgid "Show Today"
+msgstr "Hiện hôm nay"
+
+#: src/gui/shortcuts-dialog.blp:78
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgctxt "shortcut window"
+msgid "Next View"
+msgstr "Xem kế tiếp"
+
+#: src/gui/shortcuts-dialog.blp:83
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgctxt "shortcut window"
+msgid "Previous View"
+msgstr "Xem kế trước"
+
+#: src/gui/shortcuts-dialog.blp:89
+msgctxt "shortcut window"
+msgid "View"
+msgstr "Xem"
+
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgid "Month view"
+msgctxt "shortcut window"
+msgid "Month View"
+msgstr "Xem tháng"
+
+#: src/gui/shortcuts-dialog.blp:97
+#, fuzzy
+#| msgid "Week view"
+msgctxt "shortcut window"
+msgid "Week View"
+msgstr "Xem tuần"
+
+#: src/gui/views/gcal-agenda-view-day-row.blp:25
 msgid "No events"
 msgstr "Không có sự kiện nào"
 
-#: src/gui/views/gcal-month-popover.ui:59
+#. * Translators: %A is the full day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/views/gcal-agenda-view-day-row.c:89
+#, fuzzy
+#| msgid "%B %d"
+msgid "%A %B %d"
+msgstr "%d %B"
+
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "_All events"
+msgid "All Events"
+msgstr "_Mọi sự kiện"
+
+#: src/gui/views/gcal-month-popover.blp:58
 msgid "New Event…"
 msgstr "Sự kiện mới…"
 
-#: src/gui/views/gcal-week-grid.c:576
-msgid "00 AM"
-msgstr "00 AM"
-
-#: src/gui/views/gcal-week-grid.c:579
-msgid "00:00"
-msgstr "00:00"
-
-#: src/gui/views/gcal-week-header.c:472
+#: src/gui/views/gcal-week-header.c:473
 #, c-format
 msgid "Other event"
 msgid_plural "Other %d events"
 msgstr[0] "%d sự kiện khác"
 
-#: src/gui/views/gcal-week-header.c:1000
-#, c-format
-msgid "week %d"
-msgstr "tuần %d"
+#: src/gui/views/gcal-week-view.c:235
+msgid "Hide Additional Events"
+msgstr ""
 
-#: src/utils/gcal-utils.c:1317
+#: src/gui/views/gcal-week-view.c:237
+msgid "Show Additional Events"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1318
+msgid "Modify Multiple Events?"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1319
 msgid ""
 "The event you are trying to modify is recurring. The changes you have "
 "selected should be applied to:"
@@ -1256,20 +1817,234 @@ msgstr ""
 "Sự kiện bạn đang cố gắng sửa đổi sẽ lặp lại. Những thay đổi bạn đã chọn nên "
 "được áp dụng cho:"
 
-#: src/utils/gcal-utils.c:1322
+#: src/utils/gcal-utils.c:1323
 msgid "_Only This Event"
 msgstr "_Chỉ sự kiện này"
 
 #: src/utils/gcal-utils.c:1329
-msgid "_Subsequent events"
+#, fuzzy
+#| msgid "_Subsequent events"
+msgid "_Subsequent Events"
 msgstr "_Sự kiện xảy ra sau"
 
 #: src/utils/gcal-utils.c:1332
-msgid "_All events"
+#, fuzzy
+#| msgid "_All events"
+msgid "_All Events"
 msgstr "_Mọi sự kiện"
 
-#~ msgid "Year view"
-#~ msgstr "Xem năm"
+#. Conferencing
+#: src/utils/gcal-utils.c:1435
+msgid "BlueJeans"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
+msgid "BigBlueButton"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1438
+msgid "Google Meet"
+msgstr "Google Meet"
+
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
+msgid "Jitsi"
+msgstr "Jitsi"
+
+#: src/utils/gcal-utils.c:1441
+#, fuzzy
+#| msgid "Number of Occurrences"
+msgid "Uber Conference"
+msgstr "Số lần xảy ra"
+
+#: src/utils/gcal-utils.c:1442
+msgid "GNOME Meet"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1443
+msgid "Microsoft Teams"
+msgstr "Microsoft Teams"
+
+#: src/utils/gcal-utils.c:1444
+msgid "Whereby"
+msgstr "Whereby"
+
+#: src/utils/gcal-utils.c:1445
+msgid "Webex"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1446
+msgid "Zoom"
+msgstr "Zoom"
+
+#. Map
+#: src/utils/gcal-utils.c:1449
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "View"
+msgid "View Map"
+msgstr "Xem"
+
+#: src/utils/gcal-utils.c:1450
+msgid "OpenStreetMap"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
+#, fuzzy
+#| msgid "Google Meet"
+msgid "Google Maps"
+msgstr "Google Meet"
+
+#: src/utils/gcal-utils.c:1453
+msgid "Bing Maps"
+msgstr ""
+
+#~ msgid "Calendar for GNOME"
+#~ msgstr "Lịch cho Gnome"
+
+#~ msgid ""
+#~ "GNOME Calendar is a simple and beautiful calendar application designed to "
+#~ "perfectly fit the GNOME desktop. By reusing the components which the GNOME "
+#~ "desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
+#~ msgstr ""
+#~ "Lịch GNOME là một ứng dụng lịch đơn giản và đẹp được thiết kế để hoàn toàn "
+#~ "phù hợp với môi trường máy tính để bàn GNOME. Bằng cách tái sử dụng các "
+#~ "thành phần mà máy tính để bàn GNOME được xây dựng trên, Lịch tích hợp độc "
+#~ "đáo với hệ sinh thái GNOME."
+
+#~ msgid ""
+#~ "We aim to find the perfect balance between nicely crafted features and user-"
+#~ "centred usability. No excess, nothing missing. You’ll feel comfortable using"
+#~ " Calendar, like you’ve been using it for ages!"
+#~ msgstr ""
+#~ "Chúng tôi mong muốn tìm sự cân bằng hoàn hảo giữa các tính năng được chế tạo"
+#~ " độc đáo và khả năng sử dụng lấy người dùng làm trung tâm. Không thừa, không"
+#~ " thiếu gì. Bạn sẽ cảm thấy thoải mái khi sử dụng Lịch, giống như bạn đã sử "
+#~ "dụng nó trong nhiều năm!"
+
+#~ msgid "Event editor"
+#~ msgstr "Chỉnh sửa sự kiện"
+
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "Calendar;Event;Reminder;Lịch;Lich;Sự kiện;Su kien;Nhắc;Nhac;"
+
+#~ msgid "Undo"
+#~ msgstr "Hoàn lại"
+
+#~ msgid "Settings"
+#~ msgstr "Cài đặt"
+
+#~ msgid "Calendar name"
+#~ msgstr "Tên lịch"
+
+#~ msgid "Add new events to this calendar by default"
+#~ msgstr "Thêm sự kiện mới vào lịch này theo mặc định"
+
+#~ msgid ""
+#~ "Alternatively, enter the web address of an online calendar you want to "
+#~ "import, or open a supported calendar file."
+#~ msgstr ""
+#~ "Ngoài ra, hãy nhập địa chỉ web của lịch trực tuyến mà bạn muốn nhập hoặc mở "
+#~ "tệp lịch được hỗ trợ."
+
+#~ msgid "Open a File"
+#~ msgstr "Mở tập tin"
+
+#~ msgid "Calendar files"
+#~ msgstr "Các tập tin lịch"
+
+#~ msgid "Cancel"
+#~ msgstr "Thôi"
+
+#~ msgid "Add"
+#~ msgstr "Thêm vào"
+
+#~ msgid "Toggles the sound of the alarm"
+#~ msgstr "Bật/tắt âm thanh cảnh báo"
+
+#~ msgid "Click to select the calendar"
+#~ msgstr "Bấm để chọn lịch"
+
+#~ msgid "Schedule"
+#~ msgstr "Lịch biểu"
+
+#~ msgid "1 hour"
+#~ msgstr "1 giờ"
+
+#~ msgid "1 day"
+#~ msgstr "1 ngày"
+
+#~ msgid "2 days"
+#~ msgstr "2 ngày"
+
+#~ msgid "3 days"
+#~ msgstr "3 ngày"
+
+#~ msgid "1 week"
+#~ msgstr "1 tuần"
+
+#, c-format
+#~ msgid "Last %A"
+#~ msgstr "%A cuối cùng"
+
+#, c-format
+#~ msgid "This %A"
+#~ msgstr "%A này"
+
+#~ msgid "No. of occurrences"
+#~ msgstr "Số lần xảy ra"
+
+#~ msgid "Unnamed event"
+#~ msgstr "Sự kiện 'Không tên'"
+
+#~ msgid "Quit GNOME Calendar"
+#~ msgstr "Thoát khỏi Lịch Gnome"
+
+#~ msgid "The GNOME Project"
+#~ msgstr "Dự án GNOME"
+
+#~ msgid "_Calendars"
+#~ msgstr "Lị_ch"
+
+#~ msgid "Manage Calendars…"
+#~ msgstr "Quản lý lịch…"
+
+#~ msgid "No event information"
+#~ msgstr "Không có thông tin sự kiện"
+
+#~ msgid "Edit…"
+#~ msgstr "Sửa…"
+
+#~ msgctxt "tooltip"
+#~ msgid "Add a new event"
+#~ msgstr "Thêm sự kiện mới"
+
+#~ msgid "_About Calendar"
+#~ msgstr "_Giới thiệu Lịch"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Go back"
+#~ msgstr "Quay lại"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Week view"
+#~ msgstr "Xem tuần"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Month view"
+#~ msgstr "Xem tháng"
+
+#~ msgid "On-going"
+#~ msgstr "Đang diễn ra"
+
+#~ msgid "00 AM"
+#~ msgstr "00 AM"
+
+#~ msgid "00:00"
+#~ msgstr "00:00"
+
+#, c-format
+#~ msgid "week %d"
+#~ msgstr "tuần %d"
 
 #~ msgid "Window position"
 #~ msgstr "Vị trí cửa sổ"
@@ -1283,18 +2058,9 @@ msgstr "_Mọi sự kiện"
 #~ msgid "Use GNOME night light setting to activate night-mode."
 #~ msgstr "Sử dụng cài đặt ánh sáng đêm GNOME để kích hoạt chế độ đêm."
 
-#~ msgid "Year"
-#~ msgstr "Năm"
-
 #~ msgctxt "shortcut window"
 #~ msgid "Year view"
 #~ msgstr "Xem năm"
 
 #~ msgid "%B %d…"
 #~ msgstr "%d %B…"
-
-#~ msgid "%B %d"
-#~ msgstr "%d %B"
-
-#~ msgid "Add Event…"
-#~ msgstr "Thêm sự kiện…"

@@ -19,13 +19,11 @@
 
 #define G_LOG_DOMAIN "GcalWindow"
 
-#include "gcal-window.h"
-#include "config.h"
 #include "gcal-agenda-view.h"
 #include "gcal-calendar-list.h"
 #include "gcal-calendar-management-dialog.h"
 #include "gcal-calendar-navigation-button.h"
-#include "gcal-context.h"
+#include "config.h"
 #include "gcal-date-chooser.h"
 #include "gcal-debug.h"
 #include "gcal-drop-overlay.h"
@@ -36,11 +34,12 @@
 #include "gcal-quick-add-popover.h"
 #include "gcal-search-button.h"
 #include "gcal-sync-indicator.h"
-#include "gcal-timeline-subscriber.h"
 #include "gcal-timeline.h"
+#include "gcal-timeline-subscriber.h"
 #include "gcal-view.h"
 #include "gcal-weather-settings.h"
 #include "gcal-week-view.h"
+#include "gcal-window.h"
 
 #include "importer/gcal-import-dialog.h"
 
@@ -80,21 +79,21 @@
 
 typedef struct
 {
-  gint x;
-  gint y;
-  GcalRange *range;
+  gint                x;
+  gint                y;
+  GcalRange          *range;
 } NewEventData;
 
 typedef struct
 {
-  GcalWindow *window;
-  gchar *uuid;
+  GcalWindow         *window;
+  gchar              *uuid;
 } OpenEditDialogData;
 
 typedef struct
 {
-  GList *ics_files;
-  GList *invalid_files;
+  GList              *ics_files;
+  GList              *invalid_files;
 } FileFilterResult;
 
 struct _GcalWindow
@@ -102,68 +101,69 @@ struct _GcalWindow
   AdwApplicationWindow parent;
 
   /* upper level widgets */
-  GtkWidget *header_bar;
-  AdwToastOverlay *overlay;
-  AdwViewStack *views_stack;
-  GtkWidget *week_view;
-  GtkWidget *month_view;
-  GtkWidget *agenda_view;
-  GtkWidget *date_chooser;
-  GcalSyncIndicator *sync_indicator;
-  GtkWidget *search_button;
+  AdwViewStackPage       *agenda_page;
+  GtkWidget              *header_bar;
+  AdwToastOverlay        *overlay;
+  AdwViewStack           *views_stack;
+  GtkWidget              *week_view;
+  GtkWidget              *month_view;
+  GtkWidget              *agenda_view;
+  GtkWidget              *date_chooser;
+  GcalSyncIndicator      *sync_indicator;
+  GtkWidget              *search_button;
   AdwNavigationSplitView *split_view;
 
   /* header_bar widgets */
-  GtkWidget *calendars_list;
-  GtkWidget *menu_button;
+  GtkWidget          *calendars_list;
+  GtkWidget          *menu_button;
 
   GcalEventEditorDialog *event_editor;
-  GtkWidget *import_dialog;
+  GcalCalendarManagementDialog *calendar_management;
+  GtkWidget             *import_dialog;
 
-  GtkWidget *last_focused_widget;
+  GtkWidget          *last_focused_widget;
 
   /* new event popover widgets */
-  GtkWidget *quick_add_popover;
+  GtkWidget          *quick_add_popover;
 
   /* day, week, month, year, list */
-  GtkWidget *views[N_WEEKDAYS - 1];
-  gboolean subscribed;
+  GtkWidget          *views[N_WEEKDAYS - 1];
+  gboolean            subscribed;
 
-  GcalContext *context;
-  GcalWindowView active_view;
+  GcalWindowView      active_view;
 
-  GDateTime *active_date;
+  GDateTime          *active_date;
 
-  gboolean rtl;
+  gboolean            rtl;
 
   /* states */
-  gboolean new_event_mode;
+  gboolean            new_event_mode;
 
-  NewEventData *event_creation_data;
+  NewEventData       *event_creation_data;
 
-  AdwToast *delete_event_toast;
+  AdwToast           *delete_event_toast;
 
-  gint open_edit_dialog_timeout_id;
+  gint                open_edit_dialog_timeout_id;
 
   /* weather management */
   GcalWeatherSettings *weather_settings;
 
   /* temp to keep event_creation */
-  gboolean open_edit_dialog;
+  gboolean            open_edit_dialog;
 
   /* handler for the searh_view */
-  gint click_outside_handler_id;
+  gint                click_outside_handler_id;
 
   /* CSS */
-  GtkCssProvider *colors_provider;
+  GtkCssProvider     *colors_provider;
 
   /* Window states */
-  gboolean in_key_press;
+  gboolean            in_key_press;
 
   /* File drop */
-  GcalDropOverlay *drop_overlay;
-  AdwStatusPage *drop_status_page;
-  GtkDropTarget *drop_target;
+  GcalDropOverlay    *drop_overlay;
+  AdwStatusPage      *drop_status_page;
+  GtkDropTarget      *drop_target;
 };
 
 enum
@@ -171,16 +171,14 @@ enum
   PROP_0,
   PROP_ACTIVE_DATE,
   PROP_ACTIVE_VIEW,
-  PROP_CONTEXT,
   PROP_NEW_EVENT_MODE,
   N_PROPS
 };
 
 G_DEFINE_TYPE (GcalWindow, gcal_window, ADW_TYPE_APPLICATION_WINDOW)
 
-static GParamSpec *properties[N_PROPS] = {
-  NULL,
-};
+static GParamSpec* properties[N_PROPS] = { NULL, };
+
 
 /*
  * Auxiliary methods
@@ -203,7 +201,7 @@ update_today_action_enabled (GcalWindow *window)
     case GCAL_WINDOW_VIEW_MONTH:
     case GCAL_WINDOW_VIEW_AGENDA:
       enabled = g_date_time_get_year (window->active_date) != g_date_time_get_year (now) ||
-                g_date_time_get_week_of_year (window->active_date) != g_date_time_get_week_of_year (now);
+                g_date_time_get_week_of_year (window->active_date) !=  g_date_time_get_week_of_year (now);
 
       GCAL_TRACE_MSG ("Active date's week is %d, current week is %d",
                       g_date_time_get_week_of_year (window->active_date),
@@ -224,15 +222,12 @@ update_today_action_enabled (GcalWindow *window)
 static void
 focus_last_focused_widget (GcalWindow *self)
 {
-  if (self->last_focused_widget)
-    {
-      gtk_widget_grab_focus (self->last_focused_widget);
-      g_clear_weak_pointer (&self->last_focused_widget);
-    }
+  if (self->last_focused_widget && gtk_widget_grab_focus (self->last_focused_widget))
+    g_clear_weak_pointer (&self->last_focused_widget);
 }
 
-static gchar *
-get_previous_date_icon (GcalWindow *window,
+static gchar*
+get_previous_date_icon (GcalWindow     *window,
                         GcalWindowView *view)
 {
   switch (gcal_view_get_time_direction (GCAL_VIEW (view)))
@@ -248,22 +243,22 @@ get_previous_date_icon (GcalWindow *window,
     }
 }
 
-static gchar *
-get_previous_date_tooltip (GcalWindow *window,
+static gchar*
+get_previous_date_tooltip (GcalWindow  *window,
                            const gchar *view_name)
 {
   if (g_str_equal (view_name, "week"))
-    return g_strdup (_ ("Previous Week"));
+    return g_strdup (_("Previous Week"));
   else if (g_str_equal (view_name, "month"))
-    return g_strdup (_ ("Previous Month"));
+    return g_strdup (_("Previous Month"));
   else if (g_str_equal (view_name, "agenda"))
-    return g_strdup (_ ("Yesterday"));
+    return g_strdup (_("Yesterday"));
   else
     g_assert_not_reached ();
 }
 
-static gchar *
-get_next_date_icon (GcalWindow *window,
+static gchar*
+get_next_date_icon (GcalWindow     *window,
                     GcalWindowView *view)
 {
   switch (gcal_view_get_time_direction (GCAL_VIEW (view)))
@@ -279,16 +274,16 @@ get_next_date_icon (GcalWindow *window,
     }
 }
 
-static gchar *
-get_next_date_tooltip (GcalWindow *window,
+static gchar*
+get_next_date_tooltip (GcalWindow  *window,
                        const gchar *view_name)
 {
   if (g_str_equal (view_name, "week"))
-    return g_strdup (_ ("Next Week"));
+    return g_strdup (_("Next Week"));
   else if (g_str_equal (view_name, "month"))
-    return g_strdup (_ ("Next Month"));
+    return g_strdup (_("Next Month"));
   else if (g_str_equal (view_name, "agenda"))
-    return g_strdup (_ ("Tomorrow"));
+    return g_strdup (_("Tomorrow"));
   else
     g_assert_not_reached ();
 }
@@ -296,15 +291,16 @@ get_next_date_tooltip (GcalWindow *window,
 static void
 maybe_add_subscribers_to_timeline (GcalWindow *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   GcalTimeline *timeline;
 
   if (self->subscribed)
     return;
 
-  timeline = gcal_manager_get_timeline (gcal_context_get_manager (self->context));
+
+  timeline = gcal_manager_get_timeline (gcal_context_get_manager (context));
   gcal_timeline_add_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->week_view));
   gcal_timeline_add_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->month_view));
-  gcal_timeline_add_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->agenda_view));
   gcal_timeline_add_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->date_chooser));
 
   self->subscribed = TRUE;
@@ -312,7 +308,7 @@ maybe_add_subscribers_to_timeline (GcalWindow *self)
 
 static void
 update_active_date (GcalWindow *window,
-                    GDateTime *date)
+                    GDateTime  *date)
 {
   g_autoptr (GDateTime) new_date = NULL;
   g_autofree gchar *new_date_string = NULL;
@@ -345,16 +341,17 @@ update_active_date (GcalWindow *window,
 static void
 recalculate_calendar_colors_css (GcalWindow *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   g_autoptr (GString) css_colors = NULL;
   g_autoptr (GList) calendars = NULL;
   GcalManager *manager;
 
   css_colors = g_string_new (NULL);
-  manager = gcal_context_get_manager (self->context);
+  manager = gcal_context_get_manager (context);
   calendars = gcal_manager_get_calendars (manager);
   for (GList *l = calendars; l; l = l->next)
     {
-      g_autofree gchar *color_str = NULL;
+      g_autofree gchar* color_str = NULL;
       const GdkRGBA *color;
       GcalCalendar *calendar;
       GQuark color_id;
@@ -365,7 +362,10 @@ recalculate_calendar_colors_css (GcalWindow *self)
       color_str = gdk_rgba_to_string (color);
       color_id = g_quark_from_string (color_str);
 
-      g_string_append_printf (css_colors, ".color-%u { --event-bg-color: %s; }\n", color_id, color_str);
+      g_string_append_printf (css_colors, "event.color-%u { background-color: mix(%s, @view_bg_color, 0.75); }\n"
+                             "event.color-%u widget.edge { background-color: %s; }\n"
+                             "event.color-%u.slanted widget.edge, event.color-%u.slanted-start widget.edge { background-color: transparent; }\n",
+                             color_id, color_str, color_id, color_str, color_id, color_id);
     }
 
   gtk_css_provider_load_from_string (self->colors_provider, css_colors->str);
@@ -398,23 +398,23 @@ hide_widget (GtkWidget *widget)
 }
 
 static char *
-content_title (GcalWindow *self,
-               GcalWindowView active_view)
+content_title (GcalWindow     *self,
+               GcalWindowView  active_view)
 {
   /* We check for NULL so we get the right page name during initialization */
   switch (active_view)
     {
     case GCAL_WINDOW_VIEW_WEEK:
-      return g_strdup (_ ("Week"));
+      return g_strdup (_("Week"));
 
     case GCAL_WINDOW_VIEW_MONTH:
-      return g_strdup (_ ("Month"));
+      return g_strdup (_("Month"));
 
     case GCAL_WINDOW_VIEW_AGENDA:
-      return g_strdup (_ ("Agenda"));
+      return g_strdup (_("Agenda"));
 
     default:
-      return g_strdup (_ ("Calendar"));
+      return g_strdup (_("Calendar"));
     }
 }
 
@@ -450,9 +450,9 @@ free_file_slist_full (GSList *files)
 }
 
 static void
-filter_ics_files_thread (GTask *task,
-                         gpointer source_object,
-                         gpointer task_data,
+filter_ics_files_thread (GTask        *task,
+                         gpointer      source_object,
+                         gpointer      task_data,
                          GCancellable *cancellable)
 {
   FileFilterResult *result;
@@ -474,18 +474,18 @@ filter_ics_files_thread (GTask *task,
   g_task_return_pointer (task, result, NULL);
 }
 
-static FileFilterResult *
-filter_ics_files_finish (GAsyncResult *result,
-                         GError **error)
+static FileFilterResult*
+filter_ics_files_finish (GAsyncResult  *result,
+                         GError       **error)
 {
   g_return_val_if_fail (g_task_is_valid (result, NULL), NULL);
   return g_task_propagate_pointer (G_TASK (result), error);
 }
 
 static void
-filter_ics_files (GcalWindow *self,
-                  GSList *files,
-                  GAsyncReadyCallback callback)
+filter_ics_files (GcalWindow          *self,
+                  GSList              *files,
+                  GAsyncReadyCallback  callback)
 {
   g_autoslist (GFile) files_copy = NULL;
   g_autoptr (GTask) task = NULL;
@@ -522,25 +522,55 @@ switch_prev_view (GcalWindow *self)
   update_active_date (self, previous_date);
 }
 
+static void
+add_or_remove_agenda_view_to_timeline (GcalWindow *self)
+{
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+  GcalTimeline *timeline = gcal_manager_get_timeline (gcal_context_get_manager (context));
+
+  if (adw_view_stack_page_get_visible (self->agenda_page))
+    gcal_timeline_add_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->agenda_view));
+  else
+    gcal_timeline_remove_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->agenda_view));
+}
+
 /*
  * Callbacks
  */
 
 static void
+on_agenda_page_visible_changed_cb (AdwViewStackPage *agenda_page,
+                                   GParamSpec       *pspec,
+                                   GcalWindow       *self)
+{
+  g_assert (GCAL_IS_WINDOW (self));
+
+  add_or_remove_agenda_view_to_timeline (self);
+}
+
+static void
+event_editor_closed_cb (GcalEventEditorDialog *dialog,
+                        GcalWindow            *self)
+{
+  g_assert (GCAL_IS_WINDOW (self));
+
+  focus_last_focused_widget (self);
+}
+
+static void
 on_show_calendars_action_activated (GSimpleAction *action,
-                                    GVariant *param,
-                                    gpointer user_data)
+                                    GVariant      *param,
+                                    gpointer       user_data)
 {
   GcalWindow *self = GCAL_WINDOW (user_data);
-  GcalCalendarManagementDialog *dialog = gcal_calendar_management_dialog_new (self->context);
 
-  adw_dialog_present (ADW_DIALOG (dialog), GTK_WIDGET (self));
+  adw_dialog_present (ADW_DIALOG (self->calendar_management), GTK_WIDGET (self));
 }
 
 static void
 on_view_action_activated (GSimpleAction *action,
-                          GVariant *param,
-                          gpointer user_data)
+                          GVariant      *param,
+                          gpointer       user_data)
 {
   GcalWindow *window = GCAL_WINDOW (user_data);
   gint32 view;
@@ -570,20 +600,20 @@ on_view_action_activated (GSimpleAction *action,
 
 static void
 on_back_button_pressed_cb (GtkGestureClick *gesture_click,
-                           gint n_press,
-                           gdouble x,
-                           gdouble y,
-                           gpointer *user_data)
+                           gint             n_press,
+                           gdouble          x,
+                           gdouble          y,
+                           gpointer        *user_data)
 {
   switch_prev_view (GCAL_WINDOW (user_data));
 }
 
 static void
 on_forward_button_pressed_cb (GtkGestureClick *gesture_click,
-                              gint n_press,
-                              gdouble x,
-                              gdouble y,
-                              gpointer *user_data)
+                              gint             n_press,
+                              gdouble          x,
+                              gdouble          y,
+                              gpointer        *user_data)
 {
 
   switch_next_view (GCAL_WINDOW (user_data));
@@ -591,17 +621,18 @@ on_forward_button_pressed_cb (GtkGestureClick *gesture_click,
 
 static void
 on_window_next_date_activated_cb (GSimpleAction *action,
-                                  GVariant *param,
-                                  gpointer user_data)
+                                  GVariant      *param,
+                                  gpointer       user_data)
 {
   switch_next_view (GCAL_WINDOW (user_data));
 }
 
 static void
 on_window_new_event_cb (GSimpleAction *action,
-                        GVariant *param,
-                        gpointer user_data)
+                        GVariant      *param,
+                        gpointer       user_data)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   g_autoptr (ECalComponent) comp = NULL;
   g_autoptr (GDateTime) start = NULL;
   g_autoptr (GDateTime) end = NULL;
@@ -617,19 +648,18 @@ on_window_new_event_cb (GSimpleAction *action,
                                0, 0, 0);
   end = g_date_time_add_days (start, 1);
 
-  manager = gcal_context_get_manager (self->context);
+  manager = gcal_context_get_manager (context);
   comp = build_component_from_details ("", start, end);
   default_calendar = gcal_manager_get_default_calendar (manager);
   event = gcal_event_new (default_calendar, comp, NULL);
 
-  adw_dialog_present (ADW_DIALOG (self->event_editor), GTK_WIDGET (self));
-  gcal_event_editor_dialog_set_event (self->event_editor, event, TRUE);
+  gcal_event_editor_dialog_present_event (self->event_editor, GTK_WIDGET (self), event, TRUE);
 }
 
 static void
 on_window_open_date_time_settings_cb (GSimpleAction *action,
-                                      GVariant *param,
-                                      gpointer user_data)
+                                      GVariant      *param,
+                                      gpointer       user_data)
 {
   GDBusConnection *connection = g_application_get_dbus_connection (g_application_get_default ());
 
@@ -638,8 +668,8 @@ on_window_open_date_time_settings_cb (GSimpleAction *action,
 
 static void
 on_window_open_online_accounts_cb (GSimpleAction *action,
-                                   GVariant *param,
-                                   gpointer user_data)
+                                   GVariant      *param,
+                                   gpointer       user_data)
 {
   GDBusConnection *connection = g_application_get_dbus_connection (g_application_get_default ());
 
@@ -648,16 +678,16 @@ on_window_open_online_accounts_cb (GSimpleAction *action,
 
 static void
 on_window_previous_date_activated_cb (GSimpleAction *action,
-                                      GVariant *param,
-                                      gpointer user_data)
+                                      GVariant      *param,
+                                      gpointer       user_data)
 {
   switch_prev_view (GCAL_WINDOW (user_data));
 }
 
 static void
 on_window_today_activated_cb (GSimpleAction *action,
-                              GVariant *param,
-                              gpointer user_data)
+                              GVariant      *param,
+                              gpointer       user_data)
 {
   g_autoptr (GDateTime) today = NULL;
   GcalWindow *self;
@@ -670,8 +700,8 @@ on_window_today_activated_cb (GSimpleAction *action,
 
 static void
 on_window_undo_delete_event_cb (GSimpleAction *action,
-                                GVariant *param,
-                                gpointer user_data)
+                                GVariant      *param,
+                                gpointer       user_data)
 {
   g_autoptr (GList) widgets = NULL;
   GcalRecurrenceModType modifier;
@@ -702,12 +732,38 @@ on_window_undo_delete_event_cb (GSimpleAction *action,
   GCAL_EXIT;
 }
 
+/* During breakpoint transitions, pages may be shown or hidden in any order. */
+static gboolean
+desktop_views_available (GcalWindow *self)
+{
+  return self->views[GCAL_WINDOW_VIEW_MONTH] &&
+         self->views[GCAL_WINDOW_VIEW_WEEK] &&
+         self->agenda_page &&
+         !adw_view_stack_page_get_visible (self->agenda_page) &&
+         adw_view_stack_page_get_visible (adw_view_stack_get_page (self->views_stack, self->month_view)) &&
+         adw_view_stack_page_get_visible (adw_view_stack_get_page (self->views_stack, self->week_view));
+}
+
 static void
 on_breakpoint_changed (GObject *object,
                        GParamSpec *pspec,
                        GcalWindow *window)
 {
   gint32 view = window->active_view;
+
+  if (!window->views[GCAL_WINDOW_VIEW_MONTH])
+    return;
+
+  /* Returning to a wide layout restores the user's last desktop view. */
+  if (desktop_views_available (window))
+    {
+      GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+      view = g_settings_get_enum (gcal_context_get_settings (context), "active-view");
+
+      /* Older versions could have persisted the temporary Agenda view. */
+      if (view != GCAL_WINDOW_VIEW_WEEK && view != GCAL_WINDOW_VIEW_MONTH)
+        view = GCAL_WINDOW_VIEW_MONTH;
+    }
 
   while (!adw_view_stack_page_get_visible (adw_view_stack_get_page (window->views_stack, window->views[view])))
     {
@@ -729,16 +785,18 @@ on_breakpoint_changed (GObject *object,
 }
 
 static void
-view_changed (GObject *object,
+view_changed (GObject    *object,
               GParamSpec *pspec,
-              gpointer user_data)
+              gpointer    user_data)
 {
   GcalWindow *window;
   GEnumClass *eklass;
   GEnumValue *eval;
   GcalWindowView view_type;
+  GcalWindowView previous_view;
 
   window = GCAL_WINDOW (user_data);
+  previous_view = window->active_view;
 
   /* XXX: this is the destruction process */
   if (!gtk_widget_get_visible (GTK_WIDGET (window->views_stack)))
@@ -760,13 +818,27 @@ view_changed (GObject *object,
   g_type_class_unref (eklass);
 
   window->active_view = view_type;
+
+  /* Save only desktop selections, never the automatic Agenda fallback or
+   * the intermediate selection when the Agenda page disappears. */
+  if (previous_view != GCAL_WINDOW_VIEW_AGENDA &&
+      view_type != GCAL_WINDOW_VIEW_AGENDA &&
+      desktop_views_available (window))
+    {
+      GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+      GSettings *settings = gcal_context_get_settings (context);
+
+      if (g_settings_get_enum (settings, "active-view") != (gint) view_type)
+        g_settings_set_enum (settings, "active-view", view_type);
+    }
+
   update_today_action_enabled (window);
   g_object_notify_by_pspec (G_OBJECT (user_data), properties[PROP_ACTIVE_VIEW]);
 }
 
 static void
 set_new_event_mode (GcalWindow *window,
-                    gboolean enabled)
+                    gboolean    enabled)
 {
   GCAL_ENTRY;
 
@@ -791,10 +863,10 @@ set_new_event_mode (GcalWindow *window,
 
 /* new-event interaction: second variant */
 static void
-show_new_event_widget (GcalView *view,
-                       GcalRange *range,
-                       gdouble x,
-                       gdouble y,
+show_new_event_widget (GcalView   *view,
+                       GcalRange  *range,
+                       gdouble     x,
+                       gdouble     y,
                        GcalWindow *window)
 {
   graphene_point_t p;
@@ -851,25 +923,25 @@ show_new_event_widget (GcalView *view,
 
 static void
 close_new_event_widget (GtkButton *button,
-                        gpointer user_data)
+                        gpointer   user_data)
 {
   set_new_event_mode (GCAL_WINDOW (user_data), FALSE);
 }
 
 static void
 edit_event (GcalQuickAddPopover *popover,
-            GcalEvent *event,
-            GcalWindow *self)
+            GcalEvent           *event,
+            GcalWindow          *self)
 {
-  adw_dialog_present (ADW_DIALOG (self->event_editor), GTK_WIDGET (self));
-  gcal_event_editor_dialog_set_event (self->event_editor, event, TRUE);
+  gcal_event_editor_dialog_present_event (self->event_editor, GTK_WIDGET (self), event, TRUE);
 }
 
 static void
-create_event_detailed_cb (GcalView *view,
-                          GcalRange *range,
+create_event_detailed_cb (GcalView   *view,
+                          GcalRange  *range,
                           GcalWindow *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   g_autoptr (GDateTime) range_start = NULL;
   g_autoptr (GDateTime) range_end = NULL;
   GcalCalendar *default_calendar;
@@ -877,23 +949,22 @@ create_event_detailed_cb (GcalView *view,
   ECalComponent *comp;
   GcalEvent *event;
 
-  manager = gcal_context_get_manager (self->context);
+  manager = gcal_context_get_manager (context);
   range_start = gcal_range_get_start (range);
   range_end = gcal_range_get_end (range);
   comp = build_component_from_details ("", range_start, range_end);
   default_calendar = gcal_manager_get_default_calendar (manager);
   event = gcal_event_new (default_calendar, comp, NULL);
 
-  adw_dialog_present (ADW_DIALOG (self->event_editor), GTK_WIDGET (self));
-  gcal_event_editor_dialog_set_event (self->event_editor, event, TRUE);
+  gcal_event_editor_dialog_present_event (self->event_editor, GTK_WIDGET (self), event, TRUE);
 
   g_clear_object (&comp);
 }
 
 static void
-event_preview_cb (GcalEventWidget *event_widget,
-                  GcalEventPreviewAction action,
-                  gpointer user_data)
+event_preview_cb (GcalEventWidget        *event_widget,
+                  GcalEventPreviewAction  action,
+                  gpointer                user_data)
 {
   GcalWindow *self = GCAL_WINDOW (user_data);
   GcalEvent *event;
@@ -902,8 +973,7 @@ event_preview_cb (GcalEventWidget *event_widget,
     {
     case GCAL_EVENT_PREVIEW_ACTION_EDIT:
       event = gcal_event_widget_get_event (event_widget);
-      adw_dialog_present (ADW_DIALOG (self->event_editor), GTK_WIDGET (self));
-      gcal_event_editor_dialog_set_event (self->event_editor, event, FALSE);
+      gcal_event_editor_dialog_present_event (self->event_editor, GTK_WIDGET (self), event, FALSE);
       break;
 
     case GCAL_EVENT_PREVIEW_ACTION_NONE:
@@ -919,7 +989,7 @@ day_selected (GcalWindow *self)
   update_active_date (self, gcal_view_get_date (GCAL_VIEW (self->date_chooser)));
 }
 
-static GtkWidget *
+static GtkWidget*
 find_first_focusable_widget (GtkWidget *widget)
 {
   GtkWidget *aux = widget;
@@ -932,9 +1002,9 @@ find_first_focusable_widget (GtkWidget *widget)
 }
 
 static void
-event_activated (GcalView *view,
+event_activated (GcalView        *view,
                  GcalEventWidget *event_widget,
-                 gpointer user_data)
+                 gpointer         user_data)
 {
   GcalWindow *self = GCAL_WINDOW (user_data);
 
@@ -944,9 +1014,10 @@ event_activated (GcalView *view,
 }
 
 static void
-on_toast_dismissed_cb (AdwToast *toast,
+on_toast_dismissed_cb (AdwToast   *toast,
                        GcalWindow *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   GcalRecurrenceModType modifier;
   GcalManager *manager;
   GcalEvent *event;
@@ -955,9 +1026,9 @@ on_toast_dismissed_cb (AdwToast *toast,
 
   /* If we undid the removal, the stored toast is gone at this point */
   if (!self->delete_event_toast)
-    GCAL_RETURN ();
+    GCAL_RETURN();
 
-  manager = gcal_context_get_manager (self->context);
+  manager = gcal_context_get_manager (context);
   event = g_object_get_data (G_OBJECT (toast), "event");
   modifier = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (toast), "modifier"));
 
@@ -971,9 +1042,9 @@ on_toast_dismissed_cb (AdwToast *toast,
 
 static void
 on_event_editor_dialog_remove_event_cb (GcalEventEditorDialog *edit_dialog,
-                                        GcalEvent *event,
-                                        GcalRecurrenceModType modifier,
-                                        GcalWindow *self)
+                                        GcalEvent             *event,
+                                        GcalRecurrenceModType  modifier,
+                                        GcalWindow            *self)
 {
   g_autoptr (AdwToast) toast = NULL;
   g_autoptr (GList) widgets = NULL;
@@ -989,9 +1060,9 @@ on_event_editor_dialog_remove_event_cb (GcalEventEditorDialog *edit_dialog,
     adw_toast_dismiss (self->delete_event_toast);
   self->delete_event_toast = NULL;
 
-  toast = adw_toast_new (has_deleted_event ? _ ("Another event deleted") : _ ("Event deleted"));
+  toast = adw_toast_new (has_deleted_event ? _("Another event deleted") : _("Event deleted"));
   adw_toast_set_timeout (toast, 5);
-  adw_toast_set_button_label (toast, _ ("_Undo"));
+  adw_toast_set_button_label (toast, _("_Undo"));
   adw_toast_set_action_name (toast, "win.undo-delete-event");
   g_object_set_data_full (G_OBJECT (toast), "event", g_object_ref (event), g_object_unref);
   g_object_set_data (G_OBJECT (toast), "modifier", GINT_TO_POINTER (modifier));
@@ -1015,8 +1086,8 @@ on_event_editor_dialog_remove_event_cb (GcalEventEditorDialog *edit_dialog,
 
 static gboolean
 on_drop_target_accept_cb (GtkDropTarget *target,
-                          GdkDrop *drop,
-                          gpointer user_data)
+                          GdkDrop       *drop,
+                          gpointer       user_data)
 {
   GdkDrag *drag;
   GdkContentFormats *formats;
@@ -1031,12 +1102,12 @@ on_drop_target_accept_cb (GtkDropTarget *target,
 }
 
 static void
-on_ics_files_filtered_cb (GObject *source_object,
+on_ics_files_filtered_cb (GObject      *source_object,
                           GAsyncResult *result,
-                          gpointer data)
+                          gpointer      data)
 {
   g_autoptr (GError) error = NULL;
-  g_autofree gchar *toast_title = NULL;
+  g_autofree gchar* toast_title = NULL;
   AdwToast *error_toast = NULL;
   GcalWindow *self;
   FileFilterResult *filter_result;
@@ -1054,12 +1125,12 @@ on_ics_files_filtered_cb (GObject *source_object,
     {
       if (filter_result->invalid_files->next)
         {
-          toast_title = g_strdup (_ ("Could not import some files: Not ICS files"));
+          toast_title = g_strdup(_("Could not import some files: Not ICS files"));
         }
       else
         {
           g_autofree gchar *basename = g_file_get_basename (filter_result->invalid_files->data);
-          toast_title = g_strdup_printf (_ ("Could not import “%s”: Not an ICS file"), basename);
+          toast_title = g_strdup_printf (_("Could not import “%s”: Not an ICS file"), basename);
         }
       error_toast = adw_toast_new (toast_title);
     }
@@ -1068,10 +1139,10 @@ on_ics_files_filtered_cb (GObject *source_object,
     {
       g_clear_pointer (&self->import_dialog, gtk_widget_unparent);
 
-      self->import_dialog = gcal_import_dialog_new_for_file_list (self->context, filter_result->ics_files);
+      self->import_dialog = gcal_import_dialog_new_for_file_list (filter_result->ics_files);
       adw_dialog_present (ADW_DIALOG (self->import_dialog), GTK_WIDGET (self));
 
-      g_object_add_weak_pointer (G_OBJECT (self->import_dialog), (gpointer *) &self->import_dialog);
+      g_object_add_weak_pointer (G_OBJECT (self->import_dialog), (gpointer *)&self->import_dialog);
 
       if (error_toast)
         gcal_import_dialog_add_toast (GCAL_IMPORT_DIALOG (self->import_dialog), error_toast);
@@ -1087,10 +1158,10 @@ on_ics_files_filtered_cb (GObject *source_object,
 
 static gboolean
 on_drop_target_drop_cb (GtkDropTarget *target,
-                        const GValue *value,
-                        gdouble x,
-                        gdouble y,
-                        gpointer user_data)
+                        const GValue  *value,
+                        gdouble        x,
+                        gdouble        y,
+                        gpointer       user_data)
 {
   g_autoptr (GSList) files = NULL;
   GdkFileList *file_list;
@@ -1133,6 +1204,7 @@ schedule_open_edit_dialog_by_uuid (OpenEditDialogData *edit_dialog_data)
   return G_SOURCE_CONTINUE;
 }
 
+
 /*
  * GObject overrides
  */
@@ -1152,8 +1224,6 @@ gcal_window_finalize (GObject *object)
       g_clear_pointer (&window->event_creation_data, g_free);
     }
 
-  g_clear_object (&window->context);
-
   gcal_clear_date_time (&window->active_date);
 
   g_clear_object (&window->colors_provider);
@@ -1166,12 +1236,13 @@ gcal_window_finalize (GObject *object)
 static void
 gcal_window_dispose (GObject *object)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   GcalTimeline *timeline;
   GcalWindow *self;
 
   self = GCAL_WINDOW (object);
 
-  timeline = gcal_manager_get_timeline (gcal_context_get_manager (self->context));
+  timeline = gcal_manager_get_timeline (gcal_context_get_manager (context));
   gcal_timeline_remove_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->week_view));
   gcal_timeline_remove_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->month_view));
   gcal_timeline_remove_subscriber (timeline, GCAL_TIMELINE_SUBSCRIBER (self->agenda_view));
@@ -1191,6 +1262,7 @@ gcal_window_dispose (GObject *object)
 static void
 gcal_window_constructed (GObject *object)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   GcalWindow *self;
   GSettings *settings;
   gboolean maximized;
@@ -1202,9 +1274,10 @@ gcal_window_constructed (GObject *object)
   self = GCAL_WINDOW (object);
 
   G_OBJECT_CLASS (gcal_window_parent_class)->constructed (object);
+  gtk_window_set_icon_name (GTK_WINDOW (self), APPLICATION_ID);
 
   /* Load saved geometry *after* the construct-time properties are set */
-  settings = gcal_context_get_settings (self->context);
+  settings = gcal_context_get_settings (context);
 
   maximized = g_settings_get_boolean (settings, "window-maximized");
   g_settings_get (settings, "window-size", "(ii)", &width, &height);
@@ -1214,25 +1287,10 @@ gcal_window_constructed (GObject *object)
   if (maximized)
     gtk_window_maximize (GTK_WINDOW (self));
 
-  /*
-   * FIXME: this is a hack around the issue that happens when trying to bind
-   * these properties using the GtkBuilder .ui file.
-   */
-  g_object_bind_property (self, "context", self->calendars_list, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->weather_settings, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->week_view, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->month_view, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->agenda_view, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->date_chooser, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->event_editor, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->quick_add_popover, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->sync_indicator, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  g_object_bind_property (self, "context", self->search_button, "context", G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-
   /* CSS */
   load_css_providers (self);
 
-  g_object_connect (gcal_context_get_manager (self->context),
+  g_object_connect (gcal_context_get_manager (context),
                     "swapped-object-signal::calendar-added", recalculate_calendar_colors_css, self,
                     "swapped-object-signal::calendar-changed", recalculate_calendar_colors_css, self,
                     "swapped-object-signal::calendar-removed", recalculate_calendar_colors_css, self,
@@ -1243,10 +1301,10 @@ gcal_window_constructed (GObject *object)
 }
 
 static void
-gcal_window_set_property (GObject *object,
-                          guint property_id,
+gcal_window_set_property (GObject      *object,
+                          guint         property_id,
                           const GValue *value,
-                          GParamSpec *pspec)
+                          GParamSpec   *pspec)
 {
   GcalWindow *self = GCAL_WINDOW (object);
 
@@ -1255,9 +1313,22 @@ gcal_window_set_property (GObject *object,
   switch (property_id)
     {
     case PROP_ACTIVE_VIEW:
-      self->active_view = g_value_get_enum (value);
-      adw_view_stack_set_visible_child (self->views_stack, self->views[self->active_view]);
-      break;
+      {
+        GcalWindowView view = g_value_get_enum (value);
+
+        /* Treat a legacy saved Agenda value as Month. Do not select a
+         * hidden desktop page while the narrow layout is active. */
+        if (view != GCAL_WINDOW_VIEW_WEEK && view != GCAL_WINDOW_VIEW_MONTH)
+          view = GCAL_WINDOW_VIEW_MONTH;
+
+        if (self->views[view] &&
+            adw_view_stack_page_get_visible (adw_view_stack_get_page (self->views_stack, self->views[view])))
+          {
+            self->active_view = view;
+            adw_view_stack_set_visible_child (self->views_stack, self->views[view]);
+          }
+        break;
+      }
 
     case PROP_ACTIVE_DATE:
       update_active_date (GCAL_WINDOW (object), g_value_get_boxed (value));
@@ -1265,18 +1336,6 @@ gcal_window_set_property (GObject *object,
 
     case PROP_NEW_EVENT_MODE:
       set_new_event_mode (GCAL_WINDOW (object), g_value_get_boolean (value));
-      break;
-
-    case PROP_CONTEXT:
-      g_assert (self->context == NULL);
-      self->context = g_value_dup_object (value);
-
-      g_settings_bind (gcal_context_get_settings (self->context),
-                       "active-view",
-                       self,
-                       "active-view",
-                       G_SETTINGS_BIND_SET | G_SETTINGS_BIND_GET);
-
       break;
 
     default:
@@ -1287,9 +1346,9 @@ gcal_window_set_property (GObject *object,
 }
 
 static void
-gcal_window_get_property (GObject *object,
-                          guint property_id,
-                          GValue *value,
+gcal_window_get_property (GObject    *object,
+                          guint       property_id,
+                          GValue     *value,
                           GParamSpec *pspec)
 {
   GcalWindow *self = GCAL_WINDOW (object);
@@ -1308,14 +1367,11 @@ gcal_window_get_property (GObject *object,
       g_value_set_boolean (value, self->new_event_mode);
       break;
 
-    case PROP_CONTEXT:
-      g_value_set_object (value, self->context);
-      break;
-
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
     }
 }
+
 
 /*
  * GtkWidget overrides
@@ -1324,6 +1380,7 @@ gcal_window_get_property (GObject *object,
 static void
 gcal_window_unmap (GtkWidget *widget)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   GcalWindow *self;
   GSettings *settings;
   gint height;
@@ -1332,7 +1389,7 @@ gcal_window_unmap (GtkWidget *widget)
   GCAL_ENTRY;
 
   self = GCAL_WINDOW (widget);
-  settings = gcal_context_get_settings (self->context);
+  settings = gcal_context_get_settings (context);
 
   gtk_window_get_default_size (GTK_WINDOW (self), &width, &height);
 
@@ -1344,12 +1401,6 @@ gcal_window_unmap (GtkWidget *widget)
   GCAL_EXIT;
 }
 
-/**
- * Initializes the class, its properties, lifecycle handlers, template resource,
- * template children, and template callbacks.
- *
- * @param klass Class to initialize.
- */
 static void
 gcal_window_class_init (GcalWindowClass *klass)
 {
@@ -1361,6 +1412,7 @@ gcal_window_class_init (GcalWindowClass *klass)
   g_type_ensure (GCAL_TYPE_CALENDAR_NAVIGATION_BUTTON);
   g_type_ensure (GCAL_TYPE_DATE_CHOOSER);
   g_type_ensure (GCAL_TYPE_EVENT_EDITOR_DIALOG);
+  g_type_ensure (GCAL_TYPE_CALENDAR_MANAGEMENT_DIALOG);
   g_type_ensure (GCAL_TYPE_MANAGER);
   g_type_ensure (GCAL_TYPE_MONTH_VIEW);
   g_type_ensure (GCAL_TYPE_QUICK_ADD_POPOVER);
@@ -1380,6 +1432,7 @@ gcal_window_class_init (GcalWindowClass *klass)
   widget_class = GTK_WIDGET_CLASS (klass);
   widget_class->unmap = gcal_window_unmap;
 
+
   properties[PROP_ACTIVE_DATE] = g_param_spec_boxed ("active-date",
                                                      "Date",
                                                      "The active/selected date",
@@ -1393,12 +1446,6 @@ gcal_window_class_init (GcalWindowClass *klass)
                                                     GCAL_WINDOW_VIEW_MONTH,
                                                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
-  properties[PROP_CONTEXT] = g_param_spec_object ("context",
-                                                  "Context",
-                                                  "Context",
-                                                  GCAL_TYPE_CONTEXT,
-                                                  G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
   properties[PROP_NEW_EVENT_MODE] = g_param_spec_boolean ("new-event-mode",
                                                           "New Event mode",
                                                           "Whether the window is in new-event-mode or not",
@@ -1411,9 +1458,11 @@ gcal_window_class_init (GcalWindowClass *klass)
 
   /* widgets */
   gtk_widget_class_bind_template_child (widget_class, GcalWindow, agenda_view);
+  gtk_widget_class_bind_template_child (widget_class, GcalWindow, agenda_page);
   gtk_widget_class_bind_template_child (widget_class, GcalWindow, calendars_list);
   gtk_widget_class_bind_template_child (widget_class, GcalWindow, date_chooser);
   gtk_widget_class_bind_template_child (widget_class, GcalWindow, event_editor);
+  gtk_widget_class_bind_template_child (widget_class, GcalWindow, calendar_management);
   gtk_widget_class_bind_template_child (widget_class, GcalWindow, header_bar);
   gtk_widget_class_bind_template_child (widget_class, GcalWindow, menu_button);
   gtk_widget_class_bind_template_child (widget_class, GcalWindow, month_view);
@@ -1459,16 +1508,17 @@ gcal_window_class_init (GcalWindowClass *klass)
 static void
 gcal_window_init (GcalWindow *self)
 {
+  GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   static const GActionEntry actions[] = {
-    { "change-view", on_view_action_activated, "i" },
-    { "next-date", on_window_next_date_activated_cb },
-    { "new-event", on_window_new_event_cb },
-    { "open-date-time-settings", on_window_open_date_time_settings_cb },
-    { "open-online-accounts", on_window_open_online_accounts_cb },
-    { "previous-date", on_window_previous_date_activated_cb },
-    { "show-calendars", on_show_calendars_action_activated },
-    { "today", on_window_today_activated_cb },
-    { "undo-delete-event", on_window_undo_delete_event_cb },
+    {"change-view", on_view_action_activated, "i" },
+    {"next-date", on_window_next_date_activated_cb },
+    {"new-event", on_window_new_event_cb },
+    {"open-date-time-settings", on_window_open_date_time_settings_cb },
+    {"open-online-accounts", on_window_open_online_accounts_cb },
+    {"previous-date", on_window_previous_date_activated_cb },
+    {"show-calendars", on_show_calendars_action_activated },
+    {"today", on_window_today_activated_cb },
+    {"undo-delete-event", on_window_undo_delete_event_cb },
   };
 
   /* Setup actions */
@@ -1494,9 +1544,18 @@ gcal_window_init (GcalWindow *self)
 
   GType drop_types[] = { GDK_TYPE_FILE_LIST };
   gtk_drop_target_set_gtypes (self->drop_target, drop_types,
-                              G_N_ELEMENTS (drop_types));
+                              G_N_ELEMENTS(drop_types));
 
-  gcal_drop_overlay_set_drop_target (self->drop_overlay, self->drop_target);
+  gcal_drop_overlay_set_drop_target(self->drop_overlay, self->drop_target);
+  g_signal_connect_object (self->event_editor, "closed", G_CALLBACK (event_editor_closed_cb), self, 0);
+
+  g_settings_bind (gcal_context_get_settings (context),
+                   "active-view",
+                   self,
+                   "active-view",
+                   G_SETTINGS_BIND_GET);
+
+  g_signal_connect (self->agenda_page, "notify::visible", G_CALLBACK (on_agenda_page_visible_changed_cb), self);
 }
 
 /**
@@ -1508,13 +1567,12 @@ gcal_window_init (GcalWindow *self)
  *
  * Returns: (transfer full): a #GcalWindow
  */
-GtkWidget *
+GtkWidget*
 gcal_window_new_with_date (GcalApplication *app,
-                           GDateTime *date)
+                           GDateTime       *date)
 {
   return g_object_new (GCAL_TYPE_WINDOW,
                        "application", GTK_APPLICATION (app),
-                       "context", gcal_application_get_context (app),
                        "active-date", date,
                        NULL);
 }
@@ -1529,7 +1587,7 @@ gcal_window_new_with_date (GcalApplication *app,
  * triggering the search.
  */
 void
-gcal_window_set_search_query (GcalWindow *self,
+gcal_window_set_search_query (GcalWindow  *self,
                               const gchar *query)
 {
   g_return_if_fail (GCAL_IS_WINDOW (self));
@@ -1546,7 +1604,7 @@ gcal_window_set_search_query (GcalWindow *self,
  * open the event, it waits for 2 seconds before trying again.
  */
 void
-gcal_window_open_event_by_uuid (GcalWindow *self,
+gcal_window_open_event_by_uuid (GcalWindow  *self,
                                 const gchar *uuid)
 {
   GList *widgets;
@@ -1575,16 +1633,16 @@ gcal_window_open_event_by_uuid (GcalWindow *self,
 }
 
 void
-gcal_window_import_files (GcalWindow *self,
-                          GFile **files,
-                          gint n_files)
+gcal_window_import_files (GcalWindow  *self,
+                          GFile      **files,
+                          gint         n_files)
 {
   g_return_if_fail (GCAL_IS_WINDOW (self));
 
   g_clear_pointer (&self->import_dialog, gtk_widget_unparent);
 
-  self->import_dialog = gcal_import_dialog_new_for_files (self->context, files, n_files);
+  self->import_dialog = gcal_import_dialog_new_for_files (files, n_files);
   adw_dialog_present (ADW_DIALOG (self->import_dialog), GTK_WIDGET (self));
 
-  g_object_add_weak_pointer (G_OBJECT (self->import_dialog), (gpointer *) &self->import_dialog);
+  g_object_add_weak_pointer (G_OBJECT (self->import_dialog), (gpointer *)&self->import_dialog);
 }
