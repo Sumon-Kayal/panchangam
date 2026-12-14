@@ -24,21 +24,21 @@ distributed independently — not an official Linux Mint or GNOME project.
 
 ## Project scope and maintenance
 
-Panchangam serves users remaining on Linux Mint 22.x as the Mint team develops its newer calendar, Clockenstein. The project focuses on security, stability and compatible backports rather than chasing each new GNOME release. Mint 22.x is supported upstream until April 2029; CE maintenance is best-effort, not a guaranteed support contract. See [SUPPORT.md](SUPPORT.md) for the supported releases, exclusions and lifecycle policy.
+Panchangam serves users remaining on Linux Mint 22.x as the Mint team develops its newer calendar, Clockenstein. The project focuses on security, stability and compatible backports rather than chasing each new GNOME release. Mint 22.x is supported upstream until April 2029; Panchangam maintenance is best-effort, not a guaranteed support contract. See [SUPPORT.md](SUPPORT.md) for the supported releases, exclusions and lifecycle policy.
 
 ## How this compares
 
 |                                  | Linux Mint's `gnome-calendar` | GNOME Calendar (stock) | Panchangam                                                                         |
 | -------------------------------- | ----------------------------- | ---------------------- | ---------------------------------------------------------------------------------------- |
-| Based on                         | GNOME Calendar 48             | GNOME Calendar 50      | GNOME Calendar 50                                                                        |
+| Based on                         | GNOME Calendar 48             | GNOME Calendar 50      | GNOME Calendar 51                                                                        |
 | Linux Mint's compatibility patch | Yes                           | No                     | Yes                                                                                      |
 | Branding                         | Stock GNOME                   | Stock GNOME            | Mint-branded, Mint-Y-Dark icon                                                           |
 | Official Mint project            | Yes                           | —                       | No — independent/community                                                               |
 | Where to get it                  | Mint's own repos              | GNOME / Flathub        | This project's [Releases page](https://github.com/Sumon-Kayal/mint-calendar-ce/releases) |
 
 In short: Panchangam brings the newer GNOME Calendar 51 feature base to Linux Mint 22,
-carries forward Linux Mint's compatibility work, and packages it independently under Mint
-Calendar CE branding.
+carries forward Linux Mint's compatibility work, and packages it independently under the Panchangam
+name.
 
 ## What's new in v1.5
 
