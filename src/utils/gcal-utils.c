@@ -325,7 +325,11 @@ read_first_weekday_from_portal (gint *out_first_weekday)
 
       if (error)
         {
-          g_warning ("Failed to load portals: %s. Aborting...", error->message);
+          if (g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_SERVICE_UNKNOWN) ||
+              g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_NAME_HAS_NO_OWNER))
+            g_debug ("Settings portal unavailable; using locale first weekday: %s", error->message);
+          else
+            g_warning ("Failed to load settings portal; using locale first weekday: %s", error->message);
           goto out;
         }
 
@@ -339,7 +343,11 @@ read_first_weekday_from_portal (gint *out_first_weekday)
 
       if (error)
         {
-          g_warning ("Failed to load first weekday settings: %s", error->message);
+          if (g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_SERVICE_UNKNOWN) ||
+              g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_NAME_HAS_NO_OWNER))
+            g_debug ("Settings portal unavailable; using locale first weekday: %s", error->message);
+          else
+            g_warning ("Failed to load first weekday settings: %s", error->message);
           goto out;
         }
 

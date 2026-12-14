@@ -57,7 +57,7 @@ gcal_overflow_bin_layout_measure (GtkLayoutManager *layout_manager,
 {
   GtkSizeRequestMode request_mode;
   GtkWidget *child;
-  gboolean clamp;
+  gboolean clamp = FALSE;
 
   request_mode = gtk_widget_get_request_mode (widget);
   switch (request_mode)

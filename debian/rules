@@ -24,5 +24,15 @@ override_dh_auto_install:
 		DESTDIR=$(CURDIR)/debian/mint-calendar-ce meson install --skip-subprojects blueprint-compiler
 	rm -f debian/mint-calendar-ce/usr/lib/python3/dist-packages/blueprintcompiler/reference_docs.json
 
+# The independent package has no GNOME-version dependency substitutions.
+override_dh_gnome:
+	dh_gnome --no-gnome-versions
+
+# Ubuntu's archive translation template generation is unnecessary here.
+# Meson installs the bundled catalogues; the translation-sync workflow
+# separately refreshes the POT file using Blueprint's gettext conventions.
+override_dh_translations:
+	:
+
 override_dh_gnome_clean:
 	dh_gnome_clean --no-control

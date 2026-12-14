@@ -66,6 +66,7 @@ jobs:
 
       - name: Build binary package
         run: |
+          test -x debian/rules
           dpkg-buildpackage -us -uc -b
 
       - name: Collect .deb
@@ -154,6 +155,7 @@ jobs:
 
           required_paths=(
             "./usr/bin/mint-calendar-ce"
+            "./usr/share/man/man1/mint-calendar-ce.1.gz"
             "./usr/share/applications/org.mint.calendar.ce.desktop"
             "./usr/share/dbus-1/services/org.mint.calendar.ce.service"
             "./usr/share/gnome-shell/search-providers/org.mint.calendar.ce.search-provider.ini"
@@ -164,6 +166,14 @@ jobs:
           for path in "${required_paths[@]}"; do
             if ! grep -Fq "$path" <<< "$contents"; then
               echo "::error::Expected CE path missing from package: $path"
+              exit 1
+            fi
+          done
+
+          # Verify known bundled catalogues are still installed without dh_translations.
+          for locale in de fr; do
+            if ! grep -Fq "./usr/share/locale/$locale/LC_MESSAGES/mint-calendar-ce.mo" <<< "$contents"; then
+              echo "::error::Expected bundled translation catalogue is missing: $locale"
               exit 1
             fi
           done
@@ -221,13 +231,16 @@ jobs:
           done
           test "$(dpkg-query -W -f='${db:Status-Status}' mint-calendar-ce)" = installed
           test "$(dpkg-query -W -f='${db:Status-Status}' gnome-calendar)" = installed
-          dbus-run-session -- xvfb-run -a bash -eu -c '
+          # Xvfb provides no accelerated renderer or accessibility session.
+          GTK_A11Y=none GSK_RENDERER=cairo timeout 60s dbus-run-session -- xvfb-run -a bash -eu -c '
             mint-calendar-ce > /tmp/mint-calendar-ce-smoke.log 2>&1 &
             pid=$!
             trap "kill $pid 2>/dev/null || true; cat /tmp/mint-calendar-ce-smoke.log" EXIT
             gdbus wait --session --timeout 30 org.mint.calendar.ce
             sleep 5
             kill -0 "$pid"
+            timeout 15s mint-calendar-ce --quit
+            wait "$pid"
           '
           sudo apt-get remove -y mint-calendar-ce
           test "$(dpkg-query -W -f='${db:Status-Status}' gnome-calendar)" = installed
@@ -236,7 +249,7 @@ jobs:
       - name: Run Lintian
         run: |
           set -euo pipefail
-          lintian --no-tag-display-limit dist/*.deb
+          lintian --tag-display-limit 0 dist/*.deb
 
       - name: Upload debug package artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
