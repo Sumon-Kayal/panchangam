@@ -732,12 +732,38 @@ on_window_undo_delete_event_cb (GSimpleAction *action,
   GCAL_EXIT;
 }
 
+/* During breakpoint transitions, pages may be shown or hidden in any order. */
+static gboolean
+desktop_views_available (GcalWindow *self)
+{
+  return self->views[GCAL_WINDOW_VIEW_MONTH] &&
+         self->views[GCAL_WINDOW_VIEW_WEEK] &&
+         self->agenda_page &&
+         !adw_view_stack_page_get_visible (self->agenda_page) &&
+         adw_view_stack_page_get_visible (adw_view_stack_get_page (self->views_stack, self->month_view)) &&
+         adw_view_stack_page_get_visible (adw_view_stack_get_page (self->views_stack, self->week_view));
+}
+
 static void
 on_breakpoint_changed (GObject *object,
                        GParamSpec *pspec,
                        GcalWindow *window)
 {
   gint32 view = window->active_view;
+
+  if (!window->views[GCAL_WINDOW_VIEW_MONTH])
+    return;
+
+  /* Returning to a wide layout restores the user's last desktop view. */
+  if (desktop_views_available (window))
+    {
+      GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+      view = g_settings_get_enum (gcal_context_get_settings (context), "active-view");
+
+      /* Older versions could have persisted the temporary Agenda view. */
+      if (view != GCAL_WINDOW_VIEW_WEEK && view != GCAL_WINDOW_VIEW_MONTH)
+        view = GCAL_WINDOW_VIEW_MONTH;
+    }
 
   while (!adw_view_stack_page_get_visible (adw_view_stack_get_page (window->views_stack, window->views[view])))
     {
@@ -767,8 +793,10 @@ view_changed (GObject    *object,
   GEnumClass *eklass;
   GEnumValue *eval;
   GcalWindowView view_type;
+  GcalWindowView previous_view;
 
   window = GCAL_WINDOW (user_data);
+  previous_view = window->active_view;
 
   /* XXX: this is the destruction process */
   if (!gtk_widget_get_visible (GTK_WIDGET (window->views_stack)))
@@ -790,6 +818,20 @@ view_changed (GObject    *object,
   g_type_class_unref (eklass);
 
   window->active_view = view_type;
+
+  /* Save only desktop selections, never the automatic Agenda fallback or
+   * the intermediate selection when the Agenda page disappears. */
+  if (previous_view != GCAL_WINDOW_VIEW_AGENDA &&
+      view_type != GCAL_WINDOW_VIEW_AGENDA &&
+      desktop_views_available (window))
+    {
+      GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+      GSettings *settings = gcal_context_get_settings (context);
+
+      if (g_settings_get_enum (settings, "active-view") != (gint) view_type)
+        g_settings_set_enum (settings, "active-view", view_type);
+    }
+
   update_today_action_enabled (window);
   g_object_notify_by_pspec (G_OBJECT (user_data), properties[PROP_ACTIVE_VIEW]);
 }
@@ -1271,9 +1313,22 @@ gcal_window_set_property (GObject      *object,
   switch (property_id)
     {
     case PROP_ACTIVE_VIEW:
-      self->active_view = g_value_get_enum (value);
-      adw_view_stack_set_visible_child (self->views_stack, self->views[self->active_view]);
-      break;
+      {
+        GcalWindowView view = g_value_get_enum (value);
+
+        /* Treat a legacy saved Agenda value as Month. Do not select a
+         * hidden desktop page while the narrow layout is active. */
+        if (view != GCAL_WINDOW_VIEW_WEEK && view != GCAL_WINDOW_VIEW_MONTH)
+          view = GCAL_WINDOW_VIEW_MONTH;
+
+        if (self->views[view] &&
+            adw_view_stack_page_get_visible (adw_view_stack_get_page (self->views_stack, self->views[view])))
+          {
+            self->active_view = view;
+            adw_view_stack_set_visible_child (self->views_stack, self->views[view]);
+          }
+        break;
+      }
 
     case PROP_ACTIVE_DATE:
       update_active_date (GCAL_WINDOW (object), g_value_get_boxed (value));
@@ -1498,7 +1553,7 @@ gcal_window_init (GcalWindow *self)
                    "active-view",
                    self,
                    "active-view",
-                   G_SETTINGS_BIND_SET | G_SETTINGS_BIND_GET);
+                   G_SETTINGS_BIND_GET);
 
   g_signal_connect (self->agenda_page, "notify::visible", G_CALLBACK (on_agenda_page_visible_changed_cb), self);
 }
