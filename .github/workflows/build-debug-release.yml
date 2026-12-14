@@ -170,10 +170,13 @@ jobs:
             fi
           done
 
-          if ! grep -Fq "./usr/share/locale/bn/LC_MESSAGES/mint-calendar-ce.mo" <<< "$contents"; then
-            echo "::error::Expected bundled translation catalogue is missing"
-            exit 1
-          fi
+          # Verify known bundled catalogues are still installed without dh_translations.
+          for locale in de fr; do
+            if ! grep -Fq "./usr/share/locale/$locale/LC_MESSAGES/mint-calendar-ce.mo" <<< "$contents"; then
+              echo "::error::Expected bundled translation catalogue is missing: $locale"
+              exit 1
+            fi
+          done
 
           echo "All expected CE identity/install paths are present."
 
@@ -229,7 +232,7 @@ jobs:
           test "$(dpkg-query -W -f='${db:Status-Status}' mint-calendar-ce)" = installed
           test "$(dpkg-query -W -f='${db:Status-Status}' gnome-calendar)" = installed
           # Xvfb provides no accelerated renderer or accessibility session.
-          GTK_A11Y=none GSK_RENDERER=cairo dbus-run-session -- xvfb-run -a bash -eu -c '
+          GTK_A11Y=none GSK_RENDERER=cairo timeout 60s dbus-run-session -- xvfb-run -a bash -eu -c '
             mint-calendar-ce > /tmp/mint-calendar-ce-smoke.log 2>&1 &
             pid=$!
             trap "kill $pid 2>/dev/null || true; cat /tmp/mint-calendar-ce-smoke.log" EXIT
