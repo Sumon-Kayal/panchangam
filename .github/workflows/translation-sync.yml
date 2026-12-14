@@ -16,7 +16,10 @@ jobs:
   synchronize:
     # The automatic write-back is scoped to this one maintainer-requested
     # commit on the same repository branch. No PR/fork write token.
-    if: github.repository == 'Sumon-Kayal/mint-calendar-ce' && github.ref == 'refs/heads/edit-2' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'i18n: run source extraction and catalogue validation for Panchangam')
+    if: >-
+      github.repository == 'Sumon-Kayal/mint-calendar-ce' &&
+      github.ref == 'refs/heads/edit-2' &&
+      (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'i18n: run source extraction and catalogue validation for Panchangam')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -48,7 +51,7 @@ jobs:
       - name: Re-extract and validate all registered catalogues
         run: |
           set -euo pipefail
-          /usr/bin/python3 po/sync-catalogues.py --build-dir builddir | tee "$RUNNER_TEMP/translation-report.json"
+          /usr/bin/python3 po/sync-catalogues.py --build-dir builddir --report "$RUNNER_TEMP/translation-report.json"
 
       - name: Upload translation report
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

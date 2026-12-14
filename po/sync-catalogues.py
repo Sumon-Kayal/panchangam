@@ -56,6 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", required=True,
                         help="Configured Meson build directory")
+    parser.add_argument("--report", type=pathlib.Path, help="Optional JSON coverage report")
     args = parser.parse_args()
     locales = list_locales()
     if len(locales) != len(set(locales)):
@@ -101,7 +102,10 @@ def main():
             "branding_draft": locale in drafts,
         })
 
-    print(json.dumps({"locales": report, "template_messages": len(template)}, ensure_ascii=False, indent=2))
+    result = json.dumps({"locales": report, "template_messages": len(template)}, ensure_ascii=False, indent=2)
+    if args.report:
+        args.report.write_text(result + "\n", encoding="utf-8")
+    print(result)
     print(f"Validated {len(locales)} catalogues; AI-drafted labels for {len(drafts)} locales.")
     return 0
 
