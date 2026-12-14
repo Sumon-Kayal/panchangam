@@ -19,19 +19,19 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
 "X-Generator: Poedit 3.6\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:2
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
 #: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
 #: src/gui/gcal-window.c:417 src/main.c:35
 msgid "Calendar"
 msgstr "Kalendár"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "Zobrazujte a spravujte svoje kalendáre"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr "kalendár;udalosť;pripomienka;pripomenutie;"
 
@@ -80,11 +80,11 @@ msgstr "Úroveň priblíženia mriežky týždňa"
 msgid "The current zoom level of the week grid"
 msgstr "Aktuálna úroveň priblíženia mriežky týždňa"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "Spravujte svoj rozvrh"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -96,7 +96,7 @@ msgstr ""
 "už sú vaše mesiace plné stretnutí, verejných udalostí, cestovnej logistiky "
 "alebo iných záväzkov vo vašom živote."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
@@ -106,7 +106,7 @@ msgstr ""
 "pomocou nekonečného rolovacieho zobrazenia mesiaca, týždenného rozvrhu a "
 "zoznamu rozvrhov Kalendára GNOME."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
@@ -127,15 +127,15 @@ msgstr ""
 "ho môžete používať kdekoľvek a kedykoľvek na cestách (alebo po rozpade "
 "civilizácie.)"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
 msgid "Month view"
 msgstr "Prehľad mesiaca"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
 msgid "Week view"
 msgstr "Prehľad týždňa"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:71
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
 msgid "Event editor"
 msgstr "Editor udalostí"
 
@@ -2121,3 +2121,21 @@ msgstr "Mapy Bing"
 
 #~ msgid "%.2d:%.2d %s"
 #~ msgstr "%.2d:%.2d %s"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "_O aplikácii Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "Ukončí Panchangam prostredia GNOME"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "kalendár;udalosť;pripomienka;pripomenutie;Mint;"

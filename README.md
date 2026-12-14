@@ -11,14 +11,14 @@ Formerly Mint Calendar CE. The Debian package (`mint-calendar-ce`) and applicati
 [![CodeQL](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Sumon-Kayal/mint-calendar-ce/actions/workflows/codeql.yml)
 <img src="https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/month-view.png" width="922" alt="Panchangam">
 
-Based on GNOME Calendar 51.0, with Linux Mint's compatibility patch and a maintenance focus on the Mint 22 LTS family. The 51.0 source migration is integrated; fresh Noble CI and Mint desktop validation remain required.
+Based on GNOME Calendar 51.0, with Linux Mint's compatibility patch and a maintenance focus on the Mint 22 LTS family. The 51.0 port passed Noble package and sanitizer CI at `c0b2eba`; later changes require fresh CI and real Mint desktop validation.
 
 </div>
 
 A community-maintained, Linux Mint-flavored fork of [GNOME Calendar](https://apps.gnome.org/Calendar/),
 distributed independently — not an official Linux Mint or GNOME project.
 
-> **Status:** v1.5 — unreleased (51.0 port pending validation)
+> **Status:** v1.5 — unreleased (Noble baseline validated; latest candidate and Mint desktop testing pending)
 > **Target:** Linux Mint 22.x (Ubuntu 24.04 Noble base)
 > **Package:** Native `.deb`
 
@@ -45,7 +45,8 @@ name.
 - Selected GNOME Calendar 51.0 fixes: remote iCalendar LF/CRLF recognition and regression tests, week-view zoom direction and preserving existing refresh settings.
 - About dialog support link points to CE's issue tracker.
 - GNOME Calendar 51.0 GListModel calendar engine, updated timeline/search, month/week/agenda rendering and event editor; new meeting-link and map location support.
-- Import updated upstream translations and event-list tests.
+- Import updated upstream translations and event-list tests; synchronize Panchangam-specific catalogue entries while preserving translator credits.
+- Fix Blueprint closure return types, preserve the desktop view across narrow-window Agenda transitions, and match release artifact upload/download names.
 - Port newer GTK/libadwaita UI and CSS syntax to the Noble dependency floor. Validation status is tracked in [UPSTREAM_PORT.md](UPSTREAM_PORT.md).
 
 ### Earlier v1.0 development work
@@ -184,7 +185,7 @@ That's the target platform. The compatibility work targets the GTK4 and libadwai
 provided by Mint 22 / Ubuntu 24.04. See [BUILD.md](BUILD.md) if you're building it yourself.
 
 **Has this actually been built and tested?**
-Earlier commits built successfully and passed automated tests and CodeQL. Fresh CI results must be checked for the current candidate.
+Commit `c0b2eba` passed the Noble package build, installation/startup/coexistence/removal smoke checks, Lintian and ASan/UBSan tests. Earlier commits also passed CodeQL. Fresh CI results must be checked for the current candidate.
 The v1.5 release should also be tested on a real Linux Mint 22 installation with the original
 `gnome-calendar` package installed, including validation that the generated `.deb` has no
 filesystem conflicts, before publication.

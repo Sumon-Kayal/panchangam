@@ -23,19 +23,19 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:2
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
 #: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
 #: src/gui/gcal-window.c:414 src/main.c:35
 msgid "Calendar"
 msgstr "行事曆"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "存取及管理您的行事曆"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr "Calendar;Event;Reminder;行事曆;事件;行程;活動;提醒;日曆;"
 
@@ -81,11 +81,11 @@ msgstr "週網格的縮放等級"
 msgid "The current zoom level of the week grid"
 msgstr "週網格目前的縮放等級"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "管理您的行程"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -95,7 +95,7 @@ msgstr ""
 "GNOME 行事曆是一個優雅的工具，可以協助您計劃並掌握未來幾天和幾週的行程安排，"
 "無論您這個月安排了會議和約會、公開活動、旅行安排還是生活中的其他承諾。"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
@@ -104,7 +104,7 @@ msgstr ""
 "使用 GNOME 行事曆的無限捲動月份檢視、週時程表和行程安排列表檢視，輕鬆建立和管"
 "理無限制的日曆和行程。"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
@@ -121,19 +121,19 @@ msgstr ""
 "在多個設備和平臺上同步您的行程。GNOME 行事曆還支援本地和離線日曆，因此您可以"
 "在旅行時（或文明崩潰后）隨時隨地使用它。"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
 msgid "Month view"
 msgstr "月檢視"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
 msgid "Week view"
 msgstr "週檢視"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:71
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
 msgid "Agenda view"
 msgstr "議程檢視"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:75
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:75
 msgid "Event editor"
 msgstr "編輯行程"
 
@@ -1956,3 +1956,21 @@ msgstr "Bing Maps"
 
 #~ msgid "Expired"
 #~ msgstr "已逾期"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "關於Panchangam(_A)"
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "退出《Panchangam》"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendar;Event;Reminder;行事曆;事件;行程;活動;提醒;日曆;Mint;"

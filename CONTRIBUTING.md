@@ -1,6 +1,6 @@
 # Contributing
 
-When contributing to the development of Mint Calendar CE, please first discuss the change you wish to
+When contributing to the development of Panchangam, please first discuss the change you wish to
 make via issue, email, or any other method with the maintainers before making a change.
 
 ## Scope of contributions
@@ -54,7 +54,7 @@ the maintainer(s). Disclosure doesn't guarantee acceptance; it's what keeps revi
 
 ## About the upstream codebase
 
-Mint Calendar CE inherits its codebase from GNOME Calendar; learn more by reading our [HACKING.md](HACKING.md) file.
+Panchangam inherits its codebase from GNOME Calendar; learn more by reading our [HACKING.md](HACKING.md) file.
 
 ### Attribution
 

@@ -1025,3 +1025,20 @@ msgstr "%d. %B"
 
 #~ msgid "Add Eve_nt"
 #~ msgstr "Lisa sü_ndmus"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr ""
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "Sulge Panchangam"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendar;Event;Reminder;Kalender;Sündmused;Meeldetuletused;Päevakava;Mint;"

@@ -24,19 +24,19 @@ msgstr ""
 "X-Generator: Lokalize 25.12.1\n"
 "X-Project-Style: gnome\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:2
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
 #: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
 #: src/gui/gcal-window.c:414 src/main.c:35
 msgid "Calendar"
 msgstr "Календар"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "Доступ та організування календарів"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr "Calendar;Event;Reminder;Календар;Подія;Нагадування;"
 
@@ -83,15 +83,15 @@ msgstr "Рівень масштабування таблиці тижня"
 msgid "The current zoom level of the week grid"
 msgstr "Поточний рівень масштабування таблиці тижня"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:10
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:10
 msgid "The GNOME Project"
 msgstr "Проєкт GNOME"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "Керування вашим розкладом"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -103,7 +103,7 @@ msgstr ""
 "засіданнями та зустрічами, громадськими подіями, подорожами або іншими "
 "подіями вашого життя."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
@@ -113,7 +113,7 @@ msgstr ""
 "за допомогою нескінченного списку перегляду місяця, розкладу тижня та панелі "
 "списку планування «Календаря GNOME»."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
@@ -135,81 +135,81 @@ msgstr ""
 "користуватися програмою будь-де і будь-коли під час подорожей (або після "
 "краху цивілізації.)"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:39
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:39
 #| msgid "Calendars"
 msgid "calendars"
 msgstr "календарі"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:40
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:40
 #| msgid "Calendar"
 msgid "calendaring"
 msgstr "ведення календаря"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:41
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:41
 #| msgid "No events"
 msgid "events"
 msgstr "події"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:42
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:42
 #| msgid "Settings"
 msgid "meetings"
 msgstr "зібрання"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:43
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:43
 msgid "appointments"
 msgstr "зустрічі"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:44
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:44
 #| msgid "Schedule"
 msgid "scheduling"
 msgstr "планування"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:45
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:45
 msgid "planning"
 msgstr "планування"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:46
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:46
 #| msgid "Agenda"
 msgid "agenda"
 msgstr "порядок денний"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:47
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:47
 #| msgid "Reminders"
 msgid "reminders"
 msgstr "нагадування"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:48
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:48
 msgid "alarms"
 msgstr "будильники"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:49
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:49
 #| msgid "Weather"
 msgid "weather"
 msgstr "погода"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:50
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:50
 msgid "forecasting"
 msgstr "прогнози"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:57
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:57
 #| msgid "New Calendar"
 msgid "Google Calendar"
 msgstr "Календар Google"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
 msgid "Month view"
 msgstr "Перегляд місяця"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
 msgid "Week view"
 msgstr "Перегляд тижня"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:71
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
 #| msgid "Agenda"
 msgid "Agenda view"
 msgstr "Перегляд порядку денного"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:75
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:75
 msgid "Event editor"
 msgstr "Редактор подій"
 
@@ -2187,3 +2187,21 @@ msgstr "Bing Maps"
 
 #~ msgid "%.2d:%.2d PM"
 #~ msgstr "%.2d:%.2d PM"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "Про _Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "Закрити Panchangam GNOME"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendar;Event;Reminder;Календар;Подія;Нагадування;Mint;"

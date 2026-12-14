@@ -9,7 +9,7 @@ The supported release and maintenance scope is defined in [SUPPORT.md](SUPPORT.m
 
 ## GNOME 51.0 port status
 
-CE v1.5 imports the upstream 51.0 core, UI, tests and updated translations, with targeted compatibility adaptations. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The Noble dependency floor is unchanged; fresh CI is required before claiming build compatibility.
+Panchangam v1.5 imports the upstream 51.0 core, UI, tests and updated translations, with targeted compatibility adaptations. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The Noble dependency floor is unchanged. Commit `c0b2eba` passed package and ASan/UBSan CI on Noble; later changes require fresh checks.
 
 ## Version requirements
 
@@ -97,7 +97,7 @@ Since `blueprint-compiler` only runs at build time — it compiles `.blp` to `.u
 nothing about which version did that compiling is retained in the installed app — there's no
 need to match it to the target system the way GTK4/libadwaita do. Fixed the way
 blueprint-compiler's own docs recommend for exactly this situation: a meson wrap
-(`subprojects/blueprint-compiler.wrap`) pins a known-good version (v0.16.0) fetched from
+(`subprojects/blueprint-compiler.wrap`) previously pinned v0.16.0; v1.5 pins commit `04ef0944db56ab01307a29aaa7303df6067cb3c0` fetched from
 GNOME's GitLab, and every `find_program('blueprint-compiler', ...)` call across `src/gui/`'s
 `meson.build` files now requires `>= 0.14.0`, so meson automatically falls back to building
 the pinned version whenever the system one is too old. Also added `git` (to fetch the wrap)
@@ -284,8 +284,8 @@ Linux Mint 22.x (Ubuntu 24.04 Noble base) is the sole supported release target. 
 - `reproducibility.yml` is manually dispatched and compares two clean builds on the same runner.
 - `weekly-sanitizer.yml` formats tracked C source; it is not a runtime memory sanitizer.
 - The package artifact is `mint-calendar-ce-mint22-noble-deb`. Tagged releases use the package version as the tag (for example `v1.5`) and include `SHA256SUMS`. Verify downloaded assets with `sha256sum -c SHA256SUMS` from the download directory.
-- Blueprint compiler v0.16.0 is pinned to its commit in the wrap.
+- Blueprint compiler commit `04ef0944db56ab01307a29aaa7303df6067cb3c0` is pinned in the wrap. v1.5 uses explicit closure return-type casts.
 
 ### What's still manual
 
-CI uses Ubuntu 24.04 rather than Linux Mint 22; its installed GNOME Calendar package is the Ubuntu version, not Mint's patched package. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search and clean uninstall on a real Mint installation. CI success does not replace that release gate. Record the exact Mint point release, desktop and architecture tested; do not claim coverage of untested variants.
+CI uses Ubuntu 24.04 rather than Linux Mint 22; its installed GNOME Calendar package is the Ubuntu version, not Mint's patched package. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search, saved Week/Month view after narrow-window resizing, and clean uninstall on a real Mint installation. CI success does not replace that release gate. Record the exact Mint point release, desktop and architecture tested; do not claim coverage of untested variants.

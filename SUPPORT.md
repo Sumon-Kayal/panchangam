@@ -19,7 +19,7 @@ Cinnamon is the primary desktop integration target. The inherited Mint settings-
 
 - Keep the Ubuntu 24.04 runtime dependency floor and native Debian package format.
 - Prioritize security fixes, data integrity, stability, regression fixes and compatible improvements.
-- CE v1.5 migrates the source base to GNOME Calendar 51.0 with Noble compatibility adaptations; validation is pending. Newer upstream releases do not automatically trigger a rebase.
+- Panchangam v1.5 migrates the source base to GNOME Calendar 51.0 with Noble compatibility adaptations. Baseline CI passed at `c0b2eba`; fresh candidate and Mint desktop validation are pending. Newer upstream releases do not automatically trigger a rebase.
 - Do not require a newer Ubuntu base, third-party PPA, newer system libraries or a distribution migration.
 - Keep package identity independent so the original calendar can remain installed.
 

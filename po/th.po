@@ -18,18 +18,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2 src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:2 src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
 #: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
 #: src/gui/gcal-window.c:417 src/main.c:35
 msgid "Calendar"
 msgstr "ปฏิทิน"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "เข้าถึงและจัดการปฏิทินต่างๆ ของคุณ"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr "ปฏิทิน;งานกิจกรรม;ปลุกเตือน;"
 
@@ -73,11 +73,11 @@ msgstr "ระดับการซูมของกริดสัปดาห
 msgid "The current zoom level of the week grid"
 msgstr "ระดับการซูมปัจจุบันของกริดสัปดาห์"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "จัดการกำหนดการของคุณ"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your schedule for "
 "upcoming days and weeks, whether your months are filled with meetings and appointments, public "
@@ -86,7 +86,7 @@ msgstr ""
 "“ปฏิทิน” ของ GNOME เป็นเครื่องมืออันงดงามที่ช่วยคุณวางแผนและจัดกำหนดการของคุณสำหรับวันและสัปดาห์ถัด ๆ ไป "
 "ไม่ว่าจะเป็นประชุมและนัดหมาย งานกิจกรรม การท่องเที่ยว หรือเหตุการณ์อื่น ๆ ในชีวิตของคุณ"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME Calendar's infinite "
 "scrolling month view, week timetable, and scheduling list view."
@@ -94,7 +94,7 @@ msgstr ""
 "สร้างและจัดการปฏิทินและงานกิจกรรมต่าง ๆ ได้อย่างไม่มีขีดจำกัดโดยง่ายดายด้วยมุมมองเดือนที่สามารถเลื่อนดูได้แบบไม่สิ้นสุด "
 "รวมไปถึงตารางเวลารายสัปดาห์ และมุมมองรายการสำหรับจัดกำหนดการ"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME Calendar builds on "
 "top of the mature Evolution data server to manage large quantities of events and to provide "
@@ -112,15 +112,15 @@ msgstr ""
 "ยังรองรับปฏิทินแบบใช้ภายในเครื่องหรือแบบออฟไลน์ ซึ่งให้คุณสามารถใช้งานได้จากที่ไหนก็ได้และเมื่อใดก็ได้ขณะเดินทาง "
 "(หรือหลังจากที่อารยธรรมล่มสลายไปแล้วก็ได้)"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
 msgid "Month view"
 msgstr "มุมมองเดือน"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
 msgid "Week view"
 msgstr "มุมมองสัปดาห์"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:71
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
 msgid "Event editor"
 msgstr "เครื่องมือแก้ไขงานกิจกรรม"
 
@@ -1985,3 +1985,21 @@ msgstr "Bing Maps"
 
 #~ msgid "%.2d:%.2d %s"
 #~ msgstr "%.2d:%.2d %s"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "เ_กี่ยวกับ “Panchangam”"
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "ออกจากPanchangam GNOME"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "ปฏิทิน;งานกิจกรรม;ปลุกเตือน;Mint;"

@@ -13,6 +13,10 @@
 - Preserve user-configured EDS refresh interval and enablement rather than forcing a 30-minute refresh at startup.
 - Add the CE support URL to About; synchronize package, Meson and AppStream version metadata.
 - Keep the Mint 22.x / Noble dependency floor, identifiers, packaging and CI checks.
+- Add explicit Blueprint closure return-type casts for the pinned compiler.
+- Correct the tagged-release artifact download name to match the upload.
+- Preserve the saved Week/Month view through narrow-window Agenda fallback; restore the desktop view when widening.
+- Synchronize documentation and Panchangam-specific gettext catalogue entries; preserve upstream translations and credits.
 
 See [UPSTREAM_PORT.md](UPSTREAM_PORT.md) for provenance, adaptations and outstanding validation.
 

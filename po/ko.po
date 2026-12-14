@@ -28,19 +28,19 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.7\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:2
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
 #: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
 #: src/gui/gcal-window.c:414 src/main.c:35
 msgid "Calendar"
 msgstr "달력"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "달력에 접근하고 관리합니다"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr ""
 "Calendar;달력;캘린더;Event;행사;이벤트;Reminder;미리알림;알림;리마인드;리마인"
@@ -89,15 +89,15 @@ msgstr "주간 격자 확대 수준"
 msgid "The current zoom level of the week grid"
 msgstr "현재 주간 격자 확대 수준"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:10
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:10
 msgid "The GNOME Project"
 msgstr "그놈 프로젝트"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "일정을 관리합니다"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -108,7 +108,7 @@ msgstr ""
 "워져있다 하더라도, 앞으로 다가올 하루 내지는 주의 계획을 일정 우선순위로 둘 "
 "수 있게 지원하는 우아한 도구입니다."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
@@ -117,7 +117,7 @@ msgstr ""
 "그놈 달력의 무제한 스크롤 달 보기, 주 단위 시간표, 일정 목록 보기 화면으로 기"
 "념일과 행사를 무제한으로 쉽게 만들고 관리해보십시오."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
@@ -136,72 +136,72 @@ msgstr ""
 "력 관리 기능도 지원하여 여행(또는 지역 사회의 붕괴 후)중에도 언제 어디서든 활"
 "용할 수 있습니다."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:39
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:39
 msgid "calendars"
 msgstr "달력"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:40
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:40
 msgid "calendaring"
 msgstr "일정 기록"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:41
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:41
 msgid "events"
 msgstr "행사"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:42
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:42
 msgid "meetings"
 msgstr "만남"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:43
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:43
 msgid "appointments"
 msgstr "약속"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:44
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:44
 msgid "scheduling"
 msgstr "일정"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:45
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:45
 msgid "planning"
 msgstr "계획"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:46
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:46
 msgid "agenda"
 msgstr "주제"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:47
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:47
 msgid "reminders"
 msgstr "미리 알림"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:48
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:48
 msgid "alarms"
 msgstr "알림"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:49
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:49
 msgid "weather"
 msgstr "날씨"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:50
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:50
 msgid "forecasting"
 msgstr "예보"
 
 # NOTE: 제품 명칭이므로 국문 명칭 그대로.
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:57
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:57
 msgid "Google Calendar"
 msgstr "구글 캘린더"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
 msgid "Month view"
 msgstr "월별 보기"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
 msgid "Week view"
 msgstr "주별 보기"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:71
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
 msgid "Agenda view"
 msgstr "주제 보기"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:75
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:75
 msgid "Event editor"
 msgstr "행사 편집기"
 
@@ -1803,3 +1803,21 @@ msgstr "빙 지도"
 #, c-format
 #~ msgid "%s (this calendar is read-only)"
 #~ msgstr "%s(읽기 전용 달력)"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "Panchangam 정보(_A)"
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "그놈 Panchangam 끝내기"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendar;달력;캘린더;Event;행사;이벤트;Reminder;미리알림;알림;리마인드;리마인더;Mint;"

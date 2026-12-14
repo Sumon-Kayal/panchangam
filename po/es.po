@@ -19,20 +19,20 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:2
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
 #: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
 #: src/gui/gcal-window.c:414 src/main.c:35
 msgid "Calendar"
 msgstr "Calendario"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "Acceder y gestionar sus calendarios"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr "Calendario;Evento;Recordatorio;"
 
@@ -80,15 +80,15 @@ msgstr "Nivel de ampliación de la vista semanal"
 msgid "The current zoom level of the week grid"
 msgstr "El nivel de ampliación actual de la vista semanal"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:10
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:10
 msgid "The GNOME Project"
 msgstr "El proyecto GNOME"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "Gestionar sus programación"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -100,7 +100,7 @@ msgstr ""
 "que sus meses estén llenos de reuniones y citas, eventos públicos, logística "
 "de viajes u otros compromisos en su vida."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
@@ -110,7 +110,7 @@ msgstr ""
 "mensual de desplazamiento infinito, el calendario semanal y la vista de "
 "lista de programación de Calendario de GNOME."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
@@ -132,71 +132,71 @@ msgstr ""
 "lugar y en cualquier momento mientras viaja (o después del colapso de la "
 "civilización)."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:39
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:39
 msgid "calendars"
 msgstr "calendarios"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:40
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:40
 msgid "calendaring"
 msgstr "programación de fechas"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:41
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:41
 msgid "events"
 msgstr "eventos"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:42
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:42
 msgid "meetings"
 msgstr "reuniones"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:43
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:43
 msgid "appointments"
 msgstr "citas"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:44
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:44
 msgid "scheduling"
 msgstr "programación"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:45
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:45
 msgid "planning"
 msgstr "planificación"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:46
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:46
 msgid "agenda"
 msgstr "orden del día"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:47
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:47
 msgid "reminders"
 msgstr "recordatorios"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:48
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:48
 msgid "alarms"
 msgstr "alarmas"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:49
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:49
 msgid "weather"
 msgstr "clima"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:50
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:50
 msgid "forecasting"
 msgstr "pronóstico"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:57
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:57
 msgid "Google Calendar"
 msgstr "Calendario de Google"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
 msgid "Month view"
 msgstr "Vista de mes"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
 msgid "Week view"
 msgstr "Vista de semana"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:71
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
 msgid "Agenda view"
 msgstr "Vista de agenda"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:75
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:75
 msgid "Event editor"
 msgstr "Editor de eventos"
 
@@ -2260,3 +2260,21 @@ msgstr "Mapas de Bing"
 #, fuzzy
 #~ msgid "Year %d"
 #~ msgstr "Año %d"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "_Acerca de Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "Salir de Panchangam de GNOME"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendario;Evento;Recordatorio;Mint;"

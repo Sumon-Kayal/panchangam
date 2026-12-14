@@ -24,19 +24,19 @@ msgstr ""
 "X-DL-Domain: po\n"
 "X-DL-State: Translating\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:2
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
 #: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
 #: src/gui/gcal-window.c:414 src/main.c:35
 msgid "Calendar"
 msgstr "Maramataka"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "Te uru me te whakahaere i ō maramataka"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr "Maramataka;Takunetanga;Whakamaharatanga;"
 
@@ -86,15 +86,15 @@ msgstr "Te taumata topa o te mātiti wiki"
 msgid "The current zoom level of the week grid"
 msgstr "Te taumata topa o nāianei o te mātiti wiki"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:10
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:10
 msgid "The GNOME Project"
 msgstr "Te Kaupapa GNOME"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "Whakahaerea tō hōtaka"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -106,7 +106,7 @@ msgstr ""
 "kī tonu ō marama i ngā hui, i ngā whakaritenga, i ngā takunetanga tūmatanui, "
 "i ngā whakariterite haerenga, i ētahi atu herenga rānei o tō ao."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
@@ -116,7 +116,7 @@ msgstr ""
 "mutunga kore, mā te tirohanga marama panuku mutunga kore, te wātaka wiki, me "
 "te tirohanga rārangi hōtaka a GNOME Calendar."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
@@ -138,71 +138,71 @@ msgstr ""
 "katoa, i ngā wā katoa, i a koe e haere ana (i muri rānei i te hinganga o te "
 "ao tangata.)"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:39
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:39
 msgid "calendars"
 msgstr "Ngā maramataka"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:40
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:40
 msgid "calendaring"
 msgstr "Maramataka"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:41
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:41
 msgid "events"
 msgstr "Ngā takunetanga"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:42
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:42
 msgid "meetings"
 msgstr "Ngā hui"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:43
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:43
 msgid "appointments"
 msgstr "Ngā whakaritenga"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:44
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:44
 msgid "scheduling"
 msgstr "Hōtaka"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:45
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:45
 msgid "planning"
 msgstr "Whakamahere"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:46
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:46
 msgid "agenda"
 msgstr "Rārangi take"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:47
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:47
 msgid "reminders"
 msgstr "Ngā whakamaharatanga"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:48
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:48
 msgid "alarms"
 msgstr "Ngā pūoho"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:49
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:49
 msgid "weather"
 msgstr "Huarere"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:50
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:50
 msgid "forecasting"
 msgstr "Matapae"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:57
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:57
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
 msgid "Month view"
 msgstr "Tirohanga Marama"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
 msgid "Week view"
 msgstr "Tirohanga Wiki"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:71
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
 msgid "Agenda view"
 msgstr "Tirohanga Rārangi Take"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:75
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:75
 msgid "Event editor"
 msgstr "Te ētita takunetanga"
 
@@ -1804,3 +1804,21 @@ msgstr "Google Maps"
 #: src/utils/gcal-utils.c:1426
 msgid "Bing Maps"
 msgstr "Bing Maps"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "_Mō te Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "Whakamutua te Panchangam GNOME"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Maramataka;Takunetanga;Whakamaharatanga;Mint;"

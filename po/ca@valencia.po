@@ -1058,3 +1058,19 @@ msgstr "%d %B…"
 
 #~ msgid "%.2d:%.2d PM"
 #~ msgstr "%.2d.%.2d PM"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr ""
+
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr ""
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendari;Cita;Recordatori;Mint;"

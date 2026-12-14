@@ -25,19 +25,19 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.8\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:2
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
 #: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
 #: src/gui/gcal-window.c:417 src/main.c:35
 msgid "Calendar"
 msgstr "カレンダー"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "カレンダーへのアクセスと管理"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr "Calendar;Event;Reminder;カレンダー;イベント;リマインダー;"
 
@@ -83,11 +83,11 @@ msgstr "週グリッドの拡大レベル"
 msgid "The current zoom level of the week grid"
 msgstr "週グリッドの現在の拡大レベル"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "スケジュールを管理する"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -98,7 +98,7 @@ msgstr ""
 "でいっぱいの月であっても、これからの日々や週のスケジュールを計画し、把握する"
 "のに役立つ優れたツールです。"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
@@ -108,7 +108,7 @@ msgstr ""
 "ジュールのリスト表示によって、カレンダーやイベントを上限なく作成、管理できま"
 "す。"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
@@ -128,15 +128,15 @@ msgstr ""
 "理もサポートしているため、旅行中（あるいは文明崩壊後）でもいつでもどこでも使"
 "用できます。"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:62
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:62
 msgid "Week view"
 msgstr "週表示"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:66
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:66
 msgid "Month view"
 msgstr "月表示"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:70
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:70
 msgid "Event editor"
 msgstr "イベントエディタ"
 
@@ -2056,3 +2056,21 @@ msgstr "Bing マップ"
 
 #~ msgid "%m/%d/%y"
 #~ msgstr "%Y年%-m月%-d日"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "Panchangamについて(_A)"
+
+#, fuzzy
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr "Panchangamを終了"
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendar;Event;Reminder;カレンダー;イベント;リマインダー;Mint;"

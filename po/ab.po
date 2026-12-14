@@ -12,7 +12,7 @@ msgstr ""
 "X-DamnedLies-Scope: partial\n"
 
 #: data/appdata/org.gnome.Calendar.appdata.xml.in.in:7
-#: data/org.gnome.Calendar.desktop.in.in:3 src/main.c:35
+#: data/org.mint.calendar.ce.desktop.in.in:3 src/main.c:35
 #: src/gui/gcal-application.c:178 src/gui/gcal-quick-add-popover.ui:135
 #: src/gui/gcal-window.ui:4
 msgid "Calendar"
@@ -48,12 +48,12 @@ msgstr ""
 msgid "Event editor"
 msgstr ""
 
-#: data/org.gnome.Calendar.desktop.in.in:4
+#: data/org.mint.calendar.ce.desktop.in.in:4
 msgid "Access and manage your calendars"
 msgstr ""
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:13
+#: data/org.mint.calendar.ce.desktop.in.in:13
 msgid "Calendar;Event;Reminder;"
 msgstr ""
 
@@ -2083,3 +2083,19 @@ msgstr "_Ахҭысқәа зегьы"
 
 
 #, fuzzy
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr ""
+
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr ""
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr ""

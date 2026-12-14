@@ -20,7 +20,7 @@ msgstr ""
 "X-Generator: Poedit 1.7.5\n"
 
 #: ../data/appdata/org.gnome.Calendar.appdata.xml.in.h:1
-#: ../data/org.gnome.Calendar.desktop.in.in.h:1
+#: ../data/org.mint.calendar.ce.desktop.in.in.h:1
 #: ../data/org.gnome.Calendar.search-provider.ini.in.in.h:1
 #: ../data/ui/window.ui.h:3 ../src/gcal-application.c:516
 msgid "Calendar"
@@ -58,11 +58,11 @@ msgstr "Ҷустуҷӯи рӯйдодҳо"
 msgid "Calendar management"
 msgstr "Идоракунии тақвим"
 
-#: ../data/org.gnome.Calendar.desktop.in.in.h:2
+#: ../data/org.mint.calendar.ce.desktop.in.in.h:2
 msgid "Access, and manage calendar"
 msgstr "Идоракунӣ ва дастрасӣ ба тақвим"
 
-#: ../data/org.gnome.Calendar.desktop.in.in.h:3
+#: ../data/org.mint.calendar.ce.desktop.in.in.h:3
 msgid "Calendar;Event;Reminder;"
 msgstr "Тақвим;Рӯйдод;Ёдрасон;"
 
@@ -479,3 +479,19 @@ msgstr "Рӯйдоди дигар нест карда шуд"
 #: ../src/gcal-window.c:1179
 msgid "Event deleted"
 msgstr "Рӯйдод нест карда шуд"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr ""
+
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr ""
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Тақвим;Рӯйдод;Ёдрасон;Mint;"

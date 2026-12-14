@@ -1,6 +1,6 @@
 # Development History
 
-This is the story of how Mint Calendar CE got built — decisions made, dead ends hit, and
+This is the story of how Panchangam (formerly Mint Calendar CE) got built — decisions made, dead ends hit, and
 what's still open. For "what's different from Linux Mint's own Calendar," see
 [CHANGELOG.md](CHANGELOG.md). For build instructions and the technical reference for every
 compatibility fix, see [BUILD.md](BUILD.md).
@@ -126,10 +126,7 @@ validation.
 
 ## Translations
 
-All 77 languages from GNOME Calendar's community translations carried over unchanged — the
-compatibility work didn't touch translatable string text. "Mint Calendar CE" itself is
-intentionally left untranslated, since the application name was never part of upstream's
-translated string set.
+The upstream GNOME Calendar community catalogues and translator credits are retained. v1.5 registers 76 locales in `po/LINGUAS`. Panchangam is a fixed product name; fork-specific strings are synchronized conservatively, with untranslated text falling back to English until reviewed by translators.
 
 ## Release hardening (PR #13)
 
@@ -139,12 +136,16 @@ The follow-up namespace cleanup migrated the remaining private UI resource prefi
 
 ## GNOME Calendar 51.0 and CE v1.5
 
-The maintainer supplied a GNOME Calendar 51.0 source archive. Initial integration selectively backported iCalendar discovery, its tests, refresh-setting preservation, week zoom and the About support link. The upstream 51.0 core rewrite is not yet merged; the 50.0-derived runtime and all Mint 22 compatibility changes remain in place. CE version 1.5 is an unreleased development version. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md).
+The maintainer supplied a GNOME Calendar 51.0 source archive. Initial integration selectively backported iCalendar discovery, its tests, refresh-setting preservation, week zoom and the About support link. At that initial stage the upstream 51.0 core rewrite had not yet been integrated; the 50.0-derived runtime remained in place. CE version 1.5 is an unreleased development version. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md).
 
 ### 51.0 source migration
 
-The upstream 51.0 source delta was integrated as one coordinated change, including the GListModel engine, timeline, dependent views, event editor, tests and translations. The existing CE settings launcher, writable-calendar compatibility helper, resource namespace, packaging, version and Noble build floor were retained. Newer UI and stylesheet constructs were adapted; no claim of successful compilation or desktop testing is made before fresh checks. The earlier 50.0-derived partial-port paragraph above records the previous stage.
+The upstream 51.0 source delta was integrated as one coordinated change, including the GListModel engine, timeline, dependent views, event editor, tests and translations. The existing CE settings launcher, writable-calendar compatibility helper, resource namespace, packaging, version and Noble build floor were retained. Newer UI and stylesheet constructs were adapted. Commit `c0b2eba` passed the Noble package and sanitizer workflows; real Mint desktop validation remains outstanding. The earlier 50.0-derived partial-port paragraph above records the previous stage.
 
 ## Panchangam branding (v1.5)
 
 The user-facing application name changes from Mint Calendar CE to Panchangam. Existing package, executable, application ID, GSettings, D-Bus, icon and repository identities remain unchanged for upgrade compatibility.
+
+### Review follow-up
+
+CodeRabbit identified a release artifact mismatch and CodeAnt identified a desktop view preference bug. Commit `91d25aa` corrects the artifact download name and preserves Week/Month preferences through temporary Agenda fallback. Fresh CI, tagged release publishing and interactive resize tests remain required.

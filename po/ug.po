@@ -18,16 +18,16 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
 
-#: data/org.gnome.Calendar.desktop.in.in:2 src/appdata/org.gnome.Calendar.metainfo.xml.in.in:13 src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5 src/gui/gcal-window.c:414 src/main.c:35
+#: data/org.mint.calendar.ce.desktop.in.in:2 src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13 src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5 src/gui/gcal-window.c:414 src/main.c:35
 msgid "Calendar"
 msgstr "يىلنامە"
 
-#: data/org.gnome.Calendar.desktop.in.in:3
+#: data/org.mint.calendar.ce.desktop.in.in:3
 msgid "Access and manage your calendars"
 msgstr "يىلنامىڭىزنى زىيارەت قىلىپ ۋە باشقۇرىدۇ"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in.in:12
+#: data/org.mint.calendar.ce.desktop.in.in:12
 msgid "Calendar;Event;Reminder;"
 msgstr "يىلنامە;پائالىيەت;ئەسكەرتىش;"
 
@@ -71,91 +71,91 @@ msgstr "ھەپتىلىك تورنىڭ چوڭايتىش دەرىجىسى"
 msgid "The current zoom level of the week grid"
 msgstr "ھەپتىلىك تورنىڭ نۆۋەتتىكى چوڭايتىش دەرىجىسى"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:10
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:10
 msgid "The GNOME Project"
 msgstr "GNOME قۇرۇلۇشى"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:14
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "كۈنتەرتىپىڭىزنى باشقۇرۇڭ"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:17
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
 msgid "GNOME Calendar is an elegant tool to help you plan and stay on top of your schedule for upcoming days and weeks, whether your months are filled with meetings and appointments, public events, travel logistics, or other commitments in your life."
 msgstr "GNOME يىلنامە كەلگۈسى بىر قانچە كۈن ۋە بىر قانچە ھەپتىدىكى كۈنتەرتىپىڭىزنى پىلانلىشىڭىزغا ياردەم قىلىدىغان نەپىس قورال، مەيلى ئايلىق پىلانىڭىز يىغىن ۋە ئۇچرىشىش، ئاممىۋى پائالىيەت، ساياھەت ئورۇنلاشتۇرۇلۇشى ياكى تۇرمۇشتىكى باشقا ۋەدىلەر بىلەن لىق تولغان بولسىمۇ."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
 msgid "Easily create and manage unlimited calendars and events with GNOME Calendar's infinite scrolling month view, week timetable, and scheduling list view."
 msgstr "GNOME يىلنامە ئارقىلىق ئاي كۆرۈنۈش، ھەپتە ۋاقىت جەدۋىلى ۋە كۈنتەرتىپ تىزىم كۆرۈنۈشىنى چەكسىز دومىلىتىپ چەكلىمىسىز ھالدا يىلنامە ۋە پائالىيەت كۈنتەرتىپىنى قۇرۇپ باشقۇرۇش ئاسان."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid "Integrating the latest GNOME technologies and design best practices, GNOME Calendar builds on top of the mature Evolution data server to manage large quantities of events and to provide integration with other applications. You can add calendars from various online calendaring services (like NextCloud, Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize your events across multiple devices and platforms. GNOME Calendar also supports local and offline calendaring, so you can use it anywhere and anytime while travelling (or after civilization's collapse.)"
 msgstr "ئەڭ يېڭى GNOME تېخنىكىسى ۋە ئەڭ ياخشى ئەمەلىي لايىھە توپلاشتۇرۇلغان بولۇپ، GNOME يىلنامە پىشقان Evolution سانلىق مەلۇمات مۇلازىمېتىرى ئۈستىگە قۇرۇلۇپ زور مىقداردىكى پائالىيەتنى باشقۇرۇش ۋە باشقا پىروگراممىلار بىلەن توپلاشتۇرۇشنى تەمىنلىگەن.سىز كۆپلىگەن توردىكى يىلنامە مۇلازىمىتى (مەسىلەن، NextCloud، Google يىلنامە ۋەCalDAV/WebDAV مۇلازىمېتىرغا ئوخشاش) دىن يىلنامە قوشۇپ، كۆپ ئۈسكۈنە ۋە سۇپا ھالقىپ پائالىيەتنى قەدەمداشلىيالايسىز. GNOME يىلنامە يەرلىك ۋە تورسىز يىلنامىنى قوللايدۇ، شۇڭلاشقا ساياھەت قىلىۋاتقان ھەر قانداق ئورۇن ھەر قانداق ۋاقىتتا ئۇنى ئىشلىتەلەيسىز(ياكى مەدەنىيەت يىمىرىلگەندىن كېيىنمۇ)."
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:39
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:39
 msgid "calendars"
 msgstr "يىلنامە"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:40
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:40
 msgid "calendaring"
 msgstr "يىلنامەچىلىق"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:41
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:41
 msgid "events"
 msgstr "پائالىيەت"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:42
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:42
 msgid "meetings"
 msgstr "يىغىن"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:43
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:43
 msgid "appointments"
 msgstr "ئۇچرىشىش"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:44
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:44
 msgid "scheduling"
 msgstr "كۈنتەرتىپكە تىزىش"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:45
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:45
 msgid "planning"
 msgstr "پىلان"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:46
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:46
 msgid "agenda"
 msgstr "كۈنتەرتىپ"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:47
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:47
 msgid "reminders"
 msgstr "ئەسكەرتىش"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:48
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:48
 msgid "alarms"
 msgstr "قوڭغۇراق"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:49
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:49
 msgid "weather"
 msgstr "ھاۋا رايى"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:50
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:50
 msgid "forecasting"
 msgstr "ئالدىن مەلۇمات"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:57
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:57
 msgid "Google Calendar"
 msgstr "Google يىلنامە"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
 msgid "Month view"
 msgstr "ئاي كۆرۈنۈشى"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
 msgid "Week view"
 msgstr "ھەپتە كۆرۈنۈشى"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:71
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
 msgid "Agenda view"
 msgstr "كۈنتەرتىپ كۆرۈنۈشى"
 
-#: src/appdata/org.gnome.Calendar.metainfo.xml.in.in:75
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:75
 msgid "Event editor"
 msgstr "پائالىيەت تەھرىرلىگۈچ"
 
@@ -1715,3 +1715,20 @@ msgstr "Bing خەرىتە"
 #, c-format
 #~ msgid "%s (this calendar is read-only)"
 #~ msgstr "%s (بۇ يىلنامەنى ئوقۇشقىلا بولىدۇ)"
+
+#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#, fuzzy
+#: src/gui/gcal-window.blp
+msgid "_About Panchangam"
+msgstr "Panchangam ھەققىدە(_A)"
+
+#: src/gui/gcal-application.c
+msgid "Quit Panchangam"
+msgstr ""
+
+#: data/org.mint.calendar.ce.desktop.in.in
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "يىلنامە;پائالىيەت;ئەسكەرتىش;Mint;"

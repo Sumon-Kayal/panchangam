@@ -1,6 +1,6 @@
 # GNOME Calendar 51.0 port
 
-CE v1.5 is an unreleased source-migration candidate, with the upstream 51.0 core, UI, tests and translations integrated. Successful Noble compilation and real Mint desktop behavior have not yet been established.
+Panchangam v1.5 is an unreleased source-migration candidate. Commit `c0b2eba` passed Noble package and sanitizer CI; later changes require fresh validation and real Mint desktop behavior is not yet established.
 
 ## Source provenance
 
@@ -25,13 +25,14 @@ The archive was inspected and the Git blob hashes of its Meson file and source-d
 
 ## Release gates
 
-- [ ] Clean Noble compilation and Blueprint template validation.
-- [ ] Upstream and CE regression tests, CodeQL, ASan/UBSan.
-- [ ] Package ownership, installed startup, removal and reproducibility checks.
+- [x] Noble compilation and Blueprint validation at `c0b2eba`.
+- [x] ASan/UBSan build and tests, package ownership, installation/startup/coexistence/removal and Lintian at `c0b2eba`.
+- [ ] Fresh CI on the release candidate, current CodeQL and manual reproducibility checks.
+- [ ] Tagged publishing and artifact download validation.
 - [ ] Real Mint 22.x Cinnamon testing, including calendar sync, recurrence, event duration, meeting links, maps, keyboard navigation, themes and coexistence.
 
 The migration imports the upstream source delta instead of vendoring an archive or replacing the independent fork's packaging. Compatibility adaptations may need further fixes after CI.
 
 ## Noble compatibility follow-up
 
-The first full-port CI run failed during Blueprint compilation: the notes closure needed an explicit boolean cast, and agenda filtering used the newer `watch-items` property. The follow-up replaces that property with a custom filter and day notifications, uses GTK list boxes for attendee groups, and corrects attendee model reference ownership. Writable-calendar notifications now have a regression test for item removal and subsequent changes. Fresh CI and Mint runtime validation remain required.
+The first full-port CI run failed during Blueprint compilation: the notes closure needed an explicit boolean cast, and agenda filtering used the newer `watch-items` property. The follow-up replaces that property with a custom filter and day notifications, uses GTK list boxes for attendee groups, and corrects attendee model reference ownership. Writable-calendar notifications now have a regression test for item removal and subsequent changes. Explicit closure casts subsequently fixed the remaining compiler errors; `c0b2eba` passed both CI workflows. CodeRabbit and CodeAnt findings were addressed in `91d25aa`: matching release artifact names and preserving desktop view preferences across Agenda fallback. Fresh CI, interactive resize checks and tagged publishing remain required.

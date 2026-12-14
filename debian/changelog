@@ -11,7 +11,10 @@ mint-calendar-ce (1.5) noble; urgency=medium
   * Backport remote iCalendar LF/CRLF parsing and updated test fixtures,
     preserve EDS refresh settings, correct week-view zoom direction,
     and expose the CE issue tracker as the About dialog support URL.
-  * Synchronize the independent CE version and document validation requirements.
+  * Fix Blueprint closure return types; preserve the desktop view preference
+    across temporary Agenda fallback and match release artifact names.
+  * Synchronize fork-specific gettext entries and documentation; retain the
+    independent version and document outstanding release validation.
 
  -- Sumon Kayal <sumankayalsuman4@proton.me>  Mon, 14 Dec 2026 00:00:00 +0530
 
