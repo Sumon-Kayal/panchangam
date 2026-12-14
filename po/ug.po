@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-calendar/issues\n"
-"POT-Creation-Date: 2026-07-31 09:46+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2026-08-12 16:04-0400\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: \n"
@@ -18,164 +18,153 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
 
-#: data/org.mint.calendar.ce.desktop.in.in:2 src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13 src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5 src/gui/gcal-window.c:414 src/main.c:35
-msgid "Calendar"
-msgstr "يىلنامە"
-
 #: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#: data/org.mint.calendar.ce.desktop.in.in:4
 msgid "Access and manage your calendars"
 msgstr "يىلنامىڭىزنى زىيارەت قىلىپ ۋە باشقۇرىدۇ"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.mint.calendar.ce.desktop.in.in:12
-msgid "Calendar;Event;Reminder;"
-msgstr "يىلنامە;پائالىيەت;ئەسكەرتىش;"
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "يىلنامە;پائالىيەت;ئەسكەرتىش;Mint;"
 
-#: data/org.gnome.calendar.gschema.xml.in:6
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "كۆزنەك چوڭايتىلدى"
 
-#: data/org.gnome.calendar.gschema.xml.in:7
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "كۆزنەك ئەڭ چوڭ ھالەتتە"
 
-#: data/org.gnome.calendar.gschema.xml.in:11
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "كۆزنەك چوڭلۇقى"
 
-#: data/org.gnome.calendar.gschema.xml.in:12
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "كۆزنەك چوڭلۇقى(كەڭلىك ۋە ئېگىزلىك)"
 
-#: data/org.gnome.calendar.gschema.xml.in:16
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "ئاكتىپ كۆرۈنۈشنىڭ تىپى"
 
-#: data/org.gnome.calendar.gschema.xml.in:17
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr "ئاكتىپ كۆزنەك كۆرۈنۈشىنىڭ تىپى، كۆڭۈلدىكى قىممىتى: ئايلىق كۆرۈنۈش"
 
-#: data/org.gnome.calendar.gschema.xml.in:21
+#: data/org.mint.calendar.ce.gschema.xml.in:21
 msgid "Weather Service Configuration"
 msgstr "ھاۋا رايى مۇلازىمەت سەپلىمىسى"
 
-#: data/org.gnome.calendar.gschema.xml.in:22
-msgid "Whether weather reports are shown, automatic locations are used and a location-name"
-msgstr "ھاۋا رايى دوكلاتى كۆرسىتىلەمدۇ يوق، ئاپتوماتىك ئورۇن ئىشلىتىلىدۇ ۋە ئورۇن ئىسمى"
+#: data/org.mint.calendar.ce.gschema.xml.in:22
+msgid ""
+"Whether weather reports are shown, automatic locations are used and a "
+"location-name"
+msgstr ""
+"ھاۋا رايى دوكلاتى كۆرسىتىلەمدۇ يوق، ئاپتوماتىك ئورۇن ئىشلىتىلىدۇ ۋە ئورۇن "
+"ئىسمى"
 
-#: data/org.gnome.calendar.gschema.xml.in:26
+#: data/org.mint.calendar.ce.gschema.xml.in:26
 msgid "Zoom level of the week grid"
 msgstr "ھەپتىلىك تورنىڭ چوڭايتىش دەرىجىسى"
 
-#: data/org.gnome.calendar.gschema.xml.in:27
+#: data/org.mint.calendar.ce.gschema.xml.in:27
 msgid "The current zoom level of the week grid"
 msgstr "ھەپتىلىك تورنىڭ نۆۋەتتىكى چوڭايتىش دەرىجىسى"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:10
-msgid "The GNOME Project"
-msgstr "GNOME قۇرۇلۇشى"
 
 #: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "كۈنتەرتىپىڭىزنى باشقۇرۇڭ"
 
 #: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
-msgid "GNOME Calendar is an elegant tool to help you plan and stay on top of your schedule for upcoming days and weeks, whether your months are filled with meetings and appointments, public events, travel logistics, or other commitments in your life."
-msgstr "GNOME يىلنامە كەلگۈسى بىر قانچە كۈن ۋە بىر قانچە ھەپتىدىكى كۈنتەرتىپىڭىزنى پىلانلىشىڭىزغا ياردەم قىلىدىغان نەپىس قورال، مەيلى ئايلىق پىلانىڭىز يىغىن ۋە ئۇچرىشىش، ئاممىۋى پائالىيەت، ساياھەت ئورۇنلاشتۇرۇلۇشى ياكى تۇرمۇشتىكى باشقا ۋەدىلەر بىلەن لىق تولغان بولسىمۇ."
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
-msgid "Easily create and manage unlimited calendars and events with GNOME Calendar's infinite scrolling month view, week timetable, and scheduling list view."
-msgstr "GNOME يىلنامە ئارقىلىق ئاي كۆرۈنۈش، ھەپتە ۋاقىت جەدۋىلى ۋە كۈنتەرتىپ تىزىم كۆرۈنۈشىنى چەكسىز دومىلىتىپ چەكلىمىسىز ھالدا يىلنامە ۋە پائالىيەت كۈنتەرتىپىنى قۇرۇپ باشقۇرۇش ئاسان."
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
 
 #: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
-msgid "Integrating the latest GNOME technologies and design best practices, GNOME Calendar builds on top of the mature Evolution data server to manage large quantities of events and to provide integration with other applications. You can add calendars from various online calendaring services (like NextCloud, Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize your events across multiple devices and platforms. GNOME Calendar also supports local and offline calendaring, so you can use it anywhere and anytime while travelling (or after civilization's collapse.)"
-msgstr "ئەڭ يېڭى GNOME تېخنىكىسى ۋە ئەڭ ياخشى ئەمەلىي لايىھە توپلاشتۇرۇلغان بولۇپ، GNOME يىلنامە پىشقان Evolution سانلىق مەلۇمات مۇلازىمېتىرى ئۈستىگە قۇرۇلۇپ زور مىقداردىكى پائالىيەتنى باشقۇرۇش ۋە باشقا پىروگراممىلار بىلەن توپلاشتۇرۇشنى تەمىنلىگەن.سىز كۆپلىگەن توردىكى يىلنامە مۇلازىمىتى (مەسىلەن، NextCloud، Google يىلنامە ۋەCalDAV/WebDAV مۇلازىمېتىرغا ئوخشاش) دىن يىلنامە قوشۇپ، كۆپ ئۈسكۈنە ۋە سۇپا ھالقىپ پائالىيەتنى قەدەمداشلىيالايسىز. GNOME يىلنامە يەرلىك ۋە تورسىز يىلنامىنى قوللايدۇ، شۇڭلاشقا ساياھەت قىلىۋاتقان ھەر قانداق ئورۇن ھەر قانداق ۋاقىتتا ئۇنى ئىشلىتەلەيسىز(ياكى مەدەنىيەت يىمىرىلگەندىن كېيىنمۇ)."
+msgid ""
+"GNOME Calendar is an elegant tool to help you plan and stay on top of your "
+"schedule for upcoming days and weeks, whether your months are filled with "
+"meetings and appointments, public events, travel logistics, or other "
+"commitments in your life."
+msgstr ""
+"GNOME يىلنامە كەلگۈسى بىر قانچە كۈن ۋە بىر قانچە ھەپتىدىكى كۈنتەرتىپىڭىزنى "
+"پىلانلىشىڭىزغا ياردەم قىلىدىغان نەپىس قورال، مەيلى ئايلىق پىلانىڭىز يىغىن ۋە"
+" ئۇچرىشىش، ئاممىۋى پائالىيەت، ساياھەت ئورۇنلاشتۇرۇلۇشى ياكى تۇرمۇشتىكى باشقا"
+" ۋەدىلەر بىلەن لىق تولغان بولسىمۇ."
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:39
-msgid "calendars"
-msgstr "يىلنامە"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
+msgid ""
+"Easily create and manage unlimited calendars and events with GNOME "
+"Calendar's infinite scrolling month view, week timetable, and scheduling "
+"list view."
+msgstr ""
+"GNOME يىلنامە ئارقىلىق ئاي كۆرۈنۈش، ھەپتە ۋاقىت جەدۋىلى ۋە كۈنتەرتىپ تىزىم "
+"كۆرۈنۈشىنى چەكسىز دومىلىتىپ چەكلىمىسىز ھالدا يىلنامە ۋە پائالىيەت "
+"كۈنتەرتىپىنى قۇرۇپ باشقۇرۇش ئاسان."
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:40
-msgid "calendaring"
-msgstr "يىلنامەچىلىق"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
+msgid ""
+"Integrating the latest GNOME technologies and design best practices, GNOME "
+"Calendar builds on top of the mature Evolution data server to manage large "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"your events across multiple devices and platforms. GNOME Calendar also "
+"supports local and offline calendaring, so you can use it anywhere and "
+"anytime while travelling (or after civilization's collapse.)"
+msgstr ""
+"ئەڭ يېڭى GNOME تېخنىكىسى ۋە ئەڭ ياخشى ئەمەلىي لايىھە توپلاشتۇرۇلغان بولۇپ، "
+"GNOME يىلنامە پىشقان Evolution سانلىق مەلۇمات مۇلازىمېتىرى ئۈستىگە قۇرۇلۇپ "
+"زور مىقداردىكى پائالىيەتنى باشقۇرۇش ۋە باشقا پىروگراممىلار بىلەن "
+"توپلاشتۇرۇشنى تەمىنلىگەن.سىز كۆپلىگەن توردىكى يىلنامە مۇلازىمىتى (مەسىلەن، "
+"NextCloud، Google يىلنامە ۋەCalDAV/WebDAV مۇلازىمېتىرغا ئوخشاش) دىن يىلنامە "
+"قوشۇپ، كۆپ ئۈسكۈنە ۋە سۇپا ھالقىپ پائالىيەتنى قەدەمداشلىيالايسىز. GNOME "
+"يىلنامە يەرلىك ۋە تورسىز يىلنامىنى قوللايدۇ، شۇڭلاشقا ساياھەت قىلىۋاتقان ھەر"
+" قانداق ئورۇن ھەر قانداق ۋاقىتتا ئۇنى ئىشلىتەلەيسىز(ياكى مەدەنىيەت "
+"يىمىرىلگەندىن كېيىنمۇ)."
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:41
-msgid "events"
-msgstr "پائالىيەت"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+#, fuzzy
+#| msgid "Agenda view"
+msgid "Day view"
+msgstr "كۈنتەرتىپ كۆرۈنۈشى"
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:42
-msgid "meetings"
-msgstr "يىغىن"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:43
-msgid "appointments"
-msgstr "ئۇچرىشىش"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:44
-msgid "scheduling"
-msgstr "كۈنتەرتىپكە تىزىش"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:45
-msgid "planning"
-msgstr "پىلان"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:46
-msgid "agenda"
-msgstr "كۈنتەرتىپ"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:47
-msgid "reminders"
-msgstr "ئەسكەرتىش"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:48
-msgid "alarms"
-msgstr "قوڭغۇراق"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:49
-msgid "weather"
-msgstr "ھاۋا رايى"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:50
-msgid "forecasting"
-msgstr "ئالدىن مەلۇمات"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:57
-msgid "Google Calendar"
-msgstr "Google يىلنامە"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
 msgid "Month view"
 msgstr "ئاي كۆرۈنۈشى"
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
 msgid "Week view"
 msgstr "ھەپتە كۆرۈنۈشى"
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
-msgid "Agenda view"
-msgstr "كۈنتەرتىپ كۆرۈنۈشى"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:75
-msgid "Event editor"
-msgstr "پائالىيەت تەھرىرلىگۈچ"
-
 #. Translators: %1$s is the start date and %2$s is the end date.
-#. Translators: %1$s is the start date, and %2$s. For example: June 21 – November 29, 2022
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
 #: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
 #, c-format
 msgid "%1$s – %2$s"
 msgstr "%1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start date, %2$s is the start time,
 #. * %3$s is the end date, and %4$s is the end time.
-#.
 #: src/core/gcal-event.c:1945
 #, c-format
 msgid "%1$s %2$s – %3$s %4$s"
 msgstr "%1$s %2$s – %3$s %4$s"
 
-#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end hour
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
 #: src/core/gcal-event.c:1961
 #, c-format
 msgid "%1$s, %2$s – %3$s"
@@ -197,7 +186,8 @@ msgstr "يىلنامە تەھرىر"
 msgid "Calendar Settings"
 msgstr "يىلنامە تەڭشىكى"
 
-#: src/gui/calendar-management/gcal-calendars-page.blp:5 src/gui/calendar-management/gcal-new-calendar-page.blp:90
+#: src/gui/calendar-management/gcal-calendars-page.blp:5
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
 msgid "Calendars"
 msgstr "يىلنامە"
 
@@ -212,7 +202,8 @@ msgstr "يىلنامە قوش(_A)"
 msgid "Calendar “%s” removed"
 msgstr "«%s» يىلنامە چىقىرىۋېتىلدى"
 
-#: src/gui/calendar-management/gcal-calendars-page.c:354 src/gui/gcal-window.c:1020
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
 msgid "_Undo"
 msgstr "يېنىۋال(_U)"
 
@@ -228,15 +219,21 @@ msgstr "ھېسابات"
 msgid "Open in Settings"
 msgstr "تەڭشەكتە ئاچ"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43 src/gui/calendar-management/gcal-edit-calendar-page.c:191 src/gui/event-editor/gcal-summary-section.blp:12 src/gui/gcal-event-popover.blp:152 src/gui/importer/gcal-import-file-row.c:176
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
 msgid "Location"
 msgstr "ئورنى"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54 src/gui/calendar-management/gcal-new-calendar-page.blp:20
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:20
 msgid "Calendar Name"
 msgstr "يىلنامە ئاتى"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58 src/gui/calendar-management/gcal-new-calendar-page.blp:25
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:25
 msgid "Color"
 msgstr "رەڭ"
 
@@ -248,7 +245,7 @@ msgstr "يىلنامە كۆرسەت(_D)"
 msgid "_Export Calendar"
 msgstr "يىلنامە چىقار(_E)"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.blp:89
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
 msgid "_Remove Calendar"
 msgstr "يىلنامە چىقىرىۋەت(_R)"
 
@@ -277,14 +274,24 @@ msgid "Connect to an Online Calendar"
 msgstr "توردىكى يىلنامەگە باغلىنىدۇ"
 
 #: src/gui/calendar-management/gcal-new-calendar-page.blp:50
-msgid "HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only be updated by the provider will be added as read-only."
-msgstr "تور ئادرېسىدىن HTTPS، CalDAV ياكى Webcal تور ئادرېسىنى قوللايدۇ. تەمىنلىگۈچى يېڭىلىغان توردىكى يىلنامە ئوقۇشقىلا بولىدىغان يىلنامە سۈپىتىدە قوشۇلۇپ تەمىنلىنىدۇ."
+msgid ""
+"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
+"be updated by the provider will be added as read-only."
+msgstr ""
+"تور ئادرېسىدىن HTTPS، CalDAV ياكى Webcal تور ئادرېسىنى قوللايدۇ. تەمىنلىگۈچى"
+" يېڭىلىغان توردىكى يىلنامە ئوقۇشقىلا بولىدىغان يىلنامە سۈپىتىدە قوشۇلۇپ "
+"تەمىنلىنىدۇ."
 
 #: src/gui/calendar-management/gcal-new-calendar-page.blp:111
-msgid "If the calendar belongs to one of your online accounts, you can add it through the <a href=\"GOA\">online account settings</a>."
-msgstr "ئەگەر يىلنامە توردىكى بىر ھېساباتىڭىزغا تەۋە بولسا، ئۇنى <a href=\"GOA\">توردىكى ھېسابات تەڭشىكى</a> ئارقىلىق قوشالايسىز."
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"ئەگەر يىلنامە توردىكى بىر ھېساباتىڭىزغا تەۋە بولسا، ئۇنى <a "
+"href=\"GOA\">توردىكى ھېسابات تەڭشىكى</a> ئارقىلىق قوشالايسىز."
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:130 src/gui/calendar-management/gcal-new-calendar-page.c:116
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
 msgctxt "button"
 msgid "Add Calendar"
 msgstr "يىلنامە قوش"
@@ -301,7 +308,9 @@ msgstr "ئىشلەتكۈچى"
 msgid "Password"
 msgstr "ئىم"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.blp:165 src/gui/event-editor/gcal-event-editor-dialog.blp:18 src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1295
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
 msgid "_Cancel"
 msgstr "ۋاز كەچ(_C)"
 
@@ -321,21 +330,29 @@ msgstr "سىز كىرگۈزگەن تور ئادرېسى ئىناۋەتسىزدە
 
 #: src/gui/calendar-management/gcal-new-calendar-page.c:379
 msgid "A valid user and password are required to connect to this calendar."
-msgstr "بۇ يىلنامىگە باغلىنىش ئۈچۈن ئىناۋەتلىك ئىشلەتكۈچى ۋە ئىم تەلەپ قىلىنىدۇ."
+msgstr ""
+"بۇ يىلنامىگە باغلىنىش ئۈچۈن ئىناۋەتلىك ئىشلەتكۈچى ۋە ئىم تەلەپ قىلىنىدۇ."
 
-#: src/gui/common/gcal-calendar-row.c:72
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "يىلنامە"
+
+#: src/gui/common/gcal-calendar-row.c:74
 msgid "This calendar is hidden"
 msgstr "بۇ يىلنامە يوشۇرۇن"
 
-#: src/gui/common/gcal-date-chooser.blp:15 src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:408
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
 msgid "Month"
 msgstr "ئاي"
 
-#: src/gui/common/gcal-date-chooser.blp:16 src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
 msgid "Previous Month"
 msgstr "ئالدىنقى ئاي"
 
-#: src/gui/common/gcal-date-chooser.blp:17 src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
 msgid "Next Month"
 msgstr "كېيىنكى ئاي"
 
@@ -358,7 +375,6 @@ msgstr "كېيىنكى يىل"
 #. *
 #. * Please make sure these abbreviations match GNOME Shell's
 #. * abbreviations for your language.
-#.
 #: src/gui/common/gcal-date-chooser.c:333
 msgctxt "grid sunday"
 msgid "S"
@@ -404,89 +420,115 @@ msgstr "ش"
 msgid "Remove Alarm"
 msgstr "قوڭغۇراقنى چىقىرىۋەت"
 
-#: src/gui/event-editor/gcal-alarm-row.c:84
+#: src/gui/event-editor/gcal-alarm-row.c:88
 #, c-format
 msgid "%1$u day, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
 msgstr[0] "%1$u كۈن، %2$u سائەت، %3$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:88
+#: src/gui/event-editor/gcal-alarm-row.c:92
 #, c-format
 msgid "%1$u day, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
 msgstr[0] "%1$u كۈن، %2$u سائەت، %3$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:94
+#: src/gui/event-editor/gcal-alarm-row.c:98
 #, c-format
 msgid "%1$u days, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
 msgstr[0] "%1$u كۈن، %2$u سائەت، %3$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:98
+#: src/gui/event-editor/gcal-alarm-row.c:102
 #, c-format
 msgid "%1$u days, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
 msgstr[0] "%1$u كۈن، %2$u سائەت، %3$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:113
+#: src/gui/event-editor/gcal-alarm-row.c:117
 #, c-format
 msgid "%1$u day and %2$u hour before"
 msgid_plural "%1$u day and %2$u hours before"
 msgstr[0] "%1$u كۈن، %2$u سائەت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:117
+#: src/gui/event-editor/gcal-alarm-row.c:121
 #, c-format
 msgid "%1$u days and %2$u hour before"
 msgid_plural "%1$u days and %2$u hours before"
 msgstr[0] "%1$u كۈن، %2$u سائەت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:133
+#: src/gui/event-editor/gcal-alarm-row.c:137
 #, c-format
 msgid "%1$u day and %2$u minute before"
 msgid_plural "%1$u day and %2$u minutes before"
 msgstr[0] "%1$u كۈن، %2$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:137
+#: src/gui/event-editor/gcal-alarm-row.c:141
 #, c-format
 msgid "%1$u days and %2$u minute before"
 msgid_plural "%1$u days and %2$u minutes before"
 msgstr[0] "%1$u كۈن، %2$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:147
+#: src/gui/event-editor/gcal-alarm-row.c:151
 #, c-format
 msgid "%1$u day before"
 msgid_plural "%1$u days before"
 msgstr[0] "%1$u كۈن ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:165
+#: src/gui/event-editor/gcal-alarm-row.c:169
 #, c-format
 msgid "%1$u hour and %2$u minute before"
 msgid_plural "%1$u hour and %2$u minutes before"
 msgstr[0] "%1$u سائەت، %2$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:169
+#: src/gui/event-editor/gcal-alarm-row.c:173
 #, c-format
 msgid "%1$u hours and %2$u minute before"
 msgid_plural "%1$u hours and %2$u minutes before"
 msgstr[0] "%1$u سائەت، %2$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:179
+#: src/gui/event-editor/gcal-alarm-row.c:183
 #, c-format
 msgid "%1$u hour before"
 msgid_plural "%1$u hours before"
 msgstr[0] "%1$u سائەت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:191
+#: src/gui/event-editor/gcal-alarm-row.c:195
 #, c-format
 msgid "%1$u minute before"
 msgid_plural "%1$u minutes before"
 msgstr[0] "%1$u مىنۇت ئىلگىرى"
 
-#: src/gui/event-editor/gcal-alarm-row.c:198
+#: src/gui/event-editor/gcal-alarm-row.c:202
 msgid "Event start time"
 msgstr "پائالىيەت باشلىنىش ۋاقتى"
 
-#: src/gui/event-editor/gcal-attendee-row.blp:25 src/gui/event-editor/gcal-organizer-row.blp:25
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr "قاتناشقۇچى"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr "قوشۇلغان"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr "سىناق"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr "رەت قىلىنغان"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr "ھاۋالە قىلىندى"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+msgid "Not responded"
+msgstr "ئىنكاس يوق"
+
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
 msgid "Copy email"
 msgstr "ئېلخەتنى كۆچۈر"
 
@@ -498,55 +540,31 @@ msgstr "ۋاكالىتەن "
 msgid "optional"
 msgstr "تاللاشچان"
 
-#: src/gui/event-editor/gcal-attendee-details-page.blp:5 src/gui/event-editor/gcal-attendees-section.blp:9
-msgid "Participants"
-msgstr "قاتناشقۇچى"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:16
-msgid "Accepted"
-msgstr "قوشۇلغان"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:21
-msgid "Tentative"
-msgstr "سىناق"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:26
-msgid "Declined"
-msgstr "رەت قىلىنغان"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:31
-msgid "Delegated"
-msgstr "ھاۋالە قىلىندى"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:36
-msgid "Not responded"
-msgstr "ئىنكاس يوق"
-
-#: src/gui/event-editor/gcal-attendee-summary-row.c:112
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
 #, c-format
 msgid "%1$u accepted"
 msgid_plural "%1$u accepted"
 msgstr[0] "%1$u قوشۇلغان"
 
-#: src/gui/event-editor/gcal-attendee-summary-row.c:113
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
 #, c-format
 msgid "%1$u maybe"
 msgid_plural "%1$u maybe"
 msgstr[0] "بەلكىم %1$u"
 
-#: src/gui/event-editor/gcal-attendee-summary-row.c:114
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
 #, c-format
 msgid "%1$u declined"
 msgid_plural "%1$u declined"
 msgstr[0] "%1$u رەت قىلىنغان"
 
-#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
 #, c-format
 msgid "%1$u delegated"
 msgid_plural "%1$u delegated"
 msgstr[0] "%1$u ھاۋالە قىلىندى"
 
-#: src/gui/event-editor/gcal-attendee-summary-row.c:116
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
 #, c-format
 msgid "%1$u not responded"
 msgid_plural "%1$u not responded"
@@ -580,43 +598,52 @@ msgstr "ۋاقىت تەھرىر"
 msgid ":"
 msgstr ":"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:73 src/gui/event-editor/gcal-date-time-chooser.c:208 src/gui/event-editor/gcal-date-time-chooser.c:273 src/gui/views/gcal-week-hour-bar.c:57
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
+#: src/gui/views/gcal-week-hour-bar.c:57
 msgid "AM"
 msgstr "چ ب"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:78 src/gui/event-editor/gcal-date-time-chooser.c:208 src/gui/views/gcal-week-hour-bar.c:57
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/views/gcal-week-hour-bar.c:57
 msgid "PM"
 msgstr "چ ك"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:88 src/gui/event-editor/gcal-date-time-chooser.blp:97
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
 msgid "Change Timezone"
 msgstr "ۋاقىت رايونى ئۆزگەرت"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:106
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
 msgid "Edit time"
 msgstr "ۋاقىت تەھرىر"
 
-#. Translators: "%1$s" is the timezone identifier (e.g. UTC, America/Sao_Paulo)
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
 #. * and "%2$s" is the timezone offset (e.g. UTC-3).
-#.
 #: src/gui/event-editor/gcal-date-time-chooser.c:144
 #, c-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:25 src/gui/event-editor/gcal-event-editor-dialog.c:124
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
 msgid "_Done"
 msgstr "تامام(_D)"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:36
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
 msgid "This event is in a read-only calendar. It cannot be edited or deleted."
-msgstr "بۇ پەقەت ئوقۇشقىلا بولىدىغان پائالىيەت. ئۇنى تەھرىرلىگىلى ياكى ئۆچۈرگىلى بولمايدۇ."
+msgstr ""
+"بۇ پەقەت ئوقۇشقىلا بولىدىغان پائالىيەت. ئۇنى تەھرىرلىگىلى ياكى ئۆچۈرگىلى "
+"بولمايدۇ."
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:60
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
 msgid "Reminders"
 msgstr "ئەسكەرتكۈچ"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:72
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
 msgid "_Delete Event"
 msgstr "پائالىيەتنى ئۆچۈر(_D)"
 
@@ -636,51 +663,56 @@ msgstr "پائالىيەت تەپسىلاتى"
 msgid "Edit Event"
 msgstr "پائالىيەت تەھرىر"
 
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "ئىزاھ"
+
 #: src/gui/event-editor/gcal-organizer-row.blp:5
 msgid "Organizer"
 msgstr "تەشكىللىگۈچى"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:14
+#: src/gui/event-editor/gcal-reminders-section.blp:15
 msgid "Add Reminder"
 msgstr "ئەسكەرتكۈچ قوش"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:36
+#: src/gui/event-editor/gcal-reminders-section.blp:40
 msgid "Event start"
 msgstr "پائالىيەت باشلىنىش ۋاقتى"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:41
+#: src/gui/event-editor/gcal-reminders-section.blp:45
 msgid "5 Minutes"
 msgstr "5 مىنۇت"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:46
+#: src/gui/event-editor/gcal-reminders-section.blp:50
 msgid "10 Minutes"
 msgstr "10 مىنۇت"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:51
+#: src/gui/event-editor/gcal-reminders-section.blp:55
 msgid "15 Minutes"
 msgstr "15 مىنۇت"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:56
+#: src/gui/event-editor/gcal-reminders-section.blp:60
 msgid "30 Minutes"
 msgstr "30 مىنۇت"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:61
+#: src/gui/event-editor/gcal-reminders-section.blp:65
 msgid "1 Hour"
 msgstr "1 سائەت"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:66
+#: src/gui/event-editor/gcal-reminders-section.blp:70
 msgid "1 Day"
 msgstr "1 كۈن"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:71
+#: src/gui/event-editor/gcal-reminders-section.blp:75
 msgid "2 Days"
 msgstr "2 كۈن"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:76
+#: src/gui/event-editor/gcal-reminders-section.blp:80
 msgid "3 Days"
 msgstr "3 كۈن"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:81
+#: src/gui/event-editor/gcal-reminders-section.blp:85
 msgid "1 Week"
 msgstr "1 ھەپتە"
 
@@ -688,75 +720,80 @@ msgstr "1 ھەپتە"
 msgid "_All Day"
 msgstr "پۈتۈن كۈن(_A)"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:24 src/gui/event-editor/gcal-schedule-section.blp:47
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
 msgid "Start Date"
 msgstr "باشلاش چېسلاسى"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:30 src/gui/event-editor/gcal-schedule-section.blp:54
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
 msgid "End Date"
 msgstr "ئاخىرلىشىش چېسلاسى"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:38
+#: src/gui/event-editor/gcal-schedule-section.blp:37
 msgid "_Time Slot"
 msgstr "ۋاقىت بۆلىكى(_T)"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:48
+#: src/gui/event-editor/gcal-schedule-section.blp:47
 msgid "Start Time"
 msgstr "باشلىنىش ۋاقتى"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:55
+#: src/gui/event-editor/gcal-schedule-section.blp:54
 msgid "End Time"
 msgstr "ئاخىرلىشىش ۋاقتى"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:68
+#: src/gui/event-editor/gcal-schedule-section.blp:67
 msgid "Repeat"
 msgstr "قايتىلا"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:73
+#: src/gui/event-editor/gcal-schedule-section.blp:72
 msgid "No Repeat"
 msgstr "قايتىلىما"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:74
+#: src/gui/event-editor/gcal-schedule-section.blp:73
 msgid "Daily"
 msgstr "كۈندە"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:75
+#: src/gui/event-editor/gcal-schedule-section.blp:74
 msgid "Monday – Friday"
 msgstr "دۈشەنبە-جۈمە"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:76
+#: src/gui/event-editor/gcal-schedule-section.blp:75
 msgid "Weekly"
 msgstr "ھەر ھەپتىدە"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:77
+#: src/gui/event-editor/gcal-schedule-section.blp:76
 msgid "Monthly"
 msgstr "ھەر ئايدا"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:78
+#: src/gui/event-editor/gcal-schedule-section.blp:77
 msgid "Yearly"
 msgstr "ھەر يىلى"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:86
+#: src/gui/event-editor/gcal-schedule-section.blp:85
 msgid "End Repeat"
 msgstr "تەكرارلاشنى ئاخىرلاشتۇر"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:90
 msgid "Forever"
 msgstr "مەڭگۈ"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:92 src/gui/event-editor/gcal-schedule-section.blp:102
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
 msgid "Number of Occurrences"
 msgstr "قېتىم سانى"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:93
+#: src/gui/event-editor/gcal-schedule-section.blp:92
 msgid "Until Date"
 msgstr "تاكى چېسلاغىچە"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:116
+#: src/gui/event-editor/gcal-schedule-section.blp:115
 msgid "End Repeat Date"
 msgstr "تەكرارلاشنى ئاخىرلاشتۇرىدىغان چېسلا"
 
-#: src/gui/event-editor/gcal-summary-section.blp:6 src/gui/gcal-quick-add-popover.blp:44 src/gui/importer/gcal-import-file-row.c:175
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
 msgid "Title"
 msgstr "ماۋزۇ"
 
@@ -774,15 +811,14 @@ msgstr "ۋاقىت رايونى ئىزدە"
 
 #. Translators: "%1$s" is the city / region name, and
 #. * "%2$s" is the country name (already localized).
-#.
-#: src/gui/event-editor/gcal-time-zone-dialog.c:84
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
 #, c-format
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
 #: src/gui/gcal-application.c:58
-msgid "Quit GNOME Calendar"
-msgstr "GNOME يىلنامىدىن چېكىن"
+msgid "Quit Panchangam"
+msgstr "Panchangam دىن چېكىنىش"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -805,21 +841,27 @@ msgstr "ئۆتۈپ كەتكەن پائالىيەتنى كۆرسىتىدىغان 
 msgid "Copyright © 2012–%d The Calendar authors"
 msgstr "نەشر ھوقۇقى © 2012–%d يىلنامە يازغۇچى"
 
-#: src/gui/gcal-application.c:242
+#: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr ""
 "غەيرەت ت.كەنجى <gheyret@gmail.com>\n"
 "ئابدۇقادىر ئابلىز <sahranbay@gmail.com>"
 
-#: src/gui/gcal-application.c:246 src/gui/gcal-window.blp:391
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
 msgid "Weather"
 msgstr "ھاۋا رايى"
 
-#.
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
+
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
+
 #. * Translators: %OB is the month name and %Y is the year.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
 #: src/gui/gcal-calendar-navigation-button.c:106
 msgid "%OB %Y"
 msgstr "%OB %Y"
@@ -828,7 +870,9 @@ msgstr "%OB %Y"
 msgid ""
 "<b>This event is part of a read-only calendar</b>\n"
 "    You cannot delete or change this event."
-msgstr "<b>بۇ پائالىيەت ئوقۇشقىلا بولىدىغان يىلنامەنىڭ بىر قىسمى</b> بۇ پائالىيەتنى ئۆچۈرۈپ ياكى ئۆزگەرتەلمەيسىز."
+msgstr ""
+"<b>بۇ پائالىيەت ئوقۇشقىلا بولىدىغان يىلنامەنىڭ بىر قىسمى</b> بۇ پائالىيەتنى "
+"ئۆچۈرۈپ ياكى ئۆزگەرتەلمەيسىز."
 
 #: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
 msgid "Export Event"
@@ -905,102 +949,87 @@ msgstr "ئەتە %s"
 msgid "Yesterday %s"
 msgstr "تۈنۈگۈن %s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$ is the hour. This format string results in dates
 #. * like "November 21, 22:00".
-#.
 #: src/gui/gcal-event-popover.c:178
 #, c-format
 msgid "%1$s %2$d, %3$s"
 msgstr "%2$d-%1$s، %3$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, and %4$s is the hour. This format string
 #. * results in dates like "November 21, 2020, 22:00".
-#.
 #: src/gui/gcal-event-popover.c:190
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s"
 msgstr "%3$d-يىلى %2$d-%1$s، %4$s"
 
-#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316 src/gui/views/gcal-agenda-view-day-row.c:77
+#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
+#: src/gui/views/gcal-agenda-view-day-row.c:77
 msgid "Today"
 msgstr "بۈگۈن"
 
-#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320 src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
+#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
 msgid "Tomorrow"
 msgstr "ئەتە"
 
-#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324 src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
+#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
 msgid "Yesterday"
 msgstr "تۈنۈگۈن"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), and %2$d is
 #. * the day of month. This format string results in dates like
 #. * "November 21".
-#.
 #: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
 #, c-format
 msgid "%1$s %2$d"
 msgstr "%2$d-%1$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$d is the year. This format string results in dates
 #. * like "November 21, 2020".
-#.
 #: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
 #, c-format
 msgid "%1$s %2$d, %3$d"
 msgstr "%3$d-يىلى %2$d-%1$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
 #. * example: "Today, 19:00 – 22:00"
-#.
 #: src/gui/gcal-event-popover.c:264
 #, c-format
 msgid "Today, %1$s – %2$s"
 msgstr "بۈگۈن، %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
 #. * example: "Tomorrow, 19:00 – 22:00"
-#.
 #: src/gui/gcal-event-popover.c:272
 #, c-format
 msgid "Tomorrow, %1$s – %2$s"
 msgstr "ئەتە، %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
 #. * example: "Tomorrow, 19:00 – 22:00"
-#.
 #: src/gui/gcal-event-popover.c:280
 #, c-format
 msgid "Yesterday, %1$s – %2$s"
 msgstr "تۈنۈگۈن، %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$s is the start hour, and %4$s is the end hour. This
 #. * format string results in dates like "November 21, 19:00 – 22:00".
-#.
 #: src/gui/gcal-event-popover.c:289
 #, c-format
 msgid "%1$s %2$d, %3$s – %4$s"
 msgstr "%2$d-%1$s، %3$s – %4$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
 #. * end hour. This format string results in dates like:
 #. *
 #. * "November 21, 2021, 19:00 – 22:00".
-#.
 #: src/gui/gcal-event-popover.c:304
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s – %5$s"
@@ -1014,7 +1043,8 @@ msgstr "قوشۇمچە تەپسىلاتنى كۆرسىتىدۇ"
 msgid "Edit Additional Details"
 msgstr "قوشۇمچە تەپسىلاتنى تەھرىرلەيدۇ"
 
-#. Translators: %s is the meeting service name for the event (e.g. "Google Meet")
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
 #: src/gui/gcal-event-widget.c:384
 #, c-format
 msgid ""
@@ -1039,12 +1069,10 @@ msgstr ""
 "\n"
 "%s دا"
 
-#.
 #. * Translators: %a is the abbreviated day name, %B is the month name
 #. * and %d is the day of the month as a number between 0 and 31.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
 #: src/gui/gcal-event-widget.c:465
 msgid "%a %B %d"
 msgstr "%m-ئاينىڭ %d-كۈنى %A"
@@ -1053,15 +1081,15 @@ msgstr "%m-ئاينىڭ %d-كۈنى %A"
 msgid "_Join"
 msgstr "قاتناش(_J)"
 
-#: src/gui/gcal-meeting-row.c:72
+#: src/gui/gcal-meeting-row.c:75
 msgid "Unknown Service"
 msgstr "يوچۇن مۇلازىمەت"
 
-#: src/gui/gcal-quick-add-popover.blp:86
+#: src/gui/gcal-quick-add-popover.blp:85
 msgid "_Edit Details"
 msgstr "تەپسىلات تەھرىر(_E)"
 
-#: src/gui/gcal-quick-add-popover.blp:98
+#: src/gui/gcal-quick-add-popover.blp:97
 msgid "_Save Event"
 msgstr "پائالىيەت ساقلا(_S)"
 
@@ -1139,7 +1167,6 @@ msgstr "تۈنۈگۈندىن"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
 #: src/gui/gcal-quick-add-popover.c:244
 #, c-format
 msgid "from %1$s %2$s"
@@ -1163,13 +1190,13 @@ msgstr "تۈنۈگۈنگىچە"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
 #: src/gui/gcal-quick-add-popover.c:279
 #, c-format
 msgid "to %1$s %2$s"
 msgstr "%1$s %2$s غىچە"
 
-#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end date (e.g. "to Tomorrow")
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
 #: src/gui/gcal-quick-add-popover.c:285
 #, c-format
 msgid "New Event %1$s %2$s"
@@ -1279,8 +1306,10 @@ msgstr "%d-نويابىردىكى يېڭى پائالىيەت"
 msgid "New Event on December %d"
 msgstr "%d-دېكابىردىكى يېڭى پائالىيەت"
 
-#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is the end hour.
-#. * To avoid spurious line wrapping, use non-breaking space characters around the en dash.
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
 #: src/gui/gcal-quick-add-popover.c:415
 #, c-format
 msgid "%1$s, %2$s – %3$s"
@@ -1304,7 +1333,7 @@ msgid "One result found"
 msgid_plural "%u results found"
 msgstr[0] "%u نەتىجە تېپىلدى"
 
-#: src/gui/gcal-sync-indicator.blp:19
+#: src/gui/gcal-sync-indicator.blp:20
 msgctxt "tooltip"
 msgid "Synchronizing Remote Calendars"
 msgstr "يىراقتىكى يىلنامىنى قەدەمداشلاۋاتىدۇ"
@@ -1384,8 +1413,8 @@ msgid "_Keyboard Shortcuts"
 msgstr "ھەرپتاختا تېزلەتمىسى(_K)"
 
 #: src/gui/gcal-window.blp:406
-msgid "_About Calendar"
-msgstr "يىلنامە ھەققىدە(_A)"
+msgid "_About Panchangam"
+msgstr "Panchangam _ھەققىدە"
 
 #: src/gui/gcal-window.c:251
 msgid "Previous Week"
@@ -1395,27 +1424,27 @@ msgstr "ئالدىنقى ھەپتە"
 msgid "Next Week"
 msgstr "كېيىنكى ھەپتە"
 
-#: src/gui/gcal-window.c:405
+#: src/gui/gcal-window.c:408
 msgid "Week"
 msgstr "ھەپتە"
 
-#: src/gui/gcal-window.c:411
+#: src/gui/gcal-window.c:414
 msgid "Agenda"
 msgstr "كۈنتەرتىپ"
 
-#: src/gui/gcal-window.c:1018
+#: src/gui/gcal-window.c:1063
 msgid "Another event deleted"
 msgstr "باشقا پائالىيەت ئۆچۈرۈلدى"
 
-#: src/gui/gcal-window.c:1018
+#: src/gui/gcal-window.c:1063
 msgid "Event deleted"
 msgstr "پائالىيەت ئۆچۈرۈلدى"
 
-#: src/gui/gcal-window.c:1083
+#: src/gui/gcal-window.c:1128
 msgid "Could not import some files: Not ICS files"
 msgstr "بەزى ھۆججەتنى ئەكىرەلمەيدۇ: ICS ھۆججىتى ئەمەس"
 
-#: src/gui/gcal-window.c:1088
+#: src/gui/gcal-window.c:1133
 #, c-format
 msgid "Could not import “%s”: Not an ICS file"
 msgstr "«%s» نى ئەكىرەلمەيدۇ: ICS ھۆججىتى ئەمەس"
@@ -1482,98 +1511,152 @@ msgstr "ئىچكى خاتالىق"
 msgid "File is not an iCalendar (.ics) file"
 msgstr "ھۆججەت iCalendar (.ics) ھۆججىتى ئەمەس"
 
-#: src/gui/shortcuts-dialog.blp:6
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:11
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "General"
+msgctxt "shortcut window"
 msgid "General"
 msgstr "ئادەتتىكى"
 
-#: src/gui/shortcuts-dialog.blp:9
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:14
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Open Main Menu"
+msgctxt "shortcut window"
 msgid "Open Main Menu"
 msgstr "ئاساسىي تىزىملىكنى ئاچ"
 
-#: src/gui/shortcuts-dialog.blp:14
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:19
+#, fuzzy
+#| msgid "Toggle Sidebar"
+msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "يان بالداق ئالماشتۇر"
 
-#: src/gui/shortcuts-dialog.blp:19
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:24
+#, fuzzy
+#| msgid "New Event"
+msgctxt "shortcut window"
 msgid "New Event"
 msgstr "يېڭى پائالىيەت"
 
-#: src/gui/shortcuts-dialog.blp:24
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:29
+#, fuzzy
+#| msgid "Manage Calendars"
+msgctxt "shortcut window"
 msgid "Manage Calendars"
 msgstr "يىلنامە باشقۇرۇش"
 
-#: src/gui/shortcuts-dialog.blp:29
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:34
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Synchronize Calendars"
+msgctxt "shortcut window"
 msgid "Synchronize Calendars"
 msgstr "يىلنامە قەدەمداش"
 
-#: src/gui/shortcuts-dialog.blp:34
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:39
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Close Window"
+msgctxt "shortcut window"
 msgid "Close Window"
 msgstr "كۆزنەك ياپ"
 
-#: src/gui/shortcuts-dialog.blp:39
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:44
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Search"
+msgctxt "shortcut window"
 msgid "Search"
 msgstr "ئىزدە"
 
-#: src/gui/shortcuts-dialog.blp:44
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:49
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Show Help"
+msgctxt "shortcut window"
 msgid "Show Help"
 msgstr "ياردەمنى كۆرسەت"
 
-#: src/gui/shortcuts-dialog.blp:49
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:54
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Shortcuts"
+msgctxt "shortcut window"
 msgid "Shortcuts"
 msgstr "تېزلەتمە"
 
-#: src/gui/shortcuts-dialog.blp:55
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:60
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Navigation"
+msgctxt "shortcut window"
 msgid "Navigation"
 msgstr "يولباشچى"
 
-#: src/gui/shortcuts-dialog.blp:58
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:63
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Go Back"
+msgctxt "shortcut window"
 msgid "Go Back"
 msgstr "قايت"
 
-#: src/gui/shortcuts-dialog.blp:63
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:68
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Go Forward"
+msgctxt "shortcut window"
 msgid "Go Forward"
 msgstr "ئالدىغا"
 
-#: src/gui/shortcuts-dialog.blp:68
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:73
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Show Today"
+msgctxt "shortcut window"
 msgid "Show Today"
 msgstr "بۈگۈننى كۆرسەت"
 
-#: src/gui/shortcuts-dialog.blp:73
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:78
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Next View"
+msgctxt "shortcut window"
 msgid "Next View"
 msgstr "كېيىنكى كۆرۈنۈش"
 
-#: src/gui/shortcuts-dialog.blp:78
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:83
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Previous View"
+msgctxt "shortcut window"
 msgid "Previous View"
 msgstr "ئالدىنقى كۆرۈنۈش"
 
-#: src/gui/shortcuts-dialog.blp:84
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:89
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "View"
+msgctxt "shortcut window"
 msgid "View"
 msgstr "كۆرۈنۈش"
 
-#: src/gui/shortcuts-dialog.blp:87
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Month View"
+msgctxt "shortcut window"
 msgid "Month View"
 msgstr "ئاي كۆرۈنۈشى"
 
-#: src/gui/shortcuts-dialog.blp:92
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:97
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Week View"
+msgctxt "shortcut window"
 msgid "Week View"
 msgstr "ھەپتە كۆرۈنۈشى"
 
@@ -1581,15 +1664,19 @@ msgstr "ھەپتە كۆرۈنۈشى"
 msgid "No events"
 msgstr "پائالىيەت يوق"
 
-#.
 #. * Translators: %A is the full day name, %B is the month name
 #. * and %d is the day of the month as a number between 0 and 31.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
 #: src/gui/views/gcal-agenda-view-day-row.c:89
 msgid "%A %B %d"
 msgstr "%m-ئاينىڭ %d-كۈنى %A"
+
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "_All Events"
+msgid "All Events"
+msgstr "ھەممە پائالىيەت(_A)"
 
 #: src/gui/views/gcal-month-popover.blp:58
 msgid "New Event…"
@@ -1609,86 +1696,157 @@ msgstr "قوشۇمچە پائالىيەتنى يوشۇر"
 msgid "Show Additional Events"
 msgstr "قوشۇمچە پائالىيەتنى كۆرسەت"
 
-#: src/utils/gcal-utils.c:1291
+#: src/utils/gcal-utils.c:1318
 msgid "Modify Multiple Events?"
 msgstr "كۆپ پائالىيەتنى ئۆزگەرتەمدۇ؟"
 
-#: src/utils/gcal-utils.c:1292
-msgid "The event you are trying to modify is recurring. The changes you have selected should be applied to:"
-msgstr "سىز تەھرىرلەشنى سىناۋاتقان پائالىيەت دەۋرىي. سىز تاللىغان ئۆزگەرتىشلەرنى قوللىنىش كېرەك:"
+#: src/utils/gcal-utils.c:1319
+msgid ""
+"The event you are trying to modify is recurring. The changes you have "
+"selected should be applied to:"
+msgstr ""
+"سىز تەھرىرلەشنى سىناۋاتقان پائالىيەت دەۋرىي. سىز تاللىغان ئۆزگەرتىشلەرنى "
+"قوللىنىش كېرەك:"
 
-#: src/utils/gcal-utils.c:1296
+#: src/utils/gcal-utils.c:1323
 msgid "_Only This Event"
 msgstr "بۇ پائالىيەتلا(_O)"
 
-#: src/utils/gcal-utils.c:1302
+#: src/utils/gcal-utils.c:1329
 msgid "_Subsequent Events"
 msgstr "كېيىنكى پائالىيەت(_S)"
 
-#: src/utils/gcal-utils.c:1305
+#: src/utils/gcal-utils.c:1332
 msgid "_All Events"
 msgstr "ھەممە پائالىيەت(_A)"
 
 #. Conferencing
-#: src/utils/gcal-utils.c:1408
+#: src/utils/gcal-utils.c:1435
 msgid "BlueJeans"
 msgstr "BlueJeans"
 
-#: src/utils/gcal-utils.c:1409 src/utils/gcal-utils.c:1410
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
 msgid "BigBlueButton"
 msgstr "BigBlueButton"
 
-#: src/utils/gcal-utils.c:1411
+#: src/utils/gcal-utils.c:1438
 msgid "Google Meet"
 msgstr "Google Meet"
 
-#: src/utils/gcal-utils.c:1412 src/utils/gcal-utils.c:1413
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
 msgid "Jitsi"
 msgstr "Jitsi"
 
-#: src/utils/gcal-utils.c:1414
+#: src/utils/gcal-utils.c:1441
 msgid "Uber Conference"
 msgstr "Uber Conference"
 
-#: src/utils/gcal-utils.c:1415
+#: src/utils/gcal-utils.c:1442
 msgid "GNOME Meet"
 msgstr "GNOME Meet"
 
-#: src/utils/gcal-utils.c:1416
+#: src/utils/gcal-utils.c:1443
 msgid "Microsoft Teams"
 msgstr "Microsoft Teams"
 
-#: src/utils/gcal-utils.c:1417
+#: src/utils/gcal-utils.c:1444
 msgid "Whereby"
 msgstr "Whereby"
 
-#: src/utils/gcal-utils.c:1418
+#: src/utils/gcal-utils.c:1445
 msgid "Webex"
 msgstr "Webex"
 
-#: src/utils/gcal-utils.c:1419
+#: src/utils/gcal-utils.c:1446
 msgid "Zoom"
 msgstr "نىسبەت"
 
 #. Map
-#: src/utils/gcal-utils.c:1422
+#: src/utils/gcal-utils.c:1449
 msgid "View Map"
 msgstr "خەرىتە كۆرسەت"
 
-#: src/utils/gcal-utils.c:1423
+#: src/utils/gcal-utils.c:1450
 msgid "OpenStreetMap"
 msgstr "OpenStreetMap"
 
-#: src/utils/gcal-utils.c:1424 src/utils/gcal-utils.c:1425
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
 msgid "Google Maps"
 msgstr "Google خەرىتە"
 
-#: src/utils/gcal-utils.c:1426
+#: src/utils/gcal-utils.c:1453
 msgid "Bing Maps"
 msgstr "Bing خەرىتە"
 
-#~ msgid "Notes"
-#~ msgstr "ئىزاھ"
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "يىلنامە;پائالىيەت;ئەسكەرتىش;"
+
+#~ msgid "The GNOME Project"
+#~ msgstr "GNOME قۇرۇلۇشى"
+
+#~ msgid "calendars"
+#~ msgstr "يىلنامە"
+
+#~ msgid "calendaring"
+#~ msgstr "يىلنامەچىلىق"
+
+#~ msgid "events"
+#~ msgstr "پائالىيەت"
+
+#~ msgid "meetings"
+#~ msgstr "يىغىن"
+
+#~ msgid "appointments"
+#~ msgstr "ئۇچرىشىش"
+
+#~ msgid "scheduling"
+#~ msgstr "كۈنتەرتىپكە تىزىش"
+
+#~ msgid "planning"
+#~ msgstr "پىلان"
+
+#~ msgid "agenda"
+#~ msgstr "كۈنتەرتىپ"
+
+#~ msgid "reminders"
+#~ msgstr "ئەسكەرتىش"
+
+#~ msgid "alarms"
+#~ msgstr "قوڭغۇراق"
+
+#~ msgid "weather"
+#~ msgstr "ھاۋا رايى"
+
+#~ msgid "forecasting"
+#~ msgstr "ئالدىن مەلۇمات"
+
+#~ msgid "Google Calendar"
+#~ msgstr "Google يىلنامە"
+
+#~ msgid "Event editor"
+#~ msgstr "پائالىيەت تەھرىرلىگۈچ"
+
+#~ msgid "Quit GNOME Calendar"
+#~ msgstr "GNOME يىلنامىدىن چېكىن"
+
+#~ msgid "_About Calendar"
+#~ msgstr "يىلنامە ھەققىدە(_A)"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Toggle Sidebar"
+#~ msgstr "يان بالداق ئالماشتۇر"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "New Event"
+#~ msgstr "يېڭى پائالىيەت"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Manage Calendars"
+#~ msgstr "يىلنامە باشقۇرۇش"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Search"
+#~ msgstr "ئىزدە"
 
 #~ msgid "On-going"
 #~ msgstr "داۋاملىشىۋاتىدۇ"
@@ -1715,20 +1873,3 @@ msgstr "Bing خەرىتە"
 #, c-format
 #~ msgid "%s (this calendar is read-only)"
 #~ msgstr "%s (بۇ يىلنامەنى ئوقۇشقىلا بولىدۇ)"
-
-#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
-msgid "Panchangam"
-msgstr "Panchangam"
-
-#, fuzzy
-#: src/gui/gcal-window.blp
-msgid "_About Panchangam"
-msgstr "Panchangam ھەققىدە(_A)"
-
-#: src/gui/gcal-application.c
-msgid "Quit Panchangam"
-msgstr ""
-
-#: data/org.mint.calendar.ce.desktop.in.in
-msgid "Calendar;Event;Reminder;Mint;"
-msgstr "يىلنامە;پائالىيەت;ئەسكەرتىش;Mint;"

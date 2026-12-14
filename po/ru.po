@@ -10,8 +10,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-calendar master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-calendar/issues\n"
-"POT-Creation-Date: 2026-06-30 00:55+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2026-07-22 21:01+0300\n"
 "Last-Translator: Artur So <arturios2005@mail.ru>\n"
 "Language-Team: Russian <gnome-cyr@gnome.org>\n"
@@ -19,55 +19,53 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: data/org.mint.calendar.ce.desktop.in.in:2
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
-#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.blp:5
-#: src/gui/gcal-window.c:414 src/main.c:35
-msgid "Calendar"
-msgstr "Календарь"
-
 #: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
+
+#: data/org.mint.calendar.ce.desktop.in.in:4
 msgid "Access and manage your calendars"
 msgstr "Доступ и управление календарями"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.mint.calendar.ce.desktop.in.in:12
-msgid "Calendar;Event;Reminder;"
-msgstr "Календарь;Событие;Напоминание;"
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Календарь;Событие;Напоминание;Mint;"
 
-#: data/org.gnome.calendar.gschema.xml.in:6
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Окно развёрнуто"
 
-#: data/org.gnome.calendar.gschema.xml.in:7
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Окно имеет максимальный размер"
 
-#: data/org.gnome.calendar.gschema.xml.in:11
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "Размер окна"
 
-#: data/org.gnome.calendar.gschema.xml.in:12
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Размер окна (ширина и высота)."
 
-#: data/org.gnome.calendar.gschema.xml.in:16
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "Текущий режим просмотра"
 
-#: data/org.gnome.calendar.gschema.xml.in:17
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr "Текущий режим просмотра, по умолчанию используется месячный просмотр"
 
-#: data/org.gnome.calendar.gschema.xml.in:21
+#: data/org.mint.calendar.ce.gschema.xml.in:21
 msgid "Weather Service Configuration"
 msgstr "Конфигурация службы погоды"
 
-#: data/org.gnome.calendar.gschema.xml.in:22
+#: data/org.mint.calendar.ce.gschema.xml.in:22
 msgid ""
 "Whether weather reports are shown, automatic locations are used and a "
 "location-name"
@@ -75,23 +73,29 @@ msgstr ""
 "Отображаются ли отчеты о погоде, используются автоматические местоположения "
 "и имя местопложения"
 
-#: data/org.gnome.calendar.gschema.xml.in:26
+#: data/org.mint.calendar.ce.gschema.xml.in:26
 msgid "Zoom level of the week grid"
 msgstr "Уровень масштабирования недельной сетки"
 
-#: data/org.gnome.calendar.gschema.xml.in:27
+#: data/org.mint.calendar.ce.gschema.xml.in:27
 msgid "The current zoom level of the week grid"
 msgstr "Текущий уровень масштабирования недельной сетки"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:10
-msgid "The GNOME Project"
-msgstr "Проект GNOME"
 
 #: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "Управление расписанием"
 
 #: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -103,7 +107,7 @@ msgstr ""
 "заняты ваши месяцы - встречами и совещаниями, общественными мероприятиями, "
 "поездками или другими жизненными обязательствами."
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:22
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
@@ -113,13 +117,13 @@ msgstr ""
 "событий с помощью Календаря GNOME с бесконечной прокруткой в виде месяца, "
 "расписания на неделю и списка расписаний."
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
-"quantities of events and to provide integration with other applications. You "
-"can add calendars from various online calendaring services (like NextCloud, "
-"Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
 "your events across multiple devices and platforms. GNOME Calendar also "
 "supports local and offline calendaring, so you can use it anywhere and "
 "anytime while travelling (or after civilization's collapse.)"
@@ -134,91 +138,37 @@ msgstr ""
 "что позволяет использовать его в любом месте и в любое время во время "
 "путешествий (или после краха цивилизации)"
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:39
-msgid "calendars"
-msgstr "календари"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+#, fuzzy
+#| msgid "Year view"
+msgid "Day view"
+msgstr "Просмотр года"
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:40
-msgid "calendaring"
-msgstr "составление календаря"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:41
-msgid "events"
-msgstr "события"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:42
-msgid "meetings"
-msgstr "встречи"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:43
-msgid "appointments"
-msgstr "совещания"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:44
-msgid "scheduling"
-msgstr "расписание"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:45
-msgid "planning"
-msgstr "планирование"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:46
-msgid "agenda"
-msgstr "повестка дня"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:47
-msgid "reminders"
-msgstr "напоминания"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:48
-msgid "alarms"
-msgstr "будильники"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:49
-msgid "weather"
-msgstr "погода"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:50
-msgid "forecasting"
-msgstr "прогнозирование"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:57
-msgid "Google Calendar"
-msgstr "Календарь Google"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:63
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
 msgid "Month view"
 msgstr "Просмотр месяца"
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:67
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
 msgid "Week view"
 msgstr "Просмотр недели"
 
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:71
-msgid "Agenda view"
-msgstr "Просмотр повестки дня"
-
-#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:75
-msgid "Event editor"
-msgstr "Редактор событий"
-
 #. Translators: %1$s is the start date and %2$s is the end date.
-#. Translators: %1$s is the start date, and %2$s. For example: June 21 – November 29, 2022
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
 #: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
 #, c-format
 msgid "%1$s – %2$s"
 msgstr "%1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start date, %2$s is the start time,
 #. * %3$s is the end date, and %4$s is the end time.
-#.
 #: src/core/gcal-event.c:1945
 #, c-format
 msgid "%1$s %2$s – %3$s %4$s"
 msgstr "%1$s %2$s – %3$s %4$s"
 
-#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end hour
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
 #: src/core/gcal-event.c:1961
 #, c-format
 msgid "%1$s, %2$s – %3$s"
@@ -257,7 +207,7 @@ msgid "Calendar “%s” removed"
 msgstr "Календарь “%s” удалён"
 
 #: src/gui/calendar-management/gcal-calendars-page.c:354
-#: src/gui/gcal-window.c:1020
+#: src/gui/gcal-window.c:1065
 msgid "_Undo"
 msgstr "_Вернуть"
 
@@ -299,7 +249,7 @@ msgstr "_Показать календарь"
 msgid "_Export Calendar"
 msgstr "_Экспортировать календарь"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.blp:89
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
 msgid "_Remove Calendar"
 msgstr "_Удалить календарь"
 
@@ -364,7 +314,7 @@ msgstr "Пароль"
 
 #: src/gui/calendar-management/gcal-new-calendar-page.blp:165
 #: src/gui/event-editor/gcal-event-editor-dialog.blp:18
-#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1295
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
 msgid "_Cancel"
 msgstr "_Отмена"
 
@@ -390,12 +340,16 @@ msgstr ""
 "Для подключения к этому календарю требуется действительный пользователь и "
 "пароль."
 
-#: src/gui/common/gcal-calendar-row.c:72
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "Календарь"
+
+#: src/gui/common/gcal-calendar-row.c:74
 msgid "This calendar is hidden"
 msgstr "Этот календарь скрыт"
 
 #: src/gui/common/gcal-date-chooser.blp:15
-#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:408
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
 msgid "Month"
 msgstr "Месяц"
 
@@ -428,7 +382,6 @@ msgstr "Следующий год"
 #. *
 #. * Please make sure these abbreviations match GNOME Shell's
 #. * abbreviations for your language.
-#.
 #: src/gui/common/gcal-date-chooser.c:333
 msgctxt "grid sunday"
 msgid "S"
@@ -474,7 +427,7 @@ msgstr "Сб"
 msgid "Remove Alarm"
 msgstr "Удалить будильник"
 
-#: src/gui/event-editor/gcal-alarm-row.c:84
+#: src/gui/event-editor/gcal-alarm-row.c:88
 #, c-format
 msgid "%1$u day, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
@@ -482,7 +435,7 @@ msgstr[0] "%1$u день, %2$u час, и %3$u минута до"
 msgstr[1] "%1$u день, %2$u час, и %3$u минуты до"
 msgstr[2] "%1$u день, %2$u час, и %3$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:88
+#: src/gui/event-editor/gcal-alarm-row.c:92
 #, c-format
 msgid "%1$u day, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
@@ -490,7 +443,7 @@ msgstr[0] "%1$u день, %2$u часа, и %3$u минута до"
 msgstr[1] "%1$u день, %2$u часа, и %3$u минуты до"
 msgstr[2] "%1$u день, %2$u часа, и %3$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:94
+#: src/gui/event-editor/gcal-alarm-row.c:98
 #, c-format
 msgid "%1$u days, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
@@ -498,7 +451,7 @@ msgstr[0] "%1$u дня, %2$u час, и %3$u минута до"
 msgstr[1] "%1$u дня, %2$u час, и %3$u минуты до"
 msgstr[2] "%1$u дня, %2$u час, и %3$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:98
+#: src/gui/event-editor/gcal-alarm-row.c:102
 #, c-format
 msgid "%1$u days, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
@@ -506,7 +459,7 @@ msgstr[0] "%1$u дня, %2$u часа, и %3$u минута до"
 msgstr[1] "%1$u дня, %2$u часа, и %3$u минуты до"
 msgstr[2] "%1$u дня, %2$u часа, и %3$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:113
+#: src/gui/event-editor/gcal-alarm-row.c:117
 #, c-format
 msgid "%1$u day and %2$u hour before"
 msgid_plural "%1$u day and %2$u hours before"
@@ -514,7 +467,7 @@ msgstr[0] "%1$u день и %2$u час до"
 msgstr[1] "%1$u день и %2$u часа до"
 msgstr[2] "%1$u день и %2$u часов до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:117
+#: src/gui/event-editor/gcal-alarm-row.c:121
 #, c-format
 msgid "%1$u days and %2$u hour before"
 msgid_plural "%1$u days and %2$u hours before"
@@ -522,7 +475,7 @@ msgstr[0] "%1$u дня и %2$u час до"
 msgstr[1] "%1$u дня и %2$u часа до"
 msgstr[2] "%1$u дня и %2$u часов до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:133
+#: src/gui/event-editor/gcal-alarm-row.c:137
 #, c-format
 msgid "%1$u day and %2$u minute before"
 msgid_plural "%1$u day and %2$u minutes before"
@@ -530,7 +483,7 @@ msgstr[0] "%1$u день и %2$u минута до"
 msgstr[1] "%1$u день и %2$u минуты до"
 msgstr[2] "%1$u день и %2$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:137
+#: src/gui/event-editor/gcal-alarm-row.c:141
 #, c-format
 msgid "%1$u days and %2$u minute before"
 msgid_plural "%1$u days and %2$u minutes before"
@@ -538,7 +491,7 @@ msgstr[0] "%1$u дня и %2$u минута до"
 msgstr[1] "%1$u дня и %2$u минуты до"
 msgstr[2] "%1$u дня и %2$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:147
+#: src/gui/event-editor/gcal-alarm-row.c:151
 #, c-format
 msgid "%1$u day before"
 msgid_plural "%1$u days before"
@@ -546,7 +499,7 @@ msgstr[0] "%1$u день до"
 msgstr[1] "%1$u дня до"
 msgstr[2] "%1$u дней до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:165
+#: src/gui/event-editor/gcal-alarm-row.c:169
 #, c-format
 msgid "%1$u hour and %2$u minute before"
 msgid_plural "%1$u hour and %2$u minutes before"
@@ -554,7 +507,7 @@ msgstr[0] "%1$u час и %2$u минута до"
 msgstr[1] "%1$u час и %2$u минуты до"
 msgstr[2] "%1$u час и %2$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:169
+#: src/gui/event-editor/gcal-alarm-row.c:173
 #, c-format
 msgid "%1$u hours and %2$u minute before"
 msgid_plural "%1$u hours and %2$u minutes before"
@@ -562,7 +515,7 @@ msgstr[0] "%1$u часа и %2$u минута до"
 msgstr[1] "%1$u часа и %2$u минуты до"
 msgstr[2] "%1$u часа и %2$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:179
+#: src/gui/event-editor/gcal-alarm-row.c:183
 #, c-format
 msgid "%1$u hour before"
 msgid_plural "%1$u hours before"
@@ -570,7 +523,7 @@ msgstr[0] "%1$u час до"
 msgstr[1] "%1$u часа до"
 msgstr[2] "%1$u часов до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:191
+#: src/gui/event-editor/gcal-alarm-row.c:195
 #, c-format
 msgid "%1$u minute before"
 msgid_plural "%1$u minutes before"
@@ -578,9 +531,34 @@ msgstr[0] "%1$u минута до"
 msgstr[1] "%1$u минуты до"
 msgstr[2] "%1$u минут до"
 
-#: src/gui/event-editor/gcal-alarm-row.c:198
+#: src/gui/event-editor/gcal-alarm-row.c:202
 msgid "Event start time"
 msgstr "Время начала события"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr "Участники"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr "Принято"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr "Предварительно"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr "Отклонено"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr "Делегировано"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+msgid "Not responded"
+msgstr "Не отвечено"
 
 #: src/gui/event-editor/gcal-attendee-row.blp:25
 #: src/gui/event-editor/gcal-organizer-row.blp:25
@@ -595,32 +573,7 @@ msgstr "Делегировано: "
 msgid "optional"
 msgstr "необязательно"
 
-#: src/gui/event-editor/gcal-attendee-details-page.blp:5
-#: src/gui/event-editor/gcal-attendees-section.blp:9
-msgid "Participants"
-msgstr "Участники"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:16
-msgid "Accepted"
-msgstr "Принято"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:21
-msgid "Tentative"
-msgstr "Предварительно"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:26
-msgid "Declined"
-msgstr "Отклонено"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:31
-msgid "Delegated"
-msgstr "Делегировано"
-
-#: src/gui/event-editor/gcal-attendee-details-page.blp:36
-msgid "Not responded"
-msgstr "Не отвечено"
-
-#: src/gui/event-editor/gcal-attendee-summary-row.c:112
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
 #, c-format
 msgid "%1$u accepted"
 msgid_plural "%1$u accepted"
@@ -628,7 +581,7 @@ msgstr[0] "%1$u принял"
 msgstr[1] "%1$u приняло"
 msgstr[2] "%1$u приняло"
 
-#: src/gui/event-editor/gcal-attendee-summary-row.c:113
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
 #, c-format
 msgid "%1$u maybe"
 msgid_plural "%1$u maybe"
@@ -636,7 +589,7 @@ msgstr[0] "%1$u возможно"
 msgstr[1] "%1$u возможно"
 msgstr[2] "%1$u возможно"
 
-#: src/gui/event-editor/gcal-attendee-summary-row.c:114
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
 #, c-format
 msgid "%1$u declined"
 msgid_plural "%1$u declined"
@@ -644,7 +597,7 @@ msgstr[0] "%1$u отклонил"
 msgstr[1] "%1$u отклонило"
 msgstr[2] "%1$u отклонило"
 
-#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
 #, c-format
 msgid "%1$u delegated"
 msgid_plural "%1$u delegated"
@@ -652,7 +605,7 @@ msgstr[0] "%1$u делегирован"
 msgstr[1] "%1$u делегировано"
 msgstr[2] "%1$u делегировано"
 
-#: src/gui/event-editor/gcal-attendee-summary-row.c:116
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
 #, c-format
 msgid "%1$u not responded"
 msgid_plural "%1$u not responded"
@@ -688,31 +641,31 @@ msgstr "Редактировать время"
 msgid ":"
 msgstr ":"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:73
-#: src/gui/event-editor/gcal-date-time-chooser.c:208
-#: src/gui/event-editor/gcal-date-time-chooser.c:273
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "AM"
 msgstr "AM"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:78
-#: src/gui/event-editor/gcal-date-time-chooser.c:208
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "PM"
 msgstr "PM"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:88
-#: src/gui/event-editor/gcal-date-time-chooser.blp:97
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
 msgid "Change Timezone"
 msgstr "Изменить часовой пояс"
 
-#: src/gui/event-editor/gcal-date-time-chooser.blp:106
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
 msgid "Edit time"
 msgstr "Редактировать время"
 
-#. Translators: "%1$s" is the timezone identifier (e.g. UTC, America/Sao_Paulo)
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
 #. * and "%2$s" is the timezone offset (e.g. UTC-3).
-#.
 #: src/gui/event-editor/gcal-date-time-chooser.c:144
 #, c-format
 msgid "%1$s (%2$s)"
@@ -723,17 +676,17 @@ msgstr "%1$s (%2$s)"
 msgid "_Done"
 msgstr "_Готово"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:36
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
 msgid "This event is in a read-only calendar. It cannot be edited or deleted."
 msgstr ""
 "Это событие находится в календаре, доступном только для чтения. Его нельзя "
 "редактировать или удалять."
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:60
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
 msgid "Reminders"
 msgstr "Напоминания"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.blp:72
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
 msgid "_Delete Event"
 msgstr "_Удалить событие"
 
@@ -753,51 +706,56 @@ msgstr "Подробности события"
 msgid "Edit Event"
 msgstr "Редактирование события"
 
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "Примечания"
+
 #: src/gui/event-editor/gcal-organizer-row.blp:5
 msgid "Organizer"
 msgstr "Организатор"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:14
+#: src/gui/event-editor/gcal-reminders-section.blp:15
 msgid "Add Reminder"
 msgstr "Добавить напоминание"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:36
+#: src/gui/event-editor/gcal-reminders-section.blp:40
 msgid "Event start"
 msgstr "Начало события"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:41
+#: src/gui/event-editor/gcal-reminders-section.blp:45
 msgid "5 Minutes"
 msgstr "5 минут"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:46
+#: src/gui/event-editor/gcal-reminders-section.blp:50
 msgid "10 Minutes"
 msgstr "10 минут"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:51
+#: src/gui/event-editor/gcal-reminders-section.blp:55
 msgid "15 Minutes"
 msgstr "15 минут"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:56
+#: src/gui/event-editor/gcal-reminders-section.blp:60
 msgid "30 Minutes"
 msgstr "30 минут"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:61
+#: src/gui/event-editor/gcal-reminders-section.blp:65
 msgid "1 Hour"
 msgstr "1 час"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:66
+#: src/gui/event-editor/gcal-reminders-section.blp:70
 msgid "1 Day"
 msgstr "1 день"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:71
+#: src/gui/event-editor/gcal-reminders-section.blp:75
 msgid "2 Days"
 msgstr "2 дня"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:76
+#: src/gui/event-editor/gcal-reminders-section.blp:80
 msgid "3 Days"
 msgstr "3 дня"
 
-#: src/gui/event-editor/gcal-reminders-section.blp:81
+#: src/gui/event-editor/gcal-reminders-section.blp:85
 msgid "1 Week"
 msgstr "1 неделя"
 
@@ -805,74 +763,74 @@ msgstr "1 неделя"
 msgid "_All Day"
 msgstr "_Весь день"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:24
-#: src/gui/event-editor/gcal-schedule-section.blp:47
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
 msgid "Start Date"
 msgstr "Дата начала"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:30
-#: src/gui/event-editor/gcal-schedule-section.blp:54
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
 msgid "End Date"
 msgstr "Дата окончания"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:38
+#: src/gui/event-editor/gcal-schedule-section.blp:37
 msgid "_Time Slot"
 msgstr "_Отрезок времени"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:48
+#: src/gui/event-editor/gcal-schedule-section.blp:47
 msgid "Start Time"
 msgstr "Время начала"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:55
+#: src/gui/event-editor/gcal-schedule-section.blp:54
 msgid "End Time"
 msgstr "Время окончания"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:68
+#: src/gui/event-editor/gcal-schedule-section.blp:67
 msgid "Repeat"
 msgstr "Повтор"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:73
+#: src/gui/event-editor/gcal-schedule-section.blp:72
 msgid "No Repeat"
 msgstr "Не повторять"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:74
+#: src/gui/event-editor/gcal-schedule-section.blp:73
 msgid "Daily"
 msgstr "Каждый день"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:75
+#: src/gui/event-editor/gcal-schedule-section.blp:74
 msgid "Monday – Friday"
 msgstr "Понедельник – пятница"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:76
+#: src/gui/event-editor/gcal-schedule-section.blp:75
 msgid "Weekly"
 msgstr "Каждую неделю"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:77
+#: src/gui/event-editor/gcal-schedule-section.blp:76
 msgid "Monthly"
 msgstr "Каждый месяц"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:78
+#: src/gui/event-editor/gcal-schedule-section.blp:77
 msgid "Yearly"
 msgstr "Каждый год"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:86
+#: src/gui/event-editor/gcal-schedule-section.blp:85
 msgid "End Repeat"
 msgstr "Окончание повтора"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:90
 msgid "Forever"
 msgstr "Всегда"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:92
-#: src/gui/event-editor/gcal-schedule-section.blp:102
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
 msgid "Number of Occurrences"
 msgstr "Число повторений"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:93
+#: src/gui/event-editor/gcal-schedule-section.blp:92
 msgid "Until Date"
 msgstr "До даты"
 
-#: src/gui/event-editor/gcal-schedule-section.blp:116
+#: src/gui/event-editor/gcal-schedule-section.blp:115
 msgid "End Repeat Date"
 msgstr "Дата окончания повтора"
 
@@ -896,15 +854,14 @@ msgstr "Поиск часового пояса"
 
 #. Translators: "%1$s" is the city / region name, and
 #. * "%2$s" is the country name (already localized).
-#.
-#: src/gui/event-editor/gcal-time-zone-dialog.c:84
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
 #, c-format
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
 #: src/gui/gcal-application.c:58
-msgid "Quit GNOME Calendar"
-msgstr "Закрыть календарь GNOME"
+msgid "Quit Panchangam"
+msgstr "Выйти из Panchangam"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -927,7 +884,7 @@ msgstr "Открыть календарь на прошедшем событии
 msgid "Copyright © 2012–%d The Calendar authors"
 msgstr "Авторское право © 2012–%d Авторы приложения «Календарь»"
 
-#: src/gui/gcal-application.c:242
+#: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr ""
 "Юрий Мясоедов <ymyasoedov@yandex.ru>, 2012-2017.\n"
@@ -935,15 +892,21 @@ msgstr ""
 "Роман Верменко <dargodet@gmail.com>, 2017\n"
 "Aleksandr Melman <alexmelman88@gmail.com>, 2022-2023"
 
-#: src/gui/gcal-application.c:246 src/gui/gcal-window.blp:391
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
 msgid "Weather"
 msgstr "Погода"
 
-#.
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
+
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
+
 #. * Translators: %OB is the month name and %Y is the year.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
 #: src/gui/gcal-calendar-navigation-button.c:106
 msgid "%OB %Y"
 msgstr "%OB %Y"
@@ -1031,21 +994,17 @@ msgstr "Завтра %s"
 msgid "Yesterday %s"
 msgstr "Вчера %s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$ is the hour. This format string results in dates
 #. * like "November 21, 22:00".
-#.
 #: src/gui/gcal-event-popover.c:178
 #, c-format
 msgid "%1$s %2$d, %3$s"
 msgstr "%1$s %2$d, %3$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, and %4$s is the hour. This format string
 #. * results in dates like "November 21, 2020, 22:00".
-#.
 #: src/gui/gcal-event-popover.c:190
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s"
@@ -1066,70 +1025,56 @@ msgstr "Завтра"
 msgid "Yesterday"
 msgstr "Вчера"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), and %2$d is
 #. * the day of month. This format string results in dates like
 #. * "November 21".
-#.
 #: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
 #, c-format
 msgid "%1$s %2$d"
 msgstr "%1$s %2$d"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$d is the year. This format string results in dates
 #. * like "November 21, 2020".
-#.
 #: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
 #, c-format
 msgid "%1$s %2$d, %3$d"
 msgstr "%1$s %2$d, %3$d"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
 #. * example: "Today, 19:00 – 22:00"
-#.
 #: src/gui/gcal-event-popover.c:264
 #, c-format
 msgid "Today, %1$s – %2$s"
 msgstr "Сегодня, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
 #. * example: "Tomorrow, 19:00 – 22:00"
-#.
 #: src/gui/gcal-event-popover.c:272
 #, c-format
 msgid "Tomorrow, %1$s – %2$s"
 msgstr "Завтра, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
 #. * example: "Tomorrow, 19:00 – 22:00"
-#.
 #: src/gui/gcal-event-popover.c:280
 #, c-format
 msgid "Yesterday, %1$s – %2$s"
 msgstr "Вчера, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$s is the start hour, and %4$s is the end hour. This
 #. * format string results in dates like "November 21, 19:00 – 22:00".
-#.
 #: src/gui/gcal-event-popover.c:289
 #, c-format
 msgid "%1$s %2$d, %3$s – %4$s"
 msgstr "%1$s %2$d, %3$s – %4$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
 #. * end hour. This format string results in dates like:
 #. *
 #. * "November 21, 2021, 19:00 – 22:00".
-#.
 #: src/gui/gcal-event-popover.c:304
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s – %5$s"
@@ -1143,7 +1088,8 @@ msgstr "Посмотреть дополнительные сведения"
 msgid "Edit Additional Details"
 msgstr "Редактировать дополнительные сведения"
 
-#. Translators: %s is the meeting service name for the event (e.g. "Google Meet")
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
 #: src/gui/gcal-event-widget.c:384
 #, c-format
 msgid ""
@@ -1168,12 +1114,10 @@ msgstr ""
 "\n"
 "В %s"
 
-#.
 #. * Translators: %a is the abbreviated day name, %B is the month name
 #. * and %d is the day of the month as a number between 0 and 31.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
 #: src/gui/gcal-event-widget.c:465
 msgid "%a %B %d"
 msgstr "%a %d %B"
@@ -1182,15 +1126,15 @@ msgstr "%a %d %B"
 msgid "_Join"
 msgstr "_Присоединиться"
 
-#: src/gui/gcal-meeting-row.c:72
+#: src/gui/gcal-meeting-row.c:75
 msgid "Unknown Service"
 msgstr "Неизвестный сервис"
 
-#: src/gui/gcal-quick-add-popover.blp:86
+#: src/gui/gcal-quick-add-popover.blp:85
 msgid "_Edit Details"
 msgstr "_Редактировать сведения"
 
-#: src/gui/gcal-quick-add-popover.blp:98
+#: src/gui/gcal-quick-add-popover.blp:97
 msgid "_Save Event"
 msgstr "_Сохранить событие"
 
@@ -1268,7 +1212,6 @@ msgstr "со вчерашнего дня"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
 #: src/gui/gcal-quick-add-popover.c:244
 #, c-format
 msgid "from %1$s %2$s"
@@ -1292,13 +1235,13 @@ msgstr "к вчерашнему дню"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
 #: src/gui/gcal-quick-add-popover.c:279
 #, c-format
 msgid "to %1$s %2$s"
 msgstr "до %1$s %2$s"
 
-#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end date (e.g. "to Tomorrow")
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
 #: src/gui/gcal-quick-add-popover.c:285
 #, c-format
 msgid "New Event %1$s %2$s"
@@ -1408,8 +1351,10 @@ msgstr "Создать событие на %d Ноября"
 msgid "New Event on December %d"
 msgstr "Создать событие на %d Декабря"
 
-#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is the end hour.
-#. * To avoid spurious line wrapping, use non-breaking space characters around the en dash.
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
 #: src/gui/gcal-quick-add-popover.c:415
 #, c-format
 msgid "%1$s, %2$s – %3$s"
@@ -1435,7 +1380,7 @@ msgstr[0] "Найден %u результат"
 msgstr[1] "Найдено %u результата"
 msgstr[2] "Найдено %u результатов"
 
-#: src/gui/gcal-sync-indicator.blp:19
+#: src/gui/gcal-sync-indicator.blp:20
 msgctxt "tooltip"
 msgid "Synchronizing Remote Calendars"
 msgstr "Синхронизация удалённых календарей"
@@ -1515,8 +1460,8 @@ msgid "_Keyboard Shortcuts"
 msgstr "_Комбинации клавиш"
 
 #: src/gui/gcal-window.blp:406
-msgid "_About Calendar"
-msgstr "_О приложении"
+msgid "_About Panchangam"
+msgstr "_О приложении Panchangam"
 
 #: src/gui/gcal-window.c:251
 msgid "Previous Week"
@@ -1526,27 +1471,27 @@ msgstr "Предыдущая неделя"
 msgid "Next Week"
 msgstr "Следующая неделя"
 
-#: src/gui/gcal-window.c:405
+#: src/gui/gcal-window.c:408
 msgid "Week"
 msgstr "Неделя"
 
-#: src/gui/gcal-window.c:411
+#: src/gui/gcal-window.c:414
 msgid "Agenda"
 msgstr "Повестка дня"
 
-#: src/gui/gcal-window.c:1018
+#: src/gui/gcal-window.c:1063
 msgid "Another event deleted"
 msgstr "Ещё одно событие удалено"
 
-#: src/gui/gcal-window.c:1018
+#: src/gui/gcal-window.c:1063
 msgid "Event deleted"
 msgstr "Событие удалено"
 
-#: src/gui/gcal-window.c:1083
+#: src/gui/gcal-window.c:1128
 msgid "Could not import some files: Not ICS files"
 msgstr "Не удалось импортировать некоторые файлы: Это не файлы ICS"
 
-#: src/gui/gcal-window.c:1088
+#: src/gui/gcal-window.c:1133
 #, c-format
 msgid "Could not import “%s”: Not an ICS file"
 msgstr "Не удалось импортировать “%s”: Это не файл ICS"
@@ -1615,98 +1560,145 @@ msgstr "Внутренняя ошибка"
 msgid "File is not an iCalendar (.ics) file"
 msgstr "Файл не является файлом iCalendar (.ics)"
 
-#: src/gui/shortcuts-dialog.blp:6
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:11
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "General"
+msgctxt "shortcut window"
 msgid "General"
 msgstr "Общие"
 
-#: src/gui/shortcuts-dialog.blp:9
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:14
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Open Main Menu"
+msgctxt "shortcut window"
 msgid "Open Main Menu"
 msgstr "Открыть главное меню"
 
-#: src/gui/shortcuts-dialog.blp:14
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:19
+#, fuzzy
+#| msgid "Toggle Sidebar"
+msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Переключить боковую панель"
 
-#: src/gui/shortcuts-dialog.blp:19
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:24
+msgctxt "shortcut window"
 msgid "New Event"
 msgstr "Новое событие"
 
-#: src/gui/shortcuts-dialog.blp:24
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:29
+msgctxt "shortcut window"
 msgid "Manage Calendars"
 msgstr "Управление календарями"
 
-#: src/gui/shortcuts-dialog.blp:29
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:34
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Synchronize Calendars"
+msgctxt "shortcut window"
 msgid "Synchronize Calendars"
 msgstr "Синхронизировать календари"
 
-#: src/gui/shortcuts-dialog.blp:34
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:39
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Close Window"
+msgctxt "shortcut window"
 msgid "Close Window"
 msgstr "Закрыть окно"
 
-#: src/gui/shortcuts-dialog.blp:39
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:44
+msgctxt "shortcut window"
 msgid "Search"
 msgstr "Поиск"
 
-#: src/gui/shortcuts-dialog.blp:44
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:49
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Show Help"
+msgctxt "shortcut window"
 msgid "Show Help"
 msgstr "Показать справку"
 
-#: src/gui/shortcuts-dialog.blp:49
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:54
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Shortcuts"
+msgctxt "shortcut window"
 msgid "Shortcuts"
 msgstr "Комбинации клавиш"
 
-#: src/gui/shortcuts-dialog.blp:55
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:60
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Navigation"
+msgctxt "shortcut window"
 msgid "Navigation"
 msgstr "Навигация"
 
-#: src/gui/shortcuts-dialog.blp:58
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:63
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Go Back"
+msgctxt "shortcut window"
 msgid "Go Back"
 msgstr "Назад"
 
-#: src/gui/shortcuts-dialog.blp:63
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:68
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Go Forward"
+msgctxt "shortcut window"
 msgid "Go Forward"
 msgstr "Вперед"
 
-#: src/gui/shortcuts-dialog.blp:68
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:73
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Show Today"
+msgctxt "shortcut window"
 msgid "Show Today"
 msgstr "Показать сегодня"
 
-#: src/gui/shortcuts-dialog.blp:73
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:78
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Next View"
+msgctxt "shortcut window"
 msgid "Next View"
 msgstr "Следующий вид"
 
-#: src/gui/shortcuts-dialog.blp:78
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:83
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Previous View"
+msgctxt "shortcut window"
 msgid "Previous View"
 msgstr "Предыдущий вид"
 
-#: src/gui/shortcuts-dialog.blp:84
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:89
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "View"
+msgctxt "shortcut window"
 msgid "View"
 msgstr "Вид"
 
-#: src/gui/shortcuts-dialog.blp:87
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Month View"
+msgctxt "shortcut window"
 msgid "Month View"
 msgstr "Просмотр месяца"
 
-#: src/gui/shortcuts-dialog.blp:92
-msgctxt "shortcut dialog"
+#: src/gui/shortcuts-dialog.blp:97
+#, fuzzy
+#| msgctxt "shortcut dialog"
+#| msgid "Week View"
+msgctxt "shortcut window"
 msgid "Week View"
 msgstr "Просмотр недели"
 
@@ -1714,15 +1706,19 @@ msgstr "Просмотр недели"
 msgid "No events"
 msgstr "Нет событий"
 
-#.
 #. * Translators: %A is the full day name, %B is the month name
 #. * and %d is the day of the month as a number between 0 and 31.
 #. * More formats can be found on the doc:
 #. * https://docs.gtk.org/glib/method.DateTime.format.html
-#.
 #: src/gui/views/gcal-agenda-view-day-row.c:89
 msgid "%A %B %d"
 msgstr "%A %d %B"
+
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "_All Events"
+msgid "All Events"
+msgstr "_Все события"
 
 #: src/gui/views/gcal-month-popover.blp:58
 msgid "New Event…"
@@ -1744,11 +1740,11 @@ msgstr "Скрыть дополнительные события"
 msgid "Show Additional Events"
 msgstr "Показать дополнительные события"
 
-#: src/utils/gcal-utils.c:1291
+#: src/utils/gcal-utils.c:1318
 msgid "Modify Multiple Events?"
 msgstr "Изменить несколько событий?"
 
-#: src/utils/gcal-utils.c:1292
+#: src/utils/gcal-utils.c:1319
 msgid ""
 "The event you are trying to modify is recurring. The changes you have "
 "selected should be applied to:"
@@ -1756,78 +1752,148 @@ msgstr ""
 "Событие, которое вы пытаетесь изменить, повторяется. Выбранные вами "
 "изменения должны применяться к:"
 
-#: src/utils/gcal-utils.c:1296
+#: src/utils/gcal-utils.c:1323
 msgid "_Only This Event"
 msgstr "_Только это событие"
 
-#: src/utils/gcal-utils.c:1302
+#: src/utils/gcal-utils.c:1329
 msgid "_Subsequent Events"
 msgstr "_Последующие события"
 
-#: src/utils/gcal-utils.c:1305
+#: src/utils/gcal-utils.c:1332
 msgid "_All Events"
 msgstr "_Все события"
 
 #. Conferencing
-#: src/utils/gcal-utils.c:1408
+#: src/utils/gcal-utils.c:1435
 msgid "BlueJeans"
 msgstr "BlueJeans"
 
-#: src/utils/gcal-utils.c:1409 src/utils/gcal-utils.c:1410
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
 msgid "BigBlueButton"
 msgstr "BigBlueButton"
 
-#: src/utils/gcal-utils.c:1411
+#: src/utils/gcal-utils.c:1438
 msgid "Google Meet"
 msgstr "Google Meet"
 
-#: src/utils/gcal-utils.c:1412 src/utils/gcal-utils.c:1413
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
 msgid "Jitsi"
 msgstr "Jitsi"
 
-#: src/utils/gcal-utils.c:1414
+#: src/utils/gcal-utils.c:1441
 msgid "Uber Conference"
 msgstr "Конференция Uber"
 
-#: src/utils/gcal-utils.c:1415
+#: src/utils/gcal-utils.c:1442
 msgid "GNOME Meet"
 msgstr "GNOME Meet"
 
-#: src/utils/gcal-utils.c:1416
+#: src/utils/gcal-utils.c:1443
 msgid "Microsoft Teams"
 msgstr "Microsoft Teams"
 
-#: src/utils/gcal-utils.c:1417
+#: src/utils/gcal-utils.c:1444
 msgid "Whereby"
 msgstr "Whereby"
 
-#: src/utils/gcal-utils.c:1418
+#: src/utils/gcal-utils.c:1445
 msgid "Webex"
 msgstr "Webex"
 
-#: src/utils/gcal-utils.c:1419
+#: src/utils/gcal-utils.c:1446
 msgid "Zoom"
 msgstr "Zoom"
 
 #. Map
-#: src/utils/gcal-utils.c:1422
+#: src/utils/gcal-utils.c:1449
 msgid "View Map"
 msgstr "Посмотреть на карте"
 
-#: src/utils/gcal-utils.c:1423
+#: src/utils/gcal-utils.c:1450
 msgid "OpenStreetMap"
 msgstr "OpenStreetMap"
 
-#: src/utils/gcal-utils.c:1424 src/utils/gcal-utils.c:1425
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
 msgid "Google Maps"
 msgstr "Карты Google"
 
-#: src/utils/gcal-utils.c:1426
+#: src/utils/gcal-utils.c:1453
 msgid "Bing Maps"
 msgstr "Карты Bing"
 
-#~ msgid "Notes"
-#~ msgstr "Примечания"
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "Календарь;Событие;Напоминание;"
+
+#~ msgid "The GNOME Project"
+#~ msgstr "Проект GNOME"
+
+#~ msgid "calendars"
+#~ msgstr "календари"
+
+#~ msgid "calendaring"
+#~ msgstr "составление календаря"
+
+#~ msgid "events"
+#~ msgstr "события"
+
+#~ msgid "meetings"
+#~ msgstr "встречи"
+
+#~ msgid "appointments"
+#~ msgstr "совещания"
+
+#~ msgid "scheduling"
+#~ msgstr "расписание"
+
+#~ msgid "planning"
+#~ msgstr "планирование"
+
+#~ msgid "agenda"
+#~ msgstr "повестка дня"
+
+#~ msgid "reminders"
+#~ msgstr "напоминания"
+
+#~ msgid "alarms"
+#~ msgstr "будильники"
+
+#~ msgid "weather"
+#~ msgstr "погода"
+
+#~ msgid "forecasting"
+#~ msgstr "прогнозирование"
+
+#~ msgid "Google Calendar"
+#~ msgstr "Календарь Google"
+
+#~ msgid "Agenda view"
+#~ msgstr "Просмотр повестки дня"
+
+#~ msgid "Event editor"
+#~ msgstr "Редактор событий"
+
+#~ msgid "Quit GNOME Calendar"
+#~ msgstr "Закрыть календарь GNOME"
+
+#~ msgid "_About Calendar"
+#~ msgstr "_О приложении"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Toggle Sidebar"
+#~ msgstr "Переключить боковую панель"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "New Event"
+#~ msgstr "Новое событие"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Manage Calendars"
+#~ msgstr "Управление календарями"
+
+#~ msgctxt "shortcut dialog"
+#~ msgid "Search"
+#~ msgstr "Поиск"
 
 #, c-format
 #~ msgid "Previous %1$s"
@@ -1872,18 +1938,6 @@ msgstr "Карты Bing"
 #~ msgid "Open Calendars Menu"
 #~ msgstr "Открыть меню Календари"
 
-#~ msgctxt "shortcut window"
-#~ msgid "New Event"
-#~ msgstr "Новое событие"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Manage Calendars"
-#~ msgstr "Управление календарями"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Search"
-#~ msgstr "Поиск"
-
 #~ msgid "00 AM"
 #~ msgstr "00 AM"
 
@@ -1912,8 +1966,8 @@ msgstr "Карты Bing"
 #~ "Alternatively, enter the web address of an online calendar you want to "
 #~ "import, or open a supported calendar file."
 #~ msgstr ""
-#~ "Либо введите веб-адрес онлайн-календаря, который хотите импортировать, "
-#~ "или откройте поддерживаемый файл календаря."
+#~ "Либо введите веб-адрес онлайн-календаря, который хотите импортировать, или "
+#~ "откройте поддерживаемый файл календаря."
 
 #~ msgid "Open a File"
 #~ msgstr "Открыть файл"
@@ -1982,20 +2036,18 @@ msgstr "Карты Bing"
 
 #~ msgid ""
 #~ "GNOME Calendar is a simple and beautiful calendar application designed to "
-#~ "perfectly fit the GNOME desktop. By reusing the components which the "
-#~ "GNOME desktop is built on, Calendar nicely integrates with the GNOME "
-#~ "ecosystem."
+#~ "perfectly fit the GNOME desktop. By reusing the components which the GNOME "
+#~ "desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
 #~ msgstr ""
-#~ "Календарь GNOME представляет собой простое и красивое приложение "
-#~ "календаря, разработанное, чтобы полностью соответствовать рабочему столу "
-#~ "GNOME. За счет использования тех же компонентов из которых состоит "
-#~ "рабочий стол GNOME, календарь красиво интегрируется с экосистемой среды "
-#~ "GNOME."
+#~ "Календарь GNOME представляет собой простое и красивое приложение календаря, "
+#~ "разработанное, чтобы полностью соответствовать рабочему столу GNOME. За счет"
+#~ " использования тех же компонентов из которых состоит рабочий стол GNOME, "
+#~ "календарь красиво интегрируется с экосистемой среды GNOME."
 
 #~ msgid ""
-#~ "We aim to find the perfect balance between nicely crafted features and "
-#~ "user-centred usability. No excess, nothing missing. You’ll feel "
-#~ "comfortable using Calendar, like you’ve been using it for ages!"
+#~ "We aim to find the perfect balance between nicely crafted features and user-"
+#~ "centred usability. No excess, nothing missing. You’ll feel comfortable using"
+#~ " Calendar, like you’ve been using it for ages!"
 #~ msgstr ""
 #~ "Мы стремимся найти идеальный баланс между хорошо созданными функциями и "
 #~ "ориентированным на пользователя удобством использования. Нет излишеств, "
@@ -2020,26 +2072,6 @@ msgstr "Карты Bing"
 #~ msgid "Open"
 #~ msgstr "Открыть"
 
-#~ msgid "Year view"
-#~ msgstr "Просмотр года"
-
 #~ msgctxt "shortcut window"
 #~ msgid "Year view"
 #~ msgstr "Просмотр года"
-
-#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
-msgid "Panchangam"
-msgstr "Panchangam"
-
-#: src/gui/gcal-window.blp
-msgid "_About Panchangam"
-msgstr ""
-
-#, fuzzy
-#: src/gui/gcal-application.c
-msgid "Quit Panchangam"
-msgstr "Закрыть Panchangam GNOME"
-
-#: data/org.mint.calendar.ce.desktop.in.in
-msgid "Calendar;Event;Reminder;Mint;"
-msgstr "Календарь;Событие;Напоминание;Mint;"

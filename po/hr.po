@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-calendar\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-calendar/issues\n"
-"POT-Creation-Date: 2022-09-16 18:50+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2022-09-16 23:02+0200\n"
 "Last-Translator: gogo <trebelnik2@gmail.com>\n"
 "Language-Team: Croatian <hr@li.org>\n"
@@ -15,101 +15,54 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Launchpad-Export-Date: 2016-09-22 19:52+0000\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Poedit 3.1.1\n"
+"X-Launchpad-Export-Date: 2016-09-22 19:52+0000\n"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:7
-#: data/org.mint.calendar.ce.desktop.in.in:3 src/main.c:35
-#: src/gui/gcal-application.c:178 src/gui/gcal-quick-add-popover.ui:135
-#: src/gui/gcal-window.ui:4
-msgid "Calendar"
-msgstr "Kalendar"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:8
-msgid "Calendar for GNOME"
-msgstr "Kalendar za GNOME"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:11
-msgid ""
-"GNOME Calendar is a simple and beautiful calendar application designed to "
-"perfectly fit the GNOME desktop. By reusing the components which the GNOME "
-"desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
-msgstr ""
-"GNOME kalendar je jednostavna i ugodna aplikacija za kalendar dizajnirana "
-"kako bi se uklopila u GNOME radno okruženje. Koristi komponente na kojima je "
-"GNOME radno okruženje izgrađeno, Kalendar se dobro integrira u GNOME "
-"ekosustav."
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:16
-msgid ""
-"We aim to find the perfect balance between nicely crafted features and user-"
-"centred usability. No excess, nothing missing. You’ll feel comfortable using "
-"Calendar, like you’ve been using it for ages!"
-msgstr ""
-"Težimo pronalasku ravnoteže između korisnih značajki i upotrebljivosti za "
-"korisnike. Bez nedostataka i manjkavosti, osjećati ćete se komforno "
-"koristeći Kalendar, kao da ga koristite godinama!"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:24
-msgid "Week view"
-msgstr "Tjedni prikaz"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:28
-msgid "Month view"
-msgstr "Mjesečni prikaz"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:32
-msgid "Event editor"
-msgstr "Uređivač događaja"
+#: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
 
 #: data/org.mint.calendar.ce.desktop.in.in:4
 msgid "Access and manage your calendars"
 msgstr "Pristupite i upravljajte svojim kalendarom"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.mint.calendar.ce.desktop.in.in:13
-msgid "Calendar;Event;Reminder;"
-msgstr "Kalendar;Događaj;Podsjetnik;"
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Kalendar;Događaj;Podsjetnik;Mint;"
 
-#: data/org.gnome.calendar.gschema.xml.in:6
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Prozor povećan"
 
-#: data/org.gnome.calendar.gschema.xml.in:7
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Stanje povećanog prozora"
 
-#: data/org.gnome.calendar.gschema.xml.in:11
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "Veličina prozora"
 
-#: data/org.gnome.calendar.gschema.xml.in:12
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Veličina prozora (širina i visina)."
 
-#: data/org.gnome.calendar.gschema.xml.in:16
-msgid "Window position"
-msgstr "Položaj prozora"
-
-#: data/org.gnome.calendar.gschema.xml.in:17
-msgid "Window position (x and y)."
-msgstr "Položaj prozora (x i y)."
-
-#: data/org.gnome.calendar.gschema.xml.in:21
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "Vrsta aktivnog prikaza"
 
-#: data/org.gnome.calendar.gschema.xml.in:22
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr "Vrsta aktivnog pogleda prozora, zadana vrijednost je: mjesečni prikaz"
 
-#: data/org.gnome.calendar.gschema.xml.in:26
+#: data/org.mint.calendar.ce.gschema.xml.in:21
 msgid "Weather Service Configuration"
 msgstr "Podešavanje usluge prognoze vremena"
 
-#: data/org.gnome.calendar.gschema.xml.in:27
+#: data/org.mint.calendar.ce.gschema.xml.in:22
 msgid ""
 "Whether weather reports are shown, automatic locations are used and a "
 "location-name"
@@ -117,137 +70,228 @@ msgstr ""
 "Treba li prikazati izvještaje vremenske prognoze, koriste se automatske "
 "lokacije i naziv lokacije"
 
+#: data/org.mint.calendar.ce.gschema.xml.in:26
+msgid "Zoom level of the week grid"
+msgstr ""
+
+#: data/org.mint.calendar.ce.gschema.xml.in:27
+msgid "The current zoom level of the week grid"
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
+#, fuzzy
+#| msgid "Manage your calendars"
+msgid "Manage your schedule"
+msgstr "Upravljajte svojim kalendarima"
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
+msgid ""
+"GNOME Calendar is an elegant tool to help you plan and stay on top of your "
+"schedule for upcoming days and weeks, whether your months are filled with "
+"meetings and appointments, public events, travel logistics, or other "
+"commitments in your life."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
+msgid ""
+"Easily create and manage unlimited calendars and events with GNOME "
+"Calendar's infinite scrolling month view, week timetable, and scheduling "
+"list view."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
+msgid ""
+"Integrating the latest GNOME technologies and design best practices, GNOME "
+"Calendar builds on top of the mature Evolution data server to manage large "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"your events across multiple devices and platforms. GNOME Calendar also "
+"supports local and offline calendaring, so you can use it anywhere and "
+"anytime while travelling (or after civilization's collapse.)"
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+#, fuzzy
+#| msgid "Year view"
+msgid "Day view"
+msgstr "Godišnji prikaz"
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
+msgid "Month view"
+msgstr "Mjesečni prikaz"
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
+msgid "Week view"
+msgstr "Tjedni prikaz"
+
 #. Translators: %1$s is the start date and %2$s is the end date.
-#. Translators: %1$s is the start date, and %2$s. For example: June 21 - November 29, 2022
-#: src/core/gcal-event.c:1906 src/gui/gcal-event-popover.c:395
-#, c-format
-msgid "%1$s — %2$s"
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
+#: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
+#, fuzzy, c-format
+#| msgid "%1$s — %2$s"
+msgid "%1$s – %2$s"
 msgstr "%1$s — %2$s"
 
-#.
 #. * Translators: %1$s is the start date, %2$s is the start time,
 #. * %3$s is the end date, and %4$s is the end time.
-#.
-#: src/core/gcal-event.c:1914
-#, c-format
-msgid "%1$s %2$s — %3$s %4$s"
+#: src/core/gcal-event.c:1945
+#, fuzzy, c-format
+#| msgid "%1$s %2$s — %3$s %4$s"
+msgid "%1$s %2$s – %3$s %4$s"
 msgstr "%1$s %2$s — %3$s %4$s"
 
-#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end hour
-#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is the end hour
-#: src/core/gcal-event.c:1930 src/gui/gcal-quick-add-popover.c:461
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
+#: src/core/gcal-event.c:1961
 #, c-format
 msgid "%1$s, %2$s – %3$s"
 msgstr "%1$s, %2$s – %3$s"
 
-#: src/gui/calendar-management/gcal-calendar-management-dialog.ui:4
+#: src/gui/calendar-management/calendar-row.blp:20
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "Read-Only Calendar"
+msgstr "Ukloni kalendar"
+
+#: src/gui/calendar-management/calendar-row.blp:29
+#, fuzzy
+#| msgid "Display calendar"
+msgid "Display Calendar"
+msgstr "Prikaži kalendar"
+
+#: src/gui/calendar-management/calendar-row.blp:39
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit calendar"
+msgstr "Uredi kalendar"
+
+#: src/gui/calendar-management/gcal-calendar-management-dialog.blp:5
 msgid "Calendar Settings"
 msgstr "Postavke kalendara"
 
-#: src/gui/calendar-management/gcal-calendars-page.c:354
-msgid "Manage Calendars"
-msgstr "Upravljanje kalendarima"
-
-#. Update notification label
-#: src/gui/calendar-management/gcal-calendars-page.c:384
-#, c-format
-msgid "Calendar <b>%s</b> removed"
-msgstr "Kalendar <b>%s</b> uklonjen"
-
-#: src/gui/calendar-management/gcal-calendars-page.ui:24
-msgid "Undo"
-msgstr "Vrati"
-
-#: src/gui/calendar-management/gcal-calendars-page.ui:78
-msgid "Add Calendar…"
-msgstr "Dodaj kalendar…"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:19
-msgid "Account"
-msgstr "Račun"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:46
-msgid "Settings"
-msgstr "Postavke"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:57
-#: src/gui/event-editor/gcal-summary-section.ui:23
-#: src/gui/gcal-event-popover.ui:111
-#: src/gui/importer/gcal-import-file-row.c:151
-msgid "Location"
-msgstr "Lokacija"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:84
-msgid "Calendar name"
-msgstr "Naslov kalendara"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:109
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:33
-msgid "Color"
-msgstr "Boja"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:134
-msgid "Display calendar"
-msgstr "Prikaži kalendar"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:146
-msgid "Add new events to this calendar by default"
-msgstr "Dodaj po zadanome nove događaje na ovaj kalendar"
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:158
-msgid "Remove Calendar"
-msgstr "Ukloni kalendar"
-
-#: src/gui/calendar-management/gcal-file-chooser-button.c:49
-msgid "Select a file"
-msgstr "Odaberi datoteku"
-
-#: src/gui/calendar-management/gcal-file-chooser-button.c:94
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:248
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:281
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:15
-msgid "Cancel"
-msgstr "Odustani"
-
-#: src/gui/calendar-management/gcal-file-chooser-button.c:96
-msgid "Open"
-msgstr "Otvori"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.c:512
-msgid "New Calendar"
-msgstr "Novi kalendar"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.c:690
-msgid "Calendar files"
-msgstr "Datoteke događaja"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:16
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:22
-msgid "Calendar Name"
-msgstr "Naslov kalendara"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:55
-msgid "Import a Calendar"
-msgstr "Uvezi kalendar"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:72
-msgid ""
-"Alternatively, enter the web address of an online calendar you want to "
-"import, or open a supported calendar file."
-msgstr ""
-"Alternativno, upišite web adresu mrežnog kalendara koji želite uvesti ili "
-"otvorite datoteku podržanog kalendara."
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:100
-msgid "Open a File"
-msgstr "Otvori datoteku"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:124
-#: src/gui/gcal-calendar-button.ui:23
+#: src/gui/calendar-management/gcal-calendars-page.blp:5
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
 msgid "Calendars"
 msgstr "Kalendari"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:148
+#: src/gui/calendar-management/gcal-calendars-page.blp:37
+#, fuzzy
+#| msgid "Add Calendar…"
+msgid "_Add Calendar"
+msgstr "Dodaj kalendar…"
+
+#. Create the new toast
+#. TRANSLATORS: %s is a calendar name.
+#: src/gui/calendar-management/gcal-calendars-page.c:349
+#, fuzzy, c-format
+#| msgid "Calendar <b>%s</b> removed"
+msgid "Calendar “%s” removed"
+msgstr "Kalendar <b>%s</b> uklonjen"
+
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
+msgid "_Undo"
+msgstr "_Vrati"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:5
+msgid "Edit Calendar"
+msgstr "Uredi kalendar"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:19
+msgid "Account"
+msgstr "Račun"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:27
+#, fuzzy
+#| msgid "Open online account settings"
+msgid "Open in Settings"
+msgstr "Otvori postavke mrežnih računa"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
+msgid "Location"
+msgstr "Lokacija"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:20
+msgid "Calendar Name"
+msgstr "Naslov kalendara"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:25
+msgid "Color"
+msgstr "Boja"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:74
+#, fuzzy
+#| msgid "Display calendar"
+msgid "_Display Calendar"
+msgstr "Prikaži kalendar"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:82
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "_Export Calendar"
+msgstr "Uvezi kalendar"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "_Remove Calendar"
+msgstr "Ukloni kalendar"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:174
+#, fuzzy
+#| msgid "Calendar"
+msgid "Calendar URL"
+msgstr "Kalendar"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:192
+msgid "On This Computer"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:338
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "Export Calendar"
+msgstr "Uvezi kalendar"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:5
+msgid "New Calendar"
+msgstr "Novi kalendar"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:17
+#, fuzzy
+#| msgid "New Local Calendar…"
+msgid "Create a Local Calendar"
+msgstr "Novi lokalni kalendar…"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:42
+msgid "Connect to an Online Calendar"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:50
+msgid ""
+"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
+"be updated by the provider will be added as read-only."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:111
 msgid ""
 "If the calendar belongs to one of your online accounts, you can add it "
 "through the <a href=\"GOA\">online account settings</a>."
@@ -255,24 +299,162 @@ msgstr ""
 "Ako kalendar pripada jednom od vaših mrežnih računa, možete ga dodati putem "
 "<a href=\"GOA\">postavki mrežnih računa</a>."
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:194
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
+#, fuzzy
+#| msgid "Add Calendar…"
+msgctxt "button"
+msgid "Add Calendar"
+msgstr "Dodaj kalendar…"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:145
+#, fuzzy
+#| msgid "Enter your credentials"
+msgid "Credentials"
+msgstr "Upišite svoje vjerodajnice"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
 msgid "User"
 msgstr "Korisnik"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:207
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:155
 msgid "Password"
 msgstr "Lozinka"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:255
-msgid "Connect"
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
+msgid "_Cancel"
+msgstr "_Odustani"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:166
+#, fuzzy
+#| msgid "Connect"
+msgid "_Connect"
 msgstr "Poveži se"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:285
-#: src/gui/gcal-quick-add-popover.ui:98
-msgid "Add"
-msgstr "Dodaj"
+#: src/gui/calendar-management/gcal-new-calendar-page.c:109
+#, fuzzy, c-format
+#| msgid "Add Calendar…"
+msgid "Add Calendar"
+msgid_plural "Add %1$u Calendars"
+msgstr[0] "Dodaj kalendar…"
+msgstr[1] "Dodaj kalendar…"
+msgstr[2] "Dodaj kalendar…"
 
-#: src/gui/event-editor/gcal-alarm-row.c:84
+#: src/gui/calendar-management/gcal-new-calendar-page.c:324
+msgid "The URL you have entered appears to be invalid."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:379
+msgid "A valid user and password are required to connect to this calendar."
+msgstr ""
+
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "Kalendar"
+
+#: src/gui/common/gcal-calendar-row.c:74
+#, fuzzy
+#| msgid "%s (this calendar is read-only)"
+msgid "This calendar is hidden"
+msgstr "%s (ovaj kalendar je samo za čitanje)"
+
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
+msgid "Month"
+msgstr "Mjesec"
+
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Month"
+msgstr "Prijašnji prikaz"
+
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+#, fuzzy
+#| msgid "Month"
+msgid "Next Month"
+msgstr "Mjesec"
+
+#: src/gui/common/gcal-date-chooser.blp:34
+msgid "Year"
+msgstr "Godina"
+
+#: src/gui/common/gcal-date-chooser.blp:35
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Year"
+msgstr "Prijašnji prikaz"
+
+#: src/gui/common/gcal-date-chooser.blp:36
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgid "Next Year"
+msgstr "Sljedeći prikaz"
+
+#. Translators: Calendar grid abbreviation for Sunday.
+#. *
+#. * NOTE: These grid abbreviations are always shown together
+#. * and in order, e.g. "S M T W T F S".
+#. *
+#. * Please make sure these abbreviations match GNOME Shell's
+#. * abbreviations for your language.
+#: src/gui/common/gcal-date-chooser.c:333
+msgctxt "grid sunday"
+msgid "S"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Monday
+#: src/gui/common/gcal-date-chooser.c:338
+#, fuzzy
+#| msgid "AM"
+msgctxt "grid monday"
+msgid "M"
+msgstr "AM"
+
+#. Translators: Calendar grid abbreviation for Tuesday
+#: src/gui/common/gcal-date-chooser.c:343
+msgctxt "grid tuesday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Wednesday
+#: src/gui/common/gcal-date-chooser.c:348
+msgctxt "grid wednesday"
+msgid "W"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Thursday
+#: src/gui/common/gcal-date-chooser.c:353
+msgctxt "grid thursday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Friday
+#: src/gui/common/gcal-date-chooser.c:358
+msgctxt "grid friday"
+msgid "F"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Saturday
+#: src/gui/common/gcal-date-chooser.c:363
+msgctxt "grid saturday"
+msgid "S"
+msgstr ""
+
+#: src/gui/event-editor/gcal-alarm-row.blp:8
+#, fuzzy
+#| msgid "Remove the alarm"
+msgid "Remove Alarm"
+msgstr "Ukloni alarm"
+
+#: src/gui/event-editor/gcal-alarm-row.c:88
 #, c-format
 msgid "%1$u day, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
@@ -280,7 +462,7 @@ msgstr[0] "Prije %1$u dana, %2$u sata i %3$u minute"
 msgstr[1] "Prije %1$u dana, %2$u sata i %3$u minute"
 msgstr[2] "Prije %1$u dana, %2$u sata i %3$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:88
+#: src/gui/event-editor/gcal-alarm-row.c:92
 #, c-format
 msgid "%1$u day, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
@@ -288,7 +470,7 @@ msgstr[0] "Prije %1$u dana, %2$u sata i %3$u minute"
 msgstr[1] "Prije %1$u dana, %2$u sata i %3$u minute"
 msgstr[2] "Prije %1$u dana, %2$u sata i %3$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:94
+#: src/gui/event-editor/gcal-alarm-row.c:98
 #, c-format
 msgid "%1$u days, %2$u hour, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
@@ -296,7 +478,7 @@ msgstr[0] "Prije %1$u dana, %2$u sata i %3$u minute"
 msgstr[1] "Prije %1$u dana, %2$u sata i %3$u minute"
 msgstr[2] "Prije %1$u dana, %2$u sata i %3$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:98
+#: src/gui/event-editor/gcal-alarm-row.c:102
 #, c-format
 msgid "%1$u days, %2$u hours, and %3$u minute before"
 msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
@@ -304,7 +486,7 @@ msgstr[0] "Prije %1$u dana, %2$u sata i %3$u minute"
 msgstr[1] "Prije %1$u dana, %2$u sata i %3$u minute"
 msgstr[2] "Prije %1$u dana, %2$u sata i %3$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:113
+#: src/gui/event-editor/gcal-alarm-row.c:117
 #, c-format
 msgid "%1$u day and %2$u hour before"
 msgid_plural "%1$u day and %2$u hours before"
@@ -312,7 +494,7 @@ msgstr[0] "Prije %1$u dana i %2$u sata"
 msgstr[1] "Prije %1$u dana i %2$u sata"
 msgstr[2] "Prije %1$u dana i %2$u sata"
 
-#: src/gui/event-editor/gcal-alarm-row.c:117
+#: src/gui/event-editor/gcal-alarm-row.c:121
 #, c-format
 msgid "%1$u days and %2$u hour before"
 msgid_plural "%1$u days and %2$u hours before"
@@ -320,7 +502,7 @@ msgstr[0] "Prije %1$u dana i %2$u sata"
 msgstr[1] "Prije %1$u dana i %2$u sata"
 msgstr[2] "Prije %1$u dana i %2$u sata"
 
-#: src/gui/event-editor/gcal-alarm-row.c:133
+#: src/gui/event-editor/gcal-alarm-row.c:137
 #, c-format
 msgid "%1$u day and %2$u minute before"
 msgid_plural "%1$u day and %2$u minutes before"
@@ -328,7 +510,7 @@ msgstr[0] "Prije %1$u dana i %2$u minute"
 msgstr[1] "Prije %1$u dana i %2$u minute"
 msgstr[2] "Prije %1$u dana i %2$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:137
+#: src/gui/event-editor/gcal-alarm-row.c:141
 #, c-format
 msgid "%1$u days and %2$u minute before"
 msgid_plural "%1$u days and %2$u minutes before"
@@ -336,7 +518,7 @@ msgstr[0] "Prije %1$u dana i %2$u minute"
 msgstr[1] "Prije %1$u dana i %2$u minute"
 msgstr[2] "Prije %1$u dana i %2$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:147
+#: src/gui/event-editor/gcal-alarm-row.c:151
 #, c-format
 msgid "%1$u day before"
 msgid_plural "%1$u days before"
@@ -344,7 +526,7 @@ msgstr[0] "Prije %1$u dana"
 msgstr[1] "Prije %1$u dana"
 msgstr[2] "Prije %1$u dana"
 
-#: src/gui/event-editor/gcal-alarm-row.c:165
+#: src/gui/event-editor/gcal-alarm-row.c:169
 #, c-format
 msgid "%1$u hour and %2$u minute before"
 msgid_plural "%1$u hour and %2$u minutes before"
@@ -352,7 +534,7 @@ msgstr[0] "Prije %1$u sata i %2$u minute"
 msgstr[1] "Prije %1$u sata i %2$u minute"
 msgstr[2] "Prije %1$u sata i %2$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:169
+#: src/gui/event-editor/gcal-alarm-row.c:173
 #, c-format
 msgid "%1$u hours and %2$u minute before"
 msgid_plural "%1$u hours and %2$u minutes before"
@@ -360,7 +542,7 @@ msgstr[0] "Prije %1$u sata i %2$u minute"
 msgstr[1] "Prije %1$u sata i %2$u minute"
 msgstr[2] "Prije %1$u sata i %2$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:179
+#: src/gui/event-editor/gcal-alarm-row.c:183
 #, c-format
 msgid "%1$u hour before"
 msgid_plural "%1$u hours before"
@@ -368,7 +550,7 @@ msgstr[0] "Prije %1$u sata"
 msgstr[1] "Prije %1$u sata"
 msgstr[2] "Prije %1$u sati"
 
-#: src/gui/event-editor/gcal-alarm-row.c:191
+#: src/gui/event-editor/gcal-alarm-row.c:195
 #, c-format
 msgid "%1$u minute before"
 msgid_plural "%1$u minutes before"
@@ -376,220 +558,401 @@ msgstr[0] "Prije %1$u minute"
 msgstr[1] "Prije %1$u minute"
 msgstr[2] "Prije %1$u minuta"
 
-#: src/gui/event-editor/gcal-alarm-row.c:198
+#: src/gui/event-editor/gcal-alarm-row.c:202
 msgid "Event start time"
 msgstr "Vrijeme početka događaja"
 
-#: src/gui/event-editor/gcal-alarm-row.ui:11
-msgid "Toggles the sound of the alarm"
-msgstr "Uklj/Isklj zvuk alarma"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr ""
 
-#: src/gui/event-editor/gcal-alarm-row.ui:21
-msgid "Remove the alarm"
-msgstr "Ukloni alarm"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:196
-msgid "Save"
-msgstr "Spremi"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:196
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:86
-msgid "Done"
-msgstr "Završeno"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:29
-msgid "Click to select the calendar"
-msgstr "Klikni za odabir kalendara"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:115
-msgid "Schedule"
-msgstr "Raspored"
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+#, fuzzy
+#| msgid "No results found"
+msgid "Not responded"
+msgstr "Nema pronađenih rezultata"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:127
-msgid "Reminders"
-msgstr "Podsjetnici"
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
+msgid "Copy email"
+msgstr ""
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:139
-msgid "Notes"
-msgstr "Bilješke"
-
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:158
-msgid "Delete Event"
+#: src/gui/event-editor/gcal-attendee-row.c:108
+#, fuzzy
+#| msgid "Delete Event"
+msgid "Delegated to: "
 msgstr "Obriši događaj"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:26
-msgid "Add a Reminder…"
-msgstr "Dodaj podsjetnik…"
+#: src/gui/event-editor/gcal-attendee-row.c:124
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "Lokacija"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:52
-msgid "5 minutes"
-msgstr "5 minuta"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:58
-msgid "10 minutes"
-msgstr "10 minuta"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:64
-msgid "15 minutes"
-msgstr "15 minuta"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:70
-msgid "30 minutes"
-msgstr "30 minuta"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:76
-msgid "1 hour"
-msgstr "1 sat"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:82
-msgid "1 day"
-msgstr "1 dan"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:88
-msgid "2 days"
-msgstr "2 dana"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:94
-msgid "3 days"
-msgstr "3 dana"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:100
-msgid "1 week"
-msgstr "1 tjedan"
-
-#. Translators: %A is the weekday name (e.g. Sunday, Monday, etc)
-#: src/gui/event-editor/gcal-schedule-section.c:238
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
 #, c-format
-msgid "Last %A"
-msgstr "Prošli/a %A"
+msgid "%1$u accepted"
+msgid_plural "%1$u accepted"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#: src/gui/event-editor/gcal-schedule-section.c:242
-#: src/gui/gcal-event-popover.c:207 src/gui/gcal-event-popover.c:321
-#: src/gui/views/gcal-agenda-view.c:186
-msgid "Yesterday"
-msgstr "Jučer"
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#, fuzzy, c-format
+#| msgid "%1$u day before"
+#| msgid_plural "%1$u days before"
+msgid "%1$u maybe"
+msgid_plural "%1$u maybe"
+msgstr[0] "Prije %1$u dana"
+msgstr[1] "Prije %1$u dana"
+msgstr[2] "Prije %1$u dana"
 
-#: src/gui/event-editor/gcal-schedule-section.c:246
-#: src/gui/gcal-event-popover.c:199 src/gui/gcal-event-popover.c:313
-#: src/gui/gcal-window.ui:154 src/gui/gcal-window.ui:186
-#: src/gui/views/gcal-agenda-view.c:182
-msgid "Today"
-msgstr "Danas"
-
-#: src/gui/event-editor/gcal-schedule-section.c:250
-#: src/gui/gcal-event-popover.c:203 src/gui/gcal-event-popover.c:317
-#: src/gui/views/gcal-agenda-view.c:184
-msgid "Tomorrow"
-msgstr "Sutra"
-
-#. Translators: %A is the weekday name (e.g. Sunday, Monday, etc)
-#: src/gui/event-editor/gcal-schedule-section.c:255
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
 #, c-format
-msgid "This %A"
-msgstr "Ova(j) %A"
+msgid "%1$u declined"
+msgid_plural "%1$u declined"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#.
-#. * Translators: %1$s is the formatted date (e.g. Today, Sunday, or even 2019-10-11) and %2$s is the
-#. * formatted time (e.g. 03:14 PM, or 21:29)
-#.
-#: src/gui/event-editor/gcal-schedule-section.c:285
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
 #, c-format
-msgid "%1$s, %2$s"
-msgstr "%1$s, %2$s"
+msgid "%1$u delegated"
+msgid_plural "%1$u delegated"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#: src/gui/event-editor/gcal-schedule-section.ui:17
-msgid "All Day"
-msgstr "Cijeli dan"
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
+#, fuzzy, c-format
+#| msgid "%1$u minute before"
+#| msgid_plural "%1$u minutes before"
+msgid "%1$u not responded"
+msgid_plural "%1$u not responded"
+msgstr[0] "Prije %1$u minute"
+msgstr[1] "Prije %1$u minute"
+msgstr[2] "Prije %1$u minuta"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:34
-#: src/gui/importer/gcal-import-file-row.c:152
-msgid "Starts"
-msgstr "Počinje"
+#: src/gui/event-editor/gcal-attendees-section.blp:15
+msgid "Resources"
+msgstr ""
 
-#: src/gui/event-editor/gcal-schedule-section.ui:77
-#: src/gui/importer/gcal-import-file-row.c:153
-msgid "Ends"
-msgstr "Završava"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:120
-msgid "Repeat"
-msgstr "Ponovi"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:128
-msgid "No Repeat"
-msgstr "Bez ponavljanja"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:129
-msgid "Daily"
-msgstr "Dnevno"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:130
-msgid "Monday – Friday"
-msgstr "Ponedjeljak – Petak"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:131
-msgid "Weekly"
-msgstr "Tjedno"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:132
-msgid "Monthly"
-msgstr "Mjesečno"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:133
-msgid "Yearly"
-msgstr "Godišnje"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:146
-msgid "End Repeat"
-msgstr "Završetak ponavljanja"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:154
-msgid "Forever"
-msgstr "Zauvijek"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:155
-msgid "No. of occurrences"
-msgstr "Br. pojavljivanja"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:156
-msgid "Until Date"
-msgstr "Do datuma"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:169
-msgid "Number of Occurrences"
-msgstr "Broj pojavljivanja"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:188
-msgid "End Repeat Date"
+#: src/gui/event-editor/gcal-date-chooser-row.blp:12
+#, fuzzy
+#| msgid "End Repeat Date"
+msgid "Edit Date"
 msgstr "Datum završetka ponavljanja"
 
-#: src/gui/event-editor/gcal-summary-section.c:78
-#: src/gui/gcal-quick-add-popover.c:676
-msgid "Unnamed event"
-msgstr "Neimenovani događaj"
+#: src/gui/event-editor/gcal-date-chooser-row.blp:33
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit date"
+msgstr "Uredi kalendar"
 
-#: src/gui/event-editor/gcal-summary-section.ui:16
-#: src/gui/importer/gcal-import-file-row.c:150
-msgid "Title"
-msgstr "Naslov"
+#: src/gui/event-editor/gcal-date-time-chooser.blp:6
+msgid "Date"
+msgstr "Datum"
 
-#: src/gui/event-editor/gcal-time-selector.ui:22
+#: src/gui/event-editor/gcal-date-time-chooser.blp:12
+msgid "Time"
+msgstr "Vrijeme"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:22
+#, fuzzy
+#| msgid "Time"
+msgid "Edit Time"
+msgstr "Vrijeme"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:55
 msgid ":"
 msgstr ":"
 
-#: src/gui/event-editor/gcal-time-selector.ui:46
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "AM"
 msgstr "AM"
 
-#: src/gui/event-editor/gcal-time-selector.ui:47
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "PM"
 msgstr "PM"
 
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
+msgid "Change Timezone"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
+msgid "Edit time"
+msgstr ""
+
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
+#. * and "%2$s" is the timezone offset (e.g. UTC-3).
+#: src/gui/event-editor/gcal-date-time-chooser.c:144
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s"
+msgid "%1$s (%2$s)"
+msgstr "%1$s, %2$s"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Done"
+msgid "_Done"
+msgstr "Završeno"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
+msgid "This event is in a read-only calendar. It cannot be edited or deleted."
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
+msgid "Reminders"
+msgstr "Podsjetnici"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Delete Event"
+msgstr "Obriši događaj"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Save"
+msgid "_Save"
+msgstr "Spremi"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:155
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "New event"
+msgid "New Event"
+msgstr "Novi događaj"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:157
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "Event Details"
+msgstr "Uredi pojedinosti…"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:159
+#, fuzzy
+#| msgid "Add Eve_nt"
+msgid "Edit Event"
+msgstr "Dodaj doga_đaj"
+
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "Bilješke"
+
+#: src/gui/event-editor/gcal-organizer-row.blp:5
+msgid "Organizer"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:15
+#, fuzzy
+#| msgid "Add a Reminder…"
+msgid "Add Reminder"
+msgstr "Dodaj podsjetnik…"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:40
+#, fuzzy
+#| msgid "Event start time"
+msgid "Event start"
+msgstr "Vrijeme početka događaja"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:45
+#, fuzzy
+#| msgid "5 minutes"
+msgid "5 Minutes"
+msgstr "5 minuta"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:50
+#, fuzzy
+#| msgid "10 minutes"
+msgid "10 Minutes"
+msgstr "10 minuta"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:55
+#, fuzzy
+#| msgid "15 minutes"
+msgid "15 Minutes"
+msgstr "15 minuta"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:60
+#, fuzzy
+#| msgid "30 minutes"
+msgid "30 Minutes"
+msgstr "30 minuta"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:65
+msgid "1 Hour"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:70
+#, fuzzy
+#| msgid "All Day"
+msgid "1 Day"
+msgstr "Cijeli dan"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:75
+#, fuzzy
+#| msgid "All Day"
+msgid "2 Days"
+msgstr "Cijeli dan"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:80
+#, fuzzy
+#| msgid "All Day"
+msgid "3 Days"
+msgstr "Cijeli dan"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:85
+#, fuzzy
+#| msgid "Week"
+msgid "1 Week"
+msgstr "Tjedan"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:16
+#, fuzzy
+#| msgid "All Day"
+msgid "_All Day"
+msgstr "Cijeli dan"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Date"
+msgstr "Počinje"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
+#, fuzzy
+#| msgid "End Repeat Date"
+msgid "End Date"
+msgstr "Datum završetka ponavljanja"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:37
+msgid "_Time Slot"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:47
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Time"
+msgstr "Počinje"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:54
+#, fuzzy
+#| msgid "Time"
+msgid "End Time"
+msgstr "Vrijeme"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:67
+msgid "Repeat"
+msgstr "Ponovi"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:72
+msgid "No Repeat"
+msgstr "Bez ponavljanja"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:73
+msgid "Daily"
+msgstr "Dnevno"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:74
+msgid "Monday – Friday"
+msgstr "Ponedjeljak – Petak"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:75
+msgid "Weekly"
+msgstr "Tjedno"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:76
+msgid "Monthly"
+msgstr "Mjesečno"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:77
+msgid "Yearly"
+msgstr "Godišnje"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:85
+msgid "End Repeat"
+msgstr "Završetak ponavljanja"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:90
+msgid "Forever"
+msgstr "Zauvijek"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
+msgid "Number of Occurrences"
+msgstr "Broj pojavljivanja"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:92
+msgid "Until Date"
+msgstr "Do datuma"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:115
+msgid "End Repeat Date"
+msgstr "Datum završetka ponavljanja"
+
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
+msgid "Title"
+msgstr "Naslov"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:5
+#, fuzzy
+#| msgid "Select a file"
+msgid "Select Timezone"
+msgstr "Odaberi datoteku"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:16
+#, fuzzy
+#| msgid "Location"
+msgid "Search Locations"
+msgstr "Lokacija"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:29
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search for a Timezone"
+msgstr "Pretraži događaje"
+
+#. Translators: "%1$s" is the city / region name, and
+#. * "%2$s" is the country name (already localized).
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
+#, c-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
 #: src/gui/gcal-application.c:58
-msgid "Quit GNOME Calendar"
-msgstr "Zatvori GNOME kalendar"
+msgid "Quit Panchangam"
+msgstr "Zatvori Panchangam"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -612,300 +975,336 @@ msgstr "Otvori prikaz prošlih događaja u kalendaru"
 msgid "Copyright © 2012–%d The Calendar authors"
 msgstr "Autorsko pravo © 2012–%d Autori Kalendara"
 
-#: src/gui/gcal-application.c:180
-msgid "The GNOME Project"
-msgstr "GNOME projekt"
-
-#: src/gui/gcal-application.c:188
+#: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
 "  gogo https://launchpad.net/~trebelnik-stefina"
 
-#: src/gui/gcal-application.c:193 src/gui/gcal-window.ui:277
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
 msgid "Weather"
 msgstr "Vremenska prognoza"
 
-#: src/gui/gcal-calendar-button.ui:6
-msgid "Manage your calendars"
-msgstr "Upravljajte svojim kalendarima"
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:41
-msgctxt "tooltip"
-msgid "Synchronizing remote calendars…"
-msgstr "Usklađivanje udaljenih kalendara…"
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:71
-msgid "_Synchronize Calendars"
-msgstr "_Uskladi kalendare"
+#. * Translators: %OB is the month name and %Y is the year.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-calendar-navigation-button.c:106
+msgid "%OB %Y"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:75
-msgid "Manage Calendars…"
-msgstr "Upravljanje kalendarima…"
+#: src/gui/gcal-event-popover.blp:59
+msgid ""
+"<b>This event is part of a read-only calendar</b>\n"
+"    You cannot delete or change this event."
+msgstr ""
 
-#: src/gui/gcal-event-popover.c:122 src/gui/gcal-quick-add-popover.c:255
+#: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
+#, fuzzy
+#| msgid "Import %d event"
+#| msgid_plural "Import %d events"
+msgid "Export Event"
+msgstr "Uvezi %d događaj"
+
+#: src/gui/gcal-event-popover.blp:104
+#, fuzzy
+#| msgid "No events"
+msgid "No event notes"
+msgstr "Nema događaja"
+
+#: src/gui/gcal-event-popover.blp:170
+#, fuzzy
+#| msgid "Location"
+msgid "Open Location"
+msgstr "Lokacija"
+
+#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:199
 msgid "January"
 msgstr "Siječanj"
 
-#: src/gui/gcal-event-popover.c:123 src/gui/gcal-quick-add-popover.c:256
+#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:200
 msgid "February"
 msgstr "Veljača"
 
-#: src/gui/gcal-event-popover.c:124 src/gui/gcal-quick-add-popover.c:257
+#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:201
 msgid "March"
 msgstr "Ožujak"
 
-#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:258
+#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:202
 msgid "April"
 msgstr "Travanj"
 
-#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:259
+#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:203
 msgid "May"
 msgstr "Svibanj"
 
-#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:260
+#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:204
 msgid "June"
 msgstr "Lipanj"
 
-#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:261
+#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:205
 msgid "July"
 msgstr "Srpanj"
 
-#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:262
+#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:206
 msgid "August"
 msgstr "Kolovoz"
 
-#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:263
+#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:207
 msgid "September"
 msgstr "Rujan"
 
-#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:264
+#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:208
 msgid "October"
 msgstr "Listopad"
 
-#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:265
+#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:209
 msgid "November"
 msgstr "Studeni"
 
-#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:266
+#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:210
 msgid "December"
 msgstr "Prosinac"
 
-#: src/gui/gcal-event-popover.c:158
+#: src/gui/gcal-event-popover.c:161
 #, c-format
 msgid "Today %s"
 msgstr "Danas %s"
 
-#: src/gui/gcal-event-popover.c:162
+#: src/gui/gcal-event-popover.c:165
 #, c-format
 msgid "Tomorrow %s"
 msgstr "Sutra %s"
 
-#: src/gui/gcal-event-popover.c:166
+#: src/gui/gcal-event-popover.c:169
 #, c-format
 msgid "Yesterday %s"
 msgstr "Jučer %s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$ is the hour. This format string results in dates
 #. * like "November 21, 22:00".
-#.
-#: src/gui/gcal-event-popover.c:175
+#: src/gui/gcal-event-popover.c:178
 #, c-format
 msgid "%1$s %2$d, %3$s"
 msgstr "%1$s %2$d, %3$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, and %4$s is the hour. This format string
 #. * results in dates like "November 21, 2020, 22:00".
-#.
-#: src/gui/gcal-event-popover.c:187
+#: src/gui/gcal-event-popover.c:190
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s"
 msgstr "%1$s %2$d, %3$d, %4$s"
 
-#.
+#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
+#: src/gui/views/gcal-agenda-view-day-row.c:77
+msgid "Today"
+msgstr "Danas"
+
+#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
+msgid "Tomorrow"
+msgstr "Sutra"
+
+#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
+msgid "Yesterday"
+msgstr "Jučer"
+
 #. * Translators: %1$s is a month name (e.g. November), and %2$d is
 #. * the day of month. This format string results in dates like
 #. * "November 21".
-#.
-#: src/gui/gcal-event-popover.c:216 src/gui/gcal-event-popover.c:330
+#: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
 #, c-format
 msgid "%1$s %2$d"
 msgstr "%1$s %2$d"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$d is the year. This format string results in dates
 #. * like "November 21, 2020".
-#.
-#: src/gui/gcal-event-popover.c:227 src/gui/gcal-event-popover.c:341
+#: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
 #, c-format
 msgid "%1$s %2$d, %3$d"
 msgstr "%1$s %2$d, %3$d"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Today, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:261
-#, c-format
-msgid "Today, %1$s — %2$s"
+#. * example: "Today, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:264
+#, fuzzy, c-format
+#| msgid "Today, %1$s — %2$s"
+msgid "Today, %1$s – %2$s"
 msgstr "Danas, %1$s — %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:269
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:272
 #, c-format
 msgid "Tomorrow, %1$s – %2$s"
 msgstr "Sutra, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:277
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:280
 #, c-format
 msgid "Yesterday, %1$s – %2$s"
 msgstr "Jučer, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$s is the start hour, and %4$s is the end hour. This
-#. * format string results in dates like "November 21, 19:00 — 22:00".
-#.
-#: src/gui/gcal-event-popover.c:286
+#. * format string results in dates like "November 21, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:289
 #, c-format
 msgid "%1$s %2$d, %3$s – %4$s"
 msgstr "%1$s %2$d, %3$s – %4$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
 #. * end hour. This format string results in dates like:
 #. *
-#. * "November 21, 2021, 19:00 — 22:00".
-#.
-#: src/gui/gcal-event-popover.c:301
+#. * "November 21, 2021, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:304
 #, c-format
 msgid "%1$s %2$d, %3$d, %4$s – %5$s"
 msgstr "%1$s %2$d, %3$d, %4$s – %5$s"
 
-#: src/gui/gcal-event-popover.ui:71
-msgid "No event information"
-msgstr "Nema informacija o događaju"
+#: src/gui/gcal-event-popover.c:369
+msgid "View Additional Details"
+msgstr ""
 
-#: src/gui/gcal-event-popover.ui:169
-msgid "Edit…"
-msgstr "Uredi…"
+#: src/gui/gcal-event-popover.c:374
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "Edit Additional Details"
+msgstr "Uredi pojedinosti…"
 
-#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
-#: src/gui/gcal-event-widget.c:350
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
+#: src/gui/gcal-event-widget.c:384
 #, c-format
-msgid "At %s"
+msgid ""
+"\n"
+"\n"
+"On %s"
+msgstr ""
+
+#. Translators: %s is a URL informed as the location of the event
+#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
+#: src/gui/gcal-event-widget.c:398 src/gui/gcal-event-widget.c:404
+#, fuzzy, c-format
+#| msgid "At %s"
+msgid ""
+"\n"
+"\n"
+"At %s"
 msgstr "U %s"
 
-#: src/gui/gcal-meeting-row.c:65
-msgid "Google Meet"
-msgstr "Google Meet"
+#. * Translators: %a is the abbreviated day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-event-widget.c:465
+#, fuzzy
+#| msgid "%B %d"
+msgid "%a %B %d"
+msgstr "%d %B"
 
-#: src/gui/gcal-meeting-row.c:66
-msgid "Jitsi"
-msgstr "Jitsi"
+#: src/gui/gcal-meeting-row.blp:34
+#, fuzzy
+#| msgid "Join"
+msgid "_Join"
+msgstr "Pridruži se"
 
-#: src/gui/gcal-meeting-row.c:67
-msgid "Whereby"
-msgstr "Whereby"
-
-#: src/gui/gcal-meeting-row.c:68
-msgid "Zoom"
-msgstr "Zoom"
-
-#: src/gui/gcal-meeting-row.c:78
+#: src/gui/gcal-meeting-row.c:75
 msgid "Unknown Service"
 msgstr "Nepoznata usluga"
 
-#. Translators: "Join" as in "Join meeting"
-#: src/gui/gcal-meeting-row.ui:12
-msgid "Join"
-msgstr "Pridruži se"
+#: src/gui/gcal-quick-add-popover.blp:85
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "_Edit Details"
+msgstr "Uredi pojedinosti…"
 
-#: src/gui/gcal-quick-add-popover.c:118
-#, c-format
-msgid "%s (this calendar is read-only)"
-msgstr "%s (ovaj kalendar je samo za čitanje)"
+#: src/gui/gcal-quick-add-popover.blp:97
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Save Event"
+msgstr "Obriši događaj"
 
-#: src/gui/gcal-quick-add-popover.c:233
+#: src/gui/gcal-quick-add-popover.c:177
 msgid "from next Monday"
 msgstr "od sljedećeg ponedjeljka"
 
-#: src/gui/gcal-quick-add-popover.c:234
+#: src/gui/gcal-quick-add-popover.c:178
 msgid "from next Tuesday"
 msgstr "od sljedećeg utorka"
 
-#: src/gui/gcal-quick-add-popover.c:235
+#: src/gui/gcal-quick-add-popover.c:179
 msgid "from next Wednesday"
 msgstr "od sljedeće srijede"
 
-#: src/gui/gcal-quick-add-popover.c:236
+#: src/gui/gcal-quick-add-popover.c:180
 msgid "from next Thursday"
 msgstr "od sljedećeg četvrtka"
 
-#: src/gui/gcal-quick-add-popover.c:237
+#: src/gui/gcal-quick-add-popover.c:181
 msgid "from next Friday"
 msgstr "od sljedećeg petka"
 
-#: src/gui/gcal-quick-add-popover.c:238
+#: src/gui/gcal-quick-add-popover.c:182
 msgid "from next Saturday"
 msgstr "od sljedeće subote"
 
-#: src/gui/gcal-quick-add-popover.c:239
+#: src/gui/gcal-quick-add-popover.c:183
 msgid "from next Sunday"
 msgstr "od sljedeće nedjelje"
 
-#: src/gui/gcal-quick-add-popover.c:244
+#: src/gui/gcal-quick-add-popover.c:188
 msgid "to next Monday"
 msgstr "do sljedećeg ponedjeljka"
 
-#: src/gui/gcal-quick-add-popover.c:245
+#: src/gui/gcal-quick-add-popover.c:189
 msgid "to next Tuesday"
 msgstr "do sljedećeg utorka"
 
-#: src/gui/gcal-quick-add-popover.c:246
+#: src/gui/gcal-quick-add-popover.c:190
 msgid "to next Wednesday"
 msgstr "do sljedeće srijede"
 
-#: src/gui/gcal-quick-add-popover.c:247
+#: src/gui/gcal-quick-add-popover.c:191
 msgid "to next Thursday"
 msgstr "do sljedećeg četvrtka"
 
-#: src/gui/gcal-quick-add-popover.c:248
+#: src/gui/gcal-quick-add-popover.c:192
 msgid "to next Friday"
 msgstr "do sljedećeg petka"
 
-#: src/gui/gcal-quick-add-popover.c:249
+#: src/gui/gcal-quick-add-popover.c:193
 msgid "to next Saturday"
 msgstr "do sljedeće subote"
 
-#: src/gui/gcal-quick-add-popover.c:250
+#: src/gui/gcal-quick-add-popover.c:194
 msgid "to next Sunday"
 msgstr "do sljedeće nedjelje"
 
-#: src/gui/gcal-quick-add-popover.c:275
+#: src/gui/gcal-quick-add-popover.c:218
 #, c-format
 msgid "from Today"
 msgstr "od danas"
 
-#: src/gui/gcal-quick-add-popover.c:279
+#: src/gui/gcal-quick-add-popover.c:222
 #, c-format
 msgid "from Tomorrow"
 msgstr "od sutra"
 
-#: src/gui/gcal-quick-add-popover.c:283
+#: src/gui/gcal-quick-add-popover.c:226
 #, c-format
 msgid "from Yesterday"
 msgstr "od jučer"
@@ -913,23 +1312,22 @@ msgstr "od jučer"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:301
+#: src/gui/gcal-quick-add-popover.c:244
 #, c-format
 msgid "from %1$s %2$s"
 msgstr "od %1$s %2$s"
 
-#: src/gui/gcal-quick-add-popover.c:312
+#: src/gui/gcal-quick-add-popover.c:253
 #, c-format
 msgid "to Today"
 msgstr "do danas"
 
-#: src/gui/gcal-quick-add-popover.c:316
+#: src/gui/gcal-quick-add-popover.c:257
 #, c-format
 msgid "to Tomorrow"
 msgstr "do sutra"
 
-#: src/gui/gcal-quick-add-popover.c:320
+#: src/gui/gcal-quick-add-popover.c:261
 #, c-format
 msgid "to Yesterday"
 msgstr "do jučer"
@@ -937,252 +1335,312 @@ msgstr "do jučer"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:338
+#: src/gui/gcal-quick-add-popover.c:279
 #, c-format
 msgid "to %1$s %2$s"
 msgstr "do %1$s %2$s"
 
-#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end date (e.g. "to Tomorrow")
-#: src/gui/gcal-quick-add-popover.c:345
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
+#: src/gui/gcal-quick-add-popover.c:285
 #, c-format
 msgid "New Event %1$s %2$s"
 msgstr "Novi događaj %1$s %2$s"
 
-#: src/gui/gcal-quick-add-popover.c:362
+#: src/gui/gcal-quick-add-popover.c:302
 #, c-format
 msgid "New Event Today"
 msgstr "Novi događaj danas"
 
-#: src/gui/gcal-quick-add-popover.c:366
+#: src/gui/gcal-quick-add-popover.c:306
 #, c-format
 msgid "New Event Tomorrow"
 msgstr "Novi događaj sutra"
 
-#: src/gui/gcal-quick-add-popover.c:370
+#: src/gui/gcal-quick-add-popover.c:310
 #, c-format
 msgid "New Event Yesterday"
 msgstr "Novi događaj jučer"
 
-#: src/gui/gcal-quick-add-popover.c:376
+#: src/gui/gcal-quick-add-popover.c:316
 msgid "New Event next Monday"
 msgstr "Novi događaj sljedeći ponedjeljak"
 
-#: src/gui/gcal-quick-add-popover.c:377
+#: src/gui/gcal-quick-add-popover.c:317
 msgid "New Event next Tuesday"
 msgstr "Novi događaj sljedeći utorak"
 
-#: src/gui/gcal-quick-add-popover.c:378
+#: src/gui/gcal-quick-add-popover.c:318
 msgid "New Event next Wednesday"
 msgstr "Novi događaj sljedeću srijedu"
 
-#: src/gui/gcal-quick-add-popover.c:379
+#: src/gui/gcal-quick-add-popover.c:319
 msgid "New Event next Thursday"
 msgstr "Novi događaj sljedeći četvrtak"
 
-#: src/gui/gcal-quick-add-popover.c:380
+#: src/gui/gcal-quick-add-popover.c:320
 msgid "New Event next Friday"
 msgstr "Novi događaj sljedeći petak"
 
-#: src/gui/gcal-quick-add-popover.c:381
+#: src/gui/gcal-quick-add-popover.c:321
 msgid "New Event next Saturday"
 msgstr "Novi događaj sljedeću subotu"
 
-#: src/gui/gcal-quick-add-popover.c:382
+#: src/gui/gcal-quick-add-popover.c:322
 msgid "New Event next Sunday"
 msgstr "Novi događaj sljedeću nedjelju"
 
 #. Translators: %d is the numeric day of month
-#: src/gui/gcal-quick-add-popover.c:394
+#: src/gui/gcal-quick-add-popover.c:334
 #, c-format
 msgid "New Event on January %d"
 msgstr "Novi događaj u siječnju %d"
 
-#: src/gui/gcal-quick-add-popover.c:395
+#: src/gui/gcal-quick-add-popover.c:335
 #, c-format
 msgid "New Event on February %d"
 msgstr "Novi događaj u veljači %d"
 
-#: src/gui/gcal-quick-add-popover.c:396
+#: src/gui/gcal-quick-add-popover.c:336
 #, c-format
 msgid "New Event on March %d"
 msgstr "Novi događaj u ožujku %d"
 
-#: src/gui/gcal-quick-add-popover.c:397
+#: src/gui/gcal-quick-add-popover.c:337
 #, c-format
 msgid "New Event on April %d"
 msgstr "Novi događaj u travnju %d"
 
-#: src/gui/gcal-quick-add-popover.c:398
+#: src/gui/gcal-quick-add-popover.c:338
 #, c-format
 msgid "New Event on May %d"
 msgstr "Novi događaj u svibnju %d"
 
-#: src/gui/gcal-quick-add-popover.c:399
+#: src/gui/gcal-quick-add-popover.c:339
 #, c-format
 msgid "New Event on June %d"
 msgstr "Novi događaj u lipnju %d"
 
-#: src/gui/gcal-quick-add-popover.c:400
+#: src/gui/gcal-quick-add-popover.c:340
 #, c-format
 msgid "New Event on July %d"
 msgstr "Novi događaj u srpnju %d"
 
-#: src/gui/gcal-quick-add-popover.c:401
+#: src/gui/gcal-quick-add-popover.c:341
 #, c-format
 msgid "New Event on August %d"
 msgstr "Novi događaj u kolovozu %d"
 
-#: src/gui/gcal-quick-add-popover.c:402
+#: src/gui/gcal-quick-add-popover.c:342
 #, c-format
 msgid "New Event on September %d"
 msgstr "Novi događaj u rujnu %d"
 
-#: src/gui/gcal-quick-add-popover.c:403
+#: src/gui/gcal-quick-add-popover.c:343
 #, c-format
 msgid "New Event on October %d"
 msgstr "Novi događaj u listopadu %d"
 
-#: src/gui/gcal-quick-add-popover.c:404
+#: src/gui/gcal-quick-add-popover.c:344
 #, c-format
 msgid "New Event on November %d"
 msgstr "Novi događaj u studenom %d"
 
-#: src/gui/gcal-quick-add-popover.c:405
+#: src/gui/gcal-quick-add-popover.c:345
 #, c-format
 msgid "New Event on December %d"
 msgstr "Novi događaj u prosincu %d"
 
-#: src/gui/gcal-quick-add-popover.ui:87
-msgid "Edit Details…"
-msgstr "Uredi pojedinosti…"
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
+#: src/gui/gcal-quick-add-popover.c:415
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s, %2$s – %3$s"
+msgstr "%1$s, %2$s – %3$s"
 
-#: src/gui/gcal-toolbar-end.ui:9
-msgctxt "tooltip"
-msgid "Search for events"
+#: src/gui/gcal-search-button.blp:26
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search Events"
 msgstr "Pretraži događaje"
 
-#: src/gui/gcal-toolbar-end.ui:21
-msgctxt "tooltip"
-msgid "Add a new event"
-msgstr "Dodaj novi događaj"
+#: src/gui/gcal-search-button.blp:44
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search events"
+msgstr "Pretraži događaje"
 
-#: src/gui/gcal-weather-settings.ui:17
+#: src/gui/gcal-search-button.c:169
+msgid "No results found"
+msgstr "Nema pronađenih rezultata"
+
+#: src/gui/gcal-search-button.c:169
+#, fuzzy, c-format
+#| msgid "No results found"
+msgid "One result found"
+msgid_plural "%u results found"
+msgstr[0] "Nema pronađenih rezultata"
+msgstr[1] "Nema pronađenih rezultata"
+msgstr[2] "Nema pronađenih rezultata"
+
+#: src/gui/gcal-sync-indicator.blp:20
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Synchronizing remote calendars…"
+msgctxt "tooltip"
+msgid "Synchronizing Remote Calendars"
+msgstr "Usklađivanje udaljenih kalendara…"
+
+#: src/gui/gcal-weather-settings.blp:17
 msgid "Show Weather"
 msgstr "Prikaži vremensku prognozu"
 
-#: src/gui/gcal-weather-settings.ui:34
+#: src/gui/gcal-weather-settings.blp:31
 msgid "Automatic Location"
 msgstr "Automatska lokacija"
 
-#: src/gui/gcal-window.c:699
-msgid "Another event deleted"
-msgstr "Drugi događaj obrisan"
+#: src/gui/gcal-weather-settings.blp:40
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search locations"
+msgstr "Pretraži događaje"
 
-#: src/gui/gcal-window.c:699
-msgid "Event deleted"
-msgstr "Događaj obrisan"
+#: src/gui/gcal-window.blp:126
+msgid "Drop Event Files to Import"
+msgstr ""
 
-#: src/gui/gcal-window.c:701
-msgid "_Undo"
-msgstr "_Vrati"
+#: src/gui/gcal-window.blp:178
+msgid "Toggle Sidebar"
+msgstr ""
 
-#: src/gui/gcal-window.ui:219
-msgid "Week"
-msgstr "Tjedan"
+#: src/gui/gcal-window.blp:203
+msgid "Main Menu"
+msgstr ""
 
-#: src/gui/gcal-window.ui:233
-msgid "Month"
-msgstr "Mjesec"
-
-#: src/gui/gcal-window.ui:273
-msgid "_Online Accounts…"
-msgstr "_Mrežni računi…"
-
-#: src/gui/gcal-window.ui:285
-msgid "_Keyboard Shortcuts"
-msgstr "_Prečaci tipkovnice"
-
-#: src/gui/gcal-window.ui:289
-msgid "_About Calendar"
-msgstr "_O Kalendaru"
-
-#: src/gui/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
-msgid "General"
-msgstr "Općenito"
-
-#: src/gui/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "New event"
-msgstr "Novi događaj"
-
-#: src/gui/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
-msgid "Close window"
-msgstr "Zatvori prozor"
-
-#: src/gui/gtk/help-overlay.ui:26
-msgctxt "shortcut window"
+#: src/gui/gcal-window.blp:209
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Search"
+msgctxt "tooltip"
 msgid "Search"
 msgstr "Pretraži"
 
-#: src/gui/gtk/help-overlay.ui:32
-msgctxt "shortcut window"
-msgid "Show help"
-msgstr "Prikaži pomoć"
+#: src/gui/gcal-window.blp:224
+#, fuzzy
+#| msgid "Month"
+msgid "_Month"
+msgstr "Mjesec"
 
-#: src/gui/gtk/help-overlay.ui:38
-msgctxt "shortcut window"
-msgid "Shortcuts"
-msgstr "Prečaci"
+#: src/gui/gcal-window.blp:238
+#, fuzzy
+#| msgid "Week"
+msgid "_Week"
+msgstr "Tjedan"
 
-#: src/gui/gtk/help-overlay.ui:46
-msgctxt "shortcut window"
-msgid "Navigation"
-msgstr "Navigacija"
+#: src/gui/gcal-window.blp:251
+#, fuzzy
+#| msgid "C_alendar"
+msgid "_Agenda"
+msgstr "K_alendar"
 
-#: src/gui/gtk/help-overlay.ui:49
-msgctxt "shortcut window"
-msgid "Go back"
-msgstr "Idi nazad"
+#: src/gui/gcal-window.blp:286
+#, fuzzy
+#| msgid "Today"
+msgid "_Today"
+msgstr "Danas"
 
-#: src/gui/gtk/help-overlay.ui:55
-msgctxt "shortcut window"
-msgid "Go forward"
-msgstr "Idi naprijed"
+#: src/gui/gcal-window.blp:290
+#, fuzzy
+#| msgid "to Today"
+msgid "Go to Today"
+msgstr "do danas"
 
-#: src/gui/gtk/help-overlay.ui:61
-msgctxt "shortcut window"
-msgid "Show today"
-msgstr "Prikaži danas"
+#: src/gui/gcal-window.blp:306
+#, fuzzy
+#| msgid "Add Eve_nt"
+msgctxt "tooltip"
+msgid "Add Event"
+msgstr "Dodaj doga_đaj"
 
-#: src/gui/gtk/help-overlay.ui:67
-msgctxt "shortcut window"
-msgid "Next view"
-msgstr "Sljedeći prikaz"
+#: src/gui/gcal-window.blp:312
+msgid "Manage Calendars"
+msgstr "Upravljanje kalendarima"
 
-#: src/gui/gtk/help-overlay.ui:73
-msgctxt "shortcut window"
-msgid "Previous view"
+#: src/gui/gcal-window.blp:374
+msgid "_Synchronize Calendars"
+msgstr "_Uskladi kalendare"
+
+#: src/gui/gcal-window.blp:381
+msgid "_Date & Time Settings…"
+msgstr ""
+
+#: src/gui/gcal-window.blp:386
+msgid "_Online Accounts…"
+msgstr "_Mrežni računi…"
+
+#: src/gui/gcal-window.blp:401
+msgid "_Keyboard Shortcuts"
+msgstr "_Prečaci tipkovnice"
+
+#: src/gui/gcal-window.blp:406
+msgid "_About Panchangam"
+msgstr "_O programu Panchangam"
+
+#: src/gui/gcal-window.c:251
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Week"
 msgstr "Prijašnji prikaz"
 
-#: src/gui/gtk/help-overlay.ui:81
-msgctxt "shortcut window"
-msgid "View"
-msgstr "Prikaz"
+#: src/gui/gcal-window.c:282
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgid "Next Week"
+msgstr "Sljedeći prikaz"
 
-#: src/gui/gtk/help-overlay.ui:84
-msgctxt "shortcut window"
-msgid "Week view"
-msgstr "Tjedni prikaz"
+#: src/gui/gcal-window.c:408
+msgid "Week"
+msgstr "Tjedan"
 
-#: src/gui/gtk/help-overlay.ui:90
-msgctxt "shortcut window"
-msgid "Month view"
-msgstr "Mjesečni prikaz"
+#: src/gui/gcal-window.c:414
+msgid "Agenda"
+msgstr ""
 
-#: src/gui/importer/gcal-import-dialog.c:396
+#: src/gui/gcal-window.c:1063
+msgid "Another event deleted"
+msgstr "Drugi događaj obrisan"
+
+#: src/gui/gcal-window.c:1063
+msgid "Event deleted"
+msgstr "Događaj obrisan"
+
+#: src/gui/gcal-window.c:1128
+msgid "Could not import some files: Not ICS files"
+msgstr ""
+
+#: src/gui/gcal-window.c:1133
+#, c-format
+msgid "Could not import “%s”: Not an ICS file"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:5
+msgid "Import Files…"
+msgstr "Uvezi datoteke…"
+
+#: src/gui/importer/gcal-import-dialog.blp:25
+msgid "_Import"
+msgstr "_Uvezi"
+
+#: src/gui/importer/gcal-import-dialog.blp:51
+msgid "C_alendar"
+msgstr "K_alendar"
+
+#: src/gui/importer/gcal-import-dialog.c:328
 #, c-format
 msgid "Import %d event"
 msgid_plural "Import %d events"
@@ -1190,75 +1648,201 @@ msgstr[0] "Uvezi %d događaj"
 msgstr[1] "Uvezi %d događaja"
 msgstr[2] "Uvezi %d događaja"
 
-#: src/gui/importer/gcal-import-dialog.ui:4
-msgid "Import Files…"
-msgstr "Uvezi datoteke…"
+#: src/gui/importer/gcal-import-file-row.c:177
+msgid "Starts"
+msgstr "Počinje"
 
-#: src/gui/importer/gcal-import-dialog.ui:20 src/utils/gcal-utils.c:1323
-msgid "_Cancel"
-msgstr "_Odustani"
+#: src/gui/importer/gcal-import-file-row.c:178
+msgid "Ends"
+msgstr "Završava"
 
-#: src/gui/importer/gcal-import-dialog.ui:29
-msgid "_Import"
-msgstr "_Uvezi"
-
-#: src/gui/importer/gcal-import-dialog.ui:50
-msgid "C_alendar"
-msgstr "K_alendar"
-
-#: src/gui/importer/gcal-importer.c:33
-msgid "No error"
-msgstr "Bez greške"
-
-#: src/gui/importer/gcal-importer.c:36
-msgid "Bad argument to function"
-msgstr "Pogrešan argument u funkciji"
-
-#: src/gui/importer/gcal-importer.c:40
-msgid "Failed to allocate a new object in memory"
-msgstr "Neuspjela preraspodjela novog objekta u memoriji"
-
-#: src/gui/importer/gcal-importer.c:43
-msgid "File is malformed, invalid, or corrupted"
-msgstr "Datoteka je neispravna, nevaljana ili oštećena"
-
-#: src/gui/importer/gcal-importer.c:46
-msgid "Failed to parse the calendar contents"
-msgstr "Neuspjela obrada sadržaja kalendara"
-
-#: src/gui/importer/gcal-importer.c:49
-msgid "Failed to read file"
-msgstr "Neuspjelo čitanje datoteke"
-
-#: src/gui/importer/gcal-importer.c:56
-msgid "Internal error"
-msgstr "Unutarnja greška"
-
-#: src/gui/importer/gcal-importer.c:94
-msgid "File is not an iCalendar (.ics) file"
-msgstr "Datoteka nije iCalendar (.ics) datoteka"
-
-#: src/gui/importer/gcal-import-file-row.c:154
+#: src/gui/importer/gcal-import-file-row.c:179
 msgid "Description"
 msgstr "Opis"
 
-#: src/gui/views/gcal-agenda-view.ui:36
+#: src/gui/importer/gcal-importer.c:34
+msgid "No error"
+msgstr "Bez greške"
+
+#: src/gui/importer/gcal-importer.c:37
+msgid "Bad argument to function"
+msgstr "Pogrešan argument u funkciji"
+
+#: src/gui/importer/gcal-importer.c:41
+msgid "Failed to allocate a new object in memory"
+msgstr "Neuspjela preraspodjela novog objekta u memoriji"
+
+#: src/gui/importer/gcal-importer.c:44
+msgid "File is malformed, invalid, or corrupted"
+msgstr "Datoteka je neispravna, nevaljana ili oštećena"
+
+#: src/gui/importer/gcal-importer.c:47
+msgid "Failed to parse the calendar contents"
+msgstr "Neuspjela obrada sadržaja kalendara"
+
+#: src/gui/importer/gcal-importer.c:50
+msgid "Failed to read file"
+msgstr "Neuspjelo čitanje datoteke"
+
+#: src/gui/importer/gcal-importer.c:57
+msgid "Internal error"
+msgstr "Unutarnja greška"
+
+#: src/gui/importer/gcal-importer.c:112
+msgid "File is not an iCalendar (.ics) file"
+msgstr "Datoteka nije iCalendar (.ics) datoteka"
+
+#: src/gui/shortcuts-dialog.blp:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Općenito"
+
+#: src/gui/shortcuts-dialog.blp:14
+#, fuzzy
+#| msgid "Open a File"
+msgctxt "shortcut window"
+msgid "Open Main Menu"
+msgstr "Otvori datoteku"
+
+#: src/gui/shortcuts-dialog.blp:19
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:24
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "New event"
+msgctxt "shortcut window"
+msgid "New Event"
+msgstr "Novi događaj"
+
+#: src/gui/shortcuts-dialog.blp:29
+#, fuzzy
+#| msgid "Manage Calendars"
+msgctxt "shortcut window"
+msgid "Manage Calendars"
+msgstr "Upravljanje kalendarima"
+
+#: src/gui/shortcuts-dialog.blp:34
+#, fuzzy
+#| msgid "_Synchronize Calendars"
+msgctxt "shortcut window"
+msgid "Synchronize Calendars"
+msgstr "_Uskladi kalendare"
+
+#: src/gui/shortcuts-dialog.blp:39
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Close window"
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr "Zatvori prozor"
+
+#: src/gui/shortcuts-dialog.blp:44
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "Pretraži"
+
+#: src/gui/shortcuts-dialog.blp:49
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Show help"
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Prikaži pomoć"
+
+#: src/gui/shortcuts-dialog.blp:54
+msgctxt "shortcut window"
+msgid "Shortcuts"
+msgstr "Prečaci"
+
+#: src/gui/shortcuts-dialog.blp:60
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr "Navigacija"
+
+#: src/gui/shortcuts-dialog.blp:63
+msgctxt "shortcut window"
+msgid "Go Back"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:68
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Go forward"
+msgctxt "shortcut window"
+msgid "Go Forward"
+msgstr "Idi naprijed"
+
+#: src/gui/shortcuts-dialog.blp:73
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Show today"
+msgctxt "shortcut window"
+msgid "Show Today"
+msgstr "Prikaži danas"
+
+#: src/gui/shortcuts-dialog.blp:78
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgctxt "shortcut window"
+msgid "Next View"
+msgstr "Sljedeći prikaz"
+
+#: src/gui/shortcuts-dialog.blp:83
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgctxt "shortcut window"
+msgid "Previous View"
+msgstr "Prijašnji prikaz"
+
+#: src/gui/shortcuts-dialog.blp:89
+msgctxt "shortcut window"
+msgid "View"
+msgstr "Prikaz"
+
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgid "Month view"
+msgctxt "shortcut window"
+msgid "Month View"
+msgstr "Mjesečni prikaz"
+
+#: src/gui/shortcuts-dialog.blp:97
+#, fuzzy
+#| msgid "Week view"
+msgctxt "shortcut window"
+msgid "Week View"
+msgstr "Tjedni prikaz"
+
+#: src/gui/views/gcal-agenda-view-day-row.blp:25
 msgid "No events"
 msgstr "Nema događaja"
 
-#: src/gui/views/gcal-month-popover.ui:59
+#. * Translators: %A is the full day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/views/gcal-agenda-view-day-row.c:89
+#, fuzzy
+#| msgid "%B %d"
+msgid "%A %B %d"
+msgstr "%d %B"
+
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "_All events"
+msgid "All Events"
+msgstr "_Svi događaji"
+
+#: src/gui/views/gcal-month-popover.blp:58
 msgid "New Event…"
 msgstr "Novi događaj…"
 
-#: src/gui/views/gcal-week-grid.c:580
-msgid "00 AM"
-msgstr "00 AM"
-
-#: src/gui/views/gcal-week-grid.c:583
-msgid "00:00"
-msgstr "00:00"
-
-#: src/gui/views/gcal-week-header.c:478
+#: src/gui/views/gcal-week-header.c:473
 #, c-format
 msgid "Other event"
 msgid_plural "Other %d events"
@@ -1266,12 +1850,19 @@ msgstr[0] "Ostali %d događaj"
 msgstr[1] "Ostalih %d događaja"
 msgstr[2] "Ostalih %d događaja"
 
-#: src/gui/views/gcal-week-header.c:1006
-#, c-format
-msgid "week %d"
-msgstr "tjedan %d"
+#: src/gui/views/gcal-week-view.c:235
+msgid "Hide Additional Events"
+msgstr ""
 
-#: src/utils/gcal-utils.c:1320
+#: src/gui/views/gcal-week-view.c:237
+msgid "Show Additional Events"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1318
+msgid "Modify Multiple Events?"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1319
 msgid ""
 "The event you are trying to modify is recurring. The changes you have "
 "selected should be applied to:"
@@ -1279,23 +1870,239 @@ msgstr ""
 "Događaj koji pokušavate promijeniti ponavlja se. Promjene koje ste odabrali "
 "trebale bi se primijeniti na:"
 
-#: src/utils/gcal-utils.c:1325
+#: src/utils/gcal-utils.c:1323
 msgid "_Only This Event"
 msgstr "_Samo ovaj događaj"
 
-#: src/utils/gcal-utils.c:1332
-msgid "_Subsequent events"
+#: src/utils/gcal-utils.c:1329
+#, fuzzy
+#| msgid "_Subsequent events"
+msgid "_Subsequent Events"
 msgstr "_Naknadni događaji"
 
-#: src/utils/gcal-utils.c:1334
-msgid "_All events"
+#: src/utils/gcal-utils.c:1332
+#, fuzzy
+#| msgid "_All events"
+msgid "_All Events"
 msgstr "_Svi događaji"
 
-#~ msgid "Year view"
-#~ msgstr "Godišnji prikaz"
+#. Conferencing
+#: src/utils/gcal-utils.c:1435
+msgid "BlueJeans"
+msgstr ""
 
-#~ msgid "Year"
-#~ msgstr "Godina"
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
+msgid "BigBlueButton"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1438
+msgid "Google Meet"
+msgstr "Google Meet"
+
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
+msgid "Jitsi"
+msgstr "Jitsi"
+
+#: src/utils/gcal-utils.c:1441
+#, fuzzy
+#| msgid "Number of Occurrences"
+msgid "Uber Conference"
+msgstr "Broj pojavljivanja"
+
+#: src/utils/gcal-utils.c:1442
+msgid "GNOME Meet"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1443
+#, fuzzy
+#| msgid "Microsoft Exchange"
+msgid "Microsoft Teams"
+msgstr "Microsoft Exchange"
+
+#: src/utils/gcal-utils.c:1444
+msgid "Whereby"
+msgstr "Whereby"
+
+#: src/utils/gcal-utils.c:1445
+msgid "Webex"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1446
+msgid "Zoom"
+msgstr "Zoom"
+
+#. Map
+#: src/utils/gcal-utils.c:1449
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "View"
+msgid "View Map"
+msgstr "Prikaz"
+
+#: src/utils/gcal-utils.c:1450
+msgid "OpenStreetMap"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
+#, fuzzy
+#| msgid "Google Meet"
+msgid "Google Maps"
+msgstr "Google Meet"
+
+#: src/utils/gcal-utils.c:1453
+msgid "Bing Maps"
+msgstr ""
+
+#~ msgid "Calendar for GNOME"
+#~ msgstr "Kalendar za GNOME"
+
+#~ msgid ""
+#~ "GNOME Calendar is a simple and beautiful calendar application designed to "
+#~ "perfectly fit the GNOME desktop. By reusing the components which the GNOME "
+#~ "desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
+#~ msgstr ""
+#~ "GNOME kalendar je jednostavna i ugodna aplikacija za kalendar dizajnirana "
+#~ "kako bi se uklopila u GNOME radno okruženje. Koristi komponente na kojima je"
+#~ " GNOME radno okruženje izgrađeno, Kalendar se dobro integrira u GNOME "
+#~ "ekosustav."
+
+#~ msgid ""
+#~ "We aim to find the perfect balance between nicely crafted features and user-"
+#~ "centred usability. No excess, nothing missing. You’ll feel comfortable using"
+#~ " Calendar, like you’ve been using it for ages!"
+#~ msgstr ""
+#~ "Težimo pronalasku ravnoteže između korisnih značajki i upotrebljivosti za "
+#~ "korisnike. Bez nedostataka i manjkavosti, osjećati ćete se komforno "
+#~ "koristeći Kalendar, kao da ga koristite godinama!"
+
+#~ msgid "Event editor"
+#~ msgstr "Uređivač događaja"
+
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "Kalendar;Događaj;Podsjetnik;"
+
+#~ msgid "Window position"
+#~ msgstr "Položaj prozora"
+
+#~ msgid "Window position (x and y)."
+#~ msgstr "Položaj prozora (x i y)."
+
+#~ msgid "Undo"
+#~ msgstr "Vrati"
+
+#~ msgid "Settings"
+#~ msgstr "Postavke"
+
+#~ msgid "Calendar name"
+#~ msgstr "Naslov kalendara"
+
+#~ msgid "Add new events to this calendar by default"
+#~ msgstr "Dodaj po zadanome nove događaje na ovaj kalendar"
+
+#~ msgid "Cancel"
+#~ msgstr "Odustani"
+
+#~ msgid "Open"
+#~ msgstr "Otvori"
+
+#~ msgid "Calendar files"
+#~ msgstr "Datoteke događaja"
+
+#~ msgid ""
+#~ "Alternatively, enter the web address of an online calendar you want to "
+#~ "import, or open a supported calendar file."
+#~ msgstr ""
+#~ "Alternativno, upišite web adresu mrežnog kalendara koji želite uvesti ili "
+#~ "otvorite datoteku podržanog kalendara."
+
+#~ msgid "Add"
+#~ msgstr "Dodaj"
+
+#~ msgid "Toggles the sound of the alarm"
+#~ msgstr "Uklj/Isklj zvuk alarma"
+
+#~ msgid "Click to select the calendar"
+#~ msgstr "Klikni za odabir kalendara"
+
+#~ msgid "Schedule"
+#~ msgstr "Raspored"
+
+#~ msgid "1 hour"
+#~ msgstr "1 sat"
+
+#~ msgid "1 day"
+#~ msgstr "1 dan"
+
+#~ msgid "2 days"
+#~ msgstr "2 dana"
+
+#~ msgid "3 days"
+#~ msgstr "3 dana"
+
+#~ msgid "1 week"
+#~ msgstr "1 tjedan"
+
+#, c-format
+#~ msgid "Last %A"
+#~ msgstr "Prošli/a %A"
+
+#, c-format
+#~ msgid "This %A"
+#~ msgstr "Ova(j) %A"
+
+#~ msgid "No. of occurrences"
+#~ msgstr "Br. pojavljivanja"
+
+#~ msgid "Unnamed event"
+#~ msgstr "Neimenovani događaj"
+
+#~ msgid "Quit GNOME Calendar"
+#~ msgstr "Zatvori GNOME kalendar"
+
+#~ msgid "The GNOME Project"
+#~ msgstr "GNOME projekt"
+
+#~ msgid "Manage Calendars…"
+#~ msgstr "Upravljanje kalendarima…"
+
+#~ msgid "No event information"
+#~ msgstr "Nema informacija o događaju"
+
+#~ msgid "Edit…"
+#~ msgstr "Uredi…"
+
+#~ msgctxt "tooltip"
+#~ msgid "Search for events"
+#~ msgstr "Pretraži događaje"
+
+#~ msgctxt "tooltip"
+#~ msgid "Add a new event"
+#~ msgstr "Dodaj novi događaj"
+
+#~ msgid "_About Calendar"
+#~ msgstr "_O Kalendaru"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Go back"
+#~ msgstr "Idi nazad"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Week view"
+#~ msgstr "Tjedni prikaz"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Month view"
+#~ msgstr "Mjesečni prikaz"
+
+#~ msgid "00 AM"
+#~ msgstr "00 AM"
+
+#~ msgid "00:00"
+#~ msgstr "00:00"
+
+#, c-format
+#~ msgid "week %d"
+#~ msgstr "tjedan %d"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Year view"
@@ -1311,35 +2118,17 @@ msgstr "_Svi događaji"
 #~ msgid "%B %d…"
 #~ msgstr "%d %B…"
 
-#~ msgid "%B %d"
-#~ msgstr "%d %B"
-
 #~ msgid "Add Event…"
 #~ msgstr "Dodaj događaj…"
 
 #~ msgid "Check this out!"
 #~ msgstr "Pogledaj ovo!"
 
-#~ msgid "Search for events"
-#~ msgstr "Pretraži događaje"
-
 #~ msgid "Calendar management"
 #~ msgstr "Upravljanje kalendarom"
 
-#~ msgid "Date"
-#~ msgstr "Datum"
-
-#~ msgid "Time"
-#~ msgstr "Vrijeme"
-
 #~ msgid "From Web…"
 #~ msgstr "Sa interneta…"
-
-#~ msgid "New Local Calendar…"
-#~ msgstr "Novi lokalni kalendar…"
-
-#~ msgid "No results found"
-#~ msgstr "Nema pronađenih rezultata"
 
 #~ msgid "Try a different search"
 #~ msgstr "Pokušaj drugačiju pretragu"
@@ -1356,29 +2145,17 @@ msgstr "_Svi događaji"
 #~ msgid "%s PM"
 #~ msgstr "%s PM"
 
-#~ msgid "Open online account settings"
-#~ msgstr "Otvori postavke mrežnih računa"
-
 #~ msgid "Click to set up"
 #~ msgstr "Klikni za postavljanje"
 
 #~ msgid "Nextcloud"
 #~ msgstr "Nextcloud"
 
-#~ msgid "Microsoft Exchange"
-#~ msgstr "Microsoft Exchange"
-
 #~ msgid "Overview"
 #~ msgstr "Prikaz"
 
-#~ msgid "Edit Calendar"
-#~ msgstr "Uredi kalendar"
-
 #~ msgid "Calendar Address"
 #~ msgstr "Adresa kalendara"
-
-#~ msgid "Enter your credentials"
-#~ msgstr "Upišite svoje vjerodajnice"
 
 #~ msgid "Unnamed Calendar"
 #~ msgstr "Bezimeni kalendar"
@@ -1412,9 +2189,6 @@ msgstr "_Svi događaji"
 
 #~ msgid "Add Eve_nt…"
 #~ msgstr "Dodaj doga_đaj…"
-
-#~ msgid "Add Eve_nt"
-#~ msgstr "Dodaj doga_đaj"
 
 #~ msgid "Copyright © %d The Calendar authors"
 #~ msgstr "Autorsko pravo © %d Autori Kalendara"
@@ -1451,21 +2225,3 @@ msgstr "_Svi događaji"
 
 #~ msgid "00:00 PM"
 #~ msgstr "00:00 PM"
-
-#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
-msgid "Panchangam"
-msgstr "Panchangam"
-
-#, fuzzy
-#: src/gui/gcal-window.blp
-msgid "_About Panchangam"
-msgstr "_O Panchangamu"
-
-#, fuzzy
-#: src/gui/gcal-application.c
-msgid "Quit Panchangam"
-msgstr "Zatvori Panchangam"
-
-#: data/org.mint.calendar.ce.desktop.in.in
-msgid "Calendar;Event;Reminder;Mint;"
-msgstr "Kalendar;Događaj;Podsjetnik;Mint;"

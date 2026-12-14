@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-calendar master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-calendar/issues\n"
-"POT-Creation-Date: 2023-11-26 18:10+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2023-11-26 19:13+0000\n"
 "Last-Translator: GunChleoc <fios@foramnagaidhlig.net>\n"
 "Language-Team: Fòram na Gàidhlig\n"
@@ -14,26 +14,87 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n==1 || n==11) ? 0 : (n==2 || n==12) ? 1 : "
-"(n > 2 && n < 20) ? 2 : 3;\n"
-"X-Generator: Virtaal 0.7.1\n"
+"Plural-Forms: nplurals=4; plural=(n==1 || n==11) ? 0 : (n==2 || n==12) ? 1 : (n > 2 && n < 20) ? 2 : 3;\n"
 "X-DamnedLies-Scope: partial\n"
+"X-Generator: Virtaal 0.7.1\n"
 "X-Project-Style: gnome\n"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:7
-#: data/org.mint.calendar.ce.desktop.in.in:3 src/main.c:35
-#: src/gui/gcal-application.c:178 src/gui/gcal-quick-add-popover.ui:135
-#: src/gui/gcal-window.ui:4 src/gui/gcal-window.ui:124
-msgid "Calendar"
-msgstr "Am mìosachan"
+#: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:8
-#| msgid "Manage your calendars"
+#: data/org.mint.calendar.ce.desktop.in.in:4
+msgid "Access and manage your calendars"
+msgstr "Inntrig is stiùirich na mìosachain agad"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "Calendar;Event;Reminder;mìosachan;tachartas;cuimhneachan;Mint;"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:6
+msgid "Window maximized"
+msgstr "Làn-mheud air an uinneag"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:7
+msgid "Window maximized state"
+msgstr "Staid làn-mheud na h-uinneige"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:11
+msgid "Window size"
+msgstr "Meud na h-uinneige"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:12
+msgid "Window size (width and height)."
+msgstr "Meud na h-uinneige (leud ’s àirde)."
+
+#: data/org.mint.calendar.ce.gschema.xml.in:16
+msgid "Type of the active view"
+msgstr "Seòrsa an t-seallaidh ghnìomhaich"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:17
+msgid "Type of the active window view, default value is: monthly view"
+msgstr ""
+"Seòrsa uinneag an t-seallaidh ghnìomhaich, ’s e sealladh mìosail an tha san "
+"t-sealladh tùsail"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:21
+msgid "Weather Service Configuration"
+msgstr "Rèiteachadh air seirbheis na h-aimsire"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:22
+msgid ""
+"Whether weather reports are shown, automatic locations are used and a "
+"location-name"
+msgstr ""
+"Co-dhiù an dèid aithris na h-aimsire a shealltainn ’s a thèid ionadan fèin-"
+"obrachail ’s ainm ionaid a chleachdadh gus nach dèid"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:26
+msgid "Zoom level of the week grid"
+msgstr "Sùm air griod na seachdaine"
+
+#: data/org.mint.calendar.ce.gschema.xml.in:27
+msgid "The current zoom level of the week grid"
+msgstr "Ìre an t-sùm air griod na seachdaine"
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
 msgid "Manage your schedule"
 msgstr "Stiùirich an sgeideal agad"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:11
-#, fuzzy
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
 msgid ""
 "GNOME Calendar is an elegant tool to help you plan and stay on top of your "
 "schedule for upcoming days and weeks, whether your months are filled with "
@@ -41,201 +102,233 @@ msgid ""
 "commitments in your life."
 msgstr ""
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:16
-#, fuzzy
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
 msgid ""
 "Easily create and manage unlimited calendars and events with GNOME "
 "Calendar's infinite scrolling month view, week timetable, and scheduling "
 "list view."
 msgstr ""
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:20
-#, fuzzy
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
 msgid ""
 "Integrating the latest GNOME technologies and design best practices, GNOME "
 "Calendar builds on top of the mature Evolution data server to manage large "
-"quantities of events and to provide integration with other applications. You "
-"can add calendars from various online calendaring services (like NextCloud, "
-"Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
 "your events across multiple devices and platforms. GNOME Calendar also "
 "supports local and offline calendaring, so you can use it anywhere and "
 "anytime while travelling (or after civilization's collapse.)"
 msgstr ""
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:33
-msgid "Week view"
-msgstr "Seall seachdain"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:37
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+#, fuzzy
 #| msgctxt "shortcut window"
-#| msgid "Month view"
+#| msgid "Year view"
+msgid "Day view"
+msgstr "Seall bliadhna"
+
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
 msgid "Month view"
 msgstr "Seall mìos"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in.in:41
-#| msgid "Event deleted"
-msgid "Event editor"
-msgstr "Deasachadh tachartais"
-
-#: data/org.mint.calendar.ce.desktop.in.in:4
-msgid "Access and manage your calendars"
-msgstr "Inntrig is stiùirich na mìosachain agad"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.mint.calendar.ce.desktop.in.in:13
-msgid "Calendar;Event;Reminder;"
-msgstr "Calendar;Event;Reminder;mìosachan;tachartas;cuimhneachan;"
-
-#: data/org.gnome.calendar.gschema.xml.in:6
-msgid "Window maximized"
-msgstr "Làn-mheud air an uinneag"
-
-#: data/org.gnome.calendar.gschema.xml.in:7
-msgid "Window maximized state"
-msgstr "Staid làn-mheud na h-uinneige"
-
-#: data/org.gnome.calendar.gschema.xml.in:11
-msgid "Window size"
-msgstr "Meud na h-uinneige"
-
-#: data/org.gnome.calendar.gschema.xml.in:12
-msgid "Window size (width and height)."
-msgstr "Meud na h-uinneige (leud ’s àirde)."
-
-#: data/org.gnome.calendar.gschema.xml.in:16
-msgid "Type of the active view"
-msgstr "Seòrsa an t-seallaidh ghnìomhaich"
-
-#: data/org.gnome.calendar.gschema.xml.in:17
-msgid "Type of the active window view, default value is: monthly view"
-msgstr "Seòrsa uinneag an t-seallaidh ghnìomhaich, ’s e sealladh mìosail an tha san t-sealladh tùsail"
-
-#: data/org.gnome.calendar.gschema.xml.in:21
-msgid "Weather Service Configuration"
-msgstr "Rèiteachadh air seirbheis na h-aimsire"
-
-#: data/org.gnome.calendar.gschema.xml.in:22
-msgid ""
-"Whether weather reports are shown, automatic locations are used and a "
-"location-name"
-msgstr "Co-dhiù an dèid aithris na h-aimsire a shealltainn ’s a thèid ionadan fèin-obrachail ’s ainm ionaid a chleachdadh gus nach dèid"
-
-#: data/org.gnome.calendar.gschema.xml.in:26
-msgid "Zoom level of the week grid"
-msgstr "Sùm air griod na seachdaine"
-
-#: data/org.gnome.calendar.gschema.xml.in:27
-msgid "The current zoom level of the week grid"
-msgstr "Ìre an t-sùm air griod na seachdaine"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
+msgid "Week view"
+msgstr "Seall seachdain"
 
 #. Translators: %1$s is the start date and %2$s is the end date.
-#. Translators: %1$s is the start date, and %2$s. For example: June 21 - November 29, 2022
-#: src/core/gcal-event.c:1902 src/gui/gcal-event-popover.c:395
-#,  c-format
-#| msgid "to %1$s %2$s"
-msgid "%1$s — %2$s"
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
+#: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
+#, fuzzy, c-format
+#| msgid "%1$s — %2$s"
+msgid "%1$s – %2$s"
 msgstr "%1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start date, %2$s is the start time,
 #. * %3$s is the end date, and %4$s is the end time.
-#.
-#: src/core/gcal-event.c:1910
-#,  c-format
-#| msgid "%1$s, %2$s – %3$s"
-msgid "%1$s %2$s — %3$s %4$s"
+#: src/core/gcal-event.c:1945
+#, fuzzy, c-format
+#| msgid "%1$s %2$s — %3$s %4$s"
+msgid "%1$s %2$s – %3$s %4$s"
 msgstr "%1$s %2$s – %3$s %4$s"
 
-#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end hour
-#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is the end hour
-#: src/core/gcal-event.c:1926 src/gui/gcal-quick-add-popover.c:461
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
+#: src/core/gcal-event.c:1961
 #, c-format
 msgid "%1$s, %2$s – %3$s"
 msgstr "%1$s, %2$s – %3$s"
 
-#: src/gui/calendar-management/gcal-calendar-management-dialog.ui:4
+#: src/gui/calendar-management/calendar-row.blp:20
+#, fuzzy
+#| msgid "Default _Calendar"
+msgid "Read-Only Calendar"
+msgstr "Am _mìosachan bunaiteach"
+
+#: src/gui/calendar-management/calendar-row.blp:29
+#, fuzzy
+#| msgid "_Display Calendar"
+msgid "Display Calendar"
+msgstr "_Seall am mìosachan"
+
+#: src/gui/calendar-management/calendar-row.blp:39
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit calendar"
+msgstr "Deasaich am mìosachan"
+
+#: src/gui/calendar-management/gcal-calendar-management-dialog.blp:5
 msgid "Calendar Settings"
 msgstr "Roghainnean a’ mhìosachain"
 
-#: src/gui/calendar-management/gcal-calendars-page.c:345
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:141
+#: src/gui/calendar-management/gcal-calendars-page.blp:5
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
 msgid "Calendars"
 msgstr "Mìosachain"
 
+#: src/gui/calendar-management/gcal-calendars-page.blp:37
+#, fuzzy
+#| msgid "Add Calendar"
+#| msgid_plural "Add %1$u Calendars"
+msgid "_Add Calendar"
+msgstr "Cuir %1$u mhìosachan ris"
+
 #. Create the new toast
-#: src/gui/calendar-management/gcal-calendars-page.c:370
-#, c-format
-msgid "Calendar <b>%s</b> removed"
+#. TRANSLATORS: %s is a calendar name.
+#: src/gui/calendar-management/gcal-calendars-page.c:349
+#, fuzzy, c-format
+#| msgid "Calendar <b>%s</b> removed"
+msgid "Calendar “%s” removed"
 msgstr "Chaidh am mìosachan <b>%s</b> a thoirt air falbh"
 
-#: src/gui/calendar-management/gcal-calendars-page.c:375
-#: src/gui/gcal-window.c:743
-#| msgid "Undo"
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
 msgid "_Undo"
 msgstr "_Neo-dhèan"
 
-#: src/gui/calendar-management/gcal-calendars-page.ui:55
-#| msgid "Add Calendar"
-msgid "Add Calendar…"
-msgstr "Cuir mìosachan ris…"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:5
+msgid "Edit Calendar"
+msgstr "Deasaich am mìosachan"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:22
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:19
 msgid "Account"
 msgstr "Cunntas"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:30
-#| msgid "Open online account settings"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:27
 msgid "Open in Settings"
 msgstr "Fosgail sna roghainnean"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:53
-#: src/gui/event-editor/gcal-summary-section.ui:23
-#: src/gui/gcal-event-popover.ui:115
-#: src/gui/importer/gcal-import-file-row.c:151
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
 msgid "Location"
 msgstr "Àite"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:64
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:24
-#| msgid "Calendar name"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:20
 msgid "Calendar Name"
 msgstr "Ainm a’ mhìosachain"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:71
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:32
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:25
 msgid "Color"
 msgstr "Dath"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:92
-#| msgid "Display calendar"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:74
 msgid "_Display Calendar"
 msgstr "_Seall am mìosachan"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:99
-#| msgid "Calendar"
-msgid "Default _Calendar"
-msgstr "Am _mìosachan bunaiteach"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:82
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "_Export Calendar"
+msgstr "Ion-phortaich mìosachan"
 
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:100
-#| msgid "Add new events to this calendar by default"
-msgid "Add new events to this calendar by default."
-msgstr "Cuir tachartasan ùra ris a’ mhìosachan seo a ghnàth."
-
-#: src/gui/calendar-management/gcal-edit-calendar-page.ui:108
-#| msgid "Remove Calendar"
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
 msgid "_Remove Calendar"
 msgstr "Thoi_r am mìosachan air falbh"
 
-#: src/gui/calendar-management/gcal-file-chooser-button.c:51
-#| msgid "Select a calendar file"
-msgid "Select a file"
-msgstr "Tagh faidhle"
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:174
+#, fuzzy
+#| msgid "Calendar"
+msgid "Calendar URL"
+msgstr "Am mìosachan"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.c:158
-#: src/gui/calendar-management/gcal-new-calendar-page.c:165
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:190
-#,  c-format
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:192
+msgid "On This Computer"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:338
+#, fuzzy
+#| msgid "Import a Calendar"
+msgid "Export Calendar"
+msgstr "Ion-phortaich mìosachan"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:5
+msgid "New Calendar"
+msgstr "Mìosachan ùr"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:17
+#, fuzzy
+#| msgid "New Local Calendar…"
+msgid "Create a Local Calendar"
+msgstr "Mìosachan ionadail ùr…"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:42
+msgid "Connect to an Online Calendar"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:50
+msgid ""
+"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
+"be updated by the provider will be added as read-only."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:111
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"Ma tha am mìosachan a’ buntainn ri fear dhe na cunntasan air loidhne agad, "
+"’s urrainn dhut a chur ris le <a href=\"GOA\">roghainnean a’ chunntais air "
+"loidhne</a>."
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
+#, fuzzy
 #| msgid "Add Calendar"
+#| msgid_plural "Add %1$u Calendars"
+msgctxt "button"
+msgid "Add Calendar"
+msgstr "Cuir %1$u mhìosachan ris"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:145
+msgid "Credentials"
+msgstr "Teisteasan"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
+msgid "User"
+msgstr "Cleachdaiche"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:155
+msgid "Password"
+msgstr "Facal-faire"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
+msgid "_Cancel"
+msgstr "_Sguir dheth"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:166
+msgid "_Connect"
+msgstr "_Ceangail"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.c:109
+#, c-format
 msgid "Add Calendar"
 msgid_plural "Add %1$u Calendars"
 msgstr[0] "Cuir %1$u mhìosachan ris"
@@ -243,210 +336,61 @@ msgstr[1] "Cuir %1$u mhìosachan ris"
 msgstr[2] "Cuir %1$u mìosachain ris"
 msgstr[3] "Cuir %1$u mìosachan ris"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.c:516
-#| msgid "Calendar"
-msgid "New Calendar"
-msgstr "Mìosachan ùr"
+#: src/gui/calendar-management/gcal-new-calendar-page.c:324
+msgid "The URL you have entered appears to be invalid."
+msgstr ""
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:60
-#| msgid "Remove Calendar"
-msgid "Import a Calendar"
-msgstr "Ion-phortaich mìosachan"
+#: src/gui/calendar-management/gcal-new-calendar-page.c:379
+msgid "A valid user and password are required to connect to this calendar."
+msgstr ""
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:77
-msgid ""
-"Alternatively, enter the web address of an online calendar you want to "
-"import, or open a supported calendar file."
-msgstr "Mar roghainn eile, cuir a-steach an seòladh-lìn aig mìosachain air loidhne a tha thu airson ion-phortadh no fosgail faidhle mìosachain ris a bheil taic."
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "Am mìosachan"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:105
-msgid "Open a File"
-msgstr "Fosgail faidhle"
+#: src/gui/common/gcal-calendar-row.c:74
+#, fuzzy
+#| msgid "%s (this calendar is read-only)"
+msgid "This calendar is hidden"
+msgstr "%s (tha am mìosachan seo ri leughadh a-mhàin)"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:108
-msgid "Calendar files"
-msgstr "Faidhlichean mìosachain"
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
+msgid "Month"
+msgstr "Mìos"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:165
-#| msgid ""
-#| "Enter the address of the calendar that you want to add. If the calendar "
-#| "belongs to one of your online accounts, you can add it through the <a "
-#| "href=\"GOA\">online account settings</a>."
-msgid ""
-"If the calendar belongs to one of your online accounts, you can add it "
-"through the <a href=\"GOA\">online account settings</a>."
-msgstr "Ma tha am mìosachan a’ buntainn ri fear dhe na cunntasan air loidhne agad, ’s urrainn dhut a chur ris le <a href=\"GOA\">roghainnean a’ chunntais air loidhne</a>."
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Month"
+msgstr "An sealladh roimhe"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:213
-#| msgid "Enter your credentials"
-msgid "Credentials"
-msgstr "Teisteasan"
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+#, fuzzy
+#| msgid "Month"
+msgid "Next Month"
+msgstr "Mìos"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:221
-msgid "User"
-msgstr "Cleachdaiche"
+#: src/gui/common/gcal-date-chooser.blp:34
+msgid "Year"
+msgstr "Bliadhna"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:226
-msgid "Password"
-msgstr "Facal-faire"
+#: src/gui/common/gcal-date-chooser.blp:35
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Year"
+msgstr "An sealladh roimhe"
 
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:237
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:28
-#: src/gui/importer/gcal-import-dialog.ui:20 src/utils/gcal-utils.c:1269
-msgid "_Cancel"
-msgstr "_Sguir dheth"
-
-#: src/gui/calendar-management/gcal-new-calendar-page.ui:238
-#| msgid "Connect"
-msgid "_Connect"
-msgstr "_Ceangail"
-
-#: src/gui/event-editor/gcal-alarm-row.c:84
-#, c-format
-msgid "%1$u day, %2$u hour, and %3$u minute before"
-msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
-msgstr[0] "%1$u latha, %2$u uair a thìde ’s %3$u mhionaid roimhe"
-msgstr[1] "%1$u latha, %2$u uair a thìde ’s %3$u mhionaid roimhe"
-msgstr[2] "%1$u latha, %2$u uair a thìde ’s %3$u mionaidean roimhe"
-msgstr[3] "%1$u latha, %2$u uair a thìde ’s %3$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:88
-#, c-format
-msgid "%1$u day, %2$u hours, and %3$u minute before"
-msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
-msgstr[0] "%1$u latha, %2$u uair(ean) a thìde ’s %3$u mhionaid roimhe"
-msgstr[1] "%1$u latha, %2$u uair(ean) a thìde ’s %3$u mhionaid roimhe"
-msgstr[2] "%1$u latha, %2$u uair(ean) a thìde ’s %3$u mionaidean roimhe"
-msgstr[3] "%1$u latha, %2$u uair(ean) a thìde ’s %3$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:94
-#, c-format
-msgid "%1$u days, %2$u hour, and %3$u minute before"
-msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
-msgstr[0] "%1$u là(ithean), %2$u uair a thìde ’s %3$u mhionaid roimhe"
-msgstr[1] "%1$u là(ithean), %2$u uair a thìde ’s %3$u mhionaid roimhe"
-msgstr[2] "%1$u là(ithean), %2$u uair a thìde ’s %3$u mionaidean roimhe"
-msgstr[3] "%1$u là(ithean), %2$u uair a thìde ’s %3$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:98
-#, c-format
-msgid "%1$u days, %2$u hours, and %3$u minute before"
-msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
-msgstr[0] "%1$u là(ithean), %2$u uair(ean) a thìde ’s %3$u mhionaid roimhe"
-msgstr[1] "%1$u là(ithean), %2$u uair(ean) a thìde ’s %3$u mhionaid roimhe"
-msgstr[2] "%1$u là(ithean), %2$u uair(ean) a thìde ’s %3$u mionaidean roimhe"
-msgstr[3] "%1$u là(ithean), %2$u uair(ean) a thìde ’s %3$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:113
-#,  c-format
-#| msgid "%d hour before"
-#| msgid_plural "%d hours before"
-msgid "%1$u day and %2$u hour before"
-msgid_plural "%1$u day and %2$u hours before"
-msgstr[0] "%1$u latha ’s %2$u uair a thìde roimhe"
-msgstr[1] "%1$u latha ’s %2$u uair a thìde roimhe"
-msgstr[2] "%1$u latha ’s %2$u uairean a thìde roimhe"
-msgstr[3] "%1$u latha ’s %2$u uair a thìde roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:117
-#,  c-format
-#| msgid "%d hour before"
-#| msgid_plural "%d hours before"
-msgid "%1$u days and %2$u hour before"
-msgid_plural "%1$u days and %2$u hours before"
-msgstr[0] "%1$u là(ithean) ’s %2$u uair a thìde roimhe"
-msgstr[1] "%1$u là(ithean) ’s %2$u uair a thìde roimhe"
-msgstr[2] "%1$u là(ithean) ’s %2$u uairean a thìde roimhe"
-msgstr[3] "%1$u là(ithean) ’s %2$u uair a thìde roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:133
-#,  c-format
-#| msgid "%d minute before"
-#| msgid_plural "%d minutes before"
-msgid "%1$u day and %2$u minute before"
-msgid_plural "%1$u day and %2$u minutes before"
-msgstr[0] "%1$u latha ’s %2$u mhionaid roimhe"
-msgstr[1] "%1$u latha ’s %2$u mhionaid roimhe"
-msgstr[2] "%1$u latha ’s %2$u mionaidean roimhe"
-msgstr[3] "%1$u latha ’s %2$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:137
-#,  c-format
-#| msgid "%d minute before"
-#| msgid_plural "%d minutes before"
-msgid "%1$u days and %2$u minute before"
-msgid_plural "%1$u days and %2$u minutes before"
-msgstr[0] "%1$u là(ithean) ’s %2$u mhionaid roimhe"
-msgstr[1] "%1$u là(ithean) ’s %2$u mhionaid roimhe"
-msgstr[2] "%1$u là(ithean) ’s %2$u mionaidean roimhe"
-msgstr[3] "%1$u là(ithean) ’s %2$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:147
-#,  c-format
-#| msgid "%d day before"
-#| msgid_plural "%d days before"
-msgid "%1$u day before"
-msgid_plural "%1$u days before"
-msgstr[0] "%1$u latha roimhe"
-msgstr[1] "%1$u latha roimhe"
-msgstr[2] "%1$u làithean roimhe"
-msgstr[3] "%1$u latha roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:165
-#,  c-format
-#| msgid "%d minute before"
-#| msgid_plural "%d minutes before"
-msgid "%1$u hour and %2$u minute before"
-msgid_plural "%1$u hour and %2$u minutes before"
-msgstr[0] "%1$u uair a thìde ’s %2$u mhionaid roimhe"
-msgstr[1] "%1$u uair a thìde ’s %2$u mhionaid roimhe"
-msgstr[2] "%1$u uair a thìde ’s %2$u mionaidean roimhe"
-msgstr[3] "%1$u uair a thìde ’s %2$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:169
-#,  c-format
-#| msgid "%d minute before"
-#| msgid_plural "%d minutes before"
-msgid "%1$u hours and %2$u minute before"
-msgid_plural "%1$u hours and %2$u minutes before"
-msgstr[0] "%1$u uair(ean) a thìde ’s %2$u mhionaid roimhe"
-msgstr[1] "%1$u uair(ean) a thìde ’s %2$u mhionaid roimhe"
-msgstr[2] "%1$u uair(ean) a thìde ’s %2$u mionaidean roimhe"
-msgstr[3] "%1$u uair(ean) a thìde ’s %2$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:179
-#,  c-format
-#| msgid "%d hour before"
-#| msgid_plural "%d hours before"
-msgid "%1$u hour before"
-msgid_plural "%1$u hours before"
-msgstr[0] "%1$u uair a thìde roimhe"
-msgstr[1] "%1$u uair a thìde roimhe"
-msgstr[2] "%1$u uairean a thìde roimhe"
-msgstr[3] "%1$u uair a thìde roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:191
-#,  c-format
-#| msgid "%d minute before"
-#| msgid_plural "%d minutes before"
-msgid "%1$u minute before"
-msgid_plural "%1$u minutes before"
-msgstr[0] "%1$u mhionaid roimhe"
-msgstr[1] "%1$u mhionaid roimhe"
-msgstr[2] "%1$u mionaidean roimhe"
-msgstr[3] "%1$u mionaid roimhe"
-
-#: src/gui/event-editor/gcal-alarm-row.c:198
-msgid "Event start time"
-msgstr "Àm tòiseachadh an tachartais"
-
-#: src/gui/event-editor/gcal-alarm-row.ui:11
-msgid "Toggles the sound of the alarm"
-msgstr "Toglaichidh seo fuaim na caismeachd"
-
-#: src/gui/event-editor/gcal-alarm-row.ui:21
-msgid "Remove the alarm"
-msgstr "Thoir a’ chaismeachd air falbh"
+#: src/gui/common/gcal-date-chooser.blp:36
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgid "Next Year"
+msgstr "An ath-shealladh"
 
 #. Translators: Calendar grid abbreviation for Sunday.
 #. *
@@ -455,261 +399,572 @@ msgstr "Thoir a’ chaismeachd air falbh"
 #. *
 #. * Please make sure these abbreviations match GNOME Shell's
 #. * abbreviations for your language.
-#.
-#: src/gui/event-editor/gcal-date-chooser.c:272
+#: src/gui/common/gcal-date-chooser.c:333
 msgctxt "grid sunday"
 msgid "S"
 msgstr "D"
 
 #. Translators: Calendar grid abbreviation for Monday
-#: src/gui/event-editor/gcal-date-chooser.c:277
-#| msgid "AM"
+#: src/gui/common/gcal-date-chooser.c:338
 msgctxt "grid monday"
 msgid "M"
 msgstr "L"
 
 #. Translators: Calendar grid abbreviation for Tuesday
-#: src/gui/event-editor/gcal-date-chooser.c:282
+#: src/gui/common/gcal-date-chooser.c:343
 msgctxt "grid tuesday"
 msgid "T"
 msgstr "M"
 
 #. Translators: Calendar grid abbreviation for Wednesday
-#: src/gui/event-editor/gcal-date-chooser.c:287
+#: src/gui/common/gcal-date-chooser.c:348
 msgctxt "grid wednesday"
 msgid "W"
 msgstr "C"
 
 #. Translators: Calendar grid abbreviation for Thursday
-#: src/gui/event-editor/gcal-date-chooser.c:292
+#: src/gui/common/gcal-date-chooser.c:353
 msgctxt "grid thursday"
 msgid "T"
 msgstr "A"
 
 #. Translators: Calendar grid abbreviation for Friday
-#: src/gui/event-editor/gcal-date-chooser.c:297
+#: src/gui/common/gcal-date-chooser.c:358
 msgctxt "grid friday"
 msgid "F"
 msgstr "H"
 
 #. Translators: Calendar grid abbreviation for Saturday
-#: src/gui/event-editor/gcal-date-chooser.c:302
+#: src/gui/common/gcal-date-chooser.c:363
 msgctxt "grid saturday"
 msgid "S"
 msgstr "S"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:187
-msgid "Save"
-msgstr "Sàbhail"
+#: src/gui/event-editor/gcal-alarm-row.blp:8
+#, fuzzy
+#| msgid "Remove the alarm"
+msgid "Remove Alarm"
+msgstr "Thoir a’ chaismeachd air falbh"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.c:187
-msgid "Done"
-msgstr "Dèanta"
+#: src/gui/event-editor/gcal-alarm-row.c:88
+#, c-format
+msgid "%1$u day, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
+msgstr[0] "%1$u latha, %2$u uair a thìde ’s %3$u mhionaid roimhe"
+msgstr[1] "%1$u latha, %2$u uair a thìde ’s %3$u mhionaid roimhe"
+msgstr[2] "%1$u latha, %2$u uair a thìde ’s %3$u mionaidean roimhe"
+msgstr[3] "%1$u latha, %2$u uair a thìde ’s %3$u mionaid roimhe"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:42
-msgid "Click to select the calendar"
-msgstr "Briog gus am mìosachan a thaghadh"
+#: src/gui/event-editor/gcal-alarm-row.c:92
+#, c-format
+msgid "%1$u day, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
+msgstr[0] "%1$u latha, %2$u uair(ean) a thìde ’s %3$u mhionaid roimhe"
+msgstr[1] "%1$u latha, %2$u uair(ean) a thìde ’s %3$u mhionaid roimhe"
+msgstr[2] "%1$u latha, %2$u uair(ean) a thìde ’s %3$u mionaidean roimhe"
+msgstr[3] "%1$u latha, %2$u uair(ean) a thìde ’s %3$u mionaid roimhe"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:100
-#| msgid "Done"
-msgid "_Done"
-msgstr "_Dèanta"
+#: src/gui/event-editor/gcal-alarm-row.c:98
+#, c-format
+msgid "%1$u days, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
+msgstr[0] "%1$u là(ithean), %2$u uair a thìde ’s %3$u mhionaid roimhe"
+msgstr[1] "%1$u là(ithean), %2$u uair a thìde ’s %3$u mhionaid roimhe"
+msgstr[2] "%1$u là(ithean), %2$u uair a thìde ’s %3$u mionaidean roimhe"
+msgstr[3] "%1$u là(ithean), %2$u uair a thìde ’s %3$u mionaid roimhe"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:127
-msgid "Schedule"
-msgstr "Sgeideal"
+#: src/gui/event-editor/gcal-alarm-row.c:102
+#, c-format
+msgid "%1$u days, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
+msgstr[0] "%1$u là(ithean), %2$u uair(ean) a thìde ’s %3$u mhionaid roimhe"
+msgstr[1] "%1$u là(ithean), %2$u uair(ean) a thìde ’s %3$u mhionaid roimhe"
+msgstr[2] "%1$u là(ithean), %2$u uair(ean) a thìde ’s %3$u mionaidean roimhe"
+msgstr[3] "%1$u là(ithean), %2$u uair(ean) a thìde ’s %3$u mionaid roimhe"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:139
-msgid "Reminders"
-msgstr "Cuimhneachain"
+#: src/gui/event-editor/gcal-alarm-row.c:117
+#, c-format
+msgid "%1$u day and %2$u hour before"
+msgid_plural "%1$u day and %2$u hours before"
+msgstr[0] "%1$u latha ’s %2$u uair a thìde roimhe"
+msgstr[1] "%1$u latha ’s %2$u uair a thìde roimhe"
+msgstr[2] "%1$u latha ’s %2$u uairean a thìde roimhe"
+msgstr[3] "%1$u latha ’s %2$u uair a thìde roimhe"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:151
-msgid "Notes"
-msgstr "Nòtaichean"
+#: src/gui/event-editor/gcal-alarm-row.c:121
+#, c-format
+msgid "%1$u days and %2$u hour before"
+msgid_plural "%1$u days and %2$u hours before"
+msgstr[0] "%1$u là(ithean) ’s %2$u uair a thìde roimhe"
+msgstr[1] "%1$u là(ithean) ’s %2$u uair a thìde roimhe"
+msgstr[2] "%1$u là(ithean) ’s %2$u uairean a thìde roimhe"
+msgstr[3] "%1$u là(ithean) ’s %2$u uair a thìde roimhe"
 
-#: src/gui/event-editor/gcal-event-editor-dialog.ui:171
-msgid "Delete Event"
+#: src/gui/event-editor/gcal-alarm-row.c:137
+#, c-format
+msgid "%1$u day and %2$u minute before"
+msgid_plural "%1$u day and %2$u minutes before"
+msgstr[0] "%1$u latha ’s %2$u mhionaid roimhe"
+msgstr[1] "%1$u latha ’s %2$u mhionaid roimhe"
+msgstr[2] "%1$u latha ’s %2$u mionaidean roimhe"
+msgstr[3] "%1$u latha ’s %2$u mionaid roimhe"
+
+#: src/gui/event-editor/gcal-alarm-row.c:141
+#, c-format
+msgid "%1$u days and %2$u minute before"
+msgid_plural "%1$u days and %2$u minutes before"
+msgstr[0] "%1$u là(ithean) ’s %2$u mhionaid roimhe"
+msgstr[1] "%1$u là(ithean) ’s %2$u mhionaid roimhe"
+msgstr[2] "%1$u là(ithean) ’s %2$u mionaidean roimhe"
+msgstr[3] "%1$u là(ithean) ’s %2$u mionaid roimhe"
+
+#: src/gui/event-editor/gcal-alarm-row.c:151
+#, c-format
+msgid "%1$u day before"
+msgid_plural "%1$u days before"
+msgstr[0] "%1$u latha roimhe"
+msgstr[1] "%1$u latha roimhe"
+msgstr[2] "%1$u làithean roimhe"
+msgstr[3] "%1$u latha roimhe"
+
+#: src/gui/event-editor/gcal-alarm-row.c:169
+#, c-format
+msgid "%1$u hour and %2$u minute before"
+msgid_plural "%1$u hour and %2$u minutes before"
+msgstr[0] "%1$u uair a thìde ’s %2$u mhionaid roimhe"
+msgstr[1] "%1$u uair a thìde ’s %2$u mhionaid roimhe"
+msgstr[2] "%1$u uair a thìde ’s %2$u mionaidean roimhe"
+msgstr[3] "%1$u uair a thìde ’s %2$u mionaid roimhe"
+
+#: src/gui/event-editor/gcal-alarm-row.c:173
+#, c-format
+msgid "%1$u hours and %2$u minute before"
+msgid_plural "%1$u hours and %2$u minutes before"
+msgstr[0] "%1$u uair(ean) a thìde ’s %2$u mhionaid roimhe"
+msgstr[1] "%1$u uair(ean) a thìde ’s %2$u mhionaid roimhe"
+msgstr[2] "%1$u uair(ean) a thìde ’s %2$u mionaidean roimhe"
+msgstr[3] "%1$u uair(ean) a thìde ’s %2$u mionaid roimhe"
+
+#: src/gui/event-editor/gcal-alarm-row.c:183
+#, c-format
+msgid "%1$u hour before"
+msgid_plural "%1$u hours before"
+msgstr[0] "%1$u uair a thìde roimhe"
+msgstr[1] "%1$u uair a thìde roimhe"
+msgstr[2] "%1$u uairean a thìde roimhe"
+msgstr[3] "%1$u uair a thìde roimhe"
+
+#: src/gui/event-editor/gcal-alarm-row.c:195
+#, c-format
+msgid "%1$u minute before"
+msgid_plural "%1$u minutes before"
+msgstr[0] "%1$u mhionaid roimhe"
+msgstr[1] "%1$u mhionaid roimhe"
+msgstr[2] "%1$u mionaidean roimhe"
+msgstr[3] "%1$u mionaid roimhe"
+
+#: src/gui/event-editor/gcal-alarm-row.c:202
+msgid "Event start time"
+msgstr "Àm tòiseachadh an tachartais"
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+#, fuzzy
+#| msgid "No results found"
+msgid "Not responded"
+msgstr "Cha deach toradh a lorg"
+
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
+msgid "Copy email"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-row.c:108
+#, fuzzy
+#| msgid "Delete Event"
+msgid "Delegated to: "
 msgstr "Sguab às an tachartas"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:26
-#| msgid "Add reminder…"
-msgid "Add a Reminder…"
-msgstr "Cuir cuimhneachan ris…"
+#: src/gui/event-editor/gcal-attendee-row.c:124
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "Àite"
 
-#: src/gui/event-editor/gcal-reminders-section.ui:52
-msgid "5 minutes"
-msgstr "5 mionaidean"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:58
-msgid "10 minutes"
-msgstr "10 mionaidean"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:64
-#| msgid "5 minutes"
-msgid "15 minutes"
-msgstr "Cairteal na h-uarach"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:70
-msgid "30 minutes"
-msgstr "Leth-uair a thìde"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:76
-msgid "1 hour"
-msgstr "Uair a thìde"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:82
-msgid "1 day"
-msgstr "Latha"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:88
-msgid "2 days"
-msgstr "2 latha"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:94
-msgid "3 days"
-msgstr "3 làithean"
-
-#: src/gui/event-editor/gcal-reminders-section.ui:100
-msgid "1 week"
-msgstr "Seachdain"
-
-#. Translators: %A is the weekday name (e.g. Sunday, Monday, etc)
-#: src/gui/event-editor/gcal-schedule-section.c:238
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
 #, c-format
-msgid "Last %A"
-msgstr "%A seo chaidh"
+msgid "%1$u accepted"
+msgid_plural "%1$u accepted"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
-#: src/gui/event-editor/gcal-schedule-section.c:242
-#: src/gui/gcal-event-popover.c:207 src/gui/gcal-event-popover.c:321
-#: src/gui/views/gcal-agenda-view.c:186
-#| msgid "to Yesterday"
-msgid "Yesterday"
-msgstr "An-dè"
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#, fuzzy, c-format
+#| msgid "%1$u day before"
+#| msgid_plural "%1$u days before"
+msgid "%1$u maybe"
+msgid_plural "%1$u maybe"
+msgstr[0] "%1$u latha roimhe"
+msgstr[1] "%1$u latha roimhe"
+msgstr[2] "%1$u làithean roimhe"
+msgstr[3] "%1$u latha roimhe"
 
-#: src/gui/event-editor/gcal-schedule-section.c:246
-#: src/gui/gcal-event-popover.c:199 src/gui/gcal-event-popover.c:313
-#: src/gui/views/gcal-agenda-view.c:182
-msgid "Today"
-msgstr "An-diugh"
-
-#: src/gui/event-editor/gcal-schedule-section.c:250
-#: src/gui/gcal-event-popover.c:203 src/gui/gcal-event-popover.c:317
-#: src/gui/views/gcal-agenda-view.c:184
-#| msgid "to Tomorrow"
-msgid "Tomorrow"
-msgstr "A-màireach"
-
-#. Translators: %A is the weekday name (e.g. Sunday, Monday, etc)
-#: src/gui/event-editor/gcal-schedule-section.c:255
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
 #, c-format
-msgid "This %A"
-msgstr "An %A seo"
+msgid "%1$u declined"
+msgid_plural "%1$u declined"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
-#.
-#. * Translators: %1$s is the formatted date (e.g. Today, Sunday, or even 2019-10-11) and %2$s is the
-#. * formatted time (e.g. 03:14 PM, or 21:29)
-#.
-#: src/gui/event-editor/gcal-schedule-section.c:285
-#,  c-format
-#| msgid "to %1$s %2$s"
-msgid "%1$s, %2$s"
-msgstr "%1$s, %2$s"
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
+#, c-format
+msgid "%1$u delegated"
+msgid_plural "%1$u delegated"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
-#: src/gui/event-editor/gcal-schedule-section.ui:17
-msgid "All Day"
-msgstr "Fad an latha"
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
+#, fuzzy, c-format
+#| msgid "%1$u minute before"
+#| msgid_plural "%1$u minutes before"
+msgid "%1$u not responded"
+msgid_plural "%1$u not responded"
+msgstr[0] "%1$u mhionaid roimhe"
+msgstr[1] "%1$u mhionaid roimhe"
+msgstr[2] "%1$u mionaidean roimhe"
+msgstr[3] "%1$u mionaid roimhe"
 
-#: src/gui/event-editor/gcal-schedule-section.ui:34
-#: src/gui/importer/gcal-import-file-row.c:152
-msgid "Starts"
-msgstr "Àm-tòiseachaidh"
+#: src/gui/event-editor/gcal-attendees-section.blp:15
+msgid "Resources"
+msgstr ""
 
-#: src/gui/event-editor/gcal-schedule-section.ui:77
-#: src/gui/importer/gcal-import-file-row.c:153
-msgid "Ends"
-msgstr "Àm-crìochnachaidh"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:120
-msgid "Repeat"
-msgstr "Tachair a-rithist"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:125
-msgid "No Repeat"
-msgstr "Aon turas a-màin"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:126
-msgid "Daily"
-msgstr "Gach latha"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:127
-msgid "Monday – Friday"
-msgstr "DiLuain – DihAoine"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:128
-msgid "Weekly"
-msgstr "Gach seachdain"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:129
-msgid "Monthly"
-msgstr "Gach mìos"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:130
-msgid "Yearly"
-msgstr "Gach bliadhna"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:141
-#| msgid "Repeat"
-msgid "End Repeat"
-msgstr "Crìoch na tachairt a-rithist"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:146
-msgid "Forever"
-msgstr "Gu buan"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:147
-msgid "No. of occurrences"
-msgstr "Co mheud turas"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:148
-msgid "Until Date"
-msgstr "Gu ruige ceann-là"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:160
-#| msgid "No. of occurrences"
-msgid "Number of Occurrences"
-msgstr "Co mheud turas"
-
-#: src/gui/event-editor/gcal-schedule-section.ui:179
-msgid "End Repeat Date"
+#: src/gui/event-editor/gcal-date-chooser-row.blp:12
+#, fuzzy
+#| msgid "End Repeat Date"
+msgid "Edit Date"
 msgstr "Ceann-là crìochnachadh na tachairt a-rithist"
 
-#: src/gui/event-editor/gcal-summary-section.c:78
-#: src/gui/gcal-quick-add-popover.c:676
-msgid "Unnamed event"
-msgstr "Tachartas gun ainm"
+#: src/gui/event-editor/gcal-date-chooser-row.blp:33
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit date"
+msgstr "Deasaich am mìosachan"
 
-#: src/gui/event-editor/gcal-summary-section.ui:16
-#: src/gui/importer/gcal-import-file-row.c:150
-msgid "Title"
-msgstr "Tiotal"
+#: src/gui/event-editor/gcal-date-time-chooser.blp:6
+msgid "Date"
+msgstr "Ceann-là"
 
-#: src/gui/event-editor/gcal-time-selector.ui:22
+#: src/gui/event-editor/gcal-date-time-chooser.blp:12
+msgid "Time"
+msgstr "Àm"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:22
+#, fuzzy
+#| msgid "Time"
+msgid "Edit Time"
+msgstr "Àm"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:55
 msgid ":"
 msgstr ":"
 
-#: src/gui/event-editor/gcal-time-selector.ui:47
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "AM"
 msgstr "m"
 
-#: src/gui/event-editor/gcal-time-selector.ui:48
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
 #: src/gui/views/gcal-week-hour-bar.c:57
 msgid "PM"
 msgstr "f"
 
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
+#, fuzzy
+#| msgid "Change the time"
+msgid "Change Timezone"
+msgstr "Atharraich an t-àm"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
+msgid "Edit time"
+msgstr ""
+
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
+#. * and "%2$s" is the timezone offset (e.g. UTC-3).
+#: src/gui/event-editor/gcal-date-time-chooser.c:144
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s"
+msgid "%1$s (%2$s)"
+msgstr "%1$s, %2$s"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+msgid "_Done"
+msgstr "_Dèanta"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
+msgid "This event is in a read-only calendar. It cannot be edited or deleted."
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
+msgid "Reminders"
+msgstr "Cuimhneachain"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Delete Event"
+msgstr "Sguab às an tachartas"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Save"
+msgid "_Save"
+msgstr "Sàbhail"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:155
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "New event"
+msgid "New Event"
+msgstr "Tachartas ùr"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:157
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "Event Details"
+msgstr "Deasaich am fiosrachadh…"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:159
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Add Event"
+msgid "Edit Event"
+msgstr "Cuir tachartas ris"
+
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "Nòtaichean"
+
+#: src/gui/event-editor/gcal-organizer-row.blp:5
+msgid "Organizer"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:15
+#, fuzzy
+#| msgid "Add a Reminder…"
+msgid "Add Reminder"
+msgstr "Cuir cuimhneachan ris…"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:40
+#, fuzzy
+#| msgid "Event start time"
+msgid "Event start"
+msgstr "Àm tòiseachadh an tachartais"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:45
+#, fuzzy
+#| msgid "5 minutes"
+msgid "5 Minutes"
+msgstr "5 mionaidean"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:50
+#, fuzzy
+#| msgid "10 minutes"
+msgid "10 Minutes"
+msgstr "10 mionaidean"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:55
+#, fuzzy
+#| msgid "15 minutes"
+msgid "15 Minutes"
+msgstr "Cairteal na h-uarach"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:60
+#, fuzzy
+#| msgid "30 minutes"
+msgid "30 Minutes"
+msgstr "Leth-uair a thìde"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:65
+msgid "1 Hour"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:70
+#, fuzzy
+#| msgid "All Day"
+msgid "1 Day"
+msgstr "Fad an latha"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:75
+#, fuzzy
+#| msgid "All Day"
+msgid "2 Days"
+msgstr "Fad an latha"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:80
+#, fuzzy
+#| msgid "All Day"
+msgid "3 Days"
+msgstr "Fad an latha"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:85
+#, fuzzy
+#| msgid "Week"
+msgid "1 Week"
+msgstr "Seachdain"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:16
+#, fuzzy
+#| msgid "All Day"
+msgid "_All Day"
+msgstr "Fad an latha"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Date"
+msgstr "Àm-tòiseachaidh"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
+#, fuzzy
+#| msgid "End Repeat Date"
+msgid "End Date"
+msgstr "Ceann-là crìochnachadh na tachairt a-rithist"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:37
+msgid "_Time Slot"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:47
+#, fuzzy
+#| msgid "Starts"
+msgid "Start Time"
+msgstr "Àm-tòiseachaidh"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:54
+#, fuzzy
+#| msgid "Time"
+msgid "End Time"
+msgstr "Àm"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:67
+msgid "Repeat"
+msgstr "Tachair a-rithist"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:72
+msgid "No Repeat"
+msgstr "Aon turas a-màin"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:73
+msgid "Daily"
+msgstr "Gach latha"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:74
+msgid "Monday – Friday"
+msgstr "DiLuain – DihAoine"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:75
+msgid "Weekly"
+msgstr "Gach seachdain"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:76
+msgid "Monthly"
+msgstr "Gach mìos"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:77
+msgid "Yearly"
+msgstr "Gach bliadhna"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:85
+msgid "End Repeat"
+msgstr "Crìoch na tachairt a-rithist"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:90
+msgid "Forever"
+msgstr "Gu buan"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
+msgid "Number of Occurrences"
+msgstr "Co mheud turas"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:92
+msgid "Until Date"
+msgstr "Gu ruige ceann-là"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:115
+msgid "End Repeat Date"
+msgstr "Ceann-là crìochnachadh na tachairt a-rithist"
+
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
+msgid "Title"
+msgstr "Tiotal"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:5
+#, fuzzy
+#| msgid "Select a file"
+msgid "Select Timezone"
+msgstr "Tagh faidhle"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:16
+#, fuzzy
+#| msgid "Search locations"
+msgid "Search Locations"
+msgstr "Lorg sna h-ionadan"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:29
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Search for events"
+msgid "Search for a Timezone"
+msgstr "Lorg tachartasan"
+
+#. Translators: "%1$s" is the city / region name, and
+#. * "%2$s" is the country name (already localized).
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
+#, c-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
 #: src/gui/gcal-application.c:58
-msgid "Quit GNOME Calendar"
-msgstr "Fàg mìosachan GNOME"
+msgid "Quit Panchangam"
+msgstr "Fàg Panchangam"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -732,320 +987,334 @@ msgstr "Fosgail am mìosachain a’ sealltainn an tachartais"
 msgid "Copyright © 2012–%d The Calendar authors"
 msgstr "Còir-lethbhreac © 2012–%d ùghdaran a’ Mhìosachain"
 
-#: src/gui/gcal-application.c:180
-msgid "The GNOME Project"
-msgstr "Pròiseact GNOME"
-
-#: src/gui/gcal-application.c:189
+#: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr "GunChleoc fios@foramnagaidhlig.net"
 
-#: src/gui/gcal-application.c:194 src/gui/gcal-window.ui:332
-#| msgid "_Weather"
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
 msgid "Weather"
 msgstr "An aimsir"
 
-#: src/gui/gcal-calendar-button.ui:6
-#| msgid "Manage your calendars"
-msgid "Manage Calendars"
-msgstr "Stiùirich na mìosachain"
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:8
-msgid "_Calendars"
-msgstr "_Mìosachain"
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:37
-#| msgid "_Synchronize"
-msgid "_Synchronize Calendars"
-msgstr "_Sioncronaich na mìosachain"
+#. * Translators: %OB is the month name and %Y is the year.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-calendar-navigation-button.c:106
+msgid "%OB %Y"
+msgstr ""
 
-#: src/gui/gcal-calendar-button.ui:41
-#| msgid "Manage your calendars"
-msgid "_Manage Calendars…"
-msgstr "Stiùi_rich na mìosachain…"
+#: src/gui/gcal-event-popover.blp:59
+msgid ""
+"<b>This event is part of a read-only calendar</b>\n"
+"    You cannot delete or change this event."
+msgstr ""
 
-#: src/gui/gcal-event-popover.c:122 src/gui/gcal-quick-add-popover.c:255
+#: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
+#, fuzzy
+#| msgid "Import %d event"
+#| msgid_plural "Import %d events"
+msgid "Export Event"
+msgstr "Ion-phortaich %d tachartas"
+
+#: src/gui/gcal-event-popover.blp:104
+#, fuzzy
+#| msgid "No events"
+msgid "No event notes"
+msgstr "Chan eil tachartas ann"
+
+#: src/gui/gcal-event-popover.blp:170
+#, fuzzy
+#| msgid "Location"
+msgid "Open Location"
+msgstr "Àite"
+
+#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:199
 msgid "January"
 msgstr "dhen Fhaoilleach"
 
-#: src/gui/gcal-event-popover.c:123 src/gui/gcal-quick-add-popover.c:256
+#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:200
 msgid "February"
 msgstr "dhen Ghearran"
 
-#: src/gui/gcal-event-popover.c:124 src/gui/gcal-quick-add-popover.c:257
+#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:201
 msgid "March"
 msgstr "dhen Mhàrt"
 
-#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:258
+#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:202
 msgid "April"
 msgstr "dhen Ghiblean"
 
-#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:259
+#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:203
 msgid "May"
 msgstr "dhen Chèitean"
 
-#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:260
+#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:204
 msgid "June"
 msgstr "dhen Ògmhios"
 
-#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:261
+#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:205
 msgid "July"
 msgstr "dhen Iuchar"
 
-#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:262
+#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:206
 msgid "August"
 msgstr "dhen Lùnastal"
 
-#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:263
+#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:207
 msgid "September"
 msgstr "dhen t-Sultain"
 
-#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:264
+#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:208
 msgid "October"
 msgstr "dhen Dàmhair"
 
-#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:265
+#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:209
 msgid "November"
 msgstr "dhen t-Samhain"
 
-#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:266
+#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:210
 msgid "December"
 msgstr "dhen Dùbhlachd"
 
-#: src/gui/gcal-event-popover.c:158
-#,  c-format
-#| msgid "Today"
+#: src/gui/gcal-event-popover.c:161
+#, c-format
 msgid "Today %s"
 msgstr "%s an-diugh"
 
-#: src/gui/gcal-event-popover.c:162
-#,  c-format
-#| msgid "to Tomorrow"
+#: src/gui/gcal-event-popover.c:165
+#, c-format
 msgid "Tomorrow %s"
 msgstr "%s a-màireach"
 
-#: src/gui/gcal-event-popover.c:166
-#,  c-format
-#| msgid "to Yesterday"
+#: src/gui/gcal-event-popover.c:169
+#, c-format
 msgid "Yesterday %s"
 msgstr "%s an-dè"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$ is the hour. This format string results in dates
 #. * like "November 21, 22:00".
-#.
-#: src/gui/gcal-event-popover.c:175
-#,  c-format
-#| msgid "%1$s, %2$s – %3$s"
+#: src/gui/gcal-event-popover.c:178
+#, c-format
 msgid "%1$s %2$d, %3$s"
 msgstr "%2$d %1$s, %3$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, and %4$s is the hour. This format string
 #. * results in dates like "November 21, 2020, 22:00".
-#.
-#: src/gui/gcal-event-popover.c:187
-#,  c-format
-#| msgid "%1$s, %2$s – %3$s"
+#: src/gui/gcal-event-popover.c:190
+#, c-format
 msgid "%1$s %2$d, %3$d, %4$s"
 msgstr "%2$d %1$s %3$d, %4$s"
 
-#.
+#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
+#: src/gui/views/gcal-agenda-view-day-row.c:77
+msgid "Today"
+msgstr "An-diugh"
+
+#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
+msgid "Tomorrow"
+msgstr "A-màireach"
+
+#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
+msgid "Yesterday"
+msgstr "An-dè"
+
 #. * Translators: %1$s is a month name (e.g. November), and %2$d is
 #. * the day of month. This format string results in dates like
 #. * "November 21".
-#.
-#: src/gui/gcal-event-popover.c:216 src/gui/gcal-event-popover.c:330
-#,  c-format
-#| msgid "to %1$s %2$s"
+#: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
+#, c-format
 msgid "%1$s %2$d"
 msgstr "%2$d %1$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, and %3$d is the year. This format string results in dates
 #. * like "November 21, 2020".
-#.
-#: src/gui/gcal-event-popover.c:227 src/gui/gcal-event-popover.c:341
-#,  c-format
-#| msgid "%1$s, %2$s – %3$s"
+#: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
+#, c-format
 msgid "%1$s %2$d, %3$d"
 msgstr "%2$d %1$s %3$d"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Today, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:261
-#,  c-format
-#| msgid "to %1$s %2$s"
-msgid "Today, %1$s — %2$s"
+#. * example: "Today, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:264
+#, fuzzy, c-format
+#| msgid "Today, %1$s — %2$s"
+msgid "Today, %1$s – %2$s"
 msgstr "An-diugh, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:269
-#,  c-format
-#| msgid "to %1$s %2$s"
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:272
+#, c-format
 msgid "Tomorrow, %1$s – %2$s"
 msgstr "A-màireach, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is the start hour, and %2$s is the end hour, for
-#. * example: "Tomorrow, 19:00 — 22:00"
-#.
-#: src/gui/gcal-event-popover.c:277
-#,  c-format
-#| msgid "%1$s, %2$s – %3$s"
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:280
+#, c-format
 msgid "Yesterday, %1$s – %2$s"
 msgstr "An-dè, %1$s – %2$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$s is the start hour, and %4$s is the end hour. This
-#. * format string results in dates like "November 21, 19:00 — 22:00".
-#.
-#: src/gui/gcal-event-popover.c:286
-#,  c-format
-#| msgid "%1$s, %2$s – %3$s"
+#. * format string results in dates like "November 21, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:289
+#, c-format
 msgid "%1$s %2$d, %3$s – %4$s"
 msgstr "%2$d %1$s, %3$s – %4$s"
 
-#.
 #. * Translators: %1$s is a month name (e.g. November), %2$d is the day
 #. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
 #. * end hour. This format string results in dates like:
 #. *
-#. * "November 21, 2021, 19:00 — 22:00".
-#.
-#: src/gui/gcal-event-popover.c:301
-#,  c-format
-#| msgid "%1$s, %2$s – %3$s"
+#. * "November 21, 2021, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:304
+#, c-format
 msgid "%1$s %2$d, %3$d, %4$s – %5$s"
 msgstr "%2$d %1$s %3$d, %4$s – %5$s"
 
-#: src/gui/gcal-event-popover.ui:75
-msgid "No event information"
-msgstr "Tachartas gun fhiosrachadh"
+#: src/gui/gcal-event-popover.c:369
+msgid "View Additional Details"
+msgstr ""
 
-#: src/gui/gcal-event-popover.ui:175
-#| msgid "Edit"
-msgid "Edit…"
-msgstr "Deasaich…"
+#: src/gui/gcal-event-popover.c:374
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "Edit Additional Details"
+msgstr "Deasaich am fiosrachadh…"
 
-#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
-#: src/gui/gcal-event-widget.c:355
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
+#: src/gui/gcal-event-widget.c:384
 #, c-format
-msgid "At %s"
+msgid ""
+"\n"
+"\n"
+"On %s"
+msgstr ""
+
+#. Translators: %s is a URL informed as the location of the event
+#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
+#: src/gui/gcal-event-widget.c:398 src/gui/gcal-event-widget.c:404
+#, fuzzy, c-format
+#| msgid "At %s"
+msgid ""
+"\n"
+"\n"
+"At %s"
 msgstr "Aig %s"
 
-#: src/gui/gcal-meeting-row.c:67
-#| msgid "Google"
-msgid "Google Meet"
-msgstr "Google Meet"
+#. * Translators: %a is the abbreviated day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-event-widget.c:465
+#, fuzzy
+#| msgid "%B %d"
+msgid "%a %B %d"
+msgstr "%d %B"
 
-#: src/gui/gcal-meeting-row.c:68
-msgid "Jitsi"
-msgstr "Jitsi"
+#: src/gui/gcal-meeting-row.blp:34
+#, fuzzy
+#| msgid "Join"
+msgid "_Join"
+msgstr "Gabh pàirt"
 
-#: src/gui/gcal-meeting-row.c:69
-msgid "Whereby"
-msgstr "Whereby"
-
-#: src/gui/gcal-meeting-row.c:70
-msgid "Zoom"
-msgstr "Zoom"
-
-#: src/gui/gcal-meeting-row.c:71
-#| msgid "Microsoft Exchange"
-msgid "Microsoft Teams"
-msgstr "Microsoft Teams"
-
-#: src/gui/gcal-meeting-row.c:81
+#: src/gui/gcal-meeting-row.c:75
 msgid "Unknown Service"
 msgstr "Seirbheis nach aithne dhuinn"
 
-#. Translators: "Join" as in "Join meeting"
-#: src/gui/gcal-meeting-row.ui:13
-msgid "Join"
-msgstr "Gabh pàirt"
+#: src/gui/gcal-quick-add-popover.blp:85
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "_Edit Details"
+msgstr "Deasaich am fiosrachadh…"
 
-#: src/gui/gcal-quick-add-popover.c:118
-#, c-format
-msgid "%s (this calendar is read-only)"
-msgstr "%s (tha am mìosachan seo ri leughadh a-mhàin)"
+#: src/gui/gcal-quick-add-popover.blp:97
+#, fuzzy
+#| msgid "_All Events"
+msgid "_Save Event"
+msgstr "_A h-uile tachartas"
 
-#: src/gui/gcal-quick-add-popover.c:233
+#: src/gui/gcal-quick-add-popover.c:177
 msgid "from next Monday"
 msgstr "on ath DhiLuain"
 
-#: src/gui/gcal-quick-add-popover.c:234
+#: src/gui/gcal-quick-add-popover.c:178
 msgid "from next Tuesday"
 msgstr "on ath DhiMàirt"
 
-#: src/gui/gcal-quick-add-popover.c:235
+#: src/gui/gcal-quick-add-popover.c:179
 msgid "from next Wednesday"
 msgstr "on ath DhiCiadain"
 
-#: src/gui/gcal-quick-add-popover.c:236
+#: src/gui/gcal-quick-add-popover.c:180
 msgid "from next Thursday"
 msgstr "on ath DhiarDaoin"
 
-#: src/gui/gcal-quick-add-popover.c:237
+#: src/gui/gcal-quick-add-popover.c:181
 msgid "from next Friday"
 msgstr "on ath DhihAoine"
 
-#: src/gui/gcal-quick-add-popover.c:238
+#: src/gui/gcal-quick-add-popover.c:182
 msgid "from next Saturday"
 msgstr "on ath DhiSathairne"
 
-#: src/gui/gcal-quick-add-popover.c:239
+#: src/gui/gcal-quick-add-popover.c:183
 msgid "from next Sunday"
 msgstr "on ath DhiDòmhnaich"
 
-#: src/gui/gcal-quick-add-popover.c:244
+#: src/gui/gcal-quick-add-popover.c:188
 msgid "to next Monday"
 msgstr "gu ruige an ath DhiLuain"
 
-#: src/gui/gcal-quick-add-popover.c:245
+#: src/gui/gcal-quick-add-popover.c:189
 msgid "to next Tuesday"
 msgstr "gu ruige an ath DhiMàirt"
 
-#: src/gui/gcal-quick-add-popover.c:246
+#: src/gui/gcal-quick-add-popover.c:190
 msgid "to next Wednesday"
 msgstr "gu ruige an ath DhiCiadain"
 
-#: src/gui/gcal-quick-add-popover.c:247
+#: src/gui/gcal-quick-add-popover.c:191
 msgid "to next Thursday"
 msgstr "gu ruige an ath DhiarDaoin"
 
-#: src/gui/gcal-quick-add-popover.c:248
+#: src/gui/gcal-quick-add-popover.c:192
 msgid "to next Friday"
 msgstr "gu ruige an ath DhihAoine"
 
-#: src/gui/gcal-quick-add-popover.c:249
+#: src/gui/gcal-quick-add-popover.c:193
 msgid "to next Saturday"
 msgstr "gu ruige an ath DhiSathairne"
 
-#: src/gui/gcal-quick-add-popover.c:250
+#: src/gui/gcal-quick-add-popover.c:194
 msgid "to next Sunday"
 msgstr "gu ruige an ath DhiDòmhnaich"
 
-#: src/gui/gcal-quick-add-popover.c:275
+#: src/gui/gcal-quick-add-popover.c:218
 #, c-format
 msgid "from Today"
 msgstr "o an-diugh"
 
-#: src/gui/gcal-quick-add-popover.c:279
+#: src/gui/gcal-quick-add-popover.c:222
 #, c-format
 msgid "from Tomorrow"
 msgstr "o a-màireach"
 
-#: src/gui/gcal-quick-add-popover.c:283
+#: src/gui/gcal-quick-add-popover.c:226
 #, c-format
 msgid "from Yesterday"
 msgstr "o an-dè"
@@ -1053,23 +1322,22 @@ msgstr "o an-dè"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:301
+#: src/gui/gcal-quick-add-popover.c:244
 #, c-format
 msgid "from %1$s %2$s"
 msgstr "o %1$s %2$s"
 
-#: src/gui/gcal-quick-add-popover.c:312
+#: src/gui/gcal-quick-add-popover.c:253
 #, c-format
 msgid "to Today"
 msgstr "gu ruige an-diugh"
 
-#: src/gui/gcal-quick-add-popover.c:316
+#: src/gui/gcal-quick-add-popover.c:257
 #, c-format
 msgid "to Tomorrow"
 msgstr "gu ruige a-màireach"
 
-#: src/gui/gcal-quick-add-popover.c:320
+#: src/gui/gcal-quick-add-popover.c:261
 #, c-format
 msgid "to Yesterday"
 msgstr "gu ruige an-dè"
@@ -1077,321 +1345,299 @@ msgstr "gu ruige an-dè"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gui/gcal-quick-add-popover.c:338
+#: src/gui/gcal-quick-add-popover.c:279
 #, c-format
 msgid "to %1$s %2$s"
 msgstr "gu ruige %1$s %2$s"
 
-#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end date (e.g. "to Tomorrow")
-#: src/gui/gcal-quick-add-popover.c:345
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
+#: src/gui/gcal-quick-add-popover.c:285
 #, c-format
 msgid "New Event %1$s %2$s"
 msgstr "Tachartas ùr %1$s %2$s"
 
-#: src/gui/gcal-quick-add-popover.c:362
+#: src/gui/gcal-quick-add-popover.c:302
 #, c-format
 msgid "New Event Today"
 msgstr "Tachartas ùr an-diugh"
 
-#: src/gui/gcal-quick-add-popover.c:366
+#: src/gui/gcal-quick-add-popover.c:306
 #, c-format
 msgid "New Event Tomorrow"
 msgstr "Tachartas ùr a-màireach"
 
-#: src/gui/gcal-quick-add-popover.c:370
+#: src/gui/gcal-quick-add-popover.c:310
 #, c-format
 msgid "New Event Yesterday"
 msgstr "Tachartas ùr an-dè"
 
-#: src/gui/gcal-quick-add-popover.c:376
+#: src/gui/gcal-quick-add-popover.c:316
 msgid "New Event next Monday"
 msgstr "Tachartas ùr an ath DhiLuain"
 
-#: src/gui/gcal-quick-add-popover.c:377
+#: src/gui/gcal-quick-add-popover.c:317
 msgid "New Event next Tuesday"
 msgstr "Tachartas ùr an ath DhiMàirt"
 
-#: src/gui/gcal-quick-add-popover.c:378
+#: src/gui/gcal-quick-add-popover.c:318
 msgid "New Event next Wednesday"
 msgstr "Tachartas ùr an ath DhiCiadain"
 
-#: src/gui/gcal-quick-add-popover.c:379
+#: src/gui/gcal-quick-add-popover.c:319
 msgid "New Event next Thursday"
 msgstr "Tachartas ùr an ath DhiarDaoin"
 
-#: src/gui/gcal-quick-add-popover.c:380
+#: src/gui/gcal-quick-add-popover.c:320
 msgid "New Event next Friday"
 msgstr "Tachartas ùr an ath DhihAoine"
 
-#: src/gui/gcal-quick-add-popover.c:381
+#: src/gui/gcal-quick-add-popover.c:321
 msgid "New Event next Saturday"
 msgstr "Tachartas ùr an ath DhiSathairne"
 
-#: src/gui/gcal-quick-add-popover.c:382
+#: src/gui/gcal-quick-add-popover.c:322
 msgid "New Event next Sunday"
 msgstr "Tachartas ùr an ath DhiDòmhnaich"
 
 #. Translators: %d is the numeric day of month
-#: src/gui/gcal-quick-add-popover.c:394
+#: src/gui/gcal-quick-add-popover.c:334
 #, c-format
 msgid "New Event on January %d"
 msgstr "Tachartas ùr an %d dhen Fhaoilleach"
 
-#: src/gui/gcal-quick-add-popover.c:395
+#: src/gui/gcal-quick-add-popover.c:335
 #, c-format
 msgid "New Event on February %d"
 msgstr "Tachartas ùr an %d dhen Ghearran"
 
-#: src/gui/gcal-quick-add-popover.c:396
+#: src/gui/gcal-quick-add-popover.c:336
 #, c-format
 msgid "New Event on March %d"
 msgstr "Tachartas ùr an %d dhen Mhàrt"
 
-#: src/gui/gcal-quick-add-popover.c:397
+#: src/gui/gcal-quick-add-popover.c:337
 #, c-format
 msgid "New Event on April %d"
 msgstr "Tachartas ùr an %d dhen Ghiblean"
 
-#: src/gui/gcal-quick-add-popover.c:398
+#: src/gui/gcal-quick-add-popover.c:338
 #, c-format
 msgid "New Event on May %d"
 msgstr "Tachartas ùr an %d dhen Chèitean"
 
-#: src/gui/gcal-quick-add-popover.c:399
+#: src/gui/gcal-quick-add-popover.c:339
 #, c-format
 msgid "New Event on June %d"
 msgstr "Tachartas ùr an %d dhen Ògmhios"
 
-#: src/gui/gcal-quick-add-popover.c:400
+#: src/gui/gcal-quick-add-popover.c:340
 #, c-format
 msgid "New Event on July %d"
 msgstr "Tachartas ùr an %d dhen Iuchar"
 
-#: src/gui/gcal-quick-add-popover.c:401
+#: src/gui/gcal-quick-add-popover.c:341
 #, c-format
 msgid "New Event on August %d"
 msgstr "Tachartas ùr an %d dhen Lùnastal"
 
-#: src/gui/gcal-quick-add-popover.c:402
+#: src/gui/gcal-quick-add-popover.c:342
 #, c-format
 msgid "New Event on September %d"
 msgstr "Tachartas ùr an %d dhen t-Sultain"
 
-#: src/gui/gcal-quick-add-popover.c:403
+#: src/gui/gcal-quick-add-popover.c:343
 #, c-format
 msgid "New Event on October %d"
 msgstr "Tachartas ùr an %d dhen Dàmhair"
 
-#: src/gui/gcal-quick-add-popover.c:404
+#: src/gui/gcal-quick-add-popover.c:344
 #, c-format
 msgid "New Event on November %d"
 msgstr "Tachartas ùr an %d dhen t-Samhainn"
 
-#: src/gui/gcal-quick-add-popover.c:405
+#: src/gui/gcal-quick-add-popover.c:345
 #, c-format
 msgid "New Event on December %d"
 msgstr "Tachartas ùr an %d dhen Dùbhlachd"
 
-#: src/gui/gcal-quick-add-popover.ui:87
-msgid "Edit Details…"
-msgstr "Deasaich am fiosrachadh…"
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
+#: src/gui/gcal-quick-add-popover.c:415
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s, %2$s – %3$s"
+msgstr "%1$s, %2$s – %3$s"
 
-#: src/gui/gcal-quick-add-popover.ui:98
-msgid "Add"
-msgstr "Cuir ris"
+#: src/gui/gcal-search-button.blp:26
+#, fuzzy
+#| msgid "Search events"
+msgid "Search Events"
+msgstr "Lorg sna tachartasan"
 
-#: src/gui/gcal-search-button.ui:53
-#| msgid "Search for events"
+#: src/gui/gcal-search-button.blp:44
 msgid "Search events"
 msgstr "Lorg sna tachartasan"
 
-#: src/gui/gcal-sync-indicator.ui:21
-#| msgid "_Synchronize"
+#: src/gui/gcal-search-button.c:169
+msgid "No results found"
+msgstr "Cha deach toradh a lorg"
+
+#: src/gui/gcal-search-button.c:169
+#, fuzzy, c-format
+#| msgid "No results found"
+msgid "One result found"
+msgid_plural "%u results found"
+msgstr[0] "Cha deach toradh a lorg"
+msgstr[1] "Cha deach toradh a lorg"
+msgstr[2] "Cha deach toradh a lorg"
+msgstr[3] "Cha deach toradh a lorg"
+
+#: src/gui/gcal-sync-indicator.blp:20
+#, fuzzy
+#| msgctxt "tooltip"
+#| msgid "Synchronizing Remote Calendars…"
 msgctxt "tooltip"
-msgid "Synchronizing Remote Calendars…"
+msgid "Synchronizing Remote Calendars"
 msgstr "A’ sioncronachadh nam mìosachan cèine…"
 
-#: src/gui/gcal-toolbar-end.ui:9
-#| msgctxt "shortcut window"
-#| msgid "Search"
+#: src/gui/gcal-weather-settings.blp:17
+msgid "Show Weather"
+msgstr "Seall an aimsir"
+
+#: src/gui/gcal-weather-settings.blp:31
+msgid "Automatic Location"
+msgstr "Ionad fèin-obrachail"
+
+#: src/gui/gcal-weather-settings.blp:40
+msgid "Search locations"
+msgstr "Lorg sna h-ionadan"
+
+#: src/gui/gcal-window.blp:126
+msgid "Drop Event Files to Import"
+msgstr ""
+
+#: src/gui/gcal-window.blp:178
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/gcal-window.blp:203
+msgid "Main Menu"
+msgstr "A’ phrìomh chlàr-taice"
+
+#: src/gui/gcal-window.blp:209
 msgctxt "tooltip"
 msgid "Search"
 msgstr "Lorg"
 
-#: src/gui/gcal-toolbar-end.ui:16
-#| msgid "Add Eve_nt"
+#: src/gui/gcal-window.blp:224
+msgid "_Month"
+msgstr "Mìo_s"
+
+#: src/gui/gcal-window.blp:238
+msgid "_Week"
+msgstr "Seach_dain"
+
+#: src/gui/gcal-window.blp:251
+#, fuzzy
+#| msgid "C_alendar"
+msgid "_Agenda"
+msgstr "Mìos_achan"
+
+#: src/gui/gcal-window.blp:286
+msgid "_Today"
+msgstr "_An-diugh"
+
+#: src/gui/gcal-window.blp:290
+#, fuzzy
+#| msgid "to Today"
+msgid "Go to Today"
+msgstr "gu ruige an-diugh"
+
+#: src/gui/gcal-window.blp:306
 msgctxt "tooltip"
 msgid "Add Event"
 msgstr "Cuir tachartas ris"
 
-#: src/gui/gcal-weather-settings.ui:17
-msgid "Show Weather"
-msgstr "Seall an aimsir"
+#: src/gui/gcal-window.blp:312
+msgid "Manage Calendars"
+msgstr "Stiùirich na mìosachain"
 
-#: src/gui/gcal-weather-settings.ui:34
-msgid "Automatic Location"
-msgstr "Ionad fèin-obrachail"
+#: src/gui/gcal-window.blp:374
+msgid "_Synchronize Calendars"
+msgstr "_Sioncronaich na mìosachain"
 
-#: src/gui/gcal-weather-settings.ui:46
-#| msgid "Search for events"
-msgid "Search locations"
-msgstr "Lorg sna h-ionadan"
-
-#: src/gui/gcal-window.c:333
-msgid "Week"
-msgstr "Seachdain"
-
-#: src/gui/gcal-window.c:335
-msgid "Month"
-msgstr "Mìos"
-
-#: src/gui/gcal-window.c:741
-msgid "Another event deleted"
-msgstr "Chaidh tachartas eile a sguabadh às"
-
-#: src/gui/gcal-window.c:741
-msgid "Event deleted"
-msgstr "Chaidh an tachartas a sguabadh às"
-
-#: src/gui/gcal-window.ui:143
-msgid "Main Menu"
-msgstr "A’ phrìomh chlàr-taice"
-
-#: src/gui/gcal-window.ui:180 src/gui/gcal-window.ui:219
-#| msgid "Today"
-msgid "_Today"
-msgstr "_An-diugh"
-
-#: src/gui/gcal-window.ui:255
-#| msgid "Week"
-msgid "_Week"
-msgstr "Seach_dain"
-
-#: src/gui/gcal-window.ui:270
-#| msgid "Month"
-msgid "_Month"
-msgstr "Mìo_s"
-
-#: src/gui/gcal-window.ui:324
+#: src/gui/gcal-window.blp:381
 msgid "_Date & Time Settings…"
 msgstr "Roghainnean a’ _chinn-là ⁊ an ama…"
 
-#: src/gui/gcal-window.ui:328
-#| msgid "Online Accounts"
+#: src/gui/gcal-window.blp:386
 msgid "_Online Accounts…"
 msgstr "Cunntas air l_oidhne…"
 
-#: src/gui/gcal-window.ui:340
+#: src/gui/gcal-window.blp:401
 msgid "_Keyboard Shortcuts"
 msgstr "Ath-ghoiridean a’ _mheur-chlàir"
 
-#: src/gui/gcal-window.ui:344
-#| msgid "Add Calendar"
-msgid "_About Calendar"
-msgstr "_Mun mhìosachan"
+#: src/gui/gcal-window.blp:406
+msgid "_About Panchangam"
+msgstr "_Mu Panchangam"
 
-#: src/gui/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
-msgid "General"
-msgstr "Coitcheann"
-
-#: src/gui/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Open main menu"
-msgstr "Fosgail am prìomh chlàr-taice"
-
-#: src/gui/gtk/help-overlay.ui:20
-#| msgid "Calendar name"
-msgctxt "shortcut window"
-msgid "Open Calendars menu"
-msgstr "Fosgail clàr-taice nam mìosachan"
-
-#: src/gui/gtk/help-overlay.ui:26
-msgctxt "shortcut window"
-msgid "New event"
-msgstr "Tachartas ùr"
-
-#: src/gui/gtk/help-overlay.ui:32
-#| msgid "Manage your calendars"
-msgctxt "shortcut window"
-msgid "Manage calendars"
-msgstr "Stiùirich na mìosachain"
-
-#: src/gui/gtk/help-overlay.ui:38
-#| msgid "_Synchronize"
-msgctxt "shortcut window"
-msgid "Synchronize calendars"
-msgstr "Sioncronaich na mìosachain"
-
-#: src/gui/gtk/help-overlay.ui:44
-msgctxt "shortcut window"
-msgid "Close window"
-msgstr "Dùin an uinneag"
-
-#: src/gui/gtk/help-overlay.ui:50
-msgctxt "shortcut window"
-msgid "Search"
-msgstr "Lorg"
-
-#: src/gui/gtk/help-overlay.ui:56
-msgctxt "shortcut window"
-msgid "Show help"
-msgstr "Seall a’ chobhair"
-
-#: src/gui/gtk/help-overlay.ui:62
-msgctxt "shortcut window"
-msgid "Shortcuts"
-msgstr "Ath-ghoiridean"
-
-#: src/gui/gtk/help-overlay.ui:70
-msgctxt "shortcut window"
-msgid "Navigation"
-msgstr "Seòladaireachd"
-
-#: src/gui/gtk/help-overlay.ui:73
-msgctxt "shortcut window"
-msgid "Go back"
-msgstr "Air ais"
-
-#: src/gui/gtk/help-overlay.ui:79
-msgctxt "shortcut window"
-msgid "Go forward"
-msgstr "Air adhart"
-
-#: src/gui/gtk/help-overlay.ui:85
-msgctxt "shortcut window"
-msgid "Show today"
-msgstr "Seall an-diugh"
-
-#: src/gui/gtk/help-overlay.ui:91
-msgctxt "shortcut window"
-msgid "Next view"
-msgstr "An ath-shealladh"
-
-#: src/gui/gtk/help-overlay.ui:97
-msgctxt "shortcut window"
-msgid "Previous view"
+#: src/gui/gcal-window.c:251
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Week"
 msgstr "An sealladh roimhe"
 
-#: src/gui/gtk/help-overlay.ui:105
-msgctxt "shortcut window"
-msgid "View"
-msgstr "Sealladh"
+#: src/gui/gcal-window.c:282
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgid "Next Week"
+msgstr "An ath-shealladh"
 
-#: src/gui/gtk/help-overlay.ui:108
-msgctxt "shortcut window"
-msgid "Week view"
-msgstr "Sealladh seachdaineach"
+#: src/gui/gcal-window.c:408
+msgid "Week"
+msgstr "Seachdain"
 
-#: src/gui/gtk/help-overlay.ui:114
-msgctxt "shortcut window"
-msgid "Month view"
-msgstr "Seall mìos"
+#: src/gui/gcal-window.c:414
+msgid "Agenda"
+msgstr ""
 
-#: src/gui/importer/gcal-import-dialog.c:396
-#,  c-format
-#| msgid "Remove Calendar"
+#: src/gui/gcal-window.c:1063
+msgid "Another event deleted"
+msgstr "Chaidh tachartas eile a sguabadh às"
+
+#: src/gui/gcal-window.c:1063
+msgid "Event deleted"
+msgstr "Chaidh an tachartas a sguabadh às"
+
+#: src/gui/gcal-window.c:1128
+msgid "Could not import some files: Not ICS files"
+msgstr ""
+
+#: src/gui/gcal-window.c:1133
+#, c-format
+msgid "Could not import “%s”: Not an ICS file"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:5
+msgid "Import Files…"
+msgstr "Ion-phortaich faidhlichean…"
+
+#: src/gui/importer/gcal-import-dialog.blp:25
+msgid "_Import"
+msgstr "_Ion-phortaich"
+
+#: src/gui/importer/gcal-import-dialog.blp:51
+msgid "C_alendar"
+msgstr "Mìos_achan"
+
+#: src/gui/importer/gcal-import-dialog.c:328
+#, c-format
 msgid "Import %d event"
 msgid_plural "Import %d events"
 msgstr[0] "Ion-phortaich %d tachartas"
@@ -1399,80 +1645,204 @@ msgstr[1] "Ion-phortaich %d thachartas"
 msgstr[2] "Ion-phortaich %d tachartasan"
 msgstr[3] "Ion-phortaich %d tachartas"
 
-#: src/gui/importer/gcal-import-dialog.ui:4
-#| msgid "From File…"
-msgid "Import Files…"
-msgstr "Ion-phortaich faidhlichean…"
+#: src/gui/importer/gcal-import-file-row.c:177
+msgid "Starts"
+msgstr "Àm-tòiseachaidh"
 
-#: src/gui/importer/gcal-import-dialog.ui:29
-msgid "_Import"
-msgstr "_Ion-phortaich"
+#: src/gui/importer/gcal-import-file-row.c:178
+msgid "Ends"
+msgstr "Àm-crìochnachaidh"
 
-#: src/gui/importer/gcal-import-dialog.ui:49
-#| msgid "Calendar"
-msgid "C_alendar"
-msgstr "Mìos_achan"
-
-#: src/gui/importer/gcal-importer.c:33
-msgid "No error"
-msgstr "Gun mhearachd"
-
-#: src/gui/importer/gcal-importer.c:36
-msgid "Bad argument to function"
-msgstr "Droch-argamaid ri foincsean"
-
-#: src/gui/importer/gcal-importer.c:40
-msgid "Failed to allocate a new object in memory"
-msgstr "Cha b’ urrainn dhuinn cuimhne iomruineadh dhan oibseact ùr"
-
-#: src/gui/importer/gcal-importer.c:43
-msgid "File is malformed, invalid, or corrupted"
-msgstr "Tha droch-chruth air an fhaidhle no tha e mì-dhligheach no coirbte"
-
-#: src/gui/importer/gcal-importer.c:46
-#| msgid "Click to select the calendar"
-msgid "Failed to parse the calendar contents"
-msgstr "Cha b’ urrainn dhuinn susbaint a’ mhìosachain a pharsadh"
-
-#: src/gui/importer/gcal-importer.c:49
-#| msgid "Calendar files"
-msgid "Failed to read file"
-msgstr "Cha deach leinn am faidhle a leughadh"
-
-#: src/gui/importer/gcal-importer.c:56
-msgid "Internal error"
-msgstr "Mearachd inntearnail"
-
-#: src/gui/importer/gcal-importer.c:94
-#| msgid "Select a calendar file"
-msgid "File is not an iCalendar (.ics) file"
-msgstr "Chan e faidhle iCalendar (.ics) a tha ann"
-
-#: src/gui/importer/gcal-import-file-row.c:154
+#: src/gui/importer/gcal-import-file-row.c:179
 msgid "Description"
 msgstr "Tuairisgeul"
 
-#: src/gui/views/gcal-agenda-view.c:366
-msgid "On-going"
-msgstr "A’ dol air adhart"
+#: src/gui/importer/gcal-importer.c:34
+msgid "No error"
+msgstr "Gun mhearachd"
 
-#: src/gui/views/gcal-agenda-view.ui:22
+#: src/gui/importer/gcal-importer.c:37
+msgid "Bad argument to function"
+msgstr "Droch-argamaid ri foincsean"
+
+#: src/gui/importer/gcal-importer.c:41
+msgid "Failed to allocate a new object in memory"
+msgstr "Cha b’ urrainn dhuinn cuimhne iomruineadh dhan oibseact ùr"
+
+#: src/gui/importer/gcal-importer.c:44
+msgid "File is malformed, invalid, or corrupted"
+msgstr "Tha droch-chruth air an fhaidhle no tha e mì-dhligheach no coirbte"
+
+#: src/gui/importer/gcal-importer.c:47
+msgid "Failed to parse the calendar contents"
+msgstr "Cha b’ urrainn dhuinn susbaint a’ mhìosachain a pharsadh"
+
+#: src/gui/importer/gcal-importer.c:50
+msgid "Failed to read file"
+msgstr "Cha deach leinn am faidhle a leughadh"
+
+#: src/gui/importer/gcal-importer.c:57
+msgid "Internal error"
+msgstr "Mearachd inntearnail"
+
+#: src/gui/importer/gcal-importer.c:112
+msgid "File is not an iCalendar (.ics) file"
+msgstr "Chan e faidhle iCalendar (.ics) a tha ann"
+
+#: src/gui/shortcuts-dialog.blp:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Coitcheann"
+
+#: src/gui/shortcuts-dialog.blp:14
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Open main menu"
+msgctxt "shortcut window"
+msgid "Open Main Menu"
+msgstr "Fosgail am prìomh chlàr-taice"
+
+#: src/gui/shortcuts-dialog.blp:19
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:24
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "New event"
+msgctxt "shortcut window"
+msgid "New Event"
+msgstr "Tachartas ùr"
+
+#: src/gui/shortcuts-dialog.blp:29
+#, fuzzy
+#| msgid "Manage Calendars"
+msgctxt "shortcut window"
+msgid "Manage Calendars"
+msgstr "Stiùirich na mìosachain"
+
+#: src/gui/shortcuts-dialog.blp:34
+#, fuzzy
+#| msgid "_Synchronize Calendars"
+msgctxt "shortcut window"
+msgid "Synchronize Calendars"
+msgstr "_Sioncronaich na mìosachain"
+
+#: src/gui/shortcuts-dialog.blp:39
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Close window"
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr "Dùin an uinneag"
+
+#: src/gui/shortcuts-dialog.blp:44
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "Lorg"
+
+#: src/gui/shortcuts-dialog.blp:49
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Show help"
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Seall a’ chobhair"
+
+#: src/gui/shortcuts-dialog.blp:54
+msgctxt "shortcut window"
+msgid "Shortcuts"
+msgstr "Ath-ghoiridean"
+
+#: src/gui/shortcuts-dialog.blp:60
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr "Seòladaireachd"
+
+#: src/gui/shortcuts-dialog.blp:63
+#, fuzzy
+#| msgid "Back"
+msgctxt "shortcut window"
+msgid "Go Back"
+msgstr "Air ais"
+
+#: src/gui/shortcuts-dialog.blp:68
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Go forward"
+msgctxt "shortcut window"
+msgid "Go Forward"
+msgstr "Air adhart"
+
+#: src/gui/shortcuts-dialog.blp:73
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Show today"
+msgctxt "shortcut window"
+msgid "Show Today"
+msgstr "Seall an-diugh"
+
+#: src/gui/shortcuts-dialog.blp:78
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgctxt "shortcut window"
+msgid "Next View"
+msgstr "An ath-shealladh"
+
+#: src/gui/shortcuts-dialog.blp:83
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgctxt "shortcut window"
+msgid "Previous View"
+msgstr "An sealladh roimhe"
+
+#: src/gui/shortcuts-dialog.blp:89
+msgctxt "shortcut window"
+msgid "View"
+msgstr "Sealladh"
+
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgid "Month view"
+msgctxt "shortcut window"
+msgid "Month View"
+msgstr "Seall mìos"
+
+#: src/gui/shortcuts-dialog.blp:97
+#, fuzzy
+#| msgid "Week view"
+msgctxt "shortcut window"
+msgid "Week View"
+msgstr "Seall seachdain"
+
+#: src/gui/views/gcal-agenda-view-day-row.blp:25
 msgid "No events"
 msgstr "Chan eil tachartas ann"
 
-#: src/gui/views/gcal-month-popover.ui:59
+#. * Translators: %A is the full day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/views/gcal-agenda-view-day-row.c:89
+#, fuzzy
+#| msgid "%B %d"
+msgid "%A %B %d"
+msgstr "%d %B"
+
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "_All Events"
+msgid "All Events"
+msgstr "_A h-uile tachartas"
+
+#: src/gui/views/gcal-month-popover.blp:58
 msgid "New Event…"
 msgstr "Tachartas ùr…"
 
-#: src/gui/views/gcal-week-grid.c:578
-msgid "00 AM"
-msgstr "00m"
-
-#: src/gui/views/gcal-week-grid.c:581
-msgid "00:00"
-msgstr "00:00"
-
-#: src/gui/views/gcal-week-header.c:474
+#: src/gui/views/gcal-week-header.c:473
 #, c-format
 msgid "Other event"
 msgid_plural "Other %d events"
@@ -1481,49 +1851,238 @@ msgstr[1] "%d thachartas eile"
 msgstr[2] "%d tachartasan eile"
 msgstr[3] "%d tachartas eile"
 
-#: src/gui/views/gcal-week-header.c:1006
-#, c-format
-msgid "week %d"
-msgstr "seachdain %d"
+#: src/gui/views/gcal-week-view.c:235
+msgid "Hide Additional Events"
+msgstr ""
 
-#: src/utils/gcal-utils.c:1265
+#: src/gui/views/gcal-week-view.c:237
+msgid "Show Additional Events"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1318
 msgid "Modify Multiple Events?"
 msgstr "A bheil thu airson iomadh tachartas atharrachadh?"
 
-#: src/utils/gcal-utils.c:1266
+#: src/utils/gcal-utils.c:1319
 msgid ""
 "The event you are trying to modify is recurring. The changes you have "
 "selected should be applied to:"
-msgstr "Tachraidh an tachartas a thagh thu a-rithist. Bu toigh leat na h-atharraichean a thagh thu a chur an sàs air:"
+msgstr ""
+"Tachraidh an tachartas a thagh thu a-rithist. Bu toigh leat na "
+"h-atharraichean a thagh thu a chur an sàs air:"
 
-#: src/utils/gcal-utils.c:1270
+#: src/utils/gcal-utils.c:1323
 msgid "_Only This Event"
 msgstr "An tachartas se_o a-mhàin"
 
-#: src/utils/gcal-utils.c:1276
-#| msgid "_Subsequent events"
+#: src/utils/gcal-utils.c:1329
 msgid "_Subsequent Events"
 msgstr "Na tacharta_san às a dhèidh"
 
-#: src/utils/gcal-utils.c:1279
-#| msgid "_All events"
+#: src/utils/gcal-utils.c:1332
 msgid "_All Events"
 msgstr "_A h-uile tachartas"
+
+#. Conferencing
+#: src/utils/gcal-utils.c:1435
+msgid "BlueJeans"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
+msgid "BigBlueButton"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1438
+msgid "Google Meet"
+msgstr "Google Meet"
+
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
+msgid "Jitsi"
+msgstr "Jitsi"
+
+#: src/utils/gcal-utils.c:1441
+#, fuzzy
+#| msgid "Number of Occurrences"
+msgid "Uber Conference"
+msgstr "Co mheud turas"
+
+#: src/utils/gcal-utils.c:1442
+msgid "GNOME Meet"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1443
+msgid "Microsoft Teams"
+msgstr "Microsoft Teams"
+
+#: src/utils/gcal-utils.c:1444
+msgid "Whereby"
+msgstr "Whereby"
+
+#: src/utils/gcal-utils.c:1445
+msgid "Webex"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1446
+msgid "Zoom"
+msgstr "Zoom"
+
+#. Map
+#: src/utils/gcal-utils.c:1449
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "View"
+msgid "View Map"
+msgstr "Sealladh"
+
+#: src/utils/gcal-utils.c:1450
+msgid "OpenStreetMap"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
+#, fuzzy
+#| msgid "Google Meet"
+msgid "Google Maps"
+msgstr "Google Meet"
+
+#: src/utils/gcal-utils.c:1453
+msgid "Bing Maps"
+msgstr ""
+
+#~ msgid "Event editor"
+#~ msgstr "Deasachadh tachartais"
+
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "Calendar;Event;Reminder;mìosachan;tachartas;cuimhneachan;"
+
+#~ msgid "Add Calendar…"
+#~ msgstr "Cuir mìosachan ris…"
+
+#~ msgid "Add new events to this calendar by default."
+#~ msgstr "Cuir tachartasan ùra ris a’ mhìosachan seo a ghnàth."
+
+#~ msgid ""
+#~ "Alternatively, enter the web address of an online calendar you want to "
+#~ "import, or open a supported calendar file."
+#~ msgstr ""
+#~ "Mar roghainn eile, cuir a-steach an seòladh-lìn aig mìosachain air loidhne a"
+#~ " tha thu airson ion-phortadh no fosgail faidhle mìosachain ris a bheil taic."
+
+#~ msgid "Open a File"
+#~ msgstr "Fosgail faidhle"
+
+#~ msgid "Calendar files"
+#~ msgstr "Faidhlichean mìosachain"
+
+#~ msgid "Toggles the sound of the alarm"
+#~ msgstr "Toglaichidh seo fuaim na caismeachd"
+
+#~ msgid "Done"
+#~ msgstr "Dèanta"
+
+#~ msgid "Click to select the calendar"
+#~ msgstr "Briog gus am mìosachan a thaghadh"
+
+#~ msgid "Schedule"
+#~ msgstr "Sgeideal"
+
+#~ msgid "1 hour"
+#~ msgstr "Uair a thìde"
+
+#~ msgid "1 day"
+#~ msgstr "Latha"
+
+#~ msgid "2 days"
+#~ msgstr "2 latha"
+
+#~ msgid "3 days"
+#~ msgstr "3 làithean"
+
+#~ msgid "1 week"
+#~ msgstr "Seachdain"
+
+#, c-format
+#~ msgid "Last %A"
+#~ msgstr "%A seo chaidh"
+
+#, c-format
+#~ msgid "This %A"
+#~ msgstr "An %A seo"
+
+#~ msgid "No. of occurrences"
+#~ msgstr "Co mheud turas"
+
+#~ msgid "Unnamed event"
+#~ msgstr "Tachartas gun ainm"
+
+#~ msgid "Quit GNOME Calendar"
+#~ msgstr "Fàg mìosachan GNOME"
+
+#~ msgid "The GNOME Project"
+#~ msgstr "Pròiseact GNOME"
+
+#~ msgid "_Calendars"
+#~ msgstr "_Mìosachain"
+
+#~ msgid "_Manage Calendars…"
+#~ msgstr "Stiùi_rich na mìosachain…"
+
+#~ msgid "No event information"
+#~ msgstr "Tachartas gun fhiosrachadh"
+
+#~ msgid "Edit…"
+#~ msgstr "Deasaich…"
+
+#~ msgid "Add"
+#~ msgstr "Cuir ris"
+
+#~ msgid "_About Calendar"
+#~ msgstr "_Mun mhìosachan"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Open Calendars menu"
+#~ msgstr "Fosgail clàr-taice nam mìosachan"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Manage calendars"
+#~ msgstr "Stiùirich na mìosachain"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Synchronize calendars"
+#~ msgstr "Sioncronaich na mìosachain"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Go back"
+#~ msgstr "Air ais"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Week view"
+#~ msgstr "Sealladh seachdaineach"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Month view"
+#~ msgstr "Seall mìos"
+
+#~ msgid "On-going"
+#~ msgstr "A’ dol air adhart"
+
+#~ msgid "00 AM"
+#~ msgstr "00m"
+
+#~ msgid "00:00"
+#~ msgstr "00:00"
+
+#, c-format
+#~ msgid "week %d"
+#~ msgstr "seachdain %d"
 
 #~ msgid "Calendar for GNOME"
 #~ msgstr "Mìosachan airson GNOME"
 
 #, fuzzy
-#~| msgid ""
-#~| "GNOME Calendar is a simple and beautiful calendar application designed "
-#~| "to perfectly fit the GNOME desktop. By reusing the components which the "
-#~| "GNOME desktop is build on, Calendar nicely integrates with the GNOME "
-#~| "ecosystem."
 #~ msgid ""
 #~ "GNOME Calendar is a simple and beautiful calendar application designed to "
-#~ "perfectly fit the GNOME desktop. By reusing the components which the "
-#~ "GNOME desktop is built on, Calendar nicely integrates with the GNOME "
-#~ "ecosystem."
+#~ "perfectly fit the GNOME desktop. By reusing the components which the GNOME "
+#~ "desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
 #~ msgstr ""
 #~ "’S e aplacaid mìosachain brèagha simplidh a th’ ann am Mìosachan GNOME a "
 #~ "chaidh a dhealbhachadh gus freagairt ris an deasg GNOME cho foirfe ’s a "
@@ -1532,19 +2091,14 @@ msgstr "_A h-uile tachartas"
 #~ "dòigheil."
 
 #, fuzzy
-#~| msgid ""
-#~| "We aim to find the perfect balance between nicely crafted features and "
-#~| "user-centred usability. No excess, no lacks. You’ll feel comfortable "
-#~| "using Calendar, like you’ve been using it for ages!"
 #~ msgid ""
-#~ "We aim to find the perfect balance between nicely crafted features and "
-#~ "user-centred usability. No excess, nothing missing. You’ll feel "
-#~ "comfortable using Calendar, like you’ve been using it for ages!"
+#~ "We aim to find the perfect balance between nicely crafted features and user-"
+#~ "centred usability. No excess, nothing missing. You’ll feel comfortable using"
+#~ " Calendar, like you’ve been using it for ages!"
 #~ msgstr ""
-#~ "Tha sinn ag amas am meidh as fhearr a lorg eadar gleusan air an dèanamh "
-#~ "gu math agus an so-chleachdadh. Gun leisgeul, gun dìth. Bidh thu "
-#~ "cofhurtail a’ cleachdadh Mìosachan mar an robh thu air a chleachdadh fad "
-#~ "linntean mar-thà!"
+#~ "Tha sinn ag amas am meidh as fhearr a lorg eadar gleusan air an dèanamh gu "
+#~ "math agus an so-chleachdadh. Gun leisgeul, gun dìth. Bidh thu cofhurtail a’ "
+#~ "cleachdadh Mìosachan mar an robh thu air a chleachdadh fad linntean mar-thà!"
 
 #~ msgid "Calendar management"
 #~ msgstr "Stiùireadh a’ mhìosachain"
@@ -1561,41 +2115,16 @@ msgstr "_A h-uile tachartas"
 #~ msgid "Cancel"
 #~ msgstr "Sguir dheth"
 
-#~ msgid "Date"
-#~ msgstr "Ceann-là"
-
-#~ msgid "Time"
-#~ msgstr "Àm"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Year view"
-#~ msgstr "Seall bliadhna"
-
 #~ msgid "From Web…"
 #~ msgstr "On lìon…"
-
-#~ msgid "New Local Calendar…"
-#~ msgstr "Mìosachan ionadail ùr…"
-
-#~ msgid "No results found"
-#~ msgstr "Cha deach toradh a lorg"
 
 #~ msgid "Try a different search"
 #~ msgstr "Feuch lorg eile"
 
-#~ msgid "Year"
-#~ msgstr "Bliadhna"
-
 #, fuzzy
-#~| msgctxt "shortcut window"
-#~| msgid "New event"
 #~ msgctxt "tooltip"
 #~ msgid "Add a new event"
 #~ msgstr "Tachartas ùr"
-
-#~ msgctxt "tooltip"
-#~ msgid "Search for events"
-#~ msgstr "Lorg tachartasan"
 
 #~ msgid "Add Event…"
 #~ msgstr "Cuir tachartas ris…"
@@ -1619,9 +2148,6 @@ msgstr "_A h-uile tachartas"
 #~ msgid "%B %d…"
 #~ msgstr "%d %B…"
 
-#~ msgid "%B %d"
-#~ msgstr "%d %B"
-
 #~ msgid "org.gnome.Calendar"
 #~ msgstr "org.gnome.Calendar"
 
@@ -1642,9 +2168,6 @@ msgstr "_A h-uile tachartas"
 
 #~ msgid "Overview"
 #~ msgstr "Foir-shealladh"
-
-#~ msgid "Edit Calendar"
-#~ msgstr "Deasaich am mìosachan"
 
 #~ msgid "Calendar Address"
 #~ msgstr "Seòladh a’ mhìosachain"
@@ -1684,13 +2207,12 @@ msgstr "_A h-uile tachartas"
 
 #~ msgid "Sources disabled last time Calendar ran"
 #~ msgstr ""
-#~ "Chaidh na tùsan a chur à comas an turas mu dheireadh a chaidh am "
-#~ "mìosachan a ruith"
+#~ "Chaidh na tùsan a chur à comas an turas mu dheireadh a chaidh am mìosachan a"
+#~ " ruith"
 
 #~ msgid "_Search…"
 #~ msgstr "_Lorg…"
 
-#~| msgid "Calendars"
 #~ msgid "_Calendars…"
 #~ msgstr "_Mìosachain…"
 
@@ -1751,30 +2273,8 @@ msgstr "_A h-uile tachartas"
 #~ msgid "WWW 99 - WWW 99"
 #~ msgstr "WWW 99 - WWW 99"
 
-#~ msgid "Change the time"
-#~ msgstr "Atharraich an t-àm"
-
 #~ msgid "List"
 #~ msgstr "Liosta"
 
-#~ msgid "Back"
-#~ msgstr "Air ais"
-
 #~ msgid "Year %d"
 #~ msgstr "Bliadhna %d"
-
-#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
-msgid "Panchangam"
-msgstr "Panchangam"
-
-#: src/gui/gcal-window.blp
-msgid "_About Panchangam"
-msgstr ""
-
-#: src/gui/gcal-application.c
-msgid "Quit Panchangam"
-msgstr ""
-
-#: data/org.mint.calendar.ce.desktop.in.in
-msgid "Calendar;Event;Reminder;Mint;"
-msgstr "Calendar;Event;Reminder;mìosachan;tachartas;cuimhneachan;Mint;"

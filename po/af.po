@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-calendar gnome-3-26\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-calendar/issues\n"
-"POT-Creation-Date: 2019-01-20 19:41+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 04:04+0000\n"
 "PO-Revision-Date: 2019-01-20 23:03+0200\n"
 "Last-Translator: Pieter Schalk Schoeman <pieter@sonbesie.co.za>\n"
 "Language-Team: Afrikaans <pieter@sonbesie.co.za>\n"
@@ -19,99 +19,50 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 2.2\n"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in:7
-#: data/org.gnome.Calendar.desktop.in:3 data/ui/quick-add-popover.ui:187
-#: data/ui/window.ui:187 src/gcal-application.c:648 src/main.c:36
-msgid "Calendar"
-msgstr "Kalender"
+#: data/org.mint.calendar.ce.desktop.in.in:3
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:13
+msgid "Panchangam"
+msgstr "Panchangam"
 
-#: data/appdata/org.gnome.Calendar.appdata.xml.in:8
-msgid "Calendar for GNOME"
-msgstr "Kalender vir GNOME"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in:11
-msgid ""
-"GNOME Calendar is a simple and beautiful calendar application designed to "
-"perfectly fit the GNOME desktop. By reusing the components which the GNOME "
-"desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
-msgstr ""
-"GNOME Kalender is 'n eenvoudige en elegante kalender toepassing ontwerp om "
-"met GNOME te integreer. Deur komponente waarop GNOME gebou is te hergebruik, "
-"pas dit mooi in die GNOME ekosisteem in."
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in:16
-msgid ""
-"We aim to find the perfect balance between nicely crafted features and user-"
-"centred usability. No excess, nothing missing. You’ll feel comfortable using "
-"Calendar, like you’ve been using it for ages!"
-msgstr ""
-"Ons streef daarna om die perfekte balans te kry tussen goed ontwikkelde "
-"funksies en bruikbaarheid. Nie te veel of te min nie. U sal gemaklik voel om "
-"Kalender te gebruik, asof u dit al 'n ewigheid gebruik!"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in:27
-msgid "Week view"
-msgstr "Week oorsig"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in:31
-msgid "Search for events"
-msgstr "Soek vir geleenthede"
-
-#: data/appdata/org.gnome.Calendar.appdata.xml.in:35
-msgid "Calendar management"
-msgstr "Kalender bestuur"
-
-#: data/org.gnome.Calendar.desktop.in:4
+#: data/org.mint.calendar.ce.desktop.in.in:4
 msgid "Access and manage your calendars"
 msgstr "Kry toegang tot en bestuur jou kalenders"
 
-#. Translators: Do NOT translate or transliterate this text (this is an icon file name)!
-#: data/org.gnome.Calendar.desktop.in:7
-msgid "org.gnome.Calendar"
-msgstr "org.gnome.Calendar"
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.mint.calendar.ce.desktop.in.in:14
+msgid "Calendar;Event;Reminder;Mint;"
+msgstr "kalender;geleentheid;aanmanings;Mint;"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calendar.desktop.in:13
-msgid "Calendar;Event;Reminder;"
-msgstr "kalender;geleentheid;aanmanings;"
-
-#: data/org.gnome.calendar.gschema.xml.in:6
+#: data/org.mint.calendar.ce.gschema.xml.in:6
 msgid "Window maximized"
 msgstr "Venster gemaksimeer"
 
-#: data/org.gnome.calendar.gschema.xml.in:7
+#: data/org.mint.calendar.ce.gschema.xml.in:7
 msgid "Window maximized state"
 msgstr "Venster gemaksimeer staat"
 
-#: data/org.gnome.calendar.gschema.xml.in:11
+#: data/org.mint.calendar.ce.gschema.xml.in:11
 msgid "Window size"
 msgstr "Venstergrootte"
 
-#: data/org.gnome.calendar.gschema.xml.in:12
+#: data/org.mint.calendar.ce.gschema.xml.in:12
 msgid "Window size (width and height)."
 msgstr "Venstergrootte (wydte en hoogte)"
 
-#: data/org.gnome.calendar.gschema.xml.in:16
-msgid "Window position"
-msgstr "Vensterposisie"
-
-#: data/org.gnome.calendar.gschema.xml.in:17
-msgid "Window position (x and y)."
-msgstr "Vensterposisie (x en y)"
-
-#: data/org.gnome.calendar.gschema.xml.in:21
+#: data/org.mint.calendar.ce.gschema.xml.in:16
 msgid "Type of the active view"
 msgstr "Tipe aktiewe oorsig"
 
-#: data/org.gnome.calendar.gschema.xml.in:22
+#: data/org.mint.calendar.ce.gschema.xml.in:17
 msgid "Type of the active window view, default value is: monthly view"
 msgstr "Tipe aktiewe venster oorsig, verstek is maandelikse oorsig"
 
-#: data/org.gnome.calendar.gschema.xml.in:26
+#: data/org.mint.calendar.ce.gschema.xml.in:21
 msgid "Weather Service Configuration"
 msgstr "Weerdiens konfigurasie"
 
-#: data/org.gnome.calendar.gschema.xml.in:27
+#: data/org.mint.calendar.ce.gschema.xml.in:22
 msgid ""
 "Whether weather reports are shown, automatic locations are used and a "
 "location-name"
@@ -119,631 +70,1263 @@ msgstr ""
 "Of weerverslae vertoon word, outomatiese liggings gebruik word asook 'n "
 "ligging naam"
 
-#: data/org.gnome.calendar.gschema.xml.in:31
-msgid "Follow system night light"
-msgstr "Volg stelsel naglig"
+#: data/org.mint.calendar.ce.gschema.xml.in:26
+msgid "Zoom level of the week grid"
+msgstr ""
 
-#: data/org.gnome.calendar.gschema.xml.in:32
-msgid "Use GNOME night light setting to activate night-mode."
-msgstr "Gebruik GNOME-naglig om nagmodus te aktiveer."
+#: data/org.mint.calendar.ce.gschema.xml.in:27
+msgid "The current zoom level of the week grid"
+msgstr ""
 
-#: data/ui/alarm-row.ui:34
-msgid "Toggles the sound of the alarm"
-msgstr "Verander die klank van die alarm"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:14
+#, fuzzy
+#| msgid "Manage your calendars"
+msgid "Manage your schedule"
+msgstr "Bestuur jou kalenders"
 
-#: data/ui/alarm-row.ui:54
-msgid "Remove the alarm"
-msgstr "Verwyder die alarm"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:17
+msgid ""
+"Panchangam is a community-maintained, Linux Mint-flavored fork of GNOME "
+"Calendar, based on upstream's v51 release and packaged independently for the"
+" Linux Mint 22.x LTS family (Ubuntu 24.04 Noble), with a focus on stability "
+"and compatible maintenance backports. Newer Mint releases, LMDE and other "
+"distributions are outside the support scope. All credit for the underlying "
+"application goes to the GNOME Calendar authors and the Linux Mint team."
+msgstr ""
 
-#: data/ui/edit-dialog.ui:16 data/ui/source-dialog.ui:762
-#: data/ui/source-dialog.ui:869 src/gcal-source-dialog.c:1162
-msgid "Cancel"
-msgstr "Kanselleer"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:26
+msgid ""
+"GNOME Calendar is an elegant tool to help you plan and stay on top of your "
+"schedule for upcoming days and weeks, whether your months are filled with "
+"meetings and appointments, public events, travel logistics, or other "
+"commitments in your life."
+msgstr ""
 
-#: data/ui/edit-dialog.ui:36
-msgid "Click to select the calendar"
-msgstr "Klik om die kalender te kies"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:31
+msgid ""
+"Easily create and manage unlimited calendars and events with GNOME "
+"Calendar's infinite scrolling month view, week timetable, and scheduling "
+"list view."
+msgstr ""
 
-#: data/ui/edit-dialog.ui:108 src/gcal-edit-dialog.c:372
-msgid "Done"
-msgstr "Klaar"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:35
+msgid ""
+"Integrating the latest GNOME technologies and design best practices, GNOME "
+"Calendar builds on top of the mature Evolution data server to manage large "
+"quantities of events and to provide integration with other applications. You"
+" can add calendars from various online calendaring services (like NextCloud,"
+" Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize "
+"your events across multiple devices and platforms. GNOME Calendar also "
+"supports local and offline calendaring, so you can use it anywhere and "
+"anytime while travelling (or after civilization's collapse.)"
+msgstr ""
 
-#: data/ui/edit-dialog.ui:146
-msgid "Title"
-msgstr "Titel"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:72
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Year view"
+msgid "Day view"
+msgstr "Jaar oorsig"
 
-#: data/ui/edit-dialog.ui:164
-msgid "Date"
-msgstr "Datum"
-
-#: data/ui/edit-dialog.ui:180
-msgid "Repeat"
-msgstr "Herhaal"
-
-#: data/ui/edit-dialog.ui:198
-msgid "Reminders"
-msgstr "Aanmanings"
-
-#: data/ui/edit-dialog.ui:216
-msgid "Notes"
-msgstr "Notas"
-
-#: data/ui/edit-dialog.ui:232 data/ui/source-dialog.ui:563
-msgid "Location"
-msgstr "Ligging"
-
-#: data/ui/edit-dialog.ui:301
-msgid "Time"
-msgstr "Tyd"
-
-#: data/ui/edit-dialog.ui:354
-msgid "All Day"
-msgstr "Heeldag"
-
-#: data/ui/edit-dialog.ui:399
-msgid "Add reminder…"
-msgstr "Voeg aanmanings by…"
-
-#: data/ui/edit-dialog.ui:430
-msgid "No Repeat"
-msgstr "Geen herhaling"
-
-#: data/ui/edit-dialog.ui:431
-msgid "Daily"
-msgstr "Daagliks"
-
-#: data/ui/edit-dialog.ui:432
-msgid "Monday – Friday"
-msgstr "Maandag - Vrydag"
-
-#: data/ui/edit-dialog.ui:433
-msgid "Weekly"
-msgstr "Weekliks"
-
-#: data/ui/edit-dialog.ui:434
-msgid "Monthly"
-msgstr "Maandeliks"
-
-#: data/ui/edit-dialog.ui:435
-msgid "Yearly"
-msgstr "Jaarliks"
-
-#: data/ui/edit-dialog.ui:463
-msgid "Forever"
-msgstr "Permanent"
-
-#: data/ui/edit-dialog.ui:464
-msgid "No. of occurrences"
-msgstr "Aantal voorvalle"
-
-#: data/ui/edit-dialog.ui:465
-msgid "Until Date"
-msgstr "Tot datum"
-
-#: data/ui/edit-dialog.ui:560
-msgid "Delete Event"
-msgstr "Verwyder geleentheid"
-
-#: data/ui/edit-dialog.ui:599
-msgid "5 minutes"
-msgstr "5 minute"
-
-#: data/ui/edit-dialog.ui:608
-msgid "10 minutes"
-msgstr "10 minute"
-
-#: data/ui/edit-dialog.ui:617
-msgid "30 minutes"
-msgstr "30 minute"
-
-#: data/ui/edit-dialog.ui:626
-msgid "1 hour"
-msgstr "1 uur"
-
-#: data/ui/edit-dialog.ui:634
-msgid "1 day"
-msgstr "1 dag"
-
-#: data/ui/edit-dialog.ui:643
-msgid "2 days"
-msgstr "2 dae"
-
-#: data/ui/edit-dialog.ui:652
-msgid "3 days"
-msgstr "3 dae"
-
-#: data/ui/edit-dialog.ui:661
-msgid "1 week"
-msgstr "1 week"
-
-#: data/ui/help-overlay.ui:13
-msgctxt "shortcut window"
-msgid "General"
-msgstr "Algemeen"
-
-#: data/ui/help-overlay.ui:17
-msgctxt "shortcut window"
-msgid "New event"
-msgstr "Nuwe geleentheid"
-
-#: data/ui/help-overlay.ui:24
-msgctxt "shortcut window"
-msgid "Close window"
-msgstr "Sluit die venster"
-
-#: data/ui/help-overlay.ui:31
-msgctxt "shortcut window"
-msgid "Search"
-msgstr "Soek"
-
-#: data/ui/help-overlay.ui:38
-msgctxt "shortcut window"
-msgid "Show help"
-msgstr "Wys hulp"
-
-#: data/ui/help-overlay.ui:45
-msgctxt "shortcut window"
-msgid "Shortcuts"
-msgstr "Kortpaaie"
-
-#: data/ui/help-overlay.ui:54
-msgctxt "shortcut window"
-msgid "Navigation"
-msgstr "Navigasie"
-
-#: data/ui/help-overlay.ui:58
-msgctxt "shortcut window"
-msgid "Go back"
-msgstr "Gaan terug"
-
-#: data/ui/help-overlay.ui:65
-msgctxt "shortcut window"
-msgid "Go forward"
-msgstr "Gaan vorentoe"
-
-#: data/ui/help-overlay.ui:72
-msgctxt "shortcut window"
-msgid "Show today"
-msgstr "Wys vandag"
-
-#: data/ui/help-overlay.ui:79
-msgctxt "shortcut window"
-msgid "Next view"
-msgstr "Volgende oorsig"
-
-#: data/ui/help-overlay.ui:86
-msgctxt "shortcut window"
-msgid "Previous view"
-msgstr "Vorige oorsig"
-
-#: data/ui/help-overlay.ui:95
-msgctxt "shortcut window"
-msgid "View"
-msgstr "Oorsig"
-
-#: data/ui/help-overlay.ui:99
-msgctxt "shortcut window"
-msgid "Week view"
-msgstr "Week oorsig"
-
-#: data/ui/help-overlay.ui:106
-msgctxt "shortcut window"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:76
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Month view"
 msgid "Month view"
 msgstr "Maand oorsig"
 
-#: data/ui/help-overlay.ui:113
-msgctxt "shortcut window"
-msgid "Year view"
-msgstr "Jaar oorsig"
+#: src/appdata/org.mint.calendar.ce.metainfo.xml.in.in:80
+msgid "Week view"
+msgstr "Week oorsig"
 
-#: data/ui/menus.ui:6
-msgid "From Web…"
-msgstr "Vanaf die web…"
+#. Translators: %1$s is the start date and %2$s is the end date.
+#. Translators: %1$s is the start date, and %2$s. For example: June 21 –
+#. November 29, 2022
+#: src/core/gcal-event.c:1937 src/gui/gcal-event-popover.c:422
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s – %2$s"
+msgstr "%1$s, %2$s – %3$s"
 
-#: data/ui/menus.ui:10
-msgid "New Local Calendar…"
-msgstr "Nuwe plaaslike kalender…"
+#. * Translators: %1$s is the start date, %2$s is the start time,
+#. * %3$s is the end date, and %4$s is the end time.
+#: src/core/gcal-event.c:1945
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s %2$s – %3$s %4$s"
+msgstr "%1$s, %2$s – %3$s"
 
-#: data/ui/menus.ui:14
-msgid "From File…"
-msgstr "Vanaf lêer...…"
+#. Translators: %1$s is a date, %2$s is the start hour, and %3$s is the end
+#. hour
+#: src/core/gcal-event.c:1961
+#, c-format
+msgid "%1$s, %2$s – %3$s"
+msgstr "%1$s, %2$s – %3$s"
 
-#: data/ui/month-popover.ui:91
-msgid "New Event…"
-msgstr "Nuwe geleentheid…"
-
-#: data/ui/quick-add-popover.ui:117
-msgid "Edit Details…"
-msgstr "Redigeer besonderhede…"
-
-#: data/ui/quick-add-popover.ui:130 data/ui/source-dialog.ui:389
-#: data/ui/source-dialog.ui:773
-msgid "Add"
-msgstr "Voeg by"
-
-#: data/ui/search-popover.ui:76
-msgid "No results found"
-msgstr "Geen resultate gevind nie"
-
-#: data/ui/search-popover.ui:92
-msgid "Try a different search"
-msgstr "Probeer 'n ander soektog"
-
-#: data/ui/source-dialog.ui:53 src/gcal-window.c:1028 src/gcal-window.c:1032
-msgid "Undo"
-msgstr "Maak ongedaan"
-
-#: data/ui/source-dialog.ui:135
-msgid "Online Accounts"
-msgstr "Aanlynrekeninge"
-
-#: data/ui/source-dialog.ui:151
-msgid "Open online account settings"
-msgstr "Maak aanlynrekeninge oop"
-
-#: data/ui/source-dialog.ui:198
-msgid "Google"
-msgstr "Google"
-
-#: data/ui/source-dialog.ui:209 data/ui/source-dialog.ui:260
-#: data/ui/source-dialog.ui:311
-msgid "Click to set up"
-msgstr "Klik om op te stel"
-
-#: data/ui/source-dialog.ui:249
-msgid "Nextcloud"
-msgstr "Nextcloud"
-
-#: data/ui/source-dialog.ui:300
-msgid "Microsoft Exchange"
-msgstr "Microsoft Exchange"
-
-#: data/ui/source-dialog.ui:346 data/ui/source-dialog.ui:682
-msgid "Calendars"
-msgstr "Kalenders"
-
-#: data/ui/source-dialog.ui:421
-msgid "Overview"
-msgstr "Oorsig"
-
-#: data/ui/source-dialog.ui:441
-msgid "Add new events to this calendar by default"
-msgstr "Voeg nuwe gebeurtenisse per verstek by die kalender by"
-
-#: data/ui/source-dialog.ui:454
-msgid "Remove Calendar"
+#: src/gui/calendar-management/calendar-row.blp:20
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "Read-Only Calendar"
 msgstr "Verwyder kalender"
 
-#: data/ui/source-dialog.ui:483
-msgid "Display calendar"
+#: src/gui/calendar-management/calendar-row.blp:29
+#, fuzzy
+#| msgid "Display calendar"
+msgid "Display Calendar"
 msgstr "Vertoon kalender"
 
-#: data/ui/source-dialog.ui:521
-msgid "Calendar name"
-msgstr "Kalender naam"
-
-#: data/ui/source-dialog.ui:535
-msgid "Color"
-msgstr "Kleur"
-
-#: data/ui/source-dialog.ui:549
-msgid "Account"
-msgstr "Rekening"
-
-#: data/ui/source-dialog.ui:587
-msgid "Settings"
-msgstr "Instellings"
-
-#: data/ui/source-dialog.ui:618
-msgid "Edit Calendar"
+#: src/gui/calendar-management/calendar-row.blp:39
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit calendar"
 msgstr "Redigeer kalender"
 
-#: data/ui/source-dialog.ui:631
-msgid ""
-"Enter the address of the calendar that you want to add. If the calendar "
-"belongs to one of your online accounts, you can add it through the <a href="
-"\"GOA\">online account settings</a>."
-msgstr ""
-"Voer die adres van die kalender wat u wil byvoeg in. As die kalender aan een "
-"van jou aanlyn rekeninge behoort, kan jy dit byvoeg in <a href=\"GOA"
-"\">Aanlyn rekeninge instellings</a>."
-
-#: data/ui/source-dialog.ui:646
-msgid "Calendar Address"
-msgstr "Kalender adres"
-
-#: data/ui/source-dialog.ui:729 src/gcal-source-dialog.c:2286
-#: src/gcal-source-dialog.c:2292
-msgid "Add Calendar"
-msgstr "Voeg kalender by"
-
-#: data/ui/source-dialog.ui:745 data/ui/window.ui:344
-#: src/gcal-source-dialog.c:862 src/gcal-source-dialog.c:2315
+#: src/gui/calendar-management/gcal-calendar-management-dialog.blp:5
 msgid "Calendar Settings"
 msgstr "Kalender Instellings"
 
-#: data/ui/source-dialog.ui:806
+#: src/gui/calendar-management/gcal-calendars-page.blp:5
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:90
+msgid "Calendars"
+msgstr "Kalenders"
+
+#: src/gui/calendar-management/gcal-calendars-page.blp:37
+#, fuzzy
+#| msgid "Add Calendar"
+msgid "_Add Calendar"
+msgstr "Voeg kalender by"
+
+#. Create the new toast
+#. TRANSLATORS: %s is a calendar name.
+#: src/gui/calendar-management/gcal-calendars-page.c:349
+#, fuzzy, c-format
+#| msgid "Calendar <b>%s</b> removed"
+msgid "Calendar “%s” removed"
+msgstr "Kalender <b>%s</b> verwyder"
+
+#: src/gui/calendar-management/gcal-calendars-page.c:354
+#: src/gui/gcal-window.c:1065
+#, fuzzy
+#| msgid "Undo"
+msgid "_Undo"
+msgstr "Maak ongedaan"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:5
+msgid "Edit Calendar"
+msgstr "Redigeer kalender"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:19
+msgid "Account"
+msgstr "Rekening"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:27
+#, fuzzy
+#| msgid "Open online account settings"
+msgid "Open in Settings"
+msgstr "Maak aanlynrekeninge oop"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:43
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:191
+#: src/gui/event-editor/gcal-summary-section.blp:12
+#: src/gui/gcal-event-popover.blp:152
+#: src/gui/importer/gcal-import-file-row.c:176
+msgid "Location"
+msgstr "Ligging"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:54
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:20
+#, fuzzy
+#| msgid "Calendar name"
+msgid "Calendar Name"
+msgstr "Kalender naam"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:58
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:25
+msgid "Color"
+msgstr "Kleur"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:74
+#, fuzzy
+#| msgid "Display calendar"
+msgid "_Display Calendar"
+msgstr "Vertoon kalender"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:82
+#, fuzzy
+#| msgid "_About Calendar"
+msgid "_Export Calendar"
+msgstr "_Aangaande kalender"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.blp:94
+#, fuzzy
+#| msgid "Remove Calendar"
+msgid "_Remove Calendar"
+msgstr "Verwyder kalender"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:174
+#, fuzzy
+#| msgid "Calendar"
+msgid "Calendar URL"
+msgstr "Kalender"
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:192
+msgid "On This Computer"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-edit-calendar-page.c:338
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Export Calendar"
+msgstr "Redigeer kalender"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:5
+#, fuzzy
+#| msgid "Calendar"
+msgid "New Calendar"
+msgstr "Kalender"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:17
+#, fuzzy
+#| msgid "New Local Calendar…"
+msgid "Create a Local Calendar"
+msgstr "Nuwe plaaslike kalender…"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:42
+msgid "Connect to an Online Calendar"
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:50
+msgid ""
+"HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only "
+"be updated by the provider will be added as read-only."
+msgstr ""
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:111
+#, fuzzy
+#| msgid ""
+#| "Enter the address of the calendar that you want to add. If the calendar "
+#| "belongs to one of your online accounts, you can add it through the <a "
+#| "href=\"GOA\">online account settings</a>."
+msgid ""
+"If the calendar belongs to one of your online accounts, you can add it "
+"through the <a href=\"GOA\">online account settings</a>."
+msgstr ""
+"Voer die adres van die kalender wat u wil byvoeg in. As die kalender aan een"
+" van jou aanlyn rekeninge behoort, kan jy dit byvoeg in <a "
+"href=\"GOA\">Aanlyn rekeninge instellings</a>."
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:130
+#: src/gui/calendar-management/gcal-new-calendar-page.c:116
+#, fuzzy
+#| msgid "Add Calendar"
+msgctxt "button"
+msgid "Add Calendar"
+msgstr "Voeg kalender by"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:145
+#, fuzzy
+#| msgid "Enter your credentials"
+msgid "Credentials"
+msgstr "Sleutel jou besonderhede in"
+
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:151
 msgid "User"
 msgstr "Gebruiker"
 
-#: data/ui/source-dialog.ui:820
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:155
 msgid "Password"
 msgstr "Wagwoord"
 
-#: data/ui/source-dialog.ui:866
-msgid "Enter your credentials"
-msgstr "Sleutel jou besonderhede in"
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:165
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:18
+#: src/gui/importer/gcal-import-dialog.blp:18 src/utils/gcal-utils.c:1322
+msgid "_Cancel"
+msgstr "_Kanselleer"
 
-#: data/ui/source-dialog.ui:878
-msgid "Connect"
+#: src/gui/calendar-management/gcal-new-calendar-page.blp:166
+#, fuzzy
+#| msgid "Connect"
+msgid "_Connect"
 msgstr "Verbind"
 
-#: data/ui/time-selector.ui:9 src/views/gcal-week-grid.c:755
-#: src/views/gcal-week-view.c:278
-msgid "00:00"
-msgstr "00:00"
+#: src/gui/calendar-management/gcal-new-calendar-page.c:109
+#, fuzzy, c-format
+#| msgid "Add Calendar"
+msgid "Add Calendar"
+msgid_plural "Add %1$u Calendars"
+msgstr[0] "Voeg kalender by"
+msgstr[1] "Voeg kalender by"
 
-#: data/ui/time-selector.ui:65
-msgid ":"
-msgstr ":"
+#: src/gui/calendar-management/gcal-new-calendar-page.c:324
+msgid "The URL you have entered appears to be invalid."
+msgstr ""
 
-#: data/ui/time-selector.ui:78 src/views/gcal-week-view.c:432
-msgid "AM"
-msgstr "VM"
+#: src/gui/calendar-management/gcal-new-calendar-page.c:379
+msgid "A valid user and password are required to connect to this calendar."
+msgstr ""
 
-#: data/ui/time-selector.ui:79 src/views/gcal-week-view.c:432
-msgid "PM"
-msgstr "NM"
+#: src/gui/common/gcal-calendar-combo-row.blp:5 src/gui/gcal-window.c:417
+msgid "Calendar"
+msgstr "Kalender"
 
-#: data/ui/weather-settings.ui:12 data/ui/window.ui:395
-msgid "_Weather"
-msgstr "_Weer"
+#: src/gui/common/gcal-calendar-row.c:74
+#, fuzzy
+#| msgid "%s (this calendar is read-only)"
+msgid "This calendar is hidden"
+msgstr "%s (die kalender is lees-alleen)"
 
-#: data/ui/weather-settings.ui:30
-msgid "Show Weather"
-msgstr "Vertoon weer"
-
-#: data/ui/weather-settings.ui:53
-msgid "Automatic Location"
-msgstr "Outomatiese ligging"
-
-#: data/ui/window.ui:67
-msgid "Week"
-msgstr "Week"
-
-#: data/ui/window.ui:82
+#: src/gui/common/gcal-date-chooser.blp:15
+#: src/gui/common/gcal-date-chooser.blp:55 src/gui/gcal-window.c:411
 msgid "Month"
 msgstr "Maand"
 
-#: data/ui/window.ui:96
+#: src/gui/common/gcal-date-chooser.blp:16
+#: src/gui/common/gcal-date-chooser.blp:56 src/gui/gcal-window.c:253
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Month"
+msgstr "Vorige oorsig"
+
+#: src/gui/common/gcal-date-chooser.blp:17
+#: src/gui/common/gcal-date-chooser.blp:57 src/gui/gcal-window.c:284
+#, fuzzy
+#| msgid "Month"
+msgid "Next Month"
+msgstr "Maand"
+
+#: src/gui/common/gcal-date-chooser.blp:34
 msgid "Year"
 msgstr "Jaar"
 
-#: data/ui/window.ui:190 data/ui/year-view.ui:88 src/views/gcal-year-view.c:281
-#: src/views/gcal-year-view.c:516
-msgid "Today"
-msgstr "Vandag"
+#: src/gui/common/gcal-date-chooser.blp:35
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Year"
+msgstr "Vorige oorsig"
 
-#: data/ui/window.ui:271
-msgid "Manage your calendars"
-msgstr "Bestuur jou kalenders"
+#: src/gui/common/gcal-date-chooser.blp:36
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgid "Next Year"
+msgstr "Volgende oorsig"
 
-#: data/ui/window.ui:288
-msgctxt "tooltip"
-msgid "Search for events"
+#. Translators: Calendar grid abbreviation for Sunday.
+#. *
+#. * NOTE: These grid abbreviations are always shown together
+#. * and in order, e.g. "S M T W T F S".
+#. *
+#. * Please make sure these abbreviations match GNOME Shell's
+#. * abbreviations for your language.
+#: src/gui/common/gcal-date-chooser.c:333
+msgctxt "grid sunday"
+msgid "S"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Monday
+#: src/gui/common/gcal-date-chooser.c:338
+#, fuzzy
+#| msgid "AM"
+msgctxt "grid monday"
+msgid "M"
+msgstr "VM"
+
+#. Translators: Calendar grid abbreviation for Tuesday
+#: src/gui/common/gcal-date-chooser.c:343
+msgctxt "grid tuesday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Wednesday
+#: src/gui/common/gcal-date-chooser.c:348
+msgctxt "grid wednesday"
+msgid "W"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Thursday
+#: src/gui/common/gcal-date-chooser.c:353
+msgctxt "grid thursday"
+msgid "T"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Friday
+#: src/gui/common/gcal-date-chooser.c:358
+msgctxt "grid friday"
+msgid "F"
+msgstr ""
+
+#. Translators: Calendar grid abbreviation for Saturday
+#: src/gui/common/gcal-date-chooser.c:363
+msgctxt "grid saturday"
+msgid "S"
+msgstr ""
+
+#: src/gui/event-editor/gcal-alarm-row.blp:8
+#, fuzzy
+#| msgid "Remove the alarm"
+msgid "Remove Alarm"
+msgstr "Verwyder die alarm"
+
+#: src/gui/event-editor/gcal-alarm-row.c:88
+#, c-format
+msgid "%1$u day, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hour, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:92
+#, c-format
+msgid "%1$u day, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u day, %2$u hours, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:98
+#, c-format
+msgid "%1$u days, %2$u hour, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hour, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:102
+#, c-format
+msgid "%1$u days, %2$u hours, and %3$u minute before"
+msgid_plural "%1$u days, %2$u hours, and %3$u minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-alarm-row.c:117
+#, fuzzy, c-format
+#| msgid "%d hour before"
+#| msgid_plural "%d hours before"
+msgid "%1$u day and %2$u hour before"
+msgid_plural "%1$u day and %2$u hours before"
+msgstr[0] "%d uur voor"
+msgstr[1] "%d ure voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:121
+#, fuzzy, c-format
+#| msgid "%d hour before"
+#| msgid_plural "%d hours before"
+msgid "%1$u days and %2$u hour before"
+msgid_plural "%1$u days and %2$u hours before"
+msgstr[0] "%d uur voor"
+msgstr[1] "%d ure voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:137
+#, fuzzy, c-format
+#| msgid "%d minute before"
+#| msgid_plural "%d minutes before"
+msgid "%1$u day and %2$u minute before"
+msgid_plural "%1$u day and %2$u minutes before"
+msgstr[0] "%d minuut voor"
+msgstr[1] "%d minute voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:141
+#, fuzzy, c-format
+#| msgid "%d minute before"
+#| msgid_plural "%d minutes before"
+msgid "%1$u days and %2$u minute before"
+msgid_plural "%1$u days and %2$u minutes before"
+msgstr[0] "%d minuut voor"
+msgstr[1] "%d minute voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:151
+#, fuzzy, c-format
+#| msgid "%d day before"
+#| msgid_plural "%d days before"
+msgid "%1$u day before"
+msgid_plural "%1$u days before"
+msgstr[0] "%d dag voor"
+msgstr[1] "%d dae voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:169
+#, fuzzy, c-format
+#| msgid "%d minute before"
+#| msgid_plural "%d minutes before"
+msgid "%1$u hour and %2$u minute before"
+msgid_plural "%1$u hour and %2$u minutes before"
+msgstr[0] "%d minuut voor"
+msgstr[1] "%d minute voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:173
+#, fuzzy, c-format
+#| msgid "%d minute before"
+#| msgid_plural "%d minutes before"
+msgid "%1$u hours and %2$u minute before"
+msgid_plural "%1$u hours and %2$u minutes before"
+msgstr[0] "%d minuut voor"
+msgstr[1] "%d minute voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:183
+#, fuzzy, c-format
+#| msgid "%d hour before"
+#| msgid_plural "%d hours before"
+msgid "%1$u hour before"
+msgid_plural "%1$u hours before"
+msgstr[0] "%d uur voor"
+msgstr[1] "%d ure voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:195
+#, fuzzy, c-format
+#| msgid "%d minute before"
+#| msgid_plural "%d minutes before"
+msgid "%1$u minute before"
+msgid_plural "%1$u minutes before"
+msgstr[0] "%d minuut voor"
+msgstr[1] "%d minute voor"
+
+#: src/gui/event-editor/gcal-alarm-row.c:202
+msgid "Event start time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:5
+#: src/gui/event-editor/gcal-attendees-section.blp:9
+msgid "Participants"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:16
+msgid "Accepted"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:26
+msgid "Tentative"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:36
+msgid "Declined"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:46
+msgid "Delegated"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-details-page.blp:56
+#, fuzzy
+#| msgid "No results found"
+msgid "Not responded"
+msgstr "Geen resultate gevind nie"
+
+#: src/gui/event-editor/gcal-attendee-row.blp:25
+#: src/gui/event-editor/gcal-organizer-row.blp:25
+msgid "Copy email"
+msgstr ""
+
+#: src/gui/event-editor/gcal-attendee-row.c:108
+#, fuzzy
+#| msgid "Delete Event"
+msgid "Delegated to: "
+msgstr "Verwyder geleentheid"
+
+#: src/gui/event-editor/gcal-attendee-row.c:124
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "Ligging"
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:114
+#, c-format
+msgid "%1$u accepted"
+msgid_plural "%1$u accepted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:115
+#, c-format
+msgid "%1$u maybe"
+msgid_plural "%1$u maybe"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:116
+#, c-format
+msgid "%1$u declined"
+msgid_plural "%1$u declined"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:117
+#, c-format
+msgid "%1$u delegated"
+msgid_plural "%1$u delegated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendee-summary-row.c:118
+#, c-format
+msgid "%1$u not responded"
+msgid_plural "%1$u not responded"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/event-editor/gcal-attendees-section.blp:15
+msgid "Resources"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-chooser-row.blp:12
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit Date"
+msgstr "Redigeer kalender"
+
+#: src/gui/event-editor/gcal-date-chooser-row.blp:33
+#, fuzzy
+#| msgid "Edit Calendar"
+msgid "Edit date"
+msgstr "Redigeer kalender"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:6
+msgid "Date"
+msgstr "Datum"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:12
+msgid "Time"
+msgstr "Tyd"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:22
+#, fuzzy
+#| msgid "Time"
+msgid "Edit Time"
+msgstr "Tyd"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:55
+msgid ":"
+msgstr ":"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:76
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/event-editor/gcal-date-time-chooser.c:275
+#: src/gui/views/gcal-week-hour-bar.c:57
+msgid "AM"
+msgstr "VM"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:82
+#: src/gui/event-editor/gcal-date-time-chooser.c:210
+#: src/gui/views/gcal-week-hour-bar.c:57
+msgid "PM"
+msgstr "NM"
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:91
+#: src/gui/event-editor/gcal-date-time-chooser.blp:100
+msgid "Change Timezone"
+msgstr ""
+
+#: src/gui/event-editor/gcal-date-time-chooser.blp:109
+msgid "Edit time"
+msgstr ""
+
+#. Translators: "%1$s" is the timezone identifier (e.g. UTC,
+#. America/Sao_Paulo)
+#. * and "%2$s" is the timezone offset (e.g. UTC-3).
+#: src/gui/event-editor/gcal-date-time-chooser.c:144
+#, fuzzy, c-format
+#| msgid "to %1$s %2$s"
+msgid "%1$s (%2$s)"
+msgstr "tot %1$s %2$s"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:25
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Done"
+msgid "_Done"
+msgstr "Klaar"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:38
+msgid "This event is in a read-only calendar. It cannot be edited or deleted."
+msgstr ""
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:62
+msgid "Reminders"
+msgstr "Aanmanings"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.blp:75
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Delete Event"
+msgstr "Verwyder geleentheid"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:124
+#, fuzzy
+#| msgid "Save"
+msgid "_Save"
+msgstr "Stoor"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:155
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "New event"
+msgid "New Event"
+msgstr "Nuwe geleentheid"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:157
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "Event Details"
+msgstr "Redigeer besonderhede…"
+
+#: src/gui/event-editor/gcal-event-editor-dialog.c:159
+#, fuzzy
+#| msgid "Add Eve_nt"
+msgid "Edit Event"
+msgstr "_Voeg geleentheid by"
+
+#: src/gui/event-editor/gcal-notes-section.blp:40
+#: src/gui/event-editor/gcal-notes-section.blp:69
+msgid "Notes"
+msgstr "Notas"
+
+#: src/gui/event-editor/gcal-organizer-row.blp:5
+msgid "Organizer"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:15
+#, fuzzy
+#| msgid "Add reminder…"
+msgid "Add Reminder"
+msgstr "Voeg aanmanings by…"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:40
+#, fuzzy
+#| msgid "New Event Yesterday"
+msgid "Event start"
+msgstr "Nuwe geleentheid gister"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:45
+#, fuzzy
+#| msgid "5 minutes"
+msgid "5 Minutes"
+msgstr "5 minute"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:50
+#, fuzzy
+#| msgid "10 minutes"
+msgid "10 Minutes"
+msgstr "10 minute"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:55
+#, fuzzy
+#| msgid "5 minutes"
+msgid "15 Minutes"
+msgstr "5 minute"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:60
+#, fuzzy
+#| msgid "30 minutes"
+msgid "30 Minutes"
+msgstr "30 minute"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:65
+msgid "1 Hour"
+msgstr ""
+
+#: src/gui/event-editor/gcal-reminders-section.blp:70
+#, fuzzy
+#| msgid "All Day"
+msgid "1 Day"
+msgstr "Heeldag"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:75
+#, fuzzy
+#| msgid "All Day"
+msgid "2 Days"
+msgstr "Heeldag"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:80
+#, fuzzy
+#| msgid "All Day"
+msgid "3 Days"
+msgstr "Heeldag"
+
+#: src/gui/event-editor/gcal-reminders-section.blp:85
+#, fuzzy
+#| msgid "Week"
+msgid "1 Week"
+msgstr "Week"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:16
+#, fuzzy
+#| msgid "All Day"
+msgid "_All Day"
+msgstr "Heeldag"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:23
+#: src/gui/event-editor/gcal-schedule-section.blp:46
+#, fuzzy
+#| msgid "Until Date"
+msgid "Start Date"
+msgstr "Tot datum"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:29
+#: src/gui/event-editor/gcal-schedule-section.blp:53
+#, fuzzy
+#| msgid "Until Date"
+msgid "End Date"
+msgstr "Tot datum"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:37
+msgid "_Time Slot"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:47
+msgid "Start Time"
+msgstr ""
+
+#: src/gui/event-editor/gcal-schedule-section.blp:54
+#, fuzzy
+#| msgid "Time"
+msgid "End Time"
+msgstr "Tyd"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:67
+msgid "Repeat"
+msgstr "Herhaal"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:72
+msgid "No Repeat"
+msgstr "Geen herhaling"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:73
+msgid "Daily"
+msgstr "Daagliks"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:74
+msgid "Monday – Friday"
+msgstr "Maandag - Vrydag"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:75
+msgid "Weekly"
+msgstr "Weekliks"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:76
+msgid "Monthly"
+msgstr "Maandeliks"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:77
+msgid "Yearly"
+msgstr "Jaarliks"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:85
+#, fuzzy
+#| msgid "Repeat"
+msgid "End Repeat"
+msgstr "Herhaal"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:90
+msgid "Forever"
+msgstr "Permanent"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:91
+#: src/gui/event-editor/gcal-schedule-section.blp:101
+#, fuzzy
+#| msgid "No. of occurrences"
+msgid "Number of Occurrences"
+msgstr "Aantal voorvalle"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:92
+msgid "Until Date"
+msgstr "Tot datum"
+
+#: src/gui/event-editor/gcal-schedule-section.blp:115
+msgid "End Repeat Date"
+msgstr ""
+
+#: src/gui/event-editor/gcal-summary-section.blp:6
+#: src/gui/gcal-quick-add-popover.blp:44
+#: src/gui/importer/gcal-import-file-row.c:175
+msgid "Title"
+msgstr "Titel"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:5
+msgid "Select Timezone"
+msgstr ""
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:16
+#, fuzzy
+#| msgid "Location"
+msgid "Search Locations"
+msgstr "Ligging"
+
+#: src/gui/event-editor/gcal-time-zone-dialog.blp:29
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search for a Timezone"
 msgstr "Soek vir geleenthede"
 
-#: data/ui/window.ui:386
-msgid "_Synchronize"
-msgstr "_Sinchroniseer"
+#. Translators: "%1$s" is the city / region name, and
+#. * "%2$s" is the country name (already localized).
+#: src/gui/event-editor/gcal-time-zone-dialog.c:85
+#, fuzzy, c-format
+#| msgid "to %1$s %2$s"
+msgid "%1$s, %2$s"
+msgstr "tot %1$s %2$s"
 
-#: data/ui/window.ui:410
-msgid "_Keyboard Shortcuts"
-msgstr "_Sleutelbordkortpaaie"
+#: src/gui/gcal-application.c:58
+msgid "Quit Panchangam"
+msgstr "Sluit Panchangam af"
 
-#: data/ui/window.ui:419
-msgid "_About Calendar"
-msgstr "_Aangaande kalender"
-
-#: data/ui/year-view.ui:133
-msgid "No events"
-msgstr "Geen geleenthede"
-
-#: data/ui/year-view.ui:155
-msgid "Add Event…"
-msgstr "Voeg geleentheid by…"
-
-#: src/gcal-application.c:87
-msgid "Quit GNOME Calendar"
-msgstr "Sluit GNOME Kalender"
-
-#: src/gcal-application.c:92
+#: src/gui/gcal-application.c:63
 msgid "Display version number"
 msgstr "Wys weergawenommer"
 
-#: src/gcal-application.c:97
+#: src/gui/gcal-application.c:68
 msgid "Enable debug messages"
 msgstr "Aktiveer ontvoutingsboodskappe"
 
-#: src/gcal-application.c:102
+#: src/gui/gcal-application.c:73
 msgid "Open calendar on the passed date"
 msgstr "Maak kalender oop op die verlede datum"
 
-#: src/gcal-application.c:107
+#: src/gui/gcal-application.c:78
 msgid "Open calendar showing the passed event"
 msgstr "Maak kalender oop op die verlede gebeurtenis"
 
-#: src/gcal-application.c:603
+#: src/gui/gcal-application.c:144
 #, c-format
 msgid "Copyright © 2012–%d The Calendar authors"
 msgstr "Kopiereg © 2012–%d Die Kalender outeurs"
 
-#: src/gcal-application.c:654
+#: src/gui/gcal-application.c:239
 msgid "translator-credits"
 msgstr "Pieter Schoeman"
 
-#: src/gcal-edit-dialog.c:372
-msgid "Save"
-msgstr "Stoor"
+#: src/gui/gcal-application.c:244 src/gui/gcal-window.blp:391
+#, fuzzy
+#| msgid "_Weather"
+msgid "Weather"
+msgstr "_Weer"
 
-#: src/gcal-edit-dialog.c:539
-#, c-format
-msgid "%d minute before"
-msgid_plural "%d minutes before"
-msgstr[0] "%d minuut voor"
-msgstr[1] "%d minute voor"
+#: src/gui/gcal-calendar-navigation-button.blp:13
+msgid "_Choose Date"
+msgstr ""
 
-#: src/gcal-edit-dialog.c:547
-#, c-format
-msgid "%d hour before"
-msgid_plural "%d hours before"
-msgstr[0] "%d uur voor"
-msgstr[1] "%d ure voor"
+#: src/gui/gcal-calendar-navigation-button.blp:16
+msgid "Choose a Date"
+msgstr ""
 
-#: src/gcal-edit-dialog.c:555
-#, c-format
-msgid "%d day before"
-msgid_plural "%d days before"
-msgstr[0] "%d dag voor"
-msgstr[1] "%d dae voor"
+#. * Translators: %OB is the month name and %Y is the year.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-calendar-navigation-button.c:106
+msgid "%OB %Y"
+msgstr ""
 
-#: src/gcal-edit-dialog.c:563
-#, c-format
-msgid "%d week before"
-msgid_plural "%d weeks before"
-msgstr[0] "%d week voor"
-msgstr[1] "%d weke voor"
+#: src/gui/gcal-event-popover.blp:59
+msgid ""
+"<b>This event is part of a read-only calendar</b>\n"
+"    You cannot delete or change this event."
+msgstr ""
 
-#: src/gcal-edit-dialog.c:1505 src/gcal-quick-add-popover.c:682
-msgid "Unnamed event"
-msgstr "Naamlose geleentheid"
+#: src/gui/gcal-event-popover.blp:77 src/gui/gcal-event-popover.c:591
+msgid "Export Event"
+msgstr ""
 
-#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
-#: src/gcal-event-widget.c:424
-#, c-format
-msgid "At %s"
-msgstr "By %s"
+#: src/gui/gcal-event-popover.blp:104
+#, fuzzy
+#| msgid "No events"
+msgid "No event notes"
+msgstr "Geen geleenthede"
 
-#: src/gcal-quick-add-popover.c:119
-#, c-format
-msgid "%s (this calendar is read-only)"
-msgstr "%s (die kalender is lees-alleen)"
+#: src/gui/gcal-event-popover.blp:170
+#, fuzzy
+#| msgid "Location"
+msgid "Open Location"
+msgstr "Ligging"
 
-#: src/gcal-quick-add-popover.c:244
-msgid "from next Monday"
-msgstr "vanaf volgende Maandag"
-
-#: src/gcal-quick-add-popover.c:245
-msgid "from next Tuesday"
-msgstr "vanaf volgende Dinsdag"
-
-#: src/gcal-quick-add-popover.c:246
-msgid "from next Wednesday"
-msgstr "vanaf volgende Woensdag"
-
-#: src/gcal-quick-add-popover.c:247
-msgid "from next Thursday"
-msgstr "vanaf volgende Donderdag"
-
-#: src/gcal-quick-add-popover.c:248
-msgid "from next Friday"
-msgstr "vanaf volgende Vrydag"
-
-#: src/gcal-quick-add-popover.c:249
-msgid "from next Saturday"
-msgstr "vanaf volgende Saterdag"
-
-#: src/gcal-quick-add-popover.c:250
-msgid "from next Sunday"
-msgstr "vanaf volgende Sondag"
-
-#: src/gcal-quick-add-popover.c:255
-msgid "to next Monday"
-msgstr "tot volgende Maandag"
-
-#: src/gcal-quick-add-popover.c:256
-msgid "to next Tuesday"
-msgstr "tot volgende Dinsdag"
-
-#: src/gcal-quick-add-popover.c:257
-msgid "to next Wednesday"
-msgstr "tot volgende Woensdag"
-
-#: src/gcal-quick-add-popover.c:258
-msgid "to next Thursday"
-msgstr "tot volgende Donderdag"
-
-#: src/gcal-quick-add-popover.c:259
-msgid "to next Friday"
-msgstr "tot volgende Vrydag"
-
-#: src/gcal-quick-add-popover.c:260
-msgid "to next Saturday"
-msgstr "tot volgende Saterdag"
-
-#: src/gcal-quick-add-popover.c:261
-msgid "to next Sunday"
-msgstr "tot volgende Sondag"
-
-#: src/gcal-quick-add-popover.c:266
+#: src/gui/gcal-event-popover.c:125 src/gui/gcal-quick-add-popover.c:199
 msgid "January"
 msgstr "Januarie"
 
-#: src/gcal-quick-add-popover.c:267
+#: src/gui/gcal-event-popover.c:126 src/gui/gcal-quick-add-popover.c:200
 msgid "February"
 msgstr "Februarie"
 
-#: src/gcal-quick-add-popover.c:268
+#: src/gui/gcal-event-popover.c:127 src/gui/gcal-quick-add-popover.c:201
 msgid "March"
 msgstr "Maart"
 
-#: src/gcal-quick-add-popover.c:269
+#: src/gui/gcal-event-popover.c:128 src/gui/gcal-quick-add-popover.c:202
 msgid "April"
 msgstr "April"
 
-#: src/gcal-quick-add-popover.c:270
+#: src/gui/gcal-event-popover.c:129 src/gui/gcal-quick-add-popover.c:203
 msgid "May"
 msgstr "Mei"
 
-#: src/gcal-quick-add-popover.c:271
+#: src/gui/gcal-event-popover.c:130 src/gui/gcal-quick-add-popover.c:204
 msgid "June"
 msgstr "Junie"
 
-#: src/gcal-quick-add-popover.c:272
+#: src/gui/gcal-event-popover.c:131 src/gui/gcal-quick-add-popover.c:205
 msgid "July"
 msgstr "Julie"
 
-#: src/gcal-quick-add-popover.c:273
+#: src/gui/gcal-event-popover.c:132 src/gui/gcal-quick-add-popover.c:206
 msgid "August"
 msgstr "Augustus"
 
-#: src/gcal-quick-add-popover.c:274
+#: src/gui/gcal-event-popover.c:133 src/gui/gcal-quick-add-popover.c:207
 msgid "September"
 msgstr "September"
 
-#: src/gcal-quick-add-popover.c:275
+#: src/gui/gcal-event-popover.c:134 src/gui/gcal-quick-add-popover.c:208
 msgid "October"
 msgstr "Oktober"
 
-#: src/gcal-quick-add-popover.c:276
+#: src/gui/gcal-event-popover.c:135 src/gui/gcal-quick-add-popover.c:209
 msgid "November"
 msgstr "November"
 
-#: src/gcal-quick-add-popover.c:277
+#: src/gui/gcal-event-popover.c:136 src/gui/gcal-quick-add-popover.c:210
 msgid "December"
 msgstr "Desember"
 
-#: src/gcal-quick-add-popover.c:286
+#: src/gui/gcal-event-popover.c:161
+#, fuzzy, c-format
+#| msgid "Today"
+msgid "Today %s"
+msgstr "Vandag"
+
+#: src/gui/gcal-event-popover.c:165
+#, fuzzy, c-format
+#| msgid "to Tomorrow"
+msgid "Tomorrow %s"
+msgstr "tot More"
+
+#: src/gui/gcal-event-popover.c:169
+#, fuzzy, c-format
+#| msgid "to Yesterday"
+msgid "Yesterday %s"
+msgstr "tot Gister"
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, and %3$ is the hour. This format string results in dates
+#. * like "November 21, 22:00".
+#: src/gui/gcal-event-popover.c:178
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s %2$d, %3$s"
+msgstr "%1$s, %2$s – %3$s"
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$d is the year, and %4$s is the hour. This format string
+#. * results in dates like "November 21, 2020, 22:00".
+#: src/gui/gcal-event-popover.c:190
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s %2$d, %3$d, %4$s"
+msgstr "%1$s, %2$s – %3$s"
+
+#: src/gui/gcal-event-popover.c:202 src/gui/gcal-event-popover.c:316
+#: src/gui/views/gcal-agenda-view-day-row.c:77
+msgid "Today"
+msgstr "Vandag"
+
+#: src/gui/gcal-event-popover.c:206 src/gui/gcal-event-popover.c:320
+#: src/gui/gcal-window.c:286 src/gui/views/gcal-agenda-view-day-row.c:79
+#, fuzzy
+#| msgid "to Tomorrow"
+msgid "Tomorrow"
+msgstr "tot More"
+
+#: src/gui/gcal-event-popover.c:210 src/gui/gcal-event-popover.c:324
+#: src/gui/gcal-window.c:255 src/gui/views/gcal-agenda-view-day-row.c:81
+#, fuzzy
+#| msgid "to Yesterday"
+msgid "Yesterday"
+msgstr "tot Gister"
+
+#. * Translators: %1$s is a month name (e.g. November), and %2$d is
+#. * the day of month. This format string results in dates like
+#. * "November 21".
+#: src/gui/gcal-event-popover.c:219 src/gui/gcal-event-popover.c:333
+#, fuzzy, c-format
+#| msgid "to %1$s %2$s"
+msgid "%1$s %2$d"
+msgstr "tot %1$s %2$s"
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, and %3$d is the year. This format string results in dates
+#. * like "November 21, 2020".
+#: src/gui/gcal-event-popover.c:230 src/gui/gcal-event-popover.c:344
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s %2$d, %3$d"
+msgstr "%1$s, %2$s – %3$s"
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Today, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:264
+#, fuzzy, c-format
+#| msgid "to %1$s %2$s"
+msgid "Today, %1$s – %2$s"
+msgstr "tot %1$s %2$s"
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:272
+#, fuzzy, c-format
+#| msgid "from %1$s %2$s"
+msgid "Tomorrow, %1$s – %2$s"
+msgstr "vanaf %1$s %2$s"
+
+#. * Translators: %1$s is the start hour, and %2$s is the end hour, for
+#. * example: "Tomorrow, 19:00 – 22:00"
+#: src/gui/gcal-event-popover.c:280
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "Yesterday, %1$s – %2$s"
+msgstr "%1$s, %2$s – %3$s"
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$s is the start hour, and %4$s is the end hour. This
+#. * format string results in dates like "November 21, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:289
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s %2$d, %3$s – %4$s"
+msgstr "%1$s, %2$s – %3$s"
+
+#. * Translators: %1$s is a month name (e.g. November), %2$d is the day
+#. * of month, %3$d is the year, %4$s is the start hour, and %5$s is the
+#. * end hour. This format string results in dates like:
+#. *
+#. * "November 21, 2021, 19:00 – 22:00".
+#: src/gui/gcal-event-popover.c:304
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s %2$d, %3$d, %4$s – %5$s"
+msgstr "%1$s, %2$s – %3$s"
+
+#: src/gui/gcal-event-popover.c:369
+msgid "View Additional Details"
+msgstr ""
+
+#: src/gui/gcal-event-popover.c:374
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "Edit Additional Details"
+msgstr "Redigeer besonderhede…"
+
+#. Translators: %s is the meeting service name for the event (e.g. "Google
+#. Meet")
+#: src/gui/gcal-event-widget.c:384
+#, c-format
+msgid ""
+"\n"
+"\n"
+"On %s"
+msgstr ""
+
+#. Translators: %s is a URL informed as the location of the event
+#. Translators: %s is the location of the event (e.g. "Downtown, 3rd Avenue")
+#: src/gui/gcal-event-widget.c:398 src/gui/gcal-event-widget.c:404
+#, fuzzy, c-format
+#| msgid "At %s"
+msgid ""
+"\n"
+"\n"
+"At %s"
+msgstr "By %s"
+
+#. * Translators: %a is the abbreviated day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/gcal-event-widget.c:465
+#, fuzzy
+#| msgid "%B %d"
+msgid "%a %B %d"
+msgstr "%B %d"
+
+#: src/gui/gcal-meeting-row.blp:34
+msgid "_Join"
+msgstr ""
+
+#: src/gui/gcal-meeting-row.c:75
+msgid "Unknown Service"
+msgstr ""
+
+#: src/gui/gcal-quick-add-popover.blp:85
+#, fuzzy
+#| msgid "Edit Details…"
+msgid "_Edit Details"
+msgstr "Redigeer besonderhede…"
+
+#: src/gui/gcal-quick-add-popover.blp:97
+#, fuzzy
+#| msgid "Delete Event"
+msgid "_Save Event"
+msgstr "Verwyder geleentheid"
+
+#: src/gui/gcal-quick-add-popover.c:177
+msgid "from next Monday"
+msgstr "vanaf volgende Maandag"
+
+#: src/gui/gcal-quick-add-popover.c:178
+msgid "from next Tuesday"
+msgstr "vanaf volgende Dinsdag"
+
+#: src/gui/gcal-quick-add-popover.c:179
+msgid "from next Wednesday"
+msgstr "vanaf volgende Woensdag"
+
+#: src/gui/gcal-quick-add-popover.c:180
+msgid "from next Thursday"
+msgstr "vanaf volgende Donderdag"
+
+#: src/gui/gcal-quick-add-popover.c:181
+msgid "from next Friday"
+msgstr "vanaf volgende Vrydag"
+
+#: src/gui/gcal-quick-add-popover.c:182
+msgid "from next Saturday"
+msgstr "vanaf volgende Saterdag"
+
+#: src/gui/gcal-quick-add-popover.c:183
+msgid "from next Sunday"
+msgstr "vanaf volgende Sondag"
+
+#: src/gui/gcal-quick-add-popover.c:188
+msgid "to next Monday"
+msgstr "tot volgende Maandag"
+
+#: src/gui/gcal-quick-add-popover.c:189
+msgid "to next Tuesday"
+msgstr "tot volgende Dinsdag"
+
+#: src/gui/gcal-quick-add-popover.c:190
+msgid "to next Wednesday"
+msgstr "tot volgende Woensdag"
+
+#: src/gui/gcal-quick-add-popover.c:191
+msgid "to next Thursday"
+msgstr "tot volgende Donderdag"
+
+#: src/gui/gcal-quick-add-popover.c:192
+msgid "to next Friday"
+msgstr "tot volgende Vrydag"
+
+#: src/gui/gcal-quick-add-popover.c:193
+msgid "to next Saturday"
+msgstr "tot volgende Saterdag"
+
+#: src/gui/gcal-quick-add-popover.c:194
+msgid "to next Sunday"
+msgstr "tot volgende Sondag"
+
+#: src/gui/gcal-quick-add-popover.c:218
 #, c-format
 msgid "from Today"
 msgstr "vanaf Vandag"
 
-#: src/gcal-quick-add-popover.c:290
+#: src/gui/gcal-quick-add-popover.c:222
 #, c-format
 msgid "from Tomorrow"
 msgstr "vanaf More"
 
-#: src/gcal-quick-add-popover.c:294
+#: src/gui/gcal-quick-add-popover.c:226
 #, c-format
 msgid "from Yesterday"
 msgstr "vanaf Gister"
@@ -751,23 +1334,22 @@ msgstr "vanaf Gister"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gcal-quick-add-popover.c:312
+#: src/gui/gcal-quick-add-popover.c:244
 #, c-format
 msgid "from %1$s %2$s"
 msgstr "vanaf %1$s %2$s"
 
-#: src/gcal-quick-add-popover.c:323
+#: src/gui/gcal-quick-add-popover.c:253
 #, c-format
 msgid "to Today"
 msgstr "tot Vandag"
 
-#: src/gcal-quick-add-popover.c:327
+#: src/gui/gcal-quick-add-popover.c:257
 #, c-format
 msgid "to Tomorrow"
 msgstr "tot More"
 
-#: src/gcal-quick-add-popover.c:331
+#: src/gui/gcal-quick-add-popover.c:261
 #, c-format
 msgid "to Yesterday"
 msgstr "tot Gister"
@@ -775,183 +1357,543 @@ msgstr "tot Gister"
 #. Translators:
 #. * this is the format string for representing a date consisting of a month
 #. * name and a date of month.
-#.
-#: src/gcal-quick-add-popover.c:349
+#: src/gui/gcal-quick-add-popover.c:279
 #, c-format
 msgid "to %1$s %2$s"
 msgstr "tot %1$s %2$s"
 
-#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end date (e.g. "to Tomorrow")
-#: src/gcal-quick-add-popover.c:356
+#. Translators: %1$s is the start date (e.g. "from Today") and %2$s is the end
+#. date (e.g. "to Tomorrow")
+#: src/gui/gcal-quick-add-popover.c:285
 #, c-format
 msgid "New Event %1$s %2$s"
 msgstr "Nuwe geleentheid %1$s %2$s"
 
-#: src/gcal-quick-add-popover.c:373
+#: src/gui/gcal-quick-add-popover.c:302
 #, c-format
 msgid "New Event Today"
 msgstr "Nuwe geleentheid vandag"
 
-#: src/gcal-quick-add-popover.c:377
+#: src/gui/gcal-quick-add-popover.c:306
 #, c-format
 msgid "New Event Tomorrow"
 msgstr "Nuwe geleentheid more"
 
-#: src/gcal-quick-add-popover.c:381
+#: src/gui/gcal-quick-add-popover.c:310
 #, c-format
 msgid "New Event Yesterday"
 msgstr "Nuwe geleentheid gister"
 
-#: src/gcal-quick-add-popover.c:387
+#: src/gui/gcal-quick-add-popover.c:316
 msgid "New Event next Monday"
 msgstr "Nuwe geleentheid volgende Maandag"
 
-#: src/gcal-quick-add-popover.c:388
+#: src/gui/gcal-quick-add-popover.c:317
 msgid "New Event next Tuesday"
 msgstr "Nuwe geleentheid volgende Dinsdag"
 
-#: src/gcal-quick-add-popover.c:389
+#: src/gui/gcal-quick-add-popover.c:318
 msgid "New Event next Wednesday"
 msgstr "Nuwe geleentheid volgende Woensdag"
 
-#: src/gcal-quick-add-popover.c:390
+#: src/gui/gcal-quick-add-popover.c:319
 msgid "New Event next Thursday"
 msgstr "Nuwe geleentheid volgende Donderdag"
 
-#: src/gcal-quick-add-popover.c:391
+#: src/gui/gcal-quick-add-popover.c:320
 msgid "New Event next Friday"
 msgstr "Nuwe geleentheid volgende Vrydag"
 
-#: src/gcal-quick-add-popover.c:392
+#: src/gui/gcal-quick-add-popover.c:321
 msgid "New Event next Saturday"
 msgstr "Nuwe geleentheid volgende Saterdag"
 
-#: src/gcal-quick-add-popover.c:393
+#: src/gui/gcal-quick-add-popover.c:322
 msgid "New Event next Sunday"
 msgstr "Nuwe geleentheid volgende Sondag"
 
 #. Translators: %d is the numeric day of month
-#: src/gcal-quick-add-popover.c:405
+#: src/gui/gcal-quick-add-popover.c:334
 #, c-format
 msgid "New Event on January %d"
 msgstr "Nuwe geleentheid op %d Januarie"
 
-#: src/gcal-quick-add-popover.c:406
+#: src/gui/gcal-quick-add-popover.c:335
 #, c-format
 msgid "New Event on February %d"
 msgstr "Nuwe geleentheid op %d Februarie"
 
-#: src/gcal-quick-add-popover.c:407
+#: src/gui/gcal-quick-add-popover.c:336
 #, c-format
 msgid "New Event on March %d"
 msgstr "Nuwe geleentheid op %d Maart"
 
-#: src/gcal-quick-add-popover.c:408
+#: src/gui/gcal-quick-add-popover.c:337
 #, c-format
 msgid "New Event on April %d"
 msgstr "Nuwe geleentheid op %d April"
 
-#: src/gcal-quick-add-popover.c:409
+#: src/gui/gcal-quick-add-popover.c:338
 #, c-format
 msgid "New Event on May %d"
 msgstr "Nuwe geleentheid op %d Mei"
 
-#: src/gcal-quick-add-popover.c:410
+#: src/gui/gcal-quick-add-popover.c:339
 #, c-format
 msgid "New Event on June %d"
 msgstr "Nuwe geleentheid op %d Junie"
 
-#: src/gcal-quick-add-popover.c:411
+#: src/gui/gcal-quick-add-popover.c:340
 #, c-format
 msgid "New Event on July %d"
 msgstr "Nuwe geleentheid op %d Julie"
 
-#: src/gcal-quick-add-popover.c:412
+#: src/gui/gcal-quick-add-popover.c:341
 #, c-format
 msgid "New Event on August %d"
 msgstr "Nuwe geleentheid op %d Augustus"
 
-#: src/gcal-quick-add-popover.c:413
+#: src/gui/gcal-quick-add-popover.c:342
 #, c-format
 msgid "New Event on September %d"
 msgstr "Nuwe geleentheid op %d September"
 
-#: src/gcal-quick-add-popover.c:414
+#: src/gui/gcal-quick-add-popover.c:343
 #, c-format
 msgid "New Event on October %d"
 msgstr "Nuwe geleentheid op %d Oktober"
 
-#: src/gcal-quick-add-popover.c:415
+#: src/gui/gcal-quick-add-popover.c:344
 #, c-format
 msgid "New Event on November %d"
 msgstr "Nuwe geleentheid op %d November"
 
-#: src/gcal-quick-add-popover.c:416
+#: src/gui/gcal-quick-add-popover.c:345
 #, c-format
 msgid "New Event on December %d"
 msgstr "Nuwe geleentheid op %d Desember"
 
-#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is the end hour
-#: src/gcal-quick-add-popover.c:464
-#, c-format
-msgid "%1$s, %2$s – %3$s"
+#. Translators: %1$s is the event name, %2$s is the start hour, and %3$s is
+#. the end hour.
+#. * To avoid spurious line wrapping, use non-breaking space characters around
+#. the en dash.
+#: src/gui/gcal-quick-add-popover.c:415
+#, fuzzy, c-format
+#| msgid "%1$s, %2$s – %3$s"
+msgid "%1$s, %2$s – %3$s"
 msgstr "%1$s, %2$s – %3$s"
 
-#: src/gcal-search-popover.c:303
-msgid "All day"
-msgstr "Heeldag"
+#: src/gui/gcal-search-button.blp:26
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search Events"
+msgstr "Soek vir geleenthede"
 
-#: src/gcal-search-popover.c:563
-msgid "Use the entry above to search for events."
-msgstr "Gebruik die inskrywingsvorm bo en soek vir gebeurtenisse."
+#: src/gui/gcal-search-button.blp:44
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search events"
+msgstr "Soek vir geleenthede"
 
-#. Dialog
-#: src/gcal-source-dialog.c:1159
-msgid "Select a calendar file"
-msgstr "Kies 'n kalender lêer"
+#: src/gui/gcal-search-button.c:169
+msgid "No results found"
+msgstr "Geen resultate gevind nie"
 
-#: src/gcal-source-dialog.c:1163
-msgid "Open"
-msgstr "Open"
+#: src/gui/gcal-search-button.c:169
+#, fuzzy, c-format
+#| msgid "No results found"
+msgid "One result found"
+msgid_plural "%u results found"
+msgstr[0] "Geen resultate gevind nie"
+msgstr[1] "Geen resultate gevind nie"
 
-#: src/gcal-source-dialog.c:1170
-msgid "Calendar files"
+#: src/gui/gcal-sync-indicator.blp:20
+#, fuzzy
+#| msgid "Remove Calendar"
+msgctxt "tooltip"
+msgid "Synchronizing Remote Calendars"
+msgstr "Verwyder kalender"
+
+#: src/gui/gcal-weather-settings.blp:17
+msgid "Show Weather"
+msgstr "Vertoon weer"
+
+#: src/gui/gcal-weather-settings.blp:31
+msgid "Automatic Location"
+msgstr "Outomatiese ligging"
+
+#: src/gui/gcal-weather-settings.blp:40
+#, fuzzy
+#| msgid "Search for events"
+msgid "Search locations"
+msgstr "Soek vir geleenthede"
+
+#: src/gui/gcal-window.blp:126
+msgid "Drop Event Files to Import"
+msgstr ""
+
+#: src/gui/gcal-window.blp:178
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/gcal-window.blp:203
+msgid "Main Menu"
+msgstr ""
+
+#: src/gui/gcal-window.blp:209
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Search"
+msgctxt "tooltip"
+msgid "Search"
+msgstr "Soek"
+
+#: src/gui/gcal-window.blp:224
+#, fuzzy
+#| msgid "Month"
+msgid "_Month"
+msgstr "Maand"
+
+#: src/gui/gcal-window.blp:238
+#, fuzzy
+#| msgid "Week"
+msgid "_Week"
+msgstr "Week"
+
+#: src/gui/gcal-window.blp:251
+msgid "_Agenda"
+msgstr ""
+
+#: src/gui/gcal-window.blp:286
+#, fuzzy
+#| msgid "Today"
+msgid "_Today"
+msgstr "Vandag"
+
+#: src/gui/gcal-window.blp:290
+#, fuzzy
+#| msgid "to Today"
+msgid "Go to Today"
+msgstr "tot Vandag"
+
+#: src/gui/gcal-window.blp:306
+#, fuzzy
+#| msgid "Add Eve_nt"
+msgctxt "tooltip"
+msgid "Add Event"
+msgstr "_Voeg geleentheid by"
+
+#: src/gui/gcal-window.blp:312
+#, fuzzy
+#| msgid "Manage your calendars"
+msgid "Manage Calendars"
+msgstr "Bestuur jou kalenders"
+
+#: src/gui/gcal-window.blp:374
+#, fuzzy
+#| msgid "_Synchronize"
+msgid "_Synchronize Calendars"
+msgstr "_Sinchroniseer"
+
+#: src/gui/gcal-window.blp:381
+msgid "_Date & Time Settings…"
+msgstr ""
+
+#: src/gui/gcal-window.blp:386
+#, fuzzy
+#| msgid "Online Accounts"
+msgid "_Online Accounts…"
+msgstr "Aanlynrekeninge"
+
+#: src/gui/gcal-window.blp:401
+msgid "_Keyboard Shortcuts"
+msgstr "_Sleutelbordkortpaaie"
+
+#: src/gui/gcal-window.blp:406
+msgid "_About Panchangam"
+msgstr "_Oor Panchangam"
+
+#: src/gui/gcal-window.c:251
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgid "Previous Week"
+msgstr "Vorige oorsig"
+
+#: src/gui/gcal-window.c:282
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgid "Next Week"
+msgstr "Volgende oorsig"
+
+#: src/gui/gcal-window.c:408
+msgid "Week"
+msgstr "Week"
+
+#: src/gui/gcal-window.c:414
+msgid "Agenda"
+msgstr ""
+
+#: src/gui/gcal-window.c:1063
+msgid "Another event deleted"
+msgstr "Nog 'n geleentheid veryder"
+
+#: src/gui/gcal-window.c:1063
+msgid "Event deleted"
+msgstr "Geleentheid verwyder"
+
+#: src/gui/gcal-window.c:1128
+msgid "Could not import some files: Not ICS files"
+msgstr ""
+
+#: src/gui/gcal-window.c:1133
+#, c-format
+msgid "Could not import “%s”: Not an ICS file"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:5
+#, fuzzy
+#| msgid "From File…"
+msgid "Import Files…"
+msgstr "Vanaf lêer...…"
+
+#: src/gui/importer/gcal-import-dialog.blp:25
+msgid "_Import"
+msgstr ""
+
+#: src/gui/importer/gcal-import-dialog.blp:51
+#, fuzzy
+#| msgid "Calendar"
+msgid "C_alendar"
+msgstr "Kalender"
+
+#: src/gui/importer/gcal-import-dialog.c:328
+#, c-format
+msgid "Import %d event"
+msgid_plural "Import %d events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/importer/gcal-import-file-row.c:177
+msgid "Starts"
+msgstr ""
+
+#: src/gui/importer/gcal-import-file-row.c:178
+msgid "Ends"
+msgstr ""
+
+#: src/gui/importer/gcal-import-file-row.c:179
+msgid "Description"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:34
+msgid "No error"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:37
+msgid "Bad argument to function"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:41
+msgid "Failed to allocate a new object in memory"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:44
+msgid "File is malformed, invalid, or corrupted"
+msgstr ""
+
+#: src/gui/importer/gcal-importer.c:47
+#, fuzzy
+#| msgid "Click to select the calendar"
+msgid "Failed to parse the calendar contents"
+msgstr "Klik om die kalender te kies"
+
+#: src/gui/importer/gcal-importer.c:50
+#, fuzzy
+#| msgid "Calendar files"
+msgid "Failed to read file"
 msgstr "Kalender lêers"
 
-#. update the source properties
-#: src/gcal-source-dialog.c:1204
-msgid "Unnamed Calendar"
-msgstr "Naamlose kalender"
+#: src/gui/importer/gcal-importer.c:57
+msgid "Internal error"
+msgstr ""
 
-#. Update notification label
-#: src/gcal-source-dialog.c:1811
+#: src/gui/importer/gcal-importer.c:112
+#, fuzzy
+#| msgid "Select a calendar file"
+msgid "File is not an iCalendar (.ics) file"
+msgstr "Kies 'n kalender lêer"
+
+#: src/gui/shortcuts-dialog.blp:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Algemeen"
+
+#: src/gui/shortcuts-dialog.blp:14
+msgctxt "shortcut window"
+msgid "Open Main Menu"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:19
+msgctxt "shortcut window"
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:24
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "New event"
+msgctxt "shortcut window"
+msgid "New Event"
+msgstr "Nuwe geleentheid"
+
+#: src/gui/shortcuts-dialog.blp:29
+#, fuzzy
+#| msgid "Manage your calendars"
+msgctxt "shortcut window"
+msgid "Manage Calendars"
+msgstr "Bestuur jou kalenders"
+
+#: src/gui/shortcuts-dialog.blp:34
+#, fuzzy
+#| msgid "_Synchronize"
+msgctxt "shortcut window"
+msgid "Synchronize Calendars"
+msgstr "_Sinchroniseer"
+
+#: src/gui/shortcuts-dialog.blp:39
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Close window"
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr "Sluit die venster"
+
+#: src/gui/shortcuts-dialog.blp:44
+msgctxt "shortcut window"
+msgid "Search"
+msgstr "Soek"
+
+#: src/gui/shortcuts-dialog.blp:49
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Show help"
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Wys hulp"
+
+#: src/gui/shortcuts-dialog.blp:54
+msgctxt "shortcut window"
+msgid "Shortcuts"
+msgstr "Kortpaaie"
+
+#: src/gui/shortcuts-dialog.blp:60
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr "Navigasie"
+
+#: src/gui/shortcuts-dialog.blp:63
+msgctxt "shortcut window"
+msgid "Go Back"
+msgstr ""
+
+#: src/gui/shortcuts-dialog.blp:68
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Go forward"
+msgctxt "shortcut window"
+msgid "Go Forward"
+msgstr "Gaan vorentoe"
+
+#: src/gui/shortcuts-dialog.blp:73
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Show today"
+msgctxt "shortcut window"
+msgid "Show Today"
+msgstr "Wys vandag"
+
+#: src/gui/shortcuts-dialog.blp:78
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Next view"
+msgctxt "shortcut window"
+msgid "Next View"
+msgstr "Volgende oorsig"
+
+#: src/gui/shortcuts-dialog.blp:83
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Previous view"
+msgctxt "shortcut window"
+msgid "Previous View"
+msgstr "Vorige oorsig"
+
+#: src/gui/shortcuts-dialog.blp:89
+msgctxt "shortcut window"
+msgid "View"
+msgstr "Oorsig"
+
+#: src/gui/shortcuts-dialog.blp:92
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Month view"
+msgctxt "shortcut window"
+msgid "Month View"
+msgstr "Maand oorsig"
+
+#: src/gui/shortcuts-dialog.blp:97
+#, fuzzy
+#| msgid "Week view"
+msgctxt "shortcut window"
+msgid "Week View"
+msgstr "Week oorsig"
+
+#: src/gui/views/gcal-agenda-view-day-row.blp:25
+msgid "No events"
+msgstr "Geen geleenthede"
+
+#. * Translators: %A is the full day name, %B is the month name
+#. * and %d is the day of the month as a number between 0 and 31.
+#. * More formats can be found on the doc:
+#. * https://docs.gtk.org/glib/method.DateTime.format.html
+#: src/gui/views/gcal-agenda-view-day-row.c:89
+#, fuzzy
+#| msgid "%B %d"
+msgid "%A %B %d"
+msgstr "%B %d"
+
+#: src/gui/views/gcal-month-cell.blp:75
+#, fuzzy
+#| msgid "_All events"
+msgid "All Events"
+msgstr "_Alle geleenthede"
+
+#: src/gui/views/gcal-month-popover.blp:58
+msgid "New Event…"
+msgstr "Nuwe geleentheid…"
+
+#: src/gui/views/gcal-week-header.c:473
 #, c-format
-msgid "Calendar <b>%s</b> removed"
-msgstr "Kalender <b>%s</b> verwyder"
+msgid "Other event"
+msgid_plural "Other %d events"
+msgstr[0] "Ander geleentheid"
+msgstr[1] "Ander %d geleenthede"
 
-#: src/gcal-source-dialog.c:1860 src/gcal-source-dialog.c:1916
-msgid "Off"
-msgstr "Af"
+#: src/gui/views/gcal-week-view.c:235
+msgid "Hide Additional Events"
+msgstr ""
 
-#: src/gcal-source-dialog.c:1860 src/gcal-source-dialog.c:1916
-msgid "On"
-msgstr "Aan"
+#: src/gui/views/gcal-week-view.c:237
+msgid "Show Additional Events"
+msgstr ""
 
-#: src/gcal-source-dialog.c:1915
-msgid "Expired"
-msgstr "Verval"
+#: src/utils/gcal-utils.c:1318
+msgid "Modify Multiple Events?"
+msgstr ""
 
-#: src/gcal-time-selector.c:83
-#, c-format
-msgid "%s AM"
-msgstr "%s VM"
-
-#: src/gcal-time-selector.c:85
-#, c-format
-msgid "%s PM"
-msgstr "%s NM"
-
-#: src/gcal-utils.c:1120
+#: src/utils/gcal-utils.c:1319
 msgid ""
 "The event you are trying to modify is recurring. The changes you have "
 "selected should be applied to:"
@@ -959,59 +1901,247 @@ msgstr ""
 "Die geleentheid wat u besig is om te redigeer herhaal. Die veranderinge wat "
 "u gekies het sal toegepas word aan:"
 
-#: src/gcal-utils.c:1123
-msgid "_Cancel"
-msgstr "_Kanselleer"
-
-#: src/gcal-utils.c:1125
+#: src/utils/gcal-utils.c:1323
 msgid "_Only This Event"
 msgstr "_Slegs die geleentheid"
 
-#: src/gcal-utils.c:1132
-msgid "_Subsequent events"
+#: src/utils/gcal-utils.c:1329
+#, fuzzy
+#| msgid "_Subsequent events"
+msgid "_Subsequent Events"
 msgstr "_Daaropvolgende geleenthede"
 
-#: src/gcal-utils.c:1134
-msgid "_All events"
+#: src/utils/gcal-utils.c:1332
+#, fuzzy
+#| msgid "_All events"
+msgid "_All Events"
 msgstr "_Alle geleenthede"
 
-#: src/gcal-window.c:1028
-msgid "Another event deleted"
-msgstr "Nog 'n geleentheid veryder"
+#. Conferencing
+#: src/utils/gcal-utils.c:1435
+msgid "BlueJeans"
+msgstr ""
 
-#: src/gcal-window.c:1032
-msgid "Event deleted"
-msgstr "Geleentheid verwyder"
+#: src/utils/gcal-utils.c:1436 src/utils/gcal-utils.c:1437
+msgid "BigBlueButton"
+msgstr ""
 
-#: src/views/gcal-week-grid.c:752 src/views/gcal-week-view.c:275
-msgid "00 AM"
-msgstr "00 VM"
+#: src/utils/gcal-utils.c:1438
+#, fuzzy
+#| msgid "Google"
+msgid "Google Meet"
+msgstr "Google"
 
-#: src/views/gcal-week-header.c:400
+#: src/utils/gcal-utils.c:1439 src/utils/gcal-utils.c:1440
+msgid "Jitsi"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1441
+msgid "Uber Conference"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1442
+msgid "GNOME Meet"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1443
+#, fuzzy
+#| msgid "Microsoft Exchange"
+msgid "Microsoft Teams"
+msgstr "Microsoft Exchange"
+
+#: src/utils/gcal-utils.c:1444
+msgid "Whereby"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1445
+msgid "Webex"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1446
+msgid "Zoom"
+msgstr ""
+
+#. Map
+#: src/utils/gcal-utils.c:1449
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "View"
+msgid "View Map"
+msgstr "Oorsig"
+
+#: src/utils/gcal-utils.c:1450
+msgid "OpenStreetMap"
+msgstr ""
+
+#: src/utils/gcal-utils.c:1451 src/utils/gcal-utils.c:1452
+#, fuzzy
+#| msgid "Google"
+msgid "Google Maps"
+msgstr "Google"
+
+#: src/utils/gcal-utils.c:1453
+msgid "Bing Maps"
+msgstr ""
+
+#~ msgid "Calendar for GNOME"
+#~ msgstr "Kalender vir GNOME"
+
+#~ msgid ""
+#~ "GNOME Calendar is a simple and beautiful calendar application designed to "
+#~ "perfectly fit the GNOME desktop. By reusing the components which the GNOME "
+#~ "desktop is built on, Calendar nicely integrates with the GNOME ecosystem."
+#~ msgstr ""
+#~ "GNOME Kalender is 'n eenvoudige en elegante kalender toepassing ontwerp om "
+#~ "met GNOME te integreer. Deur komponente waarop GNOME gebou is te hergebruik,"
+#~ " pas dit mooi in die GNOME ekosisteem in."
+
+#~ msgid ""
+#~ "We aim to find the perfect balance between nicely crafted features and user-"
+#~ "centred usability. No excess, nothing missing. You’ll feel comfortable using"
+#~ " Calendar, like you’ve been using it for ages!"
+#~ msgstr ""
+#~ "Ons streef daarna om die perfekte balans te kry tussen goed ontwikkelde "
+#~ "funksies en bruikbaarheid. Nie te veel of te min nie. U sal gemaklik voel om"
+#~ " Kalender te gebruik, asof u dit al 'n ewigheid gebruik!"
+
+#~ msgid "Calendar management"
+#~ msgstr "Kalender bestuur"
+
+#~ msgid "org.gnome.Calendar"
+#~ msgstr "org.gnome.Calendar"
+
+#~ msgid "Calendar;Event;Reminder;"
+#~ msgstr "kalender;geleentheid;aanmanings;"
+
+#~ msgid "Window position"
+#~ msgstr "Vensterposisie"
+
+#~ msgid "Window position (x and y)."
+#~ msgstr "Vensterposisie (x en y)"
+
+#~ msgid "Follow system night light"
+#~ msgstr "Volg stelsel naglig"
+
+#~ msgid "Use GNOME night light setting to activate night-mode."
+#~ msgstr "Gebruik GNOME-naglig om nagmodus te aktiveer."
+
+#~ msgid "Toggles the sound of the alarm"
+#~ msgstr "Verander die klank van die alarm"
+
+#~ msgid "Cancel"
+#~ msgstr "Kanselleer"
+
+#~ msgid "1 hour"
+#~ msgstr "1 uur"
+
+#~ msgid "1 day"
+#~ msgstr "1 dag"
+
+#~ msgid "2 days"
+#~ msgstr "2 dae"
+
+#~ msgid "3 days"
+#~ msgstr "3 dae"
+
+#~ msgid "1 week"
+#~ msgstr "1 week"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Go back"
+#~ msgstr "Gaan terug"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Week view"
+#~ msgstr "Week oorsig"
+
+#~ msgid "From Web…"
+#~ msgstr "Vanaf die web…"
+
+#~ msgid "Add"
+#~ msgstr "Voeg by"
+
+#~ msgid "Try a different search"
+#~ msgstr "Probeer 'n ander soektog"
+
+#~ msgid "Click to set up"
+#~ msgstr "Klik om op te stel"
+
+#~ msgid "Nextcloud"
+#~ msgstr "Nextcloud"
+
+#~ msgid "Overview"
+#~ msgstr "Oorsig"
+
+#~ msgid "Add new events to this calendar by default"
+#~ msgstr "Voeg nuwe gebeurtenisse per verstek by die kalender by"
+
+#~ msgid "Settings"
+#~ msgstr "Instellings"
+
+#~ msgid "Calendar Address"
+#~ msgstr "Kalender adres"
+
+#~ msgid "00:00"
+#~ msgstr "00:00"
+
+#~ msgctxt "tooltip"
+#~ msgid "Search for events"
+#~ msgstr "Soek vir geleenthede"
+
+#~ msgid "Add Event…"
+#~ msgstr "Voeg geleentheid by…"
+
+#~ msgid "Quit GNOME Calendar"
+#~ msgstr "Sluit GNOME Kalender"
+
 #, c-format
-msgid "Other event"
-msgid_plural "Other %d events"
-msgstr[0] "Ander geleentheid"
-msgstr[1] "Ander %d geleenthede"
+#~ msgid "%d week before"
+#~ msgid_plural "%d weeks before"
+#~ msgstr[0] "%d week voor"
+#~ msgstr[1] "%d weke voor"
 
-#: src/views/gcal-week-header.c:936
+#~ msgid "Unnamed event"
+#~ msgstr "Naamlose geleentheid"
+
+#~ msgid "All day"
+#~ msgstr "Heeldag"
+
+#~ msgid "Use the entry above to search for events."
+#~ msgstr "Gebruik die inskrywingsvorm bo en soek vir gebeurtenisse."
+
+#~ msgid "Open"
+#~ msgstr "Open"
+
+#~ msgid "Unnamed Calendar"
+#~ msgstr "Naamlose kalender"
+
+#~ msgid "Off"
+#~ msgstr "Af"
+
+#~ msgid "On"
+#~ msgstr "Aan"
+
+#~ msgid "Expired"
+#~ msgstr "Verval"
+
 #, c-format
-msgid "week %d"
-msgstr "week %d"
+#~ msgid "%s AM"
+#~ msgstr "%s VM"
 
-#. Translators: This is a date format in the sidebar of the year
-#. * view when the selection starts at the specified day and the
-#. * end is unspecified.
-#: src/views/gcal-year-view.c:290
-msgid "%B %d…"
-msgstr "%B %d…"
+#, c-format
+#~ msgid "%s PM"
+#~ msgstr "%s NM"
 
-#. Translators: This is a date format in the sidebar of the year
-#. * view when there is only one specified day selected.
-#. Translators: This is a date format in the sidebar of the year view.
-#: src/views/gcal-year-view.c:296 src/views/gcal-year-view.c:519
-msgid "%B %d"
-msgstr "%B %d"
+#~ msgid "00 AM"
+#~ msgstr "00 VM"
+
+#, c-format
+#~ msgid "week %d"
+#~ msgstr "week %d"
+
+#~ msgid "%B %d…"
+#~ msgstr "%B %d…"
 
 #~ msgid "Add Eve_nt…"
 #~ msgstr "Voeg _geleentheid by…"
@@ -1025,9 +2155,6 @@ msgstr "%B %d"
 #~ msgid "_Quit"
 #~ msgstr "_Sluit af"
 
-#~ msgid "Add Eve_nt"
-#~ msgstr "_Voeg geleentheid by"
-
 #~ msgid "ownCloud"
 #~ msgstr "ownCloud"
 
@@ -1036,21 +2163,3 @@ msgstr "%B %d"
 
 #~ msgid "Other events"
 #~ msgstr "Ander geleenthede"
-
-#: data/org.mint.calendar.ce.desktop.in.in src/appdata/org.mint.calendar.ce.metainfo.xml.in.in
-msgid "Panchangam"
-msgstr "Panchangam"
-
-#, fuzzy
-#: src/gui/gcal-window.blp
-msgid "_About Panchangam"
-msgstr "_Aangaande Panchangam"
-
-#, fuzzy
-#: src/gui/gcal-application.c
-msgid "Quit Panchangam"
-msgstr "Sluit Panchangam"
-
-#: data/org.mint.calendar.ce.desktop.in.in
-msgid "Calendar;Event;Reminder;Mint;"
-msgstr "kalender;geleentheid;aanmanings;Mint;"
