@@ -1,0 +1,76 @@
+name: Translation catalogue synchronization
+
+on:
+  push:
+    branches: [edit-2]
+    paths:
+      - 'po/sync-catalogues.py'
+      - 'po/branding-translations.json'
+      - '.github/workflows/translation-sync.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synchronize:
+    # The automatic write-back is scoped to this one maintainer-requested
+    # commit on the same repository branch. No PR/fork write token.
+    if: github.repository == 'Sumon-Kayal/mint-calendar-ce' && github.ref == 'refs/heads/edit-2' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'i18n: run source extraction and catalogue validation for Panchangam')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Verify Noble
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "${VERSION_CODENAME:-}" = noble
+
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install gettext and build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext python3-polib build-essential devscripts equivs
+          sudo mk-build-deps --install --remove --tool="apt-get -y --no-install-recommends" debian/control
+
+      - name: Configure Meson
+        run: |
+          meson subprojects download
+          meson setup builddir
+
+      - name: Re-extract and validate all registered catalogues
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 po/sync-catalogues.py --build-dir builddir | tee "$RUNNER_TEMP/translation-report.json"
+
+      - name: Upload translation report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: translation-report
+          path: ${{ runner.temp }}/translation-report.json
+          if-no-files-found: error
+
+      - name: Commit validated catalogues to the same branch
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- po/POTFILES.in po/*.po
+          if git diff --cached --quiet; then
+            echo "No catalogue changes needed."
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'i18n: refresh and validate gettext catalogues on Noble'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/edit-2

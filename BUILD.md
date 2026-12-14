@@ -289,3 +289,15 @@ Linux Mint 22.x (Ubuntu 24.04 Noble base) is the sole supported release target. 
 ### What's still manual
 
 CI uses Ubuntu 24.04 rather than Linux Mint 22; its installed GNOME Calendar package is the Ubuntu version, not Mint's patched package. Verify desktop launcher and icon appearance, Cinnamon integration, calendar synchronization and editing, settings launch, search, saved Week/Month view after narrow-window resizing, and clean uninstall on a real Mint installation. CI success does not replace that release gate. Record the exact Mint point release, desktop and architecture tested; do not claim coverage of untested variants.
+
+## Translation maintenance
+
+Panchangam preserves the upstream gettext domain and translator credits. To regenerate the catalogue template from the current source, merge it into all registered locales and validate the resulting PO files on Noble, install `gettext` and `python3-polib` in addition to the normal build dependencies, then run:
+
+```sh
+meson subprojects download
+meson setup builddir
+/usr/bin/python3 po/sync-catalogues.py --build-dir builddir
+```
+
+The script checks the locale inventory, refreshes source references through the Meson gettext target, merges all catalogues, checks formatting with GNU msgfmt and prints per-locale coverage. `po/branding-translations.json` contains AI-drafted short branding labels; they are not certified native-speaker translations. The remaining untranslated or fuzzy upstream messages are retained for community review rather than silently marked complete. The synchronization workflow is restricted to the maintainer's existing edit-2 branch; manual runs are validation/report-only. Review the generated catalogue changes before release.
