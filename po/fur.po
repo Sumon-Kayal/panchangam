@@ -851,9 +851,8 @@ msgid "%1$s, %2$s"
 msgstr "al/ai %1$s aes %2$s"
 
 #: src/gui/gcal-application.c:58
-#, fuzzy
 msgid "Quit Panchangam"
-msgstr "Jes di Panchangam GNOME"
+msgstr "Jes di Panchangam"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -1452,7 +1451,6 @@ msgid "_Keyboard Shortcuts"
 msgstr "_Scurtis tastiere"
 
 #: src/gui/gcal-window.blp:406
-#, fuzzy
 msgid "_About Panchangam"
 msgstr "_Informazions su Panchangam"
 

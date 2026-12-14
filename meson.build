@@ -63,7 +63,7 @@ cc = meson.get_compiler('c')
 
 config_h = configuration_data()
 
-package_bugreport = 'https://github.com/Sumon-Kayal/mint-calendar-ce/issues'
+package_bugreport = 'https://github.com/Sumon-Kayal/panchangam/issues'
 
 # package
 set_defines = [
@@ -72,7 +72,7 @@ set_defines = [
   ['PACKAGE_NAME', meson.project_name()],
   ['PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), calendar_version)],
   ['PACKAGE_TARNAME', meson.project_name()],
-  ['PACKAGE_URL', 'https://github.com/Sumon-Kayal/mint-calendar-ce'],
+  ['PACKAGE_URL', 'https://github.com/Sumon-Kayal/panchangam'],
   ['MAJOR_VERSION', calendar_major_version + '.' + calendar_minor_version],
   ['PACKAGE_VERSION', calendar_version + rev],
   ['VERSION', calendar_version + rev],

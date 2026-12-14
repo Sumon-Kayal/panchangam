@@ -891,7 +891,7 @@ msgstr ""
 
 #: src/gui/gcal-application.c:58
 msgid "Quit Panchangam"
-msgstr ""
+msgstr "Salir de Panchangam"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -1550,7 +1550,7 @@ msgstr ""
 
 #: src/gui/gcal-window.blp:406
 msgid "_About Panchangam"
-msgstr ""
+msgstr "_Arredol de Panchangam"
 
 #: src/gui/gcal-window.c:251
 msgid "Previous Week"

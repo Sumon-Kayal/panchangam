@@ -18,6 +18,10 @@
 - Preserve the saved Week/Month view through narrow-window Agenda fallback; restore the desktop view when widening.
 - Synchronize documentation and Panchangam-specific gettext catalogue entries; preserve upstream translations and credits.
 
+- Rename the GitHub repository to `panchangam` and synchronize project URLs, AppStream links and weather-service contact metadata without changing installed identities.
+- Reorganize the README and detailed documentation under `docs/`.
+- Add AI-assisted branding labels for the remaining six locales and restore read-only translation extraction and validation on the active repository.
+
 See [UPSTREAM_PORT.md](docs/UPSTREAM_PORT.md) for provenance, adaptations and outstanding validation.
 
 ## [1.0] — Earlier development (not published)

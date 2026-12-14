@@ -128,7 +128,7 @@ validation.
 
 ## Translations
 
-The upstream GNOME Calendar community catalogues and translator credits are retained. v1.5 registers 76 locales in `po/LINGUAS`. Panchangam is a fixed product name; fork-specific strings are synchronized conservatively, with untranslated text falling back to English until reviewed by translators.
+The upstream GNOME Calendar community catalogues and translator credits are retained. v1.5 registers 76 locales in `po/LINGUAS`. Panchangam is a fixed product name; its About and Quit labels have AI-assisted drafts for all 76 locales. Other untranslated text falls back to English until reviewed by translators. PR #13 merged the refreshed gettext catalogues; subsequent maintenance restores read-only CI extraction and preserves accepted translator edits.
 
 ## Release hardening (PR #13)
 

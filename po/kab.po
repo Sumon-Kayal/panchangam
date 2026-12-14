@@ -856,7 +856,7 @@ msgstr "%1$s, %2$s"
 
 #: src/gui/gcal-application.c:58
 msgid "Quit Panchangam"
-msgstr ""
+msgstr "Ffeɣ seg Panchangam"
 
 #: src/gui/gcal-application.c:63
 msgid "Display version number"
@@ -1454,7 +1454,7 @@ msgstr "Inegzumen n unasiw (_K)"
 
 #: src/gui/gcal-window.blp:406
 msgid "_About Panchangam"
-msgstr ""
+msgstr "Ɣef Panchangam (_A)"
 
 #: src/gui/gcal-window.c:251
 msgid "Previous Week"

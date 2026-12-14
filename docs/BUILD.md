@@ -11,7 +11,7 @@ The supported release and maintenance scope is defined in [SUPPORT.md](../SUPPOR
 
 ## GNOME 51.0 port status
 
-Panchangam v1.5 imports the upstream 51.0 core, UI, tests and updated translations, with targeted compatibility adaptations. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The Noble dependency floor is unchanged. Commit `c0b2eba` passed package and ASan/UBSan CI on Noble; later changes require fresh checks.
+Panchangam v1.5 imports the upstream 51.0 core, UI, tests and updated translations, with targeted compatibility adaptations. See [UPSTREAM_PORT.md](UPSTREAM_PORT.md). The Noble dependency floor is unchanged. The merged v1.5 baseline `c5eccbf` passed package and ASan/UBSan CI on Noble; later changes require fresh checks.
 
 ## Version requirements
 
@@ -302,4 +302,4 @@ meson setup builddir
 /usr/bin/python3 po/sync-catalogues.py --build-dir builddir
 ```
 
-The script checks the locale inventory, refreshes source references through the Meson gettext target, merges all catalogues, checks formatting with GNU msgfmt and prints per-locale coverage. `po/branding-translations.json` contains AI-drafted short branding labels; they are not certified native-speaker translations. The remaining untranslated or fuzzy upstream messages are retained for community review rather than silently marked complete. The synchronization workflow was configured for the former edit-2 branch during PR #13. That branch has since been deleted; use the local command above until its workflow scope is updated. Manual runs were designed as validation/report-only. Review the generated catalogue changes before release.
+The script checks the locale inventory, refreshes source references through the Meson gettext target, merges all catalogues, checks formatting with GNU msgfmt and prints per-locale coverage. `po/branding-translations.json` contains AI-drafted short branding labels; they are not certified native-speaker translations. The remaining untranslated or fuzzy upstream messages are retained for community review rather than silently marked complete. The translation workflow now runs on relevant pushes and pull requests targeting `main` and supports manual dispatch. It uses read-only repository permissions and uploads the JSON coverage report, refreshed POT and reviewable PO/POTFILES patch as artifacts; it never commits automatically. The branding dictionary covers all 76 locales, and the script seeds missing or fuzzy labels without replacing accepted translations. Review the generated patch before applying it or publishing a release.

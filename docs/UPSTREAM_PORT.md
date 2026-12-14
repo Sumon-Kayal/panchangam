@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) · [Project home](../README.md)
 
-Panchangam v1.5 is an unreleased source-migration candidate. Commit `c0b2eba` passed Noble package and sanitizer CI; later changes require fresh validation and real Mint desktop behavior is not yet established.
+Panchangam v1.5 is an unreleased source-migration candidate. The merged v1.5 baseline `c5eccbf` passed Noble package and sanitizer CI; later changes require fresh validation and real Mint desktop behavior is not yet established.
 
 ## Source provenance
 
@@ -27,8 +27,8 @@ The archive was inspected and the Git blob hashes of its Meson file and source-d
 
 ## Release gates
 
-- [x] Noble compilation and Blueprint validation at `c0b2eba`.
-- [x] ASan/UBSan build and tests, package ownership, installation/startup/coexistence/removal and Lintian at `c0b2eba`.
+- [x] Noble compilation and Blueprint validation at `c5eccbf` ([package build](https://github.com/Sumon-Kayal/panchangam/actions/runs/49224629698)).
+- [x] ASan/UBSan build and tests at `c5eccbf` ([sanitizers](https://github.com/Sumon-Kayal/panchangam/actions/runs/49224629692)), including package ownership, installation/startup/coexistence/removal and Lintian in the package job.
 - [ ] Fresh CI on the release candidate, current CodeQL and manual reproducibility checks.
 - [ ] Tagged publishing and artifact download validation.
 - [ ] Real Mint 22.x Cinnamon testing, including calendar sync, recurrence, event duration, meeting links, maps, keyboard navigation, themes and coexistence.

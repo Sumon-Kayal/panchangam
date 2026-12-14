@@ -15,6 +15,9 @@ mint-calendar-ce (1.5) noble; urgency=medium
     across temporary Agenda fallback and match release artifact names.
   * Synchronize fork-specific gettext entries and documentation; retain the
     independent version and document outstanding release validation.
+  * Align repository URLs and translation automation with Panchangam;
+    reorganize documentation and complete branding label drafts for all
+    registered locales.
 
  -- Sumon Kayal <sumankayalsuman4@proton.me>  Mon, 14 Dec 2026 00:00:00 +0530
 

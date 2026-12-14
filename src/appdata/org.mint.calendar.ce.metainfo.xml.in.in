@@ -68,15 +68,15 @@
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/day-view.jpg</image>
+      <image>https://raw.githubusercontent.com/Sumon-Kayal/panchangam/main/Screenshots/day-view.jpg</image>
       <caption>Day view</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/month-view.png</image>
+      <image>https://raw.githubusercontent.com/Sumon-Kayal/panchangam/main/Screenshots/month-view.png</image>
       <caption>Month view</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/Sumon-Kayal/mint-calendar-ce/main/Screenshots/week-view.png</image>
+      <image>https://raw.githubusercontent.com/Sumon-Kayal/panchangam/main/Screenshots/week-view.png</image>
       <caption>Week view</caption>
     </screenshot>
   </screenshots>
@@ -86,9 +86,9 @@
     <color type="primary" scheme_preference="dark">#33691e</color>
   </branding>
 
-  <url type="homepage">https://github.com/Sumon-Kayal/mint-calendar-ce</url>
-  <url type="bugtracker">https://github.com/Sumon-Kayal/mint-calendar-ce/issues</url>
-  <url type="vcs-browser">https://github.com/Sumon-Kayal/mint-calendar-ce</url>
+  <url type="homepage">https://github.com/Sumon-Kayal/panchangam</url>
+  <url type="bugtracker">https://github.com/Sumon-Kayal/panchangam/issues</url>
+  <url type="vcs-browser">https://github.com/Sumon-Kayal/panchangam</url>
 
   <requires>
     <display_length compare="ge">360</display_length>

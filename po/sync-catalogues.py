@@ -65,8 +65,8 @@ def main():
     if set(locales) != actual:
         raise RuntimeError(f"LINGUAS mismatch: {set(locales) ^ actual}")
     drafts = json.loads((PO / "branding-translations.json").read_text(encoding="utf-8"))
-    if set(drafts) - set(locales):
-        raise RuntimeError("Branding draft for an unregistered locale")
+    if set(drafts) != set(locales):
+        raise RuntimeError(f"Branding locale mismatch: {set(drafts) ^ set(locales)}")
     refresh_potfiles()
     run("meson", "compile", "-C", args.build_dir, DOMAIN + "-pot")
     pot = PO / (DOMAIN + ".pot")
@@ -85,8 +85,11 @@ def main():
             about, quit_text = drafts[locale]
             if about.count("_") != 1 or BRAND not in about or BRAND not in quit_text:
                 raise RuntimeError(f"Invalid branding draft: {locale}")
-            complete(entry(po, ABOUT), about)
-            complete(entry(po, QUIT), quit_text)
+            # Seed missing or fuzzy labels without overwriting translator edits.
+            for msgid, draft in ((ABOUT, about), (QUIT, quit_text)):
+                item = entry(po, msgid)
+                if not item.msgstr or "fuzzy" in item.flags:
+                    complete(item, draft)
         keywords = entry(po, KEYWORDS)
         # Existing translated keywords are preserved. If missing, the English
         # source is the normal fallback; do not fabricate a locale translation.

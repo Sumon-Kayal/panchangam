@@ -6,6 +6,7 @@ Panchangam 1.5 (unreleased)
 * Add explicit Blueprint closure casts; Noble package and sanitizer CI passed at c0b2eba.
 * Fix release artifact lookup and preserve the desktop view across narrow-window Agenda transitions.
 * Synchronize fork-specific gettext entries and documentation.
+* Rename the repository to panchangam, align project links, reorganize the documentation and restore translation validation on main.
 * Fresh candidate CI, tagged publishing and real Mint desktop testing remain required.
 
 Mint Calendar CE 1.0 (unreleased)

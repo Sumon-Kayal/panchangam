@@ -1,7 +1,15 @@
 {
+  "ab": [
+    "_Panchangam иазкны",
+    "Panchangam аҟынтә аҭыҵра"
+  ],
   "af": [
     "_Oor Panchangam",
     "Sluit Panchangam af"
+  ],
+  "an": [
+    "_Arredol de Panchangam",
+    "Salir de Panchangam"
   ],
   "ar": [
     "_حول Panchangam",
@@ -83,6 +91,10 @@
     "À _propos de Panchangam",
     "Quitter Panchangam"
   ],
+  "fur": [
+    "_Informazions su Panchangam",
+    "Jes di Panchangam"
+  ],
   "fy": [
     "_Oer Panchangam",
     "Panchangam ôfslute"
@@ -135,6 +147,10 @@
     "_Panchangam-ის შესახებ",
     "Panchangam-იდან გასვლა"
   ],
+  "kab": [
+    "Ɣef Panchangam (_A)",
+    "Ffeɣ seg Panchangam"
+  ],
   "kk": [
     "Panchangam _туралы",
     "Panchangam қолданбасынан шығу"
@@ -142,6 +158,10 @@
   "ko": [
     "Panchangam 정보(_A)",
     "Panchangam 끝내기"
+  ],
+  "kw": [
+    "_A-dro dhe Panchangam",
+    "Kwytya Panchangam"
   ],
   "lo": [
     "_ກ່ຽວກັບ Panchangam",
@@ -158,6 +178,10 @@
   "mi": [
     "_Mō Panchangam",
     "Puta i Panchangam"
+  ],
+  "mjw": [
+    "Panchangam _Aputhak",
+    "Panchangam kanghap"
   ],
   "ml": [
     "_Panchangam-നെക്കുറിച്ച്",

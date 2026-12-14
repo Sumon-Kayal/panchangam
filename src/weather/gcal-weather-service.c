@@ -648,7 +648,7 @@ update_location (GcalWeatherService *self,
 
       self->gweather_info = gweather_info_new (location);
       gweather_info_set_contact_info (self->gweather_info,
-                                      "https://github.com/Sumon-Kayal/mint-calendar-ce");
+                                      "https://github.com/Sumon-Kayal/panchangam");
 
       gweather_info_set_enabled_providers (self->gweather_info,
                                            GWEATHER_PROVIDER_METAR |

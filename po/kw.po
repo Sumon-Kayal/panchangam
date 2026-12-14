@@ -840,7 +840,6 @@ msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
 #: src/gui/gcal-application.c:58
-#, fuzzy
 msgid "Quit Panchangam"
 msgstr "Kwytya Panchangam"
 
@@ -1438,7 +1437,7 @@ msgstr "_Kesunyansow Bysowek"
 
 #: src/gui/gcal-window.blp:406
 msgid "_About Panchangam"
-msgstr ""
+msgstr "_A-dro dhe Panchangam"
 
 #: src/gui/gcal-window.c:251
 msgid "Previous Week"

@@ -810,7 +810,6 @@ msgid "%1$s, %2$s"
 msgstr "%2$s / %1$s"
 
 #: src/gui/gcal-application.c:58
-#, fuzzy
 msgid "Quit Panchangam"
 msgstr "Panchangam kanghap"
 
@@ -1406,7 +1405,6 @@ msgid "_Keyboard Shortcuts"
 msgstr "_Keyboard Shortcuts"
 
 #: src/gui/gcal-window.blp:406
-#, fuzzy
 msgid "_About Panchangam"
 msgstr "Panchangam _Aputhak"
 
