@@ -27,9 +27,9 @@ Build-Depends: appstream,
                xvfb <!nocheck>,
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Browser: https://github.com/Sumon-Kayal/mint-calendar-ce
-Vcs-Git: https://github.com/Sumon-Kayal/mint-calendar-ce.git
-Homepage: https://github.com/Sumon-Kayal/mint-calendar-ce
+Vcs-Browser: https://github.com/Sumon-Kayal/panchangam
+Vcs-Git: https://github.com/Sumon-Kayal/panchangam.git
+Homepage: https://github.com/Sumon-Kayal/panchangam
 
 Package: mint-calendar-ce
 Architecture: any
@@ -48,7 +48,7 @@ Description: Community calendar for the Linux Mint 22 LTS family
  This build ports the newer GNOME Calendar (v51) feature set down to run
  against Mint 22 / Ubuntu 24.04 (Noble)'s own GTK4 (>= 4.14.2) and
  libadwaita (>= 1.5.0) — no PPA, container, or newer base needed; see
- the project README and BUILD.md for the specific compatibility fixes
+ the project README and docs/BUILD.md for the specific compatibility fixes
  this required.
  .
  All credit for the underlying application goes to the GNOME Calendar

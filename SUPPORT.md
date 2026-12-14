@@ -27,6 +27,6 @@ The upstream Linux Mint 22.x support period ends in April 2029 ([official releas
 
 ## Release and bug reporting
 
-v1.5 remains unreleased. All jobs use the Noble runner and check its OS version. Release candidates require fresh passing checks and real Mint 22.x desktop validation before a stable release. See [BUILD.md](BUILD.md) for the test and packaging procedure.
+v1.5 remains unreleased. All jobs use the Noble runner and check its OS version. Release candidates require fresh passing checks and real Mint 22.x desktop validation before a stable release. See [BUILD.md](docs/BUILD.md) for the test and packaging procedure.
 
 Report issues with the Mint version, desktop environment, architecture, CE version or commit, reproduction steps and relevant logs. Remove personal calendar data, credentials and tokens from reports. See [CONTRIBUTING.md](CONTRIBUTING.md).

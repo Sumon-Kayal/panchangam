@@ -1,11 +1,13 @@
 # Building from Source
 
+[Documentation index](README.md) · [Project home](../README.md)
+
 This covers building Panchangam yourself — either a local dev build, or
 a `.deb` for Linux Mint Cinnamon. For coding style, see [HACKING.md](HACKING.md); for the
 contribution process, including how AI-assisted contributions are handled, see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](../CONTRIBUTING.md).
 
-The supported release and maintenance scope is defined in [SUPPORT.md](SUPPORT.md). Cinnamon on Mint 22.x is the primary desktop target; Ubuntu 24.04 is the CI base only.
+The supported release and maintenance scope is defined in [SUPPORT.md](../SUPPORT.md). Cinnamon on Mint 22.x is the primary desktop target; Ubuntu 24.04 is the CI base only.
 
 ## GNOME 51.0 port status
 
@@ -15,7 +17,7 @@ Panchangam v1.5 imports the upstream 51.0 core, UI, tests and updated translatio
 
 The previous compatibility base was upstream GNOME Calendar's tagged **v50.0 stable** release (it
 previously tracked upstream's `main` branch mid-development, at `51.beta` — see
-[debian/changelog](debian/changelog)). v50.0 itself needs GTK4 `>= 4.21.2` / libadwaita
+[debian/changelog](../debian/changelog)). v50.0 itself needs GTK4 `>= 4.21.2` / libadwaita
 `>= 1.8~alpha` — newer than Linux Mint 22 / Ubuntu 24.04 (Noble) ship out of the box. Two
 things were tried and ruled out before landing on the current approach:
 [`ppa:savoury1/gtk4`](https://launchpad.net/~savoury1/+archive/ubuntu/gtk4) doesn't work
@@ -36,8 +38,8 @@ libraries**, instead of chasing a newer base:
 Checked directly against Ubuntu's package archive: no PPA, container, or newer base needed.
 libical, evolution-data-server (`libecal2.0-dev` and friends), gweather, and geoclue's floors
 were already satisfied at this level and are unchanged. The full, versioned dependency list
-lives in [`meson.build`](meson.build)'s `dependency()` calls and in
-[`debian/control`](debian/control)'s `Build-Depends`; both are kept in sync.
+lives in [`meson.build`](../meson.build)'s `dependency()` calls and in
+[`debian/control`](../debian/control)'s `Build-Depends`; both are kept in sync.
 
 ## Compatibility fixes from the v50.0 base
 
@@ -199,9 +201,9 @@ xvfb-run -a meson test -C builddir --no-suite blueprint-compiler --print-errorlo
 
 Install into a prefix with `ninja -C builddir install`, or run uninstalled via
 `meson devenv -C builddir`. Run the test suite before opening a pull request, per
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](../CONTRIBUTING.md).
 
-A few build options worth knowing about (see [`meson_options.txt`](meson_options.txt) for the
+A few build options worth knowing about (see [`meson_options.txt`](../meson_options.txt) for the
 full list):
 
 ```sh
@@ -300,4 +302,4 @@ meson setup builddir
 /usr/bin/python3 po/sync-catalogues.py --build-dir builddir
 ```
 
-The script checks the locale inventory, refreshes source references through the Meson gettext target, merges all catalogues, checks formatting with GNU msgfmt and prints per-locale coverage. `po/branding-translations.json` contains AI-drafted short branding labels; they are not certified native-speaker translations. The remaining untranslated or fuzzy upstream messages are retained for community review rather than silently marked complete. The synchronization workflow is restricted to the maintainer's existing edit-2 branch; manual runs are validation/report-only. Review the generated catalogue changes before release.
+The script checks the locale inventory, refreshes source references through the Meson gettext target, merges all catalogues, checks formatting with GNU msgfmt and prints per-locale coverage. `po/branding-translations.json` contains AI-drafted short branding labels; they are not certified native-speaker translations. The remaining untranslated or fuzzy upstream messages are retained for community review rather than silently marked complete. The synchronization workflow was configured for the former edit-2 branch during PR #13. That branch has since been deleted; use the local command above until its workflow scope is updated. Manual runs were designed as validation/report-only. Review the generated catalogue changes before release.

@@ -1,5 +1,7 @@
 # GNOME Calendar 51.0 port
 
+[Documentation index](README.md) · [Project home](../README.md)
+
 Panchangam v1.5 is an unreleased source-migration candidate. Commit `c0b2eba` passed Noble package and sanitizer CI; later changes require fresh validation and real Mint desktop behavior is not yet established.
 
 ## Source provenance
