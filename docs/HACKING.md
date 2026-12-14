@@ -1,11 +1,13 @@
 # Style
 
+[Documentation index](README.md) · [Project home](../README.md)
+
 GNOME Calendar has a coding style based on GTK Coding Style, but with a few more
 rules. Please read them carefully and, if in doubt, ask a maintainer for directions.
 
 ## Compatibility requirements
 
-Preserve the Linux Mint 22.x / Ubuntu 24.04 Noble dependency floor and follow [SUPPORT.md](SUPPORT.md). Use [BUILD.md](BUILD.md) to verify changes. Keep upstream attribution and style intact.
+Preserve the Linux Mint 22.x / Ubuntu 24.04 Noble dependency floor and follow [SUPPORT.md](../SUPPORT.md). Use [BUILD.md](BUILD.md) to verify changes. Keep upstream attribution and style intact.
 
 ## General
 
@@ -149,5 +151,5 @@ For more details, visit the official documentation [here](https://docs.gtk.org/g
 
 # Contributing guidelines
 
-See CONTRIBUTING.md file for the contribution guidelines, and the Code of Conduct
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for the contribution guidelines, and the Code of Conduct
 that contributors are expected to follow.

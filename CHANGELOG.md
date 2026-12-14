@@ -18,7 +18,7 @@
 - Preserve the saved Week/Month view through narrow-window Agenda fallback; restore the desktop view when widening.
 - Synchronize documentation and Panchangam-specific gettext catalogue entries; preserve upstream translations and credits.
 
-See [UPSTREAM_PORT.md](UPSTREAM_PORT.md) for provenance, adaptations and outstanding validation.
+See [UPSTREAM_PORT.md](docs/UPSTREAM_PORT.md) for provenance, adaptations and outstanding validation.
 
 ## [1.0] — Earlier development (not published)
 
@@ -78,4 +78,4 @@ stack, and packaged to install alongside Mint's original `gnome-calendar`.
 ---
 
 For the full technical story — why GNOME Calendar 50, the compatibility porting work, build/CI
-decisions, and outstanding cleanup — see [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md).
+decisions, and outstanding cleanup — see [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md).

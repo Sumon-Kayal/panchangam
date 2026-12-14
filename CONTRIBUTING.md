@@ -5,7 +5,7 @@ make via issue, email, or any other method with the maintainers before making a 
 
 ## Scope of contributions
 
-Read [SUPPORT.md](SUPPORT.md) and [BUILD.md](BUILD.md). Contributions must preserve the Mint 22.x / Noble dependency floor. Prioritize fixes, security, stability and compatible backports. Newer Mint releases, LMDE and other distributions are out of scope. Include the tested OS, desktop, architecture, commit and test results; distinguish Noble CI from real Mint testing. Update relevant documentation and tests with behavioral changes.
+Read [SUPPORT.md](SUPPORT.md) and [BUILD.md](docs/BUILD.md). Contributions must preserve the Mint 22.x / Noble dependency floor. Prioritize fixes, security, stability and compatible backports. Newer Mint releases, LMDE and other distributions are out of scope. Include the tested OS, desktop, architecture, commit and test results; distinguish Noble CI from real Mint testing. Update relevant documentation and tests with behavioral changes.
 
 ## Code of Conduct
 
@@ -54,7 +54,7 @@ the maintainer(s). Disclosure doesn't guarantee acceptance; it's what keeps revi
 
 ## About the upstream codebase
 
-Panchangam inherits its codebase from GNOME Calendar; learn more by reading our [HACKING.md](HACKING.md) file.
+Panchangam inherits its codebase from GNOME Calendar; learn more by reading our [HACKING.md](docs/HACKING.md) file.
 
 ### Attribution
 

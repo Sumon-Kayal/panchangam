@@ -1,13 +1,15 @@
 # Development History
 
+[Documentation index](README.md) · [Project home](../README.md)
+
 This is the story of how Panchangam (formerly Mint Calendar CE) got built — decisions made, dead ends hit, and
 what's still open. For "what's different from Linux Mint's own Calendar," see
-[CHANGELOG.md](CHANGELOG.md). For build instructions and the technical reference for every
+[CHANGELOG.md](../CHANGELOG.md). For build instructions and the technical reference for every
 compatibility fix, see [BUILD.md](BUILD.md).
 
 ## Long-term scope
 
-The project now deliberately serves Linux Mint 22.x on Noble as an older-LTS maintenance edition, rather than pursuing newer Mint releases or LMDE. The official calendar's development motivates this narrower scope; see [SUPPORT.md](SUPPORT.md). Maintenance is best-effort through the upstream April 2029 lifecycle, with no guaranteed schedule.
+The project now deliberately serves Linux Mint 22.x on Noble as an older-LTS maintenance edition, rather than pursuing newer Mint releases or LMDE. The official calendar's development motivates this narrower scope; see [SUPPORT.md](../SUPPORT.md). Maintenance is best-effort through the upstream April 2029 lifecycle, with no guaranteed schedule.
 
 ## Rebasing onto GNOME Calendar 50
 
