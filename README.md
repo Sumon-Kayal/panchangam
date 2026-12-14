@@ -66,6 +66,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete history.
 - Linux Mint 22.x
 - Ubuntu 24.04 (Noble) base; standalone Ubuntu and other distributions are not supported release targets.
 - GTK4 and libadwaita versions provided by Linux Mint 22 / Ubuntu 24.04
+- Cinnamon is the primary desktop target. Its GTK3 desktop and GTK3 applications can coexist with Panchangam's GTK4/libadwaita interface. Installing Panchangam does not require migrating Cinnamon to GTK4 or installing GNOME Shell. A GTK3-only runtime is not supported; native GTK3 UI and theme parity are not claimed. Real Mint desktop integration still requires testing.
 
 ## Installing
 
