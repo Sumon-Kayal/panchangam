@@ -27,11 +27,11 @@
 
 G_BEGIN_DECLS
 
-#define GCAL_TYPE_AGENDA_VIEW_DAY_ROW (gcal_agenda_view_day_row_get_type())
+#define GCAL_TYPE_AGENDA_VIEW_DAY_ROW (gcal_agenda_view_day_row_get_type ())
 G_DECLARE_FINAL_TYPE (GcalAgendaViewDayRow, gcal_agenda_view_day_row, GCAL, AGENDA_VIEW_DAY_ROW, AdwBin)
 
 GcalAgendaViewDay *gcal_agenda_view_day_row_get_day (GcalAgendaViewDayRow *self);
-void               gcal_agenda_view_day_row_set_day (GcalAgendaViewDayRow *self,
-                                                     GcalAgendaViewDay    *day);
+void gcal_agenda_view_day_row_set_day (GcalAgendaViewDayRow *self,
+                                       GcalAgendaViewDay *day);
 
 G_END_DECLS

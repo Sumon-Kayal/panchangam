@@ -19,16 +19,16 @@
  */
 
 #include "gcal-week-hour-bar.h"
-#include "gcal-week-view-common.h"
 #include "gcal-utils.h"
+#include "gcal-week-view-common.h"
 
 #include <glib/gi18n.h>
 
 struct _GcalWeekHourBar
 {
-  GtkBox              parent_instance;
+  GtkBox parent_instance;
 
-  GtkLabel           *labels[24];
+  GtkLabel *labels[24];
 };
 
 G_DEFINE_FINAL_TYPE (GcalWeekHourBar, gcal_week_hour_bar, GTK_TYPE_BOX)
@@ -54,7 +54,7 @@ update_labels (GcalWeekHourBar *self)
         {
           hours = g_strdup_printf ("%d %s",
                                    i % 12 == 0 ? 12 : i % 12,
-                                   i >= 12 ? _("PM") : _("AM"));
+                                   i >= 12 ? _ ("PM") : _ ("AM"));
         }
 
       gtk_label_set_label (self->labels[i], hours);
@@ -62,7 +62,7 @@ update_labels (GcalWeekHourBar *self)
 }
 
 static void
-gcal_week_hour_bar_snapshot (GtkWidget   *widget,
+gcal_week_hour_bar_snapshot (GtkWidget *widget,
                              GtkSnapshot *snapshot)
 {
   gcal_week_view_common_snapshot_hour_lines (widget,
@@ -100,7 +100,6 @@ gcal_week_hour_bar_init (GcalWeekHourBar *self)
                 "homogeneous", TRUE,
                 "spacing", 1,
                 NULL);
-
 
   for (i = 0; i < 24; i++)
     {

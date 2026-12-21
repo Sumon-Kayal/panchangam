@@ -44,14 +44,14 @@ G_DECLARE_FINAL_TYPE (GcalGizmo, gcal_gizmo, GCAL, GIZMO, GtkWidget)
  *
  * Function wrapper for overriding [vfunc@Gtk.Widget.measure].
  */
-typedef void (*GcalGizmoMeasureFunc) (GcalGizmo      *self,
-                                      GtkOrientation  orientation,
-                                      int             for_size,
-                                      int            *minimum,
-                                      int            *natural,
-                                      int            *minimum_baseline,
-                                      int            *natural_baseline,
-                                      gpointer        user_data);
+typedef void (*GcalGizmoMeasureFunc) (GcalGizmo *self,
+                                      GtkOrientation orientation,
+                                      int for_size,
+                                      int *minimum,
+                                      int *natural,
+                                      int *minimum_baseline,
+                                      int *natural_baseline,
+                                      gpointer user_data);
 
 /**
  * GcalGizmoSizeAllocateFunc:
@@ -64,10 +64,10 @@ typedef void (*GcalGizmoMeasureFunc) (GcalGizmo      *self,
  * Function wrapper for overriding [vfunc@Gtk.Widget.size_allocate].
  */
 typedef void (*GcalGizmoSizeAllocateFunc) (GcalGizmo *self,
-                                           int        width,
-                                           int        height,
-                                           int        baseline,
-                                           gpointer   user_data);
+                                           int width,
+                                           int height,
+                                           int baseline,
+                                           gpointer user_data);
 
 /**
  * GcalGizmoFocusFunc:
@@ -77,9 +77,9 @@ typedef void (*GcalGizmoSizeAllocateFunc) (GcalGizmo *self,
  *
  * Function wrapper for overriding [vfunc@Gtk.Widget.focus].
  */
-typedef gboolean (*GcalGizmoFocusFunc) (GcalGizmo        *self,
-                                        GtkDirectionType  direction,
-                                        gpointer          user_data);
+typedef gboolean (*GcalGizmoFocusFunc) (GcalGizmo *self,
+                                        GtkDirectionType direction,
+                                        gpointer user_data);
 
 /**
  * GcalGizmoSnapshotFunc:
@@ -89,23 +89,22 @@ typedef gboolean (*GcalGizmoFocusFunc) (GcalGizmo        *self,
  *
  * Function wrapper for overriding [vfunc@Gtk.Widget.snapshot].
  */
-typedef void (*GcalGizmoSnapshotFunc) (GcalGizmo   *self,
+typedef void (*GcalGizmoSnapshotFunc) (GcalGizmo *self,
                                        GtkSnapshot *snapshot,
-                                       gpointer     user_data);
+                                       gpointer user_data);
 
-GcalGizmo *gcal_gizmo_new                    (void);
-void       gcal_gizmo_set_measure_func       (GcalGizmo                 *self,
-                                              GcalGizmoMeasureFunc       measure_func,
-                                              gpointer                   user_data);
-void       gcal_gizmo_set_size_allocate_func (GcalGizmo                 *self,
-                                              GcalGizmoSizeAllocateFunc  size_allocate_func,
-                                              gpointer                   user_data);
-void       gcal_gizmo_set_snapshot_func      (GcalGizmo                 *self,
-                                              GcalGizmoSnapshotFunc      snapshot_func,
-                                              gpointer                   user_data);
-void       gcal_gizmo_set_focus_func         (GcalGizmo                 *self,
-                                              GcalGizmoFocusFunc         focus_func,
-                                              gpointer                   user_data);
+GcalGizmo *gcal_gizmo_new (void);
+void gcal_gizmo_set_measure_func (GcalGizmo *self,
+                                  GcalGizmoMeasureFunc measure_func,
+                                  gpointer user_data);
+void gcal_gizmo_set_size_allocate_func (GcalGizmo *self,
+                                        GcalGizmoSizeAllocateFunc size_allocate_func,
+                                        gpointer user_data);
+void gcal_gizmo_set_snapshot_func (GcalGizmo *self,
+                                   GcalGizmoSnapshotFunc snapshot_func,
+                                   gpointer user_data);
+void gcal_gizmo_set_focus_func (GcalGizmo *self,
+                                GcalGizmoFocusFunc focus_func,
+                                gpointer user_data);
 
 G_END_DECLS
-

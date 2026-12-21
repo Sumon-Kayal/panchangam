@@ -26,7 +26,7 @@
 
 G_BEGIN_DECLS
 
-#define GCAL_TYPE_EVENT_EDITOR_SECTION (gcal_event_editor_section_get_type())
+#define GCAL_TYPE_EVENT_EDITOR_SECTION (gcal_event_editor_section_get_type ())
 
 G_DECLARE_DERIVABLE_TYPE (GcalEventEditorSection, gcal_event_editor_section, GCAL, EVENT_EDITOR_SECTION, AdwPreferencesGroup)
 
@@ -44,13 +44,13 @@ struct _GcalEventEditorSectionClass
    * Subclasses must implement this virtual method and update its children
    * to reflect the new event.
    */
-  void (* event_set_cb) (GcalEventEditorSection *self,
-                         GcalEvent              *event);
+  void (*event_set_cb) (GcalEventEditorSection *self,
+                        GcalEvent *event);
 };
 
-GcalEvent *gcal_event_editor_section_get_event  (GcalEventEditorSection *self);
+GcalEvent *gcal_event_editor_section_get_event (GcalEventEditorSection *self);
 GtkWidget *gcal_event_editor_section_get_dialog (GcalEventEditorSection *self);
-void       gcal_event_editor_section_set_dialog (GcalEventEditorSection *self,
-                                                 GtkWidget              *dialog);
+void gcal_event_editor_section_set_dialog (GcalEventEditorSection *self,
+                                           GtkWidget *dialog);
 
 G_END_DECLS

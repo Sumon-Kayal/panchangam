@@ -50,7 +50,7 @@ G_BEGIN_DECLS
 /* make this readable */
 #define _T_ GDK_ARRAY_ELEMENT_TYPE
 #define GdkArray GDK_ARRAY_TYPE_NAME
-#define gdk_array_paste_more(GDK_ARRAY_NAME, func_name) GDK_ARRAY_NAME ## _ ## func_name
+#define gdk_array_paste_more(GDK_ARRAY_NAME, func_name) GDK_ARRAY_NAME##_##func_name
 #define gdk_array_paste(GDK_ARRAY_NAME, func_name) gdk_array_paste_more (GDK_ARRAY_NAME, func_name)
 #define gdk_array(func_name) gdk_array_paste (GDK_ARRAY_NAME, func_name)
 
@@ -62,20 +62,20 @@ struct GdkArray
   _T_ *end;
   _T_ *end_allocation;
 #ifdef GDK_ARRAY_PREALLOC
-  _T_ preallocated[GDK_ARRAY_REAL_SIZE(GDK_ARRAY_PREALLOC)];
+  _T_ preallocated[GDK_ARRAY_REAL_SIZE (GDK_ARRAY_PREALLOC)];
 #endif
 };
 
 /* no G_GNUC_UNUSED here, if you don't use an array type, remove it. */
 static inline void
-gdk_array(init) (GdkArray *self)
+gdk_array (init) (GdkArray *self)
 {
 #ifdef GDK_ARRAY_PREALLOC
   self->start = self->preallocated;
   self->end = self->start;
   self->end_allocation = self->start + GDK_ARRAY_PREALLOC;
 #ifdef GDK_ARRAY_NULL_TERMINATED
-  *self->start = *(_T_[1]) { 0 };
+  *self->start = *(_T_[1]){ 0 };
 #endif
 #else
   self->start = NULL;
@@ -85,20 +85,20 @@ gdk_array(init) (GdkArray *self)
 }
 
 G_GNUC_UNUSED static inline gsize
-gdk_array(get_capacity) (const GdkArray *self)
+gdk_array (get_capacity) (const GdkArray *self)
 {
   return self->end_allocation - self->start;
 }
 
 G_GNUC_UNUSED static inline gsize
-gdk_array(get_size) (const GdkArray *self)
+gdk_array (get_size) (const GdkArray *self)
 {
   return self->end - self->start;
 }
 
 static inline void
-gdk_array(free_elements) (_T_ *start,
-                          _T_ *end)
+gdk_array (free_elements) (_T_ *start,
+                           _T_ *end)
 {
 #ifdef GDK_ARRAY_FREE_FUNC
   _T_ *e;
@@ -113,15 +113,15 @@ gdk_array(free_elements) (_T_ *start,
 
 /* no G_GNUC_UNUSED here */
 static inline void
-gdk_array(clear) (GdkArray *self)
+gdk_array (clear) (GdkArray *self)
 {
-  gdk_array(free_elements) (self->start, self->end);
+  gdk_array (free_elements) (self->start, self->end);
 
 #ifdef GDK_ARRAY_PREALLOC
   if (self->start != self->preallocated)
 #endif
-    g_free_sized (self->start, gdk_array(get_capacity) (self) * sizeof (_T_));
-  gdk_array(init) (self);
+    g_free_sized (self->start, gdk_array (get_capacity) (self) * sizeof (_T_));
+  gdk_array (init) (self);
 }
 
 /*
@@ -136,14 +136,14 @@ gdk_array(clear) (GdkArray *self)
  * Returns: The array's data
  **/
 G_GNUC_UNUSED static inline _T_ *
-gdk_array(steal) (GdkArray *self)
+gdk_array (steal) (GdkArray *self)
 {
   _T_ *result;
 
 #ifdef GDK_ARRAY_PREALLOC
   if (self->start == self->preallocated)
     {
-      gsize size = GDK_ARRAY_REAL_SIZE (gdk_array(get_size) (self));
+      gsize size = GDK_ARRAY_REAL_SIZE (gdk_array (get_size) (self));
       result = g_new (_T_, size);
       memcpy (result, self->preallocated, sizeof (_T_) * size);
     }
@@ -151,44 +151,44 @@ gdk_array(steal) (GdkArray *self)
 #endif
     result = self->start;
 
-  gdk_array(init) (self);
+  gdk_array (init) (self);
 
   return result;
 }
 
 G_GNUC_UNUSED static inline _T_ *
-gdk_array(get_data) (const GdkArray *self)
+gdk_array (get_data) (const GdkArray *self)
 {
   return self->start;
 }
 
 G_GNUC_UNUSED static inline _T_ *
-gdk_array(index) (const GdkArray *self,
-                  gsize           pos)
+gdk_array (index) (const GdkArray *self,
+                   gsize pos)
 {
   return self->start + pos;
 }
 
 G_GNUC_UNUSED static inline gboolean
-gdk_array(is_empty) (const GdkArray *self)
+gdk_array (is_empty) (const GdkArray *self)
 {
   return self->end == self->start;
 }
 
 G_GNUC_UNUSED static inline void
-gdk_array(reserve) (GdkArray *self,
-                    gsize      n)
+gdk_array (reserve) (GdkArray *self,
+                     gsize n)
 {
   gsize new_capacity, size, capacity;
 
   if (G_UNLIKELY (n > GDK_ARRAY_MAX_SIZE))
     g_error ("requesting array size of %zu, but maximum size is %zu", n, GDK_ARRAY_MAX_SIZE);
 
-  capacity = gdk_array(get_capacity) (self);
+  capacity = gdk_array (get_capacity) (self);
   if (n <= capacity)
-     return;
+    return;
 
-  size = gdk_array(get_size) (self);
+  size = gdk_array (get_size) (self);
   /* capacity * 2 can overflow, that's why we MAX() */
   new_capacity = MAX (GDK_ARRAY_REAL_SIZE (n), capacity * 2);
 
@@ -201,10 +201,10 @@ gdk_array(reserve) (GdkArray *self,
   else
 #endif
 #ifdef GDK_ARRAY_NULL_TERMINATED
-  if (self->start == NULL)
+      if (self->start == NULL)
     {
       self->start = g_new (_T_, new_capacity);
-      *self->start = *(_T_[1]) { 0 };
+      *self->start = *(_T_[1]){ 0 };
     }
   else
 #endif
@@ -218,97 +218,96 @@ gdk_array(reserve) (GdkArray *self,
 }
 
 G_GNUC_UNUSED static inline void
-gdk_array(splice) (GdkArray *self,
-                   gsize      pos,
-                   gsize      removed,
-                   gboolean   stolen,
+gdk_array (splice) (GdkArray *self,
+                    gsize pos,
+                    gsize removed,
+                    gboolean stolen,
 #ifdef GDK_ARRAY_BY_VALUE
-                   const _T_ *additions,
+                    const _T_ *additions,
 #else
-                   _T_       *additions,
+                    _T_ *additions,
 #endif
-                   gsize      added)
+                    gsize added)
 {
   gsize size;
   gsize remaining;
 
-  size = gdk_array(get_size) (self);
+  size = gdk_array (get_size) (self);
   g_assert (pos + removed <= size);
   remaining = size - pos - removed;
 
   if (!stolen)
-    gdk_array(free_elements) (gdk_array(index) (self, pos),
-                              gdk_array(index) (self, pos + removed));
+    gdk_array (free_elements) (gdk_array (index) (self, pos),
+                               gdk_array (index) (self, pos + removed));
 
-  gdk_array(reserve) (self, size - removed + added);
+  gdk_array (reserve) (self, size - removed + added);
 
   if (GDK_ARRAY_REAL_SIZE (remaining) && removed != added)
-    memmove (gdk_array(index) (self, pos + added),
-             gdk_array(index) (self, pos + removed),
+    memmove (gdk_array (index) (self, pos + added),
+             gdk_array (index) (self, pos + removed),
              GDK_ARRAY_REAL_SIZE (remaining) * sizeof (_T_));
 
   if (added)
     {
       if (additions)
-        memcpy (gdk_array(index) (self, pos),
+        memcpy (gdk_array (index) (self, pos),
                 additions,
                 added * sizeof (_T_));
 #ifndef GDK_ARRAY_NO_MEMSET
       else
-        memset (gdk_array(index) (self, pos), 0, added * sizeof (_T_));
+        memset (gdk_array (index) (self, pos), 0, added * sizeof (_T_));
 #endif
     }
-
 
   /* might overflow, but does the right thing */
   self->end += added - removed;
 }
 
 G_GNUC_UNUSED static void
-gdk_array(set_size) (GdkArray *self,
-                     gsize     new_size)
+gdk_array (set_size) (GdkArray *self,
+                      gsize new_size)
 {
-  gsize old_size = gdk_array(get_size) (self);
+  gsize old_size = gdk_array (get_size) (self);
   if (new_size > old_size)
-    gdk_array(splice) (self, old_size, 0, FALSE, NULL, new_size - old_size);
+    gdk_array (splice) (self, old_size, 0, FALSE, NULL, new_size - old_size);
   else
-    gdk_array(splice) (self, new_size, old_size - new_size, FALSE, NULL, 0);
+    gdk_array (splice) (self, new_size, old_size - new_size, FALSE, NULL, 0);
 }
 
 G_GNUC_UNUSED static void
-gdk_array(append) (GdkArray *self,
+gdk_array (append) (GdkArray *self,
 #ifdef GDK_ARRAY_BY_VALUE
-                   _T_       *value)
+                    _T_ *value)
 #else
-                   _T_        value)
+                    _T_ value)
 #endif
 {
-  gdk_array(splice) (self, 
-                     gdk_array(get_size) (self),
-                     0,
-                     FALSE,
+  gdk_array (splice) (self,
+                      gdk_array (get_size) (self),
+                      0,
+                      FALSE,
 #ifdef GDK_ARRAY_BY_VALUE
-                     value,
+                      value,
 #else
-                     &value,
+                      &value,
 #endif
-                     1);
+                      1);
 }
 
 #ifdef GDK_ARRAY_BY_VALUE
 G_GNUC_UNUSED static _T_ *
-gdk_array(get) (const GdkArray *self,
-                gsize           pos)
+gdk_array (get) (const GdkArray *self,
+                 gsize pos)
 {
-  return gdk_array(index) (self, pos);
+  return gdk_array (index) (self, pos);
 }
 #else
 G_GNUC_UNUSED static _T_
-gdk_array(get) (const GdkArray *self,
-                gsize           pos)
- {
-   return *gdk_array(index) (self, pos);
- }
+gdk_array (get) (const GdkArray *self,
+                 gsize pos)
+{
+  return *gdk_array (index) (self, pos);
+}
 #endif
 
 #ifndef GDK_ARRAY_NO_UNDEF

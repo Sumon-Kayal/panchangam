@@ -21,16 +21,16 @@
 
 #define G_LOG_DOMAIN "GcalEventWidgetPool"
 
+#include "gcal-event-widget-pool.h"
 #include "gcal-core-macros.h"
 #include "gcal-debug.h"
 #include "gcal-event-widget.h"
-#include "gcal-event-widget-pool.h"
 
 #define N_PREALLOCATED_EVENT_WIDGETS 600
 
 #define GDK_ARRAY_TYPE_NAME GcalEventWidgets
 #define GDK_ARRAY_NAME gcal_event_widgets
-#define GDK_ARRAY_ELEMENT_TYPE GcalEventWidget*
+#define GDK_ARRAY_ELEMENT_TYPE GcalEventWidget *
 #define GDK_ARRAY_PREALLOC N_PREALLOCATED_EVENT_WIDGETS
 #define GDK_ARRAY_FREE_FUNC g_object_unref
 #include "gdkarrayimpl.c"
@@ -59,7 +59,6 @@ struct _GcalEventWidgetPool
 };
 
 G_DEFINE_FINAL_TYPE (GcalEventWidgetPool, gcal_event_widget_pool, G_TYPE_OBJECT)
-
 
 /*
  * GObject overrides
@@ -132,7 +131,7 @@ gcal_event_widget_pool_new (void)
  */
 GtkWidget *
 gcal_event_widget_pool_take_or_create (GcalEventWidgetPool *self,
-                                       GcalEvent           *event)
+                                       GcalEvent *event)
 {
   GcalEventWidget *event_widget;
   size_t size = 0;
@@ -152,7 +151,7 @@ gcal_event_widget_pool_take_or_create (GcalEventWidgetPool *self,
       new_event_widget = gcal_event_widget_new (event);
       g_object_ref_sink (new_event_widget);
 
-      return  (GtkWidget *) g_steal_pointer (&new_event_widget);
+      return (GtkWidget *) g_steal_pointer (&new_event_widget);
     }
 
   event_widget = gcal_event_widgets_get (&self->event_widgets, size - 1);
@@ -180,7 +179,7 @@ gcal_event_widget_pool_take_or_create (GcalEventWidgetPool *self,
  */
 void
 gcal_event_widget_pool_reclaim (GcalEventWidgetPool *self,
-                                GtkWidget           *event_widget)
+                                GtkWidget *event_widget)
 {
   g_assert (GCAL_IS_EVENT_WIDGET_POOL (self));
   g_assert (GCAL_IS_EVENT_WIDGET (event_widget));
@@ -195,4 +194,3 @@ gcal_event_widget_pool_reclaim (GcalEventWidgetPool *self,
 
   gcal_event_widgets_append (&self->event_widgets, GCAL_EVENT_WIDGET (g_steal_pointer (&event_widget)));
 }
-

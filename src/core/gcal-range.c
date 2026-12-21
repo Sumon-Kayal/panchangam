@@ -24,16 +24,16 @@
 
 struct _GcalRange
 {
-  gatomicrefcount     ref_count;
+  gatomicrefcount ref_count;
 
-  GDateTime          *range_start;
-  GDateTime          *range_end;
-  GcalRangeType       range_type;
+  GDateTime *range_start;
+  GDateTime *range_end;
+  GcalRangeType range_type;
 
-  int64_t             start_unix_timestamp;
-  int64_t             start_date_timestamp;
-  int64_t             end_unix_timestamp;
-  int64_t             end_date_timestamp;
+  int64_t start_unix_timestamp;
+  int64_t start_date_timestamp;
+  int64_t end_unix_timestamp;
+  int64_t end_date_timestamp;
 };
 
 G_DEFINE_BOXED_TYPE (GcalRange, gcal_range, gcal_range_ref, gcal_range_unref)
@@ -53,10 +53,10 @@ date_time_to_date_timestamp (GDateTime *datetime)
 static inline void
 get_start_and_end_timestamps (GcalRange *a,
                               GcalRange *b,
-                              int64_t   *out_start_timestamp_a,
-                              int64_t   *out_end_timestamp_a,
-                              int64_t   *out_start_timestamp_b,
-                              int64_t   *out_end_timestamp_b)
+                              int64_t *out_start_timestamp_a,
+                              int64_t *out_end_timestamp_a,
+                              int64_t *out_start_timestamp_b,
+                              int64_t *out_end_timestamp_b)
 {
   int64_t start_timestamp_a;
   int64_t start_timestamp_b;
@@ -164,10 +164,10 @@ gcal_range_unref (GcalRange *self)
  *
  * Returns: (transfer full): A newly created #GcalRange
  */
-GcalRange*
-gcal_range_new (GDateTime     *range_start,
-                GDateTime     *range_end,
-                GcalRangeType  range_type)
+GcalRange *
+gcal_range_new (GDateTime *range_start,
+                GDateTime *range_end,
+                GcalRangeType range_type)
 {
   g_return_val_if_fail (range_start, NULL);
   g_return_val_if_fail (range_end, NULL);
@@ -177,7 +177,6 @@ gcal_range_new (GDateTime     *range_start,
                               g_date_time_ref (range_end),
                               range_type);
 }
-
 
 /**
  * gcal_range_new_take:
@@ -189,10 +188,10 @@ gcal_range_new (GDateTime     *range_start,
  *
  * Returns: (transfer full): A newly created #GcalRange
  */
-GcalRange*
-gcal_range_new_take (GDateTime     *range_start,
-                     GDateTime     *range_end,
-                     GcalRangeType  range_type)
+GcalRange *
+gcal_range_new_take (GDateTime *range_start,
+                     GDateTime *range_end,
+                     GcalRangeType range_type)
 {
   GcalRange *self;
 
@@ -223,7 +222,7 @@ gcal_range_new_take (GDateTime     *range_start,
  *
  * Returns: (transfer full): a #GDateTime
  */
-GDateTime*
+GDateTime *
 gcal_range_get_start (GcalRange *self)
 {
   g_return_val_if_fail (self, NULL);
@@ -240,7 +239,7 @@ gcal_range_get_start (GcalRange *self)
  *
  * Returns: (transfer full): a #GDateTime
  */
-GDateTime*
+GDateTime *
 gcal_range_get_end (GcalRange *self)
 {
   g_return_val_if_fail (self, NULL);
@@ -285,8 +284,8 @@ gcal_range_get_range_type (GcalRange *self)
  * Returns: the overlap result between @a and @b
  */
 GcalRangeOverlap
-gcal_range_calculate_overlap (GcalRange         *a,
-                              GcalRange         *b,
+gcal_range_calculate_overlap (GcalRange *a,
+                              GcalRange *b,
                               GcalRangePosition *out_position)
 {
   GcalRangePosition position;
@@ -529,7 +528,7 @@ gcal_range_compare (GcalRange *a,
  *
  * Returns: (transfer full): a #GcalRange.
  */
-GcalRange*
+GcalRange *
 gcal_range_union (GcalRange *a,
                   GcalRange *b)
 {
@@ -575,7 +574,7 @@ gcal_range_union (GcalRange *a,
  *
  * Returns: (transfer full): a string representation of @self
  */
-gchar*
+gchar *
 gcal_range_to_string (GcalRange *self)
 {
   g_autofree gchar *start_string = NULL;

@@ -31,13 +31,13 @@
 
 struct _GcalAttendeesSection
 {
-  GcalEventEditorSection  parent_instance;
+  GcalEventEditorSection parent_instance;
 
-  GcalEventOrganizer  *organizer;
+  GcalEventOrganizer *organizer;
 
-  AdwActionRow        *summary_row;
+  AdwActionRow *summary_row;
 
-  GListModel          *attendees;
+  GListModel *attendees;
 };
 
 G_DEFINE_FINAL_TYPE (GcalAttendeesSection, gcal_attendees_section, GCAL_TYPE_EVENT_EDITOR_SECTION)
@@ -50,8 +50,9 @@ enum
   N_PROPS
 };
 
-static GParamSpec *properties[N_PROPS] = { NULL, };
-
+static GParamSpec *properties[N_PROPS] = {
+  NULL,
+};
 
 /*
  * GcalEventEditorSection overrides
@@ -59,7 +60,7 @@ static GParamSpec *properties[N_PROPS] = { NULL, };
 
 static void
 gcal_attendees_section_event_set_cb (GcalEventEditorSection *section,
-                                     GcalEvent              *event)
+                                     GcalEvent *event)
 {
   GcalAttendeesSection *self = GCAL_ATTENDEES_SECTION (section);
 
@@ -77,7 +78,6 @@ gcal_attendees_section_event_set_cb (GcalEventEditorSection *section,
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_ATTENDEES]);
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_ORGANIZER]);
 }
-
 
 /*
  * GObject overrides
@@ -164,9 +164,9 @@ gcal_attendees_section_class_init (GcalAttendeesSectionClass *klass)
    * Passed to the summary rows #GcalAttendeeSummaryRow.
    */
   properties[PROP_ATTENDEES] =
-    g_param_spec_object ("attendees", NULL, NULL,
-                         G_TYPE_LIST_MODEL,
-                         G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
+      g_param_spec_object ("attendees", NULL, NULL,
+                           G_TYPE_LIST_MODEL,
+                           G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
    * GcalAttendeesSection:organizer:
@@ -175,9 +175,9 @@ gcal_attendees_section_class_init (GcalAttendeesSectionClass *klass)
    * #GcalOrganizerRow binds to this property.
    */
   properties[PROP_ORGANIZER] =
-    g_param_spec_object ("organizer", NULL, NULL,
-                         GCAL_TYPE_EVENT_ORGANIZER,
-                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+      g_param_spec_object ("organizer", NULL, NULL,
+                           GCAL_TYPE_EVENT_ORGANIZER,
+                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 

@@ -20,15 +20,15 @@
 
 #define G_LOG_DOMAIN "GcalNotesSection"
 
-#include "gcal-debug.h"
 #include "gcal-notes-section.h"
+#include "gcal-debug.h"
 
 struct _GcalNotesSection
 {
-  GcalEventEditorSection  parent;
+  GcalEventEditorSection parent;
 
-  GtkTextView            *notes_text;
-  GtkLabel               *placeholder;
+  GtkTextView *notes_text;
+  GtkLabel *placeholder;
 };
 
 G_DEFINE_FINAL_TYPE (GcalNotesSection, gcal_notes_section, GCAL_TYPE_EVENT_EDITOR_SECTION)
@@ -56,7 +56,7 @@ on_notes_text_changed_cb (GcalNotesSection *self)
 
 static void
 on_row_state_flags_changed_cb (AdwPreferencesRow *row,
-                               GtkStateFlags      previous_flags)
+                               GtkStateFlags previous_flags)
 {
   GtkStateFlags flags = gtk_widget_get_state_flags (GTK_WIDGET (row));
 
@@ -67,7 +67,7 @@ on_row_state_flags_changed_cb (AdwPreferencesRow *row,
 }
 
 static gboolean
-empty_string (gpointer     user_data,
+empty_string (gpointer user_data,
               const gchar *text)
 {
   return !text || *text == '\0';
@@ -75,10 +75,10 @@ empty_string (gpointer     user_data,
 
 static void
 on_row_pressed (GtkGestureClick *gesture,
-                gint             n_press,
-                gdouble          x,
-                gdouble          y,
-                GtkWidget       *text_view)
+                gint n_press,
+                gdouble x,
+                gdouble y,
+                GtkWidget *text_view)
 {
   GtkWidget *row;
 
@@ -92,14 +92,13 @@ on_row_pressed (GtkGestureClick *gesture,
   gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_NONE);
 }
 
-
 /*
  * GcalEventEditorSection overrides
  */
 
 static void
 gcal_notes_section_event_set_cb (GcalEventEditorSection *section,
-                                 GcalEvent              *event)
+                                 GcalEvent *event)
 {
   GcalNotesSection *self = GCAL_NOTES_SECTION (section);
   GtkTextIter start, end;
@@ -117,7 +116,6 @@ gcal_notes_section_event_set_cb (GcalEventEditorSection *section,
 
   g_signal_handlers_unblock_by_func (buffer, on_notes_text_changed_cb, self);
 }
-
 
 /*
  * GObject overrides

@@ -29,17 +29,18 @@
 
 struct _GcalAgendaViewDayRow
 {
-  AdwBin             parent_instance;
+  AdwBin parent_instance;
 
-  GtkListBox        *listbox;
-  GtkLabel          *title_label;
+  GtkListBox *listbox;
+  GtkLabel *title_label;
 
   GcalAgendaViewDay *day;
 };
 
 G_DEFINE_FINAL_TYPE (GcalAgendaViewDayRow, gcal_agenda_view_day_row, ADW_TYPE_BIN)
 
-enum {
+enum
+{
   PROP_0,
   PROP_DAY,
   N_PROPS,
@@ -51,9 +52,10 @@ enum
   N_SIGNALS,
 };
 
-static GParamSpec *properties [N_PROPS];
-static guint signals[N_SIGNALS] = { 0, };
-
+static GParamSpec *properties[N_PROPS];
+static guint signals[N_SIGNALS] = {
+  0,
+};
 
 /*
  * Auxiliary methods
@@ -74,11 +76,11 @@ new_date_header_string (GDateTime *date)
   yesterday = g_date_time_add_days (today, -1);
 
   if (gcal_date_time_compare_date (date, today) == 0)
-    return g_strdup (_("Today"));
+    return g_strdup (_ ("Today"));
   else if (gcal_date_time_compare_date (date, tomorrow) == 0)
-    return g_strdup (_("Tomorrow"));
+    return g_strdup (_ ("Tomorrow"));
   else if (gcal_date_time_compare_date (date, yesterday) == 0)
-    return g_strdup (_("Yesterday"));
+    return g_strdup (_ ("Yesterday"));
   else
     /*
      * Translators: %A is the full day name, %B is the month name
@@ -86,16 +88,15 @@ new_date_header_string (GDateTime *date)
      * More formats can be found on the doc:
      * https://docs.gtk.org/glib/method.DateTime.format.html
      */
-    return g_date_time_format (date, _("%A %B %d"));
+    return g_date_time_format (date, _ ("%A %B %d"));
 }
-
 
 /*
  * Callbacks
  */
 
 static void
-on_event_widget_activated_cb (GcalEventWidget      *event_widget,
+on_event_widget_activated_cb (GcalEventWidget *event_widget,
                               GcalAgendaViewDayRow *self)
 {
   g_assert (GCAL_IS_AGENDA_VIEW_DAY_ROW (self));
@@ -105,8 +106,8 @@ on_event_widget_activated_cb (GcalEventWidget      *event_widget,
 }
 
 static void
-on_list_box_row_activated_cb (GtkListBox           *listbox,
-                              GtkListBoxRow        *row,
+on_list_box_row_activated_cb (GtkListBox *listbox,
+                              GtkListBoxRow *row,
                               GcalAgendaViewDayRow *self)
 {
   GtkWidget *child = gtk_list_box_row_get_child (row);
@@ -168,13 +169,12 @@ create_day_row_func (gpointer item,
 }
 
 static char *
-datetime_to_string_func (gpointer   item,
+datetime_to_string_func (gpointer item,
                          GDateTime *datetime,
-                         gpointer   user_data)
+                         gpointer user_data)
 {
   return datetime ? new_date_header_string (datetime) : g_strdup ("");
 }
-
 
 /*
  * GObject overrides
@@ -183,7 +183,7 @@ datetime_to_string_func (gpointer   item,
 static void
 gcal_agenda_view_day_row_dispose (GObject *object)
 {
-  GcalAgendaViewDayRow *self = (GcalAgendaViewDayRow *)object;
+  GcalAgendaViewDayRow *self = (GcalAgendaViewDayRow *) object;
 
   g_clear_object (&self->day);
 
@@ -193,9 +193,9 @@ gcal_agenda_view_day_row_dispose (GObject *object)
 }
 
 static void
-gcal_agenda_view_day_row_get_property (GObject    *object,
-                                       guint       prop_id,
-                                       GValue     *value,
+gcal_agenda_view_day_row_get_property (GObject *object,
+                                       guint prop_id,
+                                       GValue *value,
                                        GParamSpec *pspec)
 {
   GcalAgendaViewDayRow *self = GCAL_AGENDA_VIEW_DAY_ROW (object);
@@ -212,10 +212,10 @@ gcal_agenda_view_day_row_get_property (GObject    *object,
 }
 
 static void
-gcal_agenda_view_day_row_set_property (GObject      *object,
-                                       guint         prop_id,
+gcal_agenda_view_day_row_set_property (GObject *object,
+                                       guint prop_id,
                                        const GValue *value,
-                                       GParamSpec   *pspec)
+                                       GParamSpec *pspec)
 {
   GcalAgendaViewDayRow *self = GCAL_AGENDA_VIEW_DAY_ROW (object);
 
@@ -281,7 +281,7 @@ gcal_agenda_view_day_row_get_day (GcalAgendaViewDayRow *self)
 
 void
 gcal_agenda_view_day_row_set_day (GcalAgendaViewDayRow *self,
-                                  GcalAgendaViewDay    *day)
+                                  GcalAgendaViewDay *day)
 {
   g_assert (GCAL_IS_AGENDA_VIEW_DAY_ROW (self));
   g_assert (day == NULL || GCAL_IS_AGENDA_VIEW_DAY (day));

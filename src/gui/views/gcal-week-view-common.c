@@ -20,15 +20,15 @@
 
 #include <adwaita.h>
 
-#include "gcal-week-view-common.h"
 #include "gcal-utils.h"
+#include "gcal-week-view-common.h"
 
 void
-gcal_week_view_common_snapshot_hour_lines (GtkWidget      *widget,
-                                           GtkSnapshot    *snapshot,
-                                           GtkOrientation  orientation,
-                                           gint            width,
-                                           gint            height)
+gcal_week_view_common_snapshot_hour_lines (GtkWidget *widget,
+                                           GtkSnapshot *snapshot,
+                                           GtkOrientation orientation,
+                                           gint width,
+                                           gint height)
 {
   AdwStyleManager *manager;
   GdkRGBA color;
@@ -65,7 +65,6 @@ gcal_week_view_common_snapshot_hour_lines (GtkWidget      *widget,
                                      &GRAPHENE_RECT_INIT (x, 0.f, 1.0, height));
         }
       break;
-
 
     case GTK_ORIENTATION_VERTICAL:
       /* Main lines */

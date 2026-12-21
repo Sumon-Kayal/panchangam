@@ -33,39 +33,37 @@
 
 typedef struct
 {
-  ECalClient         *client;
-  GSList             *components;
-  GSList             *zones;
+  ECalClient *client;
+  GSList *components;
+  GSList *zones;
 } ImportData;
 
 struct _GcalImportDialog
 {
-  AdwDialog             parent;
+  AdwDialog parent;
 
   GcalCalendarComboRow *calendar_combo_row;
-  GtkBox               *calendars_box;
-  GtkWidget            *cancel_button;
-  AdwPreferencesGroup  *files_group;
-  AdwHeaderBar         *headerbar;
-  GtkWidget            *import_button;
-  GtkWidget            *placeholder_spinner;
-  GtkSizeGroup         *title_sizegroup;
-  AdwToastOverlay      *toast_overlay;
+  GtkBox *calendars_box;
+  GtkWidget *cancel_button;
+  AdwPreferencesGroup *files_group;
+  AdwHeaderBar *headerbar;
+  GtkWidget *import_button;
+  GtkWidget *placeholder_spinner;
+  GtkSizeGroup *title_sizegroup;
+  AdwToastOverlay *toast_overlay;
 
-  GList                *rows;
+  GList *rows;
 
-  GCancellable         *cancellable;
-  gint                  n_events;
-  gint                  n_files;
+  GCancellable *cancellable;
+  gint n_events;
+  gint n_files;
 };
 
-
-static void          on_import_row_file_loaded_cb                 (GcalImportFileRow *row,
-                                                                   GPtrArray         *events,
-                                                                   GcalImportDialog  *self);
+static void on_import_row_file_loaded_cb (GcalImportFileRow *row,
+                                          GPtrArray *events,
+                                          GcalImportDialog *self);
 
 G_DEFINE_TYPE (GcalImportDialog, gcal_import_dialog, ADW_TYPE_DIALOG)
-
 
 /*
  * Auxiliary methods
@@ -119,8 +117,8 @@ setup_calendars (GcalImportDialog *self)
 
 static void
 add_file (GcalImportDialog *self,
-          GFile            *file,
-          gboolean          multiple_files)
+          GFile *file,
+          gboolean multiple_files)
 {
   AdwPreferencesGroup *group;
   GtkWidget *row;
@@ -149,9 +147,9 @@ add_file (GcalImportDialog *self,
 }
 
 static void
-setup_files (GcalImportDialog  *self,
-             GFile            **files,
-             gint               n_files)
+setup_files (GcalImportDialog *self,
+             GFile **files,
+             gint n_files)
 {
   gint i;
 
@@ -166,7 +164,7 @@ setup_files (GcalImportDialog  *self,
 
 static void
 setup_files_list (GcalImportDialog *self,
-                  GList            *list)
+                  GList *list)
 {
   gint n_files = 0;
   gboolean has_multiple = list->next != NULL;
@@ -184,15 +182,14 @@ setup_files_list (GcalImportDialog *self,
   GCAL_EXIT;
 }
 
-
 /*
  * Callbacks
  */
 
 static void
-on_events_created_cb (GObject      *source_object,
+on_events_created_cb (GObject *source_object,
                       GAsyncResult *result,
-                      gpointer      user_data)
+                      gpointer user_data)
 {
   g_autoptr (GError) error = NULL;
   GcalImportDialog *self;
@@ -211,9 +208,9 @@ on_events_created_cb (GObject      *source_object,
 }
 
 static void
-import_data_thread (GTask        *task,
-                    gpointer      source_object,
-                    gpointer      task_data,
+import_data_thread (GTask *task,
+                    gpointer source_object,
+                    gpointer task_data,
                     GCancellable *cancellable)
 {
   ImportData *id = task_data;
@@ -248,7 +245,7 @@ import_data_thread (GTask        *task,
 }
 
 static void
-on_import_button_clicked_cb (GtkButton        *button,
+on_import_button_clicked_cb (GtkButton *button,
                              GcalImportDialog *self)
 {
   g_autoptr (GTask) task = NULL;
@@ -315,8 +312,8 @@ on_import_button_clicked_cb (GtkButton        *button,
 
 static void
 on_import_row_file_loaded_cb (GcalImportFileRow *row,
-                              GPtrArray         *events,
-                              GcalImportDialog  *self)
+                              GPtrArray *events,
+                              GcalImportDialog *self)
 {
   g_autofree gchar *title = NULL;
 
@@ -336,7 +333,6 @@ on_import_row_file_loaded_cb (GcalImportFileRow *row,
   GCAL_EXIT;
 }
 
-
 /*
  * GObject overrides
  */
@@ -344,7 +340,7 @@ on_import_row_file_loaded_cb (GcalImportFileRow *row,
 static void
 gcal_import_dialog_constructed (GObject *object)
 {
-  GcalImportDialog *self = (GcalImportDialog *)object;
+  GcalImportDialog *self = (GcalImportDialog *) object;
 
   G_OBJECT_CLASS (gcal_import_dialog_parent_class)->constructed (object);
 
@@ -354,7 +350,7 @@ gcal_import_dialog_constructed (GObject *object)
 static void
 gcal_import_dialog_finalize (GObject *object)
 {
-  GcalImportDialog *self = (GcalImportDialog *)object;
+  GcalImportDialog *self = (GcalImportDialog *) object;
 
   g_cancellable_cancel (self->cancellable);
   g_clear_object (&self->cancellable);
@@ -396,27 +392,27 @@ gcal_import_dialog_init (GcalImportDialog *self)
   gtk_widget_init_template (GTK_WIDGET (self));
 }
 
-GtkWidget*
+GtkWidget *
 gcal_import_dialog_new_for_files (GFile **files,
-                                  gint    n_files)
+                                  gint n_files)
 {
   GcalImportDialog *self;
 
-  self =  g_object_new (GCAL_TYPE_IMPORT_DIALOG,
-                        NULL);
+  self = g_object_new (GCAL_TYPE_IMPORT_DIALOG,
+                       NULL);
 
   setup_files (self, files, n_files);
 
   return GTK_WIDGET (self);
 }
 
-GtkWidget*
+GtkWidget *
 gcal_import_dialog_new_for_file_list (GList *file_list)
 {
   GcalImportDialog *self;
 
-  self =  g_object_new (GCAL_TYPE_IMPORT_DIALOG,
-                        NULL);
+  self = g_object_new (GCAL_TYPE_IMPORT_DIALOG,
+                       NULL);
 
   setup_files_list (self, file_list);
 
@@ -425,7 +421,7 @@ gcal_import_dialog_new_for_file_list (GList *file_list)
 
 void
 gcal_import_dialog_add_toast (GcalImportDialog *self,
-                              AdwToast         *toast)
+                              AdwToast *toast)
 {
   g_return_if_fail (GCAL_IS_IMPORT_DIALOG (self));
   g_return_if_fail (ADW_IS_TOAST (toast));

@@ -20,13 +20,13 @@
 
 #define G_LOG_DOMAIN "GcalTimeline"
 
-#include "gcal-calendar.h"
+#include "gcal-timeline.h"
 #include "gcal-calendar-monitor.h"
+#include "gcal-calendar.h"
 #include "gcal-date-time-utils.h"
 #include "gcal-debug.h"
 #include "gcal-event.h"
 #include "gcal-range-tree.h"
-#include "gcal-timeline.h"
 #include "gcal-timeline-subscriber.h"
 #include "gcal-utils.h"
 
@@ -34,25 +34,25 @@
 
 struct _GcalTimeline
 {
-  GObject             parent_instance;
+  GObject parent_instance;
 
-  double              augmentation_factor;
+  double augmentation_factor;
 
-  guint               update_range_idle_id;
-  GcalRange          *range;
-  GcalRange          *augmented_range;
+  guint update_range_idle_id;
+  GcalRange *range;
+  GcalRange *augmented_range;
 
-  gchar              *filter;
+  gchar *filter;
 
-  GHashTable         *calendars; /* GcalCalendar* -> GcalCalendarMonitor* */
-  gboolean            complete;
+  GHashTable *calendars; /* GcalCalendar* -> GcalCalendarMonitor* */
+  gboolean complete;
 
-  GListStore         *calendar_monitors;
-  GListModel         *events_model;
+  GListStore *calendar_monitors;
+  GListModel *events_model;
 
-  GHashTable         *subscribers; /* GcalTimelineSubscriber* -> SubscriberData* */
+  GHashTable *subscribers; /* GcalTimelineSubscriber* -> SubscriberData* */
 
-  GCancellable       *cancellable;
+  GCancellable *cancellable;
 };
 
 G_DEFINE_TYPE (GcalTimeline, gcal_timeline, G_TYPE_OBJECT)
@@ -65,8 +65,9 @@ enum
   N_PROPS
 };
 
-static GParamSpec *properties [N_PROPS] = { NULL, };
-
+static GParamSpec *properties[N_PROPS] = {
+  NULL,
+};
 
 /*
  * SubscriberData
@@ -125,7 +126,7 @@ compare_events_by_length (GcalEvent *event_a,
 static gint
 compare_events_cb (gconstpointer a,
                    gconstpointer b,
-                   gpointer      user_data)
+                   gpointer user_data)
 {
   g_autoptr (ICalTime) icaltime_a = NULL;
   g_autoptr (ICalTime) icaltime_b = NULL;
@@ -152,7 +153,7 @@ compare_events_cb (gconstpointer a,
 }
 
 static SubscriberData *
-subscriber_data_new (GcalTimeline           *self,
+subscriber_data_new (GcalTimeline *self,
                      GcalTimelineSubscriber *subscriber)
 {
   g_autoptr (GtkCustomFilter) filter = NULL;
@@ -188,7 +189,7 @@ update_completed_calendars (GcalTimeline *self)
   is_complete = TRUE;
 
   g_hash_table_iter_init (&iter, self->calendars);
-  while (g_hash_table_iter_next (&iter, (gpointer*) &calendar, (gpointer*) &calendar_monitor))
+  while (g_hash_table_iter_next (&iter, (gpointer *) &calendar, (gpointer *) &calendar_monitor))
     {
       if (gcal_calendar_get_visible (calendar))
         is_complete &= gcal_calendar_monitor_is_complete (calendar_monitor);
@@ -207,7 +208,7 @@ update_completed_calendars (GcalTimeline *self)
 
 static void
 set_model_on_subscriber (GcalTimelineSubscriber *subscriber,
-                         GListModel             *model)
+                         GListModel *model)
 {
   /* Optional while we transition away from add/update/remove_event */
   if (!GCAL_TIMELINE_SUBSCRIBER_GET_IFACE (subscriber)->set_model)
@@ -222,7 +223,7 @@ set_model_on_subscriber (GcalTimelineSubscriber *subscriber,
 
 static GcalRange *
 augment_range (GcalRange *range,
-               double     augmentation_factor)
+               double augmentation_factor)
 {
   g_autoptr (GcalRange) augmented_range = NULL;
   g_autoptr (GDateTime) range_start = NULL;
@@ -253,12 +254,12 @@ augment_range (GcalRange *range,
                                          g_date_time_add (range_end, offset),
                                          gcal_range_get_range_type (range));
 #ifdef GCAL_ENABLE_TRACE
-    {
-      g_autofree char *range_str = gcal_range_to_string (range);
-      g_autofree char *augmented_range_str = gcal_range_to_string (augmented_range);
+  {
+    g_autofree char *range_str = gcal_range_to_string (range);
+    g_autofree char *augmented_range_str = gcal_range_to_string (augmented_range);
 
-      GCAL_TRACE_MSG ("%s: Range %s augmented to %s", G_STRFUNC, range_str, augmented_range_str);
-    }
+    GCAL_TRACE_MSG ("%s: Range %s augmented to %s", G_STRFUNC, range_str, augmented_range_str);
+  }
 #endif
 
   return g_steal_pointer (&augmented_range);
@@ -282,7 +283,7 @@ update_range (GcalTimeline *self)
       g_autoptr (GcalRange) new_range = NULL;
 
       g_hash_table_iter_init (&iter, self->subscribers);
-      while (g_hash_table_iter_next (&iter, (gpointer*) &subscriber, NULL))
+      while (g_hash_table_iter_next (&iter, (gpointer *) &subscriber, NULL))
         {
           g_autoptr (GcalRange) subscriber_range = NULL;
           g_autoptr (GcalRange) union_range = NULL;
@@ -335,7 +336,6 @@ update_range (GcalTimeline *self)
               range_changed = TRUE;
             }
         }
-
     }
   else if (self->range)
     {
@@ -349,7 +349,7 @@ update_range (GcalTimeline *self)
       GcalCalendarMonitor *monitor;
 
       g_hash_table_iter_init (&iter, self->calendars);
-      while (g_hash_table_iter_next (&iter, NULL, (gpointer*) &monitor))
+      while (g_hash_table_iter_next (&iter, NULL, (gpointer *) &monitor))
         gcal_calendar_monitor_set_range (monitor, self->augmented_range);
     }
 
@@ -357,7 +357,7 @@ update_range (GcalTimeline *self)
 }
 
 static void
-update_subscriber_range (GcalTimeline           *self,
+update_subscriber_range (GcalTimeline *self,
                          GcalTimelineSubscriber *subscriber)
 {
   g_autoptr (GcalRange) old_range = NULL;
@@ -415,10 +415,9 @@ update_calendar_monitor_filters (GcalTimeline *self)
   GHashTableIter iter;
 
   g_hash_table_iter_init (&iter, self->calendars);
-  while (g_hash_table_iter_next (&iter, NULL, (gpointer*) &monitor))
+  while (g_hash_table_iter_next (&iter, NULL, (gpointer *) &monitor))
     gcal_calendar_monitor_set_filter (monitor, self->filter);
 }
-
 
 /*
  * Callbacks
@@ -426,8 +425,8 @@ update_calendar_monitor_filters (GcalTimeline *self)
 
 static void
 on_calendar_monitor_completed_cb (GcalCalendarMonitor *monitor,
-                                  GParamSpec          *pspec,
-                                  GcalTimeline        *self)
+                                  GParamSpec *pspec,
+                                  GcalTimeline *self)
 {
   GCAL_ENTRY;
 
@@ -454,7 +453,7 @@ update_timeline_range_in_idle_cb (gpointer user_data)
 
 static void
 on_subscriber_range_changed_cb (GcalTimelineSubscriber *subscriber,
-                                GcalTimeline           *self)
+                                GcalTimeline *self)
 {
   update_subscriber_range (self, subscriber);
 
@@ -464,7 +463,6 @@ on_subscriber_range_changed_cb (GcalTimelineSubscriber *subscriber,
   self->update_range_idle_id = g_idle_add (update_timeline_range_in_idle_cb, self);
 }
 
-
 /*
  * GObject overrides
  */
@@ -472,7 +470,7 @@ on_subscriber_range_changed_cb (GcalTimelineSubscriber *subscriber,
 static void
 gcal_timeline_finalize (GObject *object)
 {
-  GcalTimeline *self = (GcalTimeline *)object;
+  GcalTimeline *self = (GcalTimeline *) object;
 
   g_cancellable_cancel (self->cancellable);
   g_clear_object (&self->cancellable);
@@ -489,9 +487,9 @@ gcal_timeline_finalize (GObject *object)
 }
 
 static void
-gcal_timeline_get_property (GObject    *object,
-                            guint       prop_id,
-                            GValue     *value,
+gcal_timeline_get_property (GObject *object,
+                            guint prop_id,
+                            GValue *value,
                             GParamSpec *pspec)
 {
   GcalTimeline *self = GCAL_TIMELINE (object);
@@ -512,10 +510,10 @@ gcal_timeline_get_property (GObject    *object,
 }
 
 static void
-gcal_timeline_set_property (GObject      *object,
-                            guint         prop_id,
+gcal_timeline_set_property (GObject *object,
+                            guint prop_id,
                             const GValue *value,
-                            GParamSpec   *pspec)
+                            GParamSpec *pspec)
 {
   GcalTimeline *self = GCAL_TIMELINE (object);
 
@@ -584,7 +582,7 @@ gcal_timeline_init (GcalTimeline *self)
  *
  * Returns: (transfer full): a #GcalTimeline
  */
-GcalTimeline*
+GcalTimeline *
 gcal_timeline_new (void)
 {
   return g_object_new (GCAL_TYPE_TIMELINE,
@@ -599,7 +597,7 @@ gcal_timeline_new (void)
  *
  * Returns: (transfer full): a #GcalTimeline
  */
-GcalTimeline*
+GcalTimeline *
 gcal_timeline_new_augmented (double augmentation_factor)
 {
   g_autoptr (GcalTimeline) self = NULL;
@@ -679,7 +677,7 @@ gcal_timeline_remove_calendar (GcalTimeline *self,
 }
 
 void
-gcal_timeline_add_subscriber (GcalTimeline           *self,
+gcal_timeline_add_subscriber (GcalTimeline *self,
                               GcalTimelineSubscriber *subscriber)
 {
   g_autoptr (SubscriberData) subscriber_data = NULL;
@@ -712,7 +710,7 @@ gcal_timeline_add_subscriber (GcalTimeline           *self,
 }
 
 void
-gcal_timeline_remove_subscriber (GcalTimeline           *self,
+gcal_timeline_remove_subscriber (GcalTimeline *self,
                                  GcalTimelineSubscriber *subscriber)
 {
   g_return_if_fail (GCAL_IS_TIMELINE (self));
@@ -732,7 +730,7 @@ gcal_timeline_remove_subscriber (GcalTimeline           *self,
   GCAL_EXIT;
 }
 
-const gchar*
+const gchar *
 gcal_timeline_get_filter (GcalTimeline *self)
 {
   g_return_val_if_fail (GCAL_IS_TIMELINE (self), NULL);
@@ -742,7 +740,7 @@ gcal_timeline_get_filter (GcalTimeline *self)
 
 void
 gcal_timeline_set_filter (GcalTimeline *self,
-                          const gchar  *filter)
+                          const gchar *filter)
 {
   g_return_if_fail (GCAL_IS_TIMELINE (self));
 

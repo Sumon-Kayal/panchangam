@@ -52,27 +52,27 @@
 
 struct _GcalEventEditorDialog
 {
-  AdwDialog               parent;
+  AdwDialog parent;
 
-  GcalCalendarComboRow     *calendar_combo_row;
-  GtkWidget                *cancel_button;
-  GtkWidget                *delete_group;
-  GtkWidget                *done_button;
-  GcalEventEditorSection   *summary_section;
-  GcalEventEditorSection   *attendees_section;
-  GtkWidget                *nav_view;
-  GtkWidget                *main_page;
-  GtkWidget                *attendee_details_page;
+  GcalCalendarComboRow *calendar_combo_row;
+  GtkWidget *cancel_button;
+  GtkWidget *delete_group;
+  GtkWidget *done_button;
+  GcalEventEditorSection *summary_section;
+  GcalEventEditorSection *attendees_section;
+  GtkWidget *nav_view;
+  GtkWidget *main_page;
+  GtkWidget *attendee_details_page;
 
-  GcalEvent          *event;
-  GcalEvent          *edited_event;
+  GcalEvent *event;
+  GcalEvent *edited_event;
 
-  GListStore         *read_only_calendar_model;
-  GListModel         *attendees_model;
+  GListStore *read_only_calendar_model;
+  GListModel *attendees_model;
 
   /* flags */
-  gboolean          event_is_new;
-  gboolean          writable;
+  gboolean event_is_new;
+  gboolean writable;
 };
 
 G_DEFINE_TYPE (GcalEventEditorDialog, gcal_event_editor_dialog, ADW_TYPE_DIALOG)
@@ -92,13 +92,16 @@ enum
   NUM_SIGNALS,
 };
 
-static guint signals[NUM_SIGNALS] = { 0, };
-static GParamSpec* properties[N_PROPS] = { NULL, };
+static guint signals[NUM_SIGNALS] = {
+  0,
+};
+static GParamSpec *properties[N_PROPS] = {
+  NULL,
+};
 
-static void          on_ask_recurrence_response_save_cb          (GcalEvent          *event,
-                                                                  GcalRecurrenceModType mod_type,
-                                                                  gpointer              user_data);
-
+static void on_ask_recurrence_response_save_cb (GcalEvent *event,
+                                                GcalRecurrenceModType mod_type,
+                                                gpointer user_data);
 
 /*
  * Auxiliary methods
@@ -116,12 +119,12 @@ validate (GcalEventEditorDialog *self)
 
 static void
 set_writable (GcalEventEditorDialog *self,
-              gboolean               writable)
+              gboolean writable)
 {
   if (self->writable == writable)
     return;
 
-  gtk_button_set_label (GTK_BUTTON (self->done_button), writable ? _("_Save") : _("_Done"));
+  gtk_button_set_label (GTK_BUTTON (self->done_button), writable ? _ ("_Save") : _ ("_Done"));
 
   self->writable = writable;
 
@@ -130,8 +133,8 @@ set_writable (GcalEventEditorDialog *self,
 
 static void
 set_event (GcalEventEditorDialog *self,
-           GcalEvent             *event,
-           gboolean               new_event)
+           GcalEvent *event,
+           gboolean new_event)
 {
 
   g_autoptr (GdkPaintable) paintable = NULL;
@@ -152,11 +155,11 @@ set_event (GcalEventEditorDialog *self,
 
   /* dialog's title */
   if (new_event)
-    adw_navigation_page_set_title (ADW_NAVIGATION_PAGE (self->main_page), _("New Event"));
+    adw_navigation_page_set_title (ADW_NAVIGATION_PAGE (self->main_page), _ ("New Event"));
   else if (gcal_calendar_is_read_only (calendar))
-    adw_navigation_page_set_title (ADW_NAVIGATION_PAGE (self->main_page), _("Event Details"));
+    adw_navigation_page_set_title (ADW_NAVIGATION_PAGE (self->main_page), _ ("Event Details"));
   else
-    adw_navigation_page_set_title (ADW_NAVIGATION_PAGE (self->main_page), _("Edit Event"));
+    adw_navigation_page_set_title (ADW_NAVIGATION_PAGE (self->main_page), _ ("Edit Event"));
 
   g_list_store_remove_all (self->read_only_calendar_model);
   if (gcal_calendar_is_read_only (calendar))
@@ -194,7 +197,7 @@ apply_event_properties_to_template_event (GcalEvent *template_event,
 {
   g_autoptr (GDateTime) start_date = NULL;
   g_autoptr (GDateTime) end_date = NULL;
-  g_autoptr (GList) alarms =  gcal_event_get_alarms (event);
+  g_autoptr (GList) alarms = gcal_event_get_alarms (event);
   GDateTime *template_start_date;
   GDateTime *event_start_date;
   GDateTime *event_end_date;
@@ -269,7 +272,7 @@ set_up_context (GcalEventEditorDialog *self)
 
 static gboolean
 save_event (GcalEventEditorDialog *self,
-            GcalCalendar          *calendar)
+            GcalCalendar *calendar)
 {
   GcalCalendar *selected_calendar;
   GcalContext *context;
@@ -323,15 +326,14 @@ save_event (GcalEventEditorDialog *self,
   GCAL_RETURN (TRUE);
 }
 
-
 /*
  * Callbacks
  */
 
 static void
-on_event_editor_save_action_activated_cb (GtkWidget  *widget,
+on_event_editor_save_action_activated_cb (GtkWidget *widget,
                                           const char *action_name,
-                                          GVariant   *param)
+                                          GVariant *param)
 {
   GcalEventEditorDialog *self = GCAL_EVENT_EDITOR_DIALOG (widget);
   GcalCalendar *calendar = gcal_event_get_calendar (self->edited_event);
@@ -341,9 +343,9 @@ on_event_editor_save_action_activated_cb (GtkWidget  *widget,
 }
 
 static void
-on_show_attendees_detail_page_action_activated_cb (GtkWidget  *widget,
+on_show_attendees_detail_page_action_activated_cb (GtkWidget *widget,
                                                    const char *action_name,
-                                                   GVariant   *param)
+                                                   GVariant *param)
 {
   GcalEventEditorDialog *self = GCAL_EVENT_EDITOR_DIALOG (widget);
 
@@ -358,7 +360,7 @@ on_show_attendees_detail_page_action_activated_cb (GtkWidget  *widget,
 }
 
 static void
-on_cancel_button_clicked_cb (GtkButton             *button,
+on_cancel_button_clicked_cb (GtkButton *button,
                              GcalEventEditorDialog *self)
 {
   GCAL_ENTRY;
@@ -369,9 +371,9 @@ on_cancel_button_clicked_cb (GtkButton             *button,
 }
 
 static void
-on_ask_recurrence_response_delete_cb (GcalEvent             *event,
-                                      GcalRecurrenceModType  mod_type,
-                                      gpointer               user_data)
+on_ask_recurrence_response_delete_cb (GcalEvent *event,
+                                      GcalRecurrenceModType mod_type,
+                                      gpointer user_data)
 {
   GcalEventEditorDialog *self = GCAL_EVENT_EDITOR_DIALOG (user_data);
 
@@ -383,7 +385,7 @@ on_ask_recurrence_response_delete_cb (GcalEvent             *event,
 }
 
 static void
-on_delete_row_activated_cb (AdwActionRow          *button,
+on_delete_row_activated_cb (AdwActionRow *button,
                             GcalEventEditorDialog *self)
 {
   GcalRecurrenceModType mod = GCAL_RECURRENCE_MOD_THIS_ONLY;
@@ -408,9 +410,9 @@ on_delete_row_activated_cb (AdwActionRow          *button,
 }
 
 static void
-on_ask_recurrence_response_save_cb (GcalEvent             *event,
-                                    GcalRecurrenceModType  mod_type,
-                                    gpointer               user_data)
+on_ask_recurrence_response_save_cb (GcalEvent *event,
+                                    GcalRecurrenceModType mod_type,
+                                    gpointer user_data)
 {
   GcalEventEditorDialog *self = GCAL_EVENT_EDITOR_DIALOG (user_data);
   GcalContext *context;
@@ -487,7 +489,6 @@ on_validation_requested_cb (GcalEventEditorDialog *self)
   validate (self);
 }
 
-
 /*
  * Gobject overrides
  */
@@ -514,9 +515,9 @@ gcal_event_editor_dialog_finalize (GObject *object)
 }
 
 static void
-gcal_event_editor_dialog_get_property (GObject    *object,
-                                       guint       prop_id,
-                                       GValue     *value,
+gcal_event_editor_dialog_get_property (GObject *object,
+                                       guint prop_id,
+                                       GValue *value,
                                        GParamSpec *pspec)
 {
   GcalEventEditorDialog *self = GCAL_EVENT_EDITOR_DIALOG (object);
@@ -537,10 +538,10 @@ gcal_event_editor_dialog_get_property (GObject    *object,
 }
 
 static void
-gcal_event_editor_dialog_set_property (GObject      *object,
-                                       guint         prop_id,
+gcal_event_editor_dialog_set_property (GObject *object,
+                                       guint prop_id,
                                        const GValue *value,
-                                       GParamSpec   *pspec)
+                                       GParamSpec *pspec)
 {
   GcalEventEditorDialog *self = GCAL_EVENT_EDITOR_DIALOG (object);
 
@@ -657,7 +658,7 @@ gcal_event_editor_dialog_init (GcalEventEditorDialog *self)
  *
  * Returns: (transfer full): a #GcalEventEditorDialog
  */
-GtkWidget*
+GtkWidget *
 gcal_event_editor_dialog_new (void)
 {
   return g_object_new (GCAL_TYPE_EVENT_EDITOR_DIALOG, NULL);
@@ -690,9 +691,9 @@ gcal_event_editor_dialog_get_event (GcalEventEditorDialog *self)
  */
 void
 gcal_event_editor_dialog_present_event (GcalEventEditorDialog *self,
-                                        GtkWidget             *parent,
-                                        GcalEvent             *event,
-                                        gboolean               new_event)
+                                        GtkWidget *parent,
+                                        GcalEvent *event,
+                                        gboolean new_event)
 {
   g_return_if_fail (GCAL_IS_EVENT_EDITOR_DIALOG (self));
 

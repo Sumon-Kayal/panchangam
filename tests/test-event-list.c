@@ -21,33 +21,33 @@
 
 #include <glib.h>
 
-#include "gcal-event.h"
 #include "gcal-event-list.h"
+#include "gcal-event.h"
 #include "gcal-stub-calendar.h"
 #include "gcal-utils.h"
 
-#define EVENT_STRING_FOR_DATE(uid, dtstart,dtend)    \
-                   "BEGIN:VEVENT\n"             \
-                   "SUMMARY:Stub event\n"       \
-                   "UID:example@uid"uid"\n"          \
-                   "DTSTAMP:19970114T170000Z\n" \
-                   "DTSTART"dtstart"\n"        \
-                   "DTEND"dtend"\n"            \
-                   "END:VEVENT\n"
+#define EVENT_STRING_FOR_DATE(uid, dtstart, dtend) \
+  "BEGIN:VEVENT\n"                                 \
+  "SUMMARY:Stub event\n"                           \
+  "UID:example@uid" uid "\n"                       \
+  "DTSTAMP:19970114T170000Z\n"                     \
+  "DTSTART" dtstart "\n"                           \
+  "DTEND" dtend "\n"                               \
+  "END:VEVENT\n"
 
-#define EVENT_STRING_FOR_DATE_START(dtstart)    \
-                   EVENT_STRING_FOR_DATE(dtstart, ":20260715T035959Z")
+#define EVENT_STRING_FOR_DATE_START(dtstart) \
+  EVENT_STRING_FOR_DATE (dtstart, ":20260715T035959Z")
 
-#define EVENT_STRING_FOR_DATE_END(dtend)        \
-                   EVENT_STRING_FOR_DATE(":19970101T170000Z", dtend)
+#define EVENT_STRING_FOR_DATE_END(dtend) \
+  EVENT_STRING_FOR_DATE (":19970101T170000Z", dtend)
 
 /*
  * Auxiliary methods
  */
 
-static GcalEvent*
-create_event_for_string (const gchar  *string,
-                         GError      **error)
+static GcalEvent *
+create_event_for_string (const gchar *string,
+                         GError **error)
 {
   g_autoptr (ECalComponent) component = NULL;
   g_autoptr (GcalCalendar) calendar = NULL;
@@ -71,7 +71,8 @@ event_list_new (void)
 
 /*********************************************************************************************************************/
 
-typedef struct {
+typedef struct
+{
   guint n_items_changed;
   guint position;
   guint added;
@@ -80,10 +81,10 @@ typedef struct {
 
 static void
 items_changed_cb (GListModel *model,
-                  guint       position,
-                  guint       removed,
-                  guint       added,
-                  gpointer    user_data)
+                  guint position,
+                  guint removed,
+                  guint added,
+                  gpointer user_data)
 {
   AddEventsHelper *helper = user_data;
 
@@ -98,9 +99,9 @@ event_list_add_events (void)
 {
   g_autoptr (GcalEventList) event_list = NULL;
   g_autoptr (GPtrArray) events = NULL;
-  AddEventsHelper helper = { };
+  AddEventsHelper helper = {};
 
-  const gchar * const event_strings[] = {
+  const gchar *const event_strings[] = {
     EVENT_STRING_FOR_DATE ("event1", ":20260331T000000Z", ":20260331T030000Z"),
     EVENT_STRING_FOR_DATE ("event2", ":20260401T000000Z", ":20260401T030000Z"),
     EVENT_STRING_FOR_DATE ("event3", ":20260402T000000Z", ":20260403T030000Z"),
@@ -141,7 +142,8 @@ event_list_add_events (void)
 
 /*********************************************************************************************************************/
 
-typedef struct {
+typedef struct
+{
   guint n_items_changed;
   guint position;
   guint added;
@@ -150,10 +152,10 @@ typedef struct {
 
 static void
 event_list_remove_events_items_changed_cb (GListModel *model,
-                                           guint       position,
-                                           guint       removed,
-                                           guint       added,
-                                           gpointer    user_data)
+                                           guint position,
+                                           guint removed,
+                                           guint added,
+                                           gpointer user_data)
 {
   RemoveEventsHelper *helper = user_data;
 
@@ -168,9 +170,9 @@ event_list_remove_events (void)
 {
   g_autoptr (GcalEventList) event_list = NULL;
   g_autoptr (GPtrArray) events = NULL;
-  RemoveEventsHelper helper = { };
+  RemoveEventsHelper helper = {};
 
-  const gchar * const event_strings[] = {
+  const gchar *const event_strings[] = {
     EVENT_STRING_FOR_DATE ("event1", ":20260331T000000Z", ":20260331T030000Z"),
     EVENT_STRING_FOR_DATE ("event2", ":20260401T000000Z", ":20260401T030000Z"),
     EVENT_STRING_FOR_DATE ("event3", ":20260402T000000Z", ":20260403T030000Z"),
@@ -212,7 +214,7 @@ event_list_remove_events (void)
       g_assert_true (event == g_ptr_array_index (events, i));
     }
 
-  helper = (RemoveEventsHelper) { };
+  helper = (RemoveEventsHelper){};
 
   gcal_event_list_remove_events (event_list, (GcalEvent **) events->pdata);
   g_assert_cmpuint (helper.n_items_changed, ==, 1);
@@ -221,9 +223,8 @@ event_list_remove_events (void)
   g_assert_cmpuint (helper.added, ==, 0);
   g_assert_cmpuint (g_list_model_get_n_items (G_LIST_MODEL (event_list)), ==, 0);
 
-
   /* Remove again. These events are not in the list anymore. Nothing should happen */
-  helper = (RemoveEventsHelper) { };
+  helper = (RemoveEventsHelper){};
 
   gcal_event_list_remove_events (event_list, (GcalEvent **) events->pdata);
   g_assert_cmpuint (helper.n_items_changed, ==, 0);
@@ -236,7 +237,7 @@ event_list_remove_events (void)
 /*********************************************************************************************************************/
 
 gint
-main (gint   argc,
+main (gint argc,
       gchar *argv[])
 {
   g_setenv ("TZ", "UTC", TRUE);

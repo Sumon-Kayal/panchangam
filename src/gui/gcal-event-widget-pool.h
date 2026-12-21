@@ -27,13 +27,13 @@
 
 G_BEGIN_DECLS
 
-#define GCAL_TYPE_EVENT_WIDGET_POOL (gcal_event_widget_pool_get_type())
+#define GCAL_TYPE_EVENT_WIDGET_POOL (gcal_event_widget_pool_get_type ())
 G_DECLARE_FINAL_TYPE (GcalEventWidgetPool, gcal_event_widget_pool, GCAL, EVENT_WIDGET_POOL, GObject)
 
-GcalEventWidgetPool *gcal_event_widget_pool_new            (void);
-GtkWidget           *gcal_event_widget_pool_take_or_create (GcalEventWidgetPool *self,
-                                                            GcalEvent           *event);
-void                 gcal_event_widget_pool_reclaim        (GcalEventWidgetPool *self,
-                                                            GtkWidget           *event_widget);
+GcalEventWidgetPool *gcal_event_widget_pool_new (void);
+GtkWidget *gcal_event_widget_pool_take_or_create (GcalEventWidgetPool *self,
+                                                  GcalEvent *event);
+void gcal_event_widget_pool_reclaim (GcalEventWidgetPool *self,
+                                     GtkWidget *event_widget);
 
 G_END_DECLS

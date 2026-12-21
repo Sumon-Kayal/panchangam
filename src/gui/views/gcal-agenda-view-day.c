@@ -36,12 +36,12 @@ struct _GcalAgendaViewDay
   GtkFilterListModel *filtered_events;
 };
 
-static void          g_list_model_interface_init                 (GListModelInterface *iface);
+static void g_list_model_interface_init (GListModelInterface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (GcalAgendaViewDay, gcal_agenda_view_day, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, g_list_model_interface_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (GcalAgendaViewDay, gcal_agenda_view_day, G_TYPE_OBJECT, G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, g_list_model_interface_init))
 
-enum {
+enum
+{
   PROP_0,
   PROP_DATE,
   PROP_MODEL,
@@ -49,24 +49,22 @@ enum {
   N_PROPS,
 };
 
-static GParamSpec *properties [N_PROPS];
-
+static GParamSpec *properties[N_PROPS];
 
 /*
  * Callbacks
  */
 static void
-on_filtered_events_items_changed_cb (GListModel        *model,
-                                     unsigned int       position,
-                                     unsigned int       removed,
-                                     unsigned int       added,
+on_filtered_events_items_changed_cb (GListModel *model,
+                                     unsigned int position,
+                                     unsigned int removed,
+                                     unsigned int added,
                                      GcalAgendaViewDay *self)
 {
   g_list_model_items_changed (G_LIST_MODEL (self), position, removed, added);
   if (removed != added)
     g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_N_ITEMS]);
 }
-
 
 /*
  * GListModel interface
@@ -90,7 +88,7 @@ gcal_agenda_view_day_get_n_items (GListModel *model)
 
 static gpointer
 gcal_agenda_view_day_get_item (GListModel *model,
-                               guint       position)
+                               guint position)
 {
   GcalAgendaViewDay *self = (GcalAgendaViewDay *) model;
 
@@ -107,7 +105,6 @@ g_list_model_interface_init (GListModelInterface *iface)
   iface->get_item = gcal_agenda_view_day_get_item;
 }
 
-
 /*
  * GObject overrides
  */
@@ -115,7 +112,7 @@ g_list_model_interface_init (GListModelInterface *iface)
 static void
 gcal_agenda_view_day_dispose (GObject *object)
 {
-  GcalAgendaViewDay *self = (GcalAgendaViewDay *)object;
+  GcalAgendaViewDay *self = (GcalAgendaViewDay *) object;
 
   if (self->filtered_events)
     g_signal_handlers_disconnect_by_data (self->filtered_events, self);
@@ -127,9 +124,9 @@ gcal_agenda_view_day_dispose (GObject *object)
 }
 
 static void
-gcal_agenda_view_day_get_property (GObject    *object,
-                                   guint       prop_id,
-                                   GValue     *value,
+gcal_agenda_view_day_get_property (GObject *object,
+                                   guint prop_id,
+                                   GValue *value,
                                    GParamSpec *pspec)
 {
   GcalAgendaViewDay *self = GCAL_AGENDA_VIEW_DAY (object);
@@ -154,10 +151,10 @@ gcal_agenda_view_day_get_property (GObject    *object,
 }
 
 static void
-gcal_agenda_view_day_set_property (GObject      *object,
-                                   guint         prop_id,
+gcal_agenda_view_day_set_property (GObject *object,
+                                   guint prop_id,
                                    const GValue *value,
-                                   GParamSpec   *pspec)
+                                   GParamSpec *pspec)
 {
   GcalAgendaViewDay *self = GCAL_AGENDA_VIEW_DAY (object);
 
@@ -240,7 +237,7 @@ gcal_agenda_view_day_get_date (GcalAgendaViewDay *self)
 
 void
 gcal_agenda_view_day_set_date (GcalAgendaViewDay *self,
-                               GDateTime         *date)
+                               GDateTime *date)
 {
   g_assert (GCAL_IS_AGENDA_VIEW_DAY (self));
 
@@ -285,7 +282,7 @@ gcal_agenda_view_day_get_model (GcalAgendaViewDay *self)
 
 void
 gcal_agenda_view_day_set_model (GcalAgendaViewDay *self,
-                                GListModel        *model)
+                                GListModel *model)
 {
   g_assert (GCAL_IS_AGENDA_VIEW_DAY (self));
 

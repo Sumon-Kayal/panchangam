@@ -34,36 +34,35 @@
 
 struct _GcalGizmo
 {
-  GtkWidget                  parent_instance;
+  GtkWidget parent_instance;
 
-  GcalGizmoMeasureFunc       measure_func;
-  gpointer                   measure_user_data;
+  GcalGizmoMeasureFunc measure_func;
+  gpointer measure_user_data;
 
-  GcalGizmoSizeAllocateFunc  size_allocate_func;
-  gpointer                   size_allocate_user_data;
+  GcalGizmoSizeAllocateFunc size_allocate_func;
+  gpointer size_allocate_user_data;
 
-  GcalGizmoSnapshotFunc      snapshot_func;
-  gpointer                   snapshot_user_data;
+  GcalGizmoSnapshotFunc snapshot_func;
+  gpointer snapshot_user_data;
 
-  GcalGizmoFocusFunc         focus_func;
-  gpointer                   focus_user_data;
+  GcalGizmoFocusFunc focus_func;
+  gpointer focus_user_data;
 };
 
 G_DEFINE_FINAL_TYPE (GcalGizmo, gcal_gizmo, GTK_TYPE_WIDGET)
-
 
 /*
  * GtkWidget overrides
  */
 
 static void
-gcal_gizmo_real_measure (GtkWidget      *widget,
-                         GtkOrientation  orientation,
-                         int             for_size,
-                         int            *minimum,
-                         int            *natural,
-                         int            *minimum_baseline,
-                         int            *natural_baseline)
+gcal_gizmo_real_measure (GtkWidget *widget,
+                         GtkOrientation orientation,
+                         int for_size,
+                         int *minimum,
+                         int *natural,
+                         int *minimum_baseline,
+                         int *natural_baseline)
 {
   GcalGizmo *self = (GcalGizmo *) widget;
 
@@ -82,9 +81,9 @@ gcal_gizmo_real_measure (GtkWidget      *widget,
 
 static void
 gcal_gizmo_real_size_allocate (GtkWidget *widget,
-                               int        width,
-                               int        height,
-                               int        baseline)
+                               int width,
+                               int height,
+                               int baseline)
 {
   GcalGizmo *self = (GcalGizmo *) widget;
 
@@ -95,7 +94,7 @@ gcal_gizmo_real_size_allocate (GtkWidget *widget,
 }
 
 static void
-gcal_gizmo_real_snapshot (GtkWidget   *widget,
+gcal_gizmo_real_snapshot (GtkWidget *widget,
                           GtkSnapshot *snapshot)
 {
   GcalGizmo *self = (GcalGizmo *) widget;
@@ -109,8 +108,8 @@ gcal_gizmo_real_snapshot (GtkWidget   *widget,
 }
 
 static gboolean
-gcal_gizmo_real_focus (GtkWidget        *widget,
-                       GtkDirectionType  direction)
+gcal_gizmo_real_focus (GtkWidget *widget,
+                       GtkDirectionType direction)
 {
   GcalGizmo *self = (GcalGizmo *) widget;
 
@@ -121,7 +120,6 @@ gcal_gizmo_real_focus (GtkWidget        *widget,
 
   return FALSE;
 }
-
 
 /*
  * GObject overrides
@@ -138,7 +136,6 @@ gcal_gizmo_dispose (GObject *object)
 
   G_OBJECT_CLASS (gcal_gizmo_parent_class)->dispose (object);
 }
-
 
 /*
  * Initialization
@@ -163,7 +160,6 @@ gcal_gizmo_init (GcalGizmo *self)
 {
 }
 
-
 /**
  * gcal_gizmo_new:
  *
@@ -185,9 +181,9 @@ gcal_gizmo_new (void)
  * Set the function overriding [vfunc@Gtk.Widget.measure].
  */
 void
-gcal_gizmo_set_measure_func (GcalGizmo            *self,
-                             GcalGizmoMeasureFunc  measure_func,
-                             gpointer              user_data)
+gcal_gizmo_set_measure_func (GcalGizmo *self,
+                             GcalGizmoMeasureFunc measure_func,
+                             gpointer user_data)
 {
   g_assert (GCAL_IS_GIZMO (self));
 
@@ -205,9 +201,9 @@ gcal_gizmo_set_measure_func (GcalGizmo            *self,
  * Set the function overriding [vfunc@Gtk.Widget.size_allocate].
  */
 void
-gcal_gizmo_set_size_allocate_func (GcalGizmo                 *self,
-                                   GcalGizmoSizeAllocateFunc  size_allocate_func,
-                                   gpointer                   user_data)
+gcal_gizmo_set_size_allocate_func (GcalGizmo *self,
+                                   GcalGizmoSizeAllocateFunc size_allocate_func,
+                                   gpointer user_data)
 {
   g_assert (GCAL_IS_GIZMO (self));
 
@@ -225,9 +221,9 @@ gcal_gizmo_set_size_allocate_func (GcalGizmo                 *self,
  * Set the function overriding [vfunc@Gtk.Widget.snapshot].
  */
 void
-gcal_gizmo_set_snapshot_func (GcalGizmo             *self,
-                              GcalGizmoSnapshotFunc  snapshot_func,
-                              gpointer               user_data)
+gcal_gizmo_set_snapshot_func (GcalGizmo *self,
+                              GcalGizmoSnapshotFunc snapshot_func,
+                              gpointer user_data)
 {
   g_assert (GCAL_IS_GIZMO (self));
 
@@ -245,13 +241,12 @@ gcal_gizmo_set_snapshot_func (GcalGizmo             *self,
  * Set the function overriding [vfunc@Gtk.Widget.focus].
  */
 void
-gcal_gizmo_set_focus_func (GcalGizmo          *self,
-                           GcalGizmoFocusFunc  focus_func,
-                           gpointer            user_data)
+gcal_gizmo_set_focus_func (GcalGizmo *self,
+                           GcalGizmoFocusFunc focus_func,
+                           gpointer user_data)
 {
   g_assert (GCAL_IS_GIZMO (self));
 
   self->focus_func = focus_func;
   self->focus_user_data = user_data;
 }
-

@@ -22,25 +22,25 @@
 
 #include <glib-object.h>
 
-#include "gcal-types.h"
 #include "gcal-range.h"
+#include "gcal-types.h"
 
 G_BEGIN_DECLS
 
-#define GCAL_TYPE_CALENDAR_MONITOR (gcal_calendar_monitor_get_type())
+#define GCAL_TYPE_CALENDAR_MONITOR (gcal_calendar_monitor_get_type ())
 G_DECLARE_FINAL_TYPE (GcalCalendarMonitor, gcal_calendar_monitor, GCAL, CALENDAR_MONITOR, GObject)
 
-GcalCalendarMonitor* gcal_calendar_monitor_new                   (GcalCalendar        *calendar);
+GcalCalendarMonitor *gcal_calendar_monitor_new (GcalCalendar *calendar);
 
-void                 gcal_calendar_monitor_set_range             (GcalCalendarMonitor *self,
-                                                                  GcalRange           *range);
+void gcal_calendar_monitor_set_range (GcalCalendarMonitor *self,
+                                      GcalRange *range);
 
-GcalEvent*           gcal_calendar_monitor_get_cached_event      (GcalCalendarMonitor  *self,
-                                                                  const gchar          *event_id);
+GcalEvent *gcal_calendar_monitor_get_cached_event (GcalCalendarMonitor *self,
+                                                   const gchar *event_id);
 
-void                 gcal_calendar_monitor_set_filter            (GcalCalendarMonitor *self,
-                                                                  const gchar         *filter);
+void gcal_calendar_monitor_set_filter (GcalCalendarMonitor *self,
+                                       const gchar *filter);
 
-gboolean             gcal_calendar_monitor_is_complete           (GcalCalendarMonitor *self);
+gboolean gcal_calendar_monitor_is_complete (GcalCalendarMonitor *self);
 
 G_END_DECLS

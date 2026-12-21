@@ -19,8 +19,8 @@
 #define G_LOG_DOMAIN "GcalAgendaView"
 
 #include "gcal-agenda-view.h"
-#include "gcal-agenda-view-day.h"
 #include "gcal-agenda-view-day-row.h"
+#include "gcal-agenda-view-day.h"
 #include "gcal-debug.h"
 #include "gcal-enums.h"
 #include "gcal-event-widget.h"
@@ -35,34 +35,34 @@
 
 typedef struct
 {
-  GtkWidget          *widget;
-  GcalEvent          *event;
-  GcalAgendaView     *self;
+  GtkWidget *widget;
+  GcalEvent *event;
+  GcalAgendaView *self;
 } ChildData;
 
 struct _GcalAgendaView
 {
-  GtkBox              parent;
+  GtkBox parent;
 
-  GtkWidget          *scrolled_window;
+  GtkWidget *scrolled_window;
 
   /* property */
-  GDateTime          *date;
-  GListStore         *days_model;
+  GDateTime *date;
+  GListStore *days_model;
   GtkFilterListModel *filtered_days;
 
-  guint               scroll_grid_timeout_id;
-  gulong              stack_page_changed_id;
+  guint scroll_grid_timeout_id;
+  gulong stack_page_changed_id;
 
-  gint                events_on_date;
-  gint                clicked_cell;
+  gint events_on_date;
+  gint clicked_cell;
 };
 
-static void          schedule_position_scroll                    (GcalAgendaView       *self);
+static void schedule_position_scroll (GcalAgendaView *self);
 
-static void          gcal_view_interface_init                    (GcalViewInterface  *iface);
+static void gcal_view_interface_init (GcalViewInterface *iface);
 
-static void          gcal_timeline_subscriber_interface_init     (GcalTimelineSubscriberInterface *iface);
+static void gcal_timeline_subscriber_interface_init (GcalTimelineSubscriberInterface *iface);
 
 enum
 {
@@ -72,27 +72,22 @@ enum
   N_PROPS,
 };
 
-
-G_DEFINE_TYPE_WITH_CODE (GcalAgendaView, gcal_agenda_view, GTK_TYPE_BOX,
-                         G_IMPLEMENT_INTERFACE (GCAL_TYPE_VIEW, gcal_view_interface_init)
-                         G_IMPLEMENT_INTERFACE (GCAL_TYPE_TIMELINE_SUBSCRIBER,
-                                                gcal_timeline_subscriber_interface_init));
+G_DEFINE_TYPE_WITH_CODE (GcalAgendaView, gcal_agenda_view, GTK_TYPE_BOX, G_IMPLEMENT_INTERFACE (GCAL_TYPE_VIEW, gcal_view_interface_init) G_IMPLEMENT_INTERFACE (GCAL_TYPE_TIMELINE_SUBSCRIBER, gcal_timeline_subscriber_interface_init));
 
 /*
  * Auxiliary methods
  */
-
 
 /*
  * Callbacks
  */
 
 static void
-stack_visible_child_changed_cb (AdwViewStack   *stack,
-                                GParamSpec     *pspec,
+stack_visible_child_changed_cb (AdwViewStack *stack,
+                                GParamSpec *pspec,
                                 GcalAgendaView *self)
 {
-  if (adw_view_stack_get_visible_child (stack) != (GtkWidget*) self)
+  if (adw_view_stack_get_visible_child (stack) != (GtkWidget *) self)
     return;
 
   schedule_position_scroll (self);
@@ -103,9 +98,9 @@ stack_visible_child_changed_cb (AdwViewStack   *stack,
 static gboolean
 update_grid_scroll_position (GcalAgendaView *self)
 {
-  g_autoptr(GDateTime) week_start = NULL;
-  g_autoptr(GDateTime) week_end = NULL;
-  g_autoptr(GDateTime) now = NULL;
+  g_autoptr (GDateTime) week_start = NULL;
+  g_autoptr (GDateTime) week_end = NULL;
+  g_autoptr (GDateTime) now = NULL;
   GtkAdjustment *vadjustment;
   gdouble minutes, real_value;
   gdouble max, page, page_increment, value;
@@ -202,7 +197,6 @@ agenda_day_filter_cb (gpointer item,
   return FALSE;
 }
 
-
 static void
 on_agenda_day_changed_cb (GObject *day,
                           GParamSpec *pspec,
@@ -216,7 +210,7 @@ on_agenda_day_changed_cb (GObject *day,
  * GcalView interface
  */
 
-static GDateTime*
+static GDateTime *
 gcal_agenda_view_get_date (GcalView *view)
 {
   GcalAgendaView *self = GCAL_AGENDA_VIEW (view);
@@ -225,7 +219,7 @@ gcal_agenda_view_get_date (GcalView *view)
 }
 
 static void
-gcal_agenda_view_set_date (GcalView  *view,
+gcal_agenda_view_set_date (GcalView *view,
                            GDateTime *date)
 {
   GcalAgendaView *self = GCAL_AGENDA_VIEW (view);
@@ -255,10 +249,10 @@ gcal_agenda_view_set_date (GcalView  *view,
   GCAL_EXIT;
 }
 
-static GList*
-gcal_agenda_view_get_children_by_uuid (GcalView              *view,
-                                       GcalRecurrenceModType  mod,
-                                       const gchar           *uuid)
+static GList *
+gcal_agenda_view_get_children_by_uuid (GcalView *view,
+                                       GcalRecurrenceModType mod,
+                                       const gchar *uuid)
 {
   GCAL_ENTRY;
 
@@ -273,7 +267,7 @@ gcal_agenda_view_clear_marks (GcalView *view)
   /* FIXME Not sure what to do here. */
 }
 
-static GDateTime*
+static GDateTime *
 gcal_agenda_view_get_next_date (GcalView *view)
 {
   GcalAgendaView *self = GCAL_AGENDA_VIEW (view);
@@ -282,8 +276,7 @@ gcal_agenda_view_get_next_date (GcalView *view)
   return g_date_time_add_weeks (self->date, 1);
 }
 
-
-static GDateTime*
+static GDateTime *
 gcal_agenda_view_get_previous_date (GcalView *view)
 {
   GcalAgendaView *self = GCAL_AGENDA_VIEW (view);
@@ -303,15 +296,14 @@ gcal_view_interface_init (GcalViewInterface *iface)
   iface->get_previous_date = gcal_agenda_view_get_previous_date;
 }
 
-
 /*
  * GcalTimelineSubscriber iface
  */
 
 static void
 on_day_row_event_activated_cb (GcalAgendaViewDayRow *day_row,
-                               GcalEventWidget      *event_widget,
-                               gpointer              user_data)
+                               GcalEventWidget *event_widget,
+                               gpointer user_data)
 {
   GcalAgendaView *self;
 
@@ -321,7 +313,7 @@ on_day_row_event_activated_cb (GcalAgendaViewDayRow *day_row,
   gcal_view_event_activated (GCAL_VIEW (self), event_widget);
 }
 
-static GcalRange*
+static GcalRange *
 gcal_agenda_view_get_range (GcalTimelineSubscriber *subscriber)
 {
   GcalAgendaView *self = GCAL_AGENDA_VIEW (subscriber);
@@ -333,7 +325,7 @@ gcal_agenda_view_get_range (GcalTimelineSubscriber *subscriber)
 
 static void
 gcal_agenda_view_set_model (GcalTimelineSubscriber *subscriber,
-                            GListModel             *model)
+                            GListModel *model)
 {
   GcalAgendaView *self;
 
@@ -357,7 +349,6 @@ gcal_timeline_subscriber_interface_init (GcalTimelineSubscriberInterface *iface)
   iface->get_range = gcal_agenda_view_get_range;
   iface->set_model = gcal_agenda_view_set_model;
 }
-
 
 /*
  * GObject overrides
@@ -390,7 +381,7 @@ gcal_agenda_view_dispose (GObject *object)
 }
 
 static void
-gcal_agenda_view_finalize (GObject       *object)
+gcal_agenda_view_finalize (GObject *object)
 {
   GcalAgendaView *self = GCAL_AGENDA_VIEW (object);
 
@@ -401,10 +392,10 @@ gcal_agenda_view_finalize (GObject       *object)
 }
 
 static void
-gcal_agenda_view_set_property (GObject      *object,
-                               guint         property_id,
+gcal_agenda_view_set_property (GObject *object,
+                               guint property_id,
                                const GValue *value,
-                               GParamSpec   *pspec)
+                               GParamSpec *pspec)
 {
   switch (property_id)
     {
@@ -419,9 +410,9 @@ gcal_agenda_view_set_property (GObject      *object,
 }
 
 static void
-gcal_agenda_view_get_property (GObject    *object,
-                               guint       property_id,
-                               GValue     *value,
+gcal_agenda_view_get_property (GObject *object,
+                               guint property_id,
+                               GValue *value,
                                GParamSpec *pspec)
 {
   GcalAgendaView *self;

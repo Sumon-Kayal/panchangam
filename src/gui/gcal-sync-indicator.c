@@ -21,23 +21,22 @@
 
 #define G_LOG_DOMAIN "GcalSyncIndicator"
 
-#include "gcal-utils.h"
 #include "gcal-sync-indicator.h"
+#include "gcal-utils.h"
 
 struct _GcalSyncIndicator
 {
-  AdwBin              parent_instance;
+  AdwBin parent_instance;
 
-  GtkSpinner         *refreshing_spinner;
-  GtkStack           *stack;
+  GtkSpinner *refreshing_spinner;
+  GtkStack *stack;
 
-  guint               icon_changed_source_id;
+  guint icon_changed_source_id;
 };
 
-static gboolean      icon_change_timeout_cb                      (gpointer           data);
+static gboolean icon_change_timeout_cb (gpointer data);
 
 G_DEFINE_FINAL_TYPE (GcalSyncIndicator, gcal_sync_indicator, ADW_TYPE_BIN)
-
 
 /*
  * Auxiliary methods
@@ -66,7 +65,6 @@ schedule_switch_to_success (GcalSyncIndicator *self)
   self->icon_changed_source_id = g_timeout_add (2000, icon_change_timeout_cb, self);
 }
 
-
 /*
  * Callbacks
  */
@@ -93,8 +91,8 @@ icon_change_timeout_cb (gpointer data)
 }
 
 static void
-on_manager_synchronizing_changed_cb (GcalManager       *manager,
-                                     GParamSpec        *pspec,
+on_manager_synchronizing_changed_cb (GcalManager *manager,
+                                     GParamSpec *pspec,
                                      GcalSyncIndicator *self)
 {
   if (gcal_manager_get_synchronizing (manager))
@@ -103,7 +101,6 @@ on_manager_synchronizing_changed_cb (GcalManager       *manager,
     schedule_switch_to_success (self);
 }
 
-
 /*
  * GObject overrides
  */
@@ -111,7 +108,7 @@ on_manager_synchronizing_changed_cb (GcalManager       *manager,
 static void
 gcal_sync_indicator_finalize (GObject *object)
 {
-  GcalSyncIndicator *self = (GcalSyncIndicator *)object;
+  GcalSyncIndicator *self = (GcalSyncIndicator *) object;
 
   g_clear_handle_id (&self->icon_changed_source_id, g_source_remove);
 

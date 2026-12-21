@@ -19,72 +19,73 @@
 
 #define G_LOG_DOMAIN "GcalWeekGrid"
 
+#include "gcal-week-grid.h"
 #include "gcal-application.h"
 #include "gcal-clock.h"
 #include "gcal-context.h"
 #include "gcal-debug.h"
+#include "gcal-event-list.h"
+#include "gcal-event-widget.h"
 #include "gcal-gui-utils.h"
-#include "gcal-week-grid.h"
-#include "gcal-week-view.h"
-#include "gcal-week-view-common.h"
+#include "gcal-range-tree.h"
 #include "gcal-utils.h"
 #include "gcal-view-private.h"
-#include "gcal-event-widget.h"
-#include "gcal-event-list.h"
-#include "gcal-range-tree.h"
+#include "gcal-week-view-common.h"
+#include "gcal-week-view.h"
 
 #include <glib/gi18n.h>
-#include <string.h>
 #include <math.h>
+#include <string.h>
 
 typedef struct
 {
-  GcalWeekGrid       *self;
-  GcalEvent          *event;
-  gint                drop_cell;
+  GcalWeekGrid *self;
+  GcalEvent *event;
+  gint drop_cell;
 } DropData;
 
 struct _GcalWeekGrid
 {
-  GtkWidget           parent;
+  GtkWidget parent;
 
-  GtkWidget          *hours_sidebar;
-  GtkWidget          *now_strip;
+  GtkWidget *hours_sidebar;
+  GtkWidget *now_strip;
   GtkEventController *motion_controller;
 
-  GDateTime          *active_date;
+  GDateTime *active_date;
 
-  GPtrArray          *layout_blocks;
+  GPtrArray *layout_blocks;
   GtkFilterListModel *filter_model;
-  GtkSortListModel   *sort_model;
+  GtkSortListModel *sort_model;
 
-  gboolean            layout_blocks_valid;
+  gboolean layout_blocks_valid;
 
   /*
    * These fields are "cells" rather than minutes. Each cell
    * correspond to 30 minutes.
    */
-  struct {
-    gint              start;
-    gint              end;
-    GtkWidget        *widget;
+  struct
+  {
+    gint start;
+    gint end;
+    GtkWidget *widget;
   } selection;
 
-  struct {
-    gint              cell;
-    GtkWidget        *widget;
-    gint              event_minutes;
+  struct
+  {
+    gint cell;
+    GtkWidget *widget;
+    gint event_minutes;
   } dnd;
 };
 
-static void     on_event_widget_activated_cb (GcalEventWidget *widget,
-                                              GcalWeekGrid    *self);
-static gboolean widget_tick_cb               (GtkWidget       *widget,
-                                              GdkFrameClock   *frame_clock,
-                                              gpointer         user_data);
+static void on_event_widget_activated_cb (GcalEventWidget *widget,
+                                          GcalWeekGrid *self);
+static gboolean widget_tick_cb (GtkWidget *widget,
+                                GdkFrameClock *frame_clock,
+                                gpointer user_data);
 
 G_DEFINE_TYPE (GcalWeekGrid, gcal_week_grid, GTK_TYPE_WIDGET);
-
 
 enum
 {
@@ -92,8 +93,9 @@ enum
   LAST_SIGNAL
 };
 
-static guint signals[LAST_SIGNAL] = { 0, };
-
+static guint signals[LAST_SIGNAL] = {
+  0,
+};
 
 /*
  * ChildData
@@ -101,12 +103,12 @@ static guint signals[LAST_SIGNAL] = { 0, };
 
 typedef struct
 {
-  GtkWidget          *widget;
-  GcalEvent          *event;
-  uint32_t            n_columns;
+  GtkWidget *widget;
+  GcalEvent *event;
+  uint32_t n_columns;
 } ChildData;
 
-static ChildData*
+static ChildData *
 child_data_new (GtkWidget *widget,
                 GcalEvent *event)
 {
@@ -132,7 +134,6 @@ child_data_free (gpointer data)
   g_clear_object (&child_data->event);
   g_free (child_data);
 }
-
 
 /*
  * LayoutBlock
@@ -161,7 +162,7 @@ G_DEFINE_AUTOPTR_CLEANUP_FUNC (LayoutBlock, layout_block_free)
 
 static ChildData *
 layout_block_add_event (LayoutBlock *layout_block,
-                        GcalEvent   *event)
+                        GcalEvent *event)
 {
   GcalRange *event_range = NULL;
   ChildData *child_data = NULL;
@@ -211,14 +212,13 @@ layout_block_add_event (LayoutBlock *layout_block,
   return child_data;
 }
 
-
 /*
  * Auxiliary methods
  */
 
 static GtkWidget *
 pick_existing_event_widget (GHashTable *event_widgets,
-                            GcalEvent  *event)
+                            GcalEvent *event)
 {
   GtkWidget *widget;
 
@@ -232,9 +232,9 @@ pick_existing_event_widget (GHashTable *event_widgets,
 
 static void
 add_event_to_block (GcalWeekGrid *self,
-                    LayoutBlock  *layout_block,
-                    GcalEvent    *event,
-                    GHashTable   *event_widgets)
+                    LayoutBlock *layout_block,
+                    GcalEvent *event,
+                    GHashTable *event_widgets)
 {
   ChildData *child_data;
 
@@ -456,9 +456,9 @@ invalidate_layout_blocks (GcalWeekGrid *self)
  */
 
 static gboolean
-widget_tick_cb (GtkWidget     *widget,
+widget_tick_cb (GtkWidget *widget,
                 GdkFrameClock *frame_clock,
-                gpointer       user_data)
+                gpointer user_data)
 {
   GcalWeekGrid *self = (GcalWeekGrid *) widget;
 
@@ -474,7 +474,7 @@ widget_tick_cb (GtkWidget     *widget,
 static int
 compare_events_cb (gconstpointer a,
                    gconstpointer b,
-                   gpointer      user_data)
+                   gpointer user_data)
 {
   GDateTime *event_a_start;
   GDateTime *event_b_start;
@@ -514,10 +514,10 @@ event_is_timed_single_day_func (gpointer item,
 }
 
 static void
-events_changed_cb (GListModel   *model,
-                   unsigned int  position,
-                   unsigned int  removed,
-                   unsigned int  added,
+events_changed_cb (GListModel *model,
+                   unsigned int position,
+                   unsigned int removed,
+                   unsigned int added,
                    GcalWeekGrid *self)
 {
   invalidate_layout_blocks (self);
@@ -525,10 +525,10 @@ events_changed_cb (GListModel   *model,
 
 static void
 on_click_gesture_pressed_cb (GtkGestureClick *click_gesture,
-                             gint             n_press,
-                             gdouble          x,
-                             gdouble          y,
-                             GcalWeekGrid    *self)
+                             gint n_press,
+                             gdouble x,
+                             gdouble y,
+                             GcalWeekGrid *self)
 {
   gdouble minute_height;
   gint column_width;
@@ -554,16 +554,16 @@ on_click_gesture_pressed_cb (GtkGestureClick *click_gesture,
 
 static void
 on_event_widget_activated_cb (GcalEventWidget *widget,
-                              GcalWeekGrid    *self)
+                              GcalWeekGrid *self)
 {
   g_signal_emit (self, signals[EVENT_ACTIVATED], 0, widget);
 }
 
 static void
 on_motion_controller_motion_cb (GtkEventControllerMotion *motion_controller,
-                                gdouble                   x,
-                                gdouble                   y,
-                                GcalWeekGrid             *self)
+                                gdouble x,
+                                gdouble y,
+                                GcalWeekGrid *self)
 {
   gdouble minute_height;
   gint column;
@@ -581,10 +581,10 @@ on_motion_controller_motion_cb (GtkEventControllerMotion *motion_controller,
 
 static void
 on_click_gesture_released_cb (GtkGestureClick *click_gesture,
-                              gint             n_press,
-                              gdouble          x,
-                              gdouble          y,
-                              GcalWeekGrid    *self)
+                              gint n_press,
+                              gdouble x,
+                              gdouble y,
+                              GcalWeekGrid *self)
 {
   g_autoptr (GDateTime) week_start = NULL;
   g_autoptr (GcalRange) range = NULL;
@@ -661,8 +661,8 @@ on_click_gesture_released_cb (GtkGestureClick *click_gesture,
 
 static gint
 get_dnd_cell (GcalWeekGrid *self,
-              gdouble       x,
-              gdouble       y)
+              gdouble x,
+              gdouble y)
 {
   gdouble column_width, cell_height;
   gint column, row;
@@ -676,10 +676,10 @@ get_dnd_cell (GcalWeekGrid *self,
 }
 
 static void
-move_event_to_cell (GcalWeekGrid          *self,
-                    GcalEvent             *event,
-                    guint                  cell,
-                    GcalRecurrenceModType  mod_type)
+move_event_to_cell (GcalWeekGrid *self,
+                    GcalEvent *event,
+                    guint cell,
+                    GcalRecurrenceModType mod_type)
 {
   GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
   g_autoptr (GDateTime) week_start = NULL;
@@ -725,9 +725,9 @@ move_event_to_cell (GcalWeekGrid          *self,
 }
 
 static void
-on_ask_recurrence_response_cb (GcalEvent             *event,
-                               GcalRecurrenceModType  mod_type,
-                               gpointer               user_data)
+on_ask_recurrence_response_cb (GcalEvent *event,
+                               GcalRecurrenceModType mod_type,
+                               gpointer user_data)
 {
   DropData *data = user_data;
 
@@ -740,10 +740,10 @@ on_ask_recurrence_response_cb (GcalEvent             *event,
 
 static gboolean
 on_drop_target_drop_cb (GtkDropTarget *drop_target,
-                        const GValue  *value,
-                        gdouble        x,
-                        gdouble        y,
-                        GcalWeekGrid  *self)
+                        const GValue *value,
+                        gdouble x,
+                        gdouble y,
+                        GcalWeekGrid *self)
 {
   GcalEventWidget *event_widget;
   GcalEvent *event;
@@ -783,9 +783,9 @@ on_drop_target_drop_cb (GtkDropTarget *drop_target,
 
 static GdkDragAction
 on_drop_target_enter_cb (GtkDropTarget *drop_target,
-                         gdouble        x,
-                         gdouble        y,
-                         GcalWeekGrid  *self)
+                         gdouble x,
+                         gdouble y,
+                         GcalWeekGrid *self)
 {
 
   GCAL_ENTRY;
@@ -798,7 +798,7 @@ on_drop_target_enter_cb (GtkDropTarget *drop_target,
 
 static void
 on_drop_target_leave_cb (GtkDropTarget *drop_target,
-                         GcalWeekGrid  *self)
+                         GcalWeekGrid *self)
 {
   GCAL_ENTRY;
 
@@ -810,9 +810,9 @@ on_drop_target_leave_cb (GtkDropTarget *drop_target,
 
 static GdkDragAction
 on_drop_target_motion_cb (GtkDropTarget *drop_target,
-                          gdouble        x,
-                          gdouble        y,
-                          GcalWeekGrid  *self)
+                          gdouble x,
+                          gdouble y,
+                          GcalWeekGrid *self)
 {
   GCAL_ENTRY;
   GcalEventWidget *event_widget;
@@ -859,19 +859,19 @@ gcal_week_grid_finalize (GObject *object)
 }
 
 static void
-gcal_week_grid_get_property (GObject    *object,
-                             guint       prop_id,
-                             GValue     *value,
+gcal_week_grid_get_property (GObject *object,
+                             guint prop_id,
+                             GValue *value,
                              GParamSpec *pspec)
 {
   G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
 }
 
 static void
-gcal_week_grid_set_property (GObject      *object,
-                             guint         prop_id,
+gcal_week_grid_set_property (GObject *object,
+                             guint prop_id,
                              const GValue *value,
-                             GParamSpec   *pspec)
+                             GParamSpec *pspec)
 {
   G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
 }
@@ -879,8 +879,8 @@ gcal_week_grid_set_property (GObject      *object,
 static inline gint
 get_today_column (GcalWeekGrid *self)
 {
-  g_autoptr(GDateTime) week_start = NULL;
-  g_autoptr(GDateTime) today = NULL;
+  g_autoptr (GDateTime) week_start = NULL;
+  g_autoptr (GDateTime) today = NULL;
   gint days_diff;
 
   today = g_date_time_new_now_local ();
@@ -908,13 +908,13 @@ gcal_week_grid_map (GtkWidget *widget)
 }
 
 static void
-gcal_week_grid_measure (GtkWidget      *widget,
-                        GtkOrientation  orientation,
-                        gint            for_size,
-                        gint           *minimum,
-                        gint           *natural,
-                        gint           *minimum_baseline,
-                        gint           *natural_baseline)
+gcal_week_grid_measure (GtkWidget *widget,
+                        GtkOrientation orientation,
+                        gint for_size,
+                        gint *minimum,
+                        gint *natural,
+                        gint *minimum_baseline,
+                        gint *natural_baseline)
 {
   if (minimum)
     *minimum = 1;
@@ -923,7 +923,7 @@ gcal_week_grid_measure (GtkWidget      *widget,
 }
 
 static void
-gcal_week_grid_snapshot (GtkWidget   *widget,
+gcal_week_grid_snapshot (GtkWidget *widget,
                          GtkSnapshot *snapshot)
 {
   GcalWeekGrid *self;
@@ -960,9 +960,9 @@ gcal_week_grid_snapshot (GtkWidget   *widget,
 
 static void
 gcal_week_grid_size_allocate (GtkWidget *widget,
-                              gint       width,
-                              gint       height,
-                              gint       baseline)
+                              gint width,
+                              gint height,
+                              gint baseline)
 {
   GcalWeekGrid *self = GCAL_WEEK_GRID (widget);
   g_autoptr (GDateTime) week_start = NULL;
@@ -1017,11 +1017,11 @@ gcal_week_grid_size_allocate (GtkWidget *widget,
 #undef Y_POSITION
 
       gtk_widget_size_allocate (self->selection.widget,
-                                &(GtkAllocation) {
-                                  .x = x,
-                                  .y = y,
-                                  .width = column_width - 1,
-                                  .height = selection_height,
+                                &(GtkAllocation){
+                                    .x = x,
+                                    .y = y,
+                                    .width = column_width - 1,
+                                    .height = selection_height,
                                 },
                                 baseline);
     }
@@ -1039,11 +1039,11 @@ gcal_week_grid_size_allocate (GtkWidget *widget,
       row = self->dnd.cell - column * 48;
 
       gtk_widget_size_allocate (self->dnd.widget,
-                                &(GtkAllocation) {
-                                  .x = column * column_width,
-                                  .y = row * cell_height,
-                                  .width = column_width,
-                                  .height = event_height,
+                                &(GtkAllocation){
+                                    .x = column * column_width,
+                                    .y = row * cell_height,
+                                    .width = column_width,
+                                    .height = event_height,
                                 },
                                 baseline);
     }
@@ -1186,7 +1186,7 @@ gcal_week_grid_class_init (GcalWeekGridClass *klass)
   signals[EVENT_ACTIVATED] = g_signal_new ("event-activated",
                                            GCAL_TYPE_WEEK_GRID,
                                            G_SIGNAL_RUN_FIRST,
-                                           0,  NULL, NULL, NULL,
+                                           0, NULL, NULL, NULL,
                                            G_TYPE_NONE,
                                            1,
                                            GCAL_TYPE_EVENT_WIDGET);
@@ -1262,17 +1262,17 @@ gcal_week_grid_init (GcalWeekGrid *self)
 
 void
 gcal_week_grid_set_model (GcalWeekGrid *self,
-                          GListModel   *model)
+                          GListModel *model)
 {
   g_assert (GCAL_IS_WEEK_GRID (self));
 
   gtk_filter_list_model_set_model (self->filter_model, model);
 }
 
-GList*
-gcal_week_grid_get_children_by_uuid (GcalWeekGrid          *self,
-                                     GcalRecurrenceModType  mod,
-                                     const gchar           *uid)
+GList *
+gcal_week_grid_get_children_by_uuid (GcalWeekGrid *self,
+                                     GcalRecurrenceModType mod,
+                                     const gchar *uid)
 {
   g_autoptr (GList) result = NULL;
 
@@ -1295,10 +1295,9 @@ gcal_week_grid_clear_marks (GcalWeekGrid *self)
 
 void
 gcal_week_grid_set_date (GcalWeekGrid *self,
-                         GDateTime    *date)
+                         GDateTime *date)
 {
   gcal_set_date_time (&self->active_date, date);
 
   invalidate_layout_blocks (self);
 }
-

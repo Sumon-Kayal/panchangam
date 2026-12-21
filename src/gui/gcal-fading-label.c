@@ -10,11 +10,11 @@
 
 #define G_LOG_DOMAIN "GcalFadingLabel"
 
-#include "config.h"
 #include "gcal-fading-label.h"
+#include "config.h"
 
-#include <glib/gi18n-lib.h>
 #include "gcal-bidi.h"
+#include <glib/gi18n-lib.h>
 
 #define FADE_WIDTH 18.0f
 
@@ -37,7 +37,8 @@ struct _GcalFadingLabel
 
 G_DEFINE_FINAL_TYPE (GcalFadingLabel, gcal_fading_label, GTK_TYPE_WIDGET)
 
-enum {
+enum
+{
   PROP_0,
   PROP_TEXT,
   PROP_ALIGN,
@@ -65,7 +66,7 @@ is_rtl (GcalFadingLabel *self)
 
 static int
 get_line_pixels (GcalFadingLabel *self,
-                 int            *baseline)
+                 int *baseline)
 {
   if (self->cached_ascent == -1 || self->cached_descent == -1)
     {
@@ -88,7 +89,7 @@ get_line_pixels (GcalFadingLabel *self,
 }
 
 static void
-gcal_fading_label_css_changed (GtkWidget         *widget,
+gcal_fading_label_css_changed (GtkWidget *widget,
                                GtkCssStyleChange *change)
 {
   GcalFadingLabel *self = GCAL_FADING_LABEL (widget);
@@ -104,13 +105,13 @@ gcal_fading_label_css_changed (GtkWidget         *widget,
 }
 
 static void
-gcal_fading_label_measure (GtkWidget      *widget,
-                          GtkOrientation  orientation,
-                          gint             for_size,
-                          gint             *min,
-                          gint             *nat,
-                          gint             *min_baseline,
-                          gint             *nat_baseline)
+gcal_fading_label_measure (GtkWidget *widget,
+                           GtkOrientation orientation,
+                           gint for_size,
+                           gint *min,
+                           gint *nat,
+                           gint *min_baseline,
+                           gint *nat_baseline)
 {
   GcalFadingLabel *self = GCAL_FADING_LABEL (widget);
 
@@ -145,7 +146,7 @@ gcal_fading_label_measure (GtkWidget      *widget,
 }
 
 static void
-gcal_fading_label_snapshot (GtkWidget   *widget,
+gcal_fading_label_snapshot (GtkWidget *widget,
                             GtkSnapshot *snapshot)
 {
   GcalFadingLabel *self = GCAL_FADING_LABEL (widget);
@@ -194,7 +195,7 @@ gcal_fading_label_snapshot (GtkWidget   *widget,
                                            &GRAPHENE_RECT_INIT (0, 0, FADE_WIDTH, height),
                                            &GRAPHENE_POINT_INIT (0, 0),
                                            &GRAPHENE_POINT_INIT (FADE_WIDTH, 0),
-                                           (GskColorStop[2]) {
+                                           (GskColorStop[2]){
                                                { 0, { 0, 0, 0, 1 } },
                                                { 1, { 0, 0, 0, 0 } },
                                            },
@@ -207,7 +208,7 @@ gcal_fading_label_snapshot (GtkWidget   *widget,
                                            &GRAPHENE_RECT_INIT (width - FADE_WIDTH, 0, FADE_WIDTH, height),
                                            &GRAPHENE_POINT_INIT (width, 0),
                                            &GRAPHENE_POINT_INIT (width - FADE_WIDTH, 0),
-                                           (GskColorStop[2]) {
+                                           (GskColorStop[2]){
                                                { 0, { 0, 0, 0, 1 } },
                                                { 1, { 0, 0, 0, 0 } },
                                            },
@@ -224,47 +225,49 @@ gcal_fading_label_snapshot (GtkWidget   *widget,
 }
 
 static void
-gcal_fading_label_get_property (GObject    *object,
-                                guint       prop_id,
-                                GValue     *value,
+gcal_fading_label_get_property (GObject *object,
+                                guint prop_id,
+                                GValue *value,
                                 GParamSpec *pspec)
 {
   GcalFadingLabel *self = GCAL_FADING_LABEL (object);
 
-  switch (prop_id) {
-  case PROP_TEXT:
-    g_value_set_string (value, self->text);
-    break;
+  switch (prop_id)
+    {
+    case PROP_TEXT:
+      g_value_set_string (value, self->text);
+      break;
 
-  case PROP_ALIGN:
-    g_value_set_float (value, gcal_fading_label_get_align (self));
-    break;
+    case PROP_ALIGN:
+      g_value_set_float (value, gcal_fading_label_get_align (self));
+      break;
 
-  default:
-    G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-  }
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
 }
 
 static void
-gcal_fading_label_set_property (GObject      *object,
-                                guint         prop_id,
+gcal_fading_label_set_property (GObject *object,
+                                guint prop_id,
                                 const GValue *value,
-                                GParamSpec   *pspec)
+                                GParamSpec *pspec)
 {
   GcalFadingLabel *self = GCAL_FADING_LABEL (object);
 
-  switch (prop_id) {
-  case PROP_TEXT:
-    gcal_fading_label_set_text (self, g_value_get_string (value));
-    break;
+  switch (prop_id)
+    {
+    case PROP_TEXT:
+      gcal_fading_label_set_text (self, g_value_get_string (value));
+      break;
 
-  case PROP_ALIGN:
-    gcal_fading_label_set_align (self, g_value_get_float (value));
-    break;
+    case PROP_ALIGN:
+      gcal_fading_label_set_align (self, g_value_get_float (value));
+      break;
 
-  default:
-    G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-  }
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
 }
 
 static void
@@ -293,14 +296,14 @@ gcal_fading_label_class_init (GcalFadingLabelClass *klass)
   widget_class->snapshot = gcal_fading_label_snapshot;
 
   props[PROP_TEXT] =
-    g_param_spec_string ("text", NULL, NULL,
-                         NULL,
-                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+      g_param_spec_string ("text", NULL, NULL,
+                           NULL,
+                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   props[PROP_ALIGN] =
-    g_param_spec_float ("align", NULL, NULL,
-                        0.0, 1.0, 0.0,
-                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+      g_param_spec_float ("align", NULL, NULL,
+                          0.0, 1.0, 0.0,
+                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 }
@@ -324,7 +327,7 @@ gcal_fading_label_get_text (GcalFadingLabel *self)
 
 void
 gcal_fading_label_set_text (GcalFadingLabel *self,
-                            const gchar     *text)
+                            const gchar *text)
 {
   g_return_if_fail (GCAL_IS_FADING_LABEL (self));
 
@@ -355,7 +358,7 @@ gcal_fading_label_get_align (GcalFadingLabel *self)
 
 void
 gcal_fading_label_set_align (GcalFadingLabel *self,
-                             gfloat           align)
+                             gfloat align)
 {
   g_return_if_fail (GCAL_IS_FADING_LABEL (self));
 

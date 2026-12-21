@@ -21,31 +21,29 @@
 
 #define G_LOG_DOMAIN "GcalEventList"
 
-#include "gcal-event.h"
 #include "gcal-event-list.h"
+#include "gcal-event.h"
 
 #include <gio/gio.h>
 
 #define GDK_ARRAY_TYPE_NAME GcalEventArray
 #define GDK_ARRAY_NAME gcal_event_array
-#define GDK_ARRAY_ELEMENT_TYPE GcalEvent*
+#define GDK_ARRAY_ELEMENT_TYPE GcalEvent *
 #define GDK_ARRAY_PREALLOC 50
 #define GDK_ARRAY_FREE_FUNC g_object_unref
 #include "gdkarrayimpl.c"
 
 struct _GcalEventList
 {
-  GObject            parent_instance;
+  GObject parent_instance;
 
-  GcalEventArray     event_array;
-  GHashTable        *events;
+  GcalEventArray event_array;
+  GHashTable *events;
 };
 
-static void          g_list_model_interface_init                 (GListModelInterface *iface);
+static void g_list_model_interface_init (GListModelInterface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (GcalEventList, gcal_event_list, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, g_list_model_interface_init))
-
+G_DEFINE_FINAL_TYPE_WITH_CODE (GcalEventList, gcal_event_list, G_TYPE_OBJECT, G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, g_list_model_interface_init))
 
 /*
  * GListModel interface
@@ -69,7 +67,7 @@ gcal_event_list_get_n_items (GListModel *model)
 
 static gpointer
 gcal_event_list_get_item (GListModel *model,
-                          guint       position)
+                          guint position)
 {
   GcalEventList *self = (GcalEventList *) model;
 
@@ -89,7 +87,6 @@ g_list_model_interface_init (GListModelInterface *iface)
   iface->get_item = gcal_event_list_get_item;
 }
 
-
 /*
  * GObject overrides
  */
@@ -97,7 +94,7 @@ g_list_model_interface_init (GListModelInterface *iface)
 static void
 gcal_event_list_finalize (GObject *object)
 {
-  GcalEventList *self = (GcalEventList *)object;
+  GcalEventList *self = (GcalEventList *) object;
 
   gcal_event_array_clear (&self->event_array);
   g_clear_pointer (&self->events, g_hash_table_destroy);
@@ -139,9 +136,9 @@ gcal_event_list_new (void)
  */
 void
 gcal_event_list_add_event (GcalEventList *self,
-                           GcalEvent     *event)
+                           GcalEvent *event)
 {
-  GcalEvent *events[2] = { };
+  GcalEvent *events[2] = {};
 
   g_assert (GCAL_IS_EVENT_LIST (self));
   g_assert (GCAL_IS_EVENT (event));
@@ -161,8 +158,8 @@ gcal_event_list_add_event (GcalEventList *self,
  * ignored.
  */
 void
-gcal_event_list_add_events (GcalEventList  *self,
-                            GcalEvent     **events)
+gcal_event_list_add_events (GcalEventList *self,
+                            GcalEvent **events)
 {
   unsigned int position = 0;
   unsigned int n_added = 0;
@@ -183,7 +180,7 @@ gcal_event_list_add_events (GcalEventList  *self,
     }
 
   if (n_added > 0)
-      g_list_model_items_changed (G_LIST_MODEL (self), position, 0, n_added);
+    g_list_model_items_changed (G_LIST_MODEL (self), position, 0, n_added);
 }
 
 /**
@@ -194,9 +191,9 @@ gcal_event_list_add_events (GcalEventList  *self,
  */
 void
 gcal_event_list_remove_event (GcalEventList *self,
-                              GcalEvent     *event)
+                              GcalEvent *event)
 {
-  GcalEvent *events[2] = { };
+  GcalEvent *events[2] = {};
 
   g_assert (GCAL_IS_EVENT_LIST (self));
   g_assert (GCAL_IS_EVENT (event));
@@ -215,8 +212,8 @@ gcal_event_list_remove_event (GcalEventList *self,
  * the list are ignored.
  */
 void
-gcal_event_list_remove_events (GcalEventList  *self,
-                               GcalEvent     **events)
+gcal_event_list_remove_events (GcalEventList *self,
+                               GcalEvent **events)
 {
   g_autoptr (GHashTable) contained_events = NULL;
   g_autoptr (GtkBitset) bitset = NULL;
@@ -278,7 +275,7 @@ gcal_event_list_remove_events (GcalEventList  *self,
  * Removes all events from the list.
  */
 void
-gcal_event_list_remove_all_events (GcalEventList  *self)
+gcal_event_list_remove_all_events (GcalEventList *self)
 {
   unsigned int n_removed = 0;
 
@@ -290,5 +287,5 @@ gcal_event_list_remove_all_events (GcalEventList  *self)
   gcal_event_array_clear (&self->event_array);
 
   if (n_removed > 0)
-      g_list_model_items_changed (G_LIST_MODEL (self), 0, n_removed, 0);
+    g_list_model_items_changed (G_LIST_MODEL (self), 0, n_removed, 0);
 }

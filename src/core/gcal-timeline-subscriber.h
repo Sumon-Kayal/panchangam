@@ -38,14 +38,14 @@ struct _GcalTimelineSubscriberInterface
 {
   GTypeInterface parent;
 
-  GcalRange*         (*get_range)                                (GcalTimelineSubscriber *self);
+  GcalRange *(*get_range) (GcalTimelineSubscriber *self);
 
-  void               (*set_model)                                (GcalTimelineSubscriber *self,
-                                                                  GListModel             *model);
+  void (*set_model) (GcalTimelineSubscriber *self,
+                     GListModel *model);
 };
 
-GcalRange*           gcal_timeline_subscriber_get_range            (GcalTimelineSubscriber  *self);
+GcalRange *gcal_timeline_subscriber_get_range (GcalTimelineSubscriber *self);
 
-void                 gcal_timeline_subscriber_range_changed        (GcalTimelineSubscriber *self);
+void gcal_timeline_subscriber_range_changed (GcalTimelineSubscriber *self);
 
 G_END_DECLS

@@ -20,9 +20,9 @@
 
 #define G_LOG_DOMAIN "GcalRemindersSection"
 
+#include "gcal-reminders-section.h"
 #include "gcal-alarm-row.h"
 #include "gcal-debug.h"
-#include "gcal-reminders-section.h"
 #include "gcal-utils.h"
 
 #include <libecal/libecal.h>
@@ -31,26 +31,25 @@ struct _GcalRemindersSection
 {
   GcalEventEditorSection parent;
 
-  GtkListBox         *alarms_listbox;
-  GtkWidget          *alarms_popover;
-  GtkListBoxRow      *new_alarm_row;
+  GtkListBox *alarms_listbox;
+  GtkWidget *alarms_popover;
+  GtkListBoxRow *new_alarm_row;
   GtkWidget *new_alarm_row_icon;
 
-  GtkWidget          *event_start_button;
-  GtkWidget          *five_minutes_button;
-  GtkWidget          *ten_minutes_button;
-  GtkWidget          *fifteen_minutes_button;
-  GtkWidget          *thirty_minutes_button;
-  GtkWidget          *one_hour_button;
-  GtkWidget          *one_day_button;
-  GtkWidget          *two_days_button;
-  GtkWidget          *three_days_button;
-  GtkWidget          *one_week_button;
+  GtkWidget *event_start_button;
+  GtkWidget *five_minutes_button;
+  GtkWidget *ten_minutes_button;
+  GtkWidget *fifteen_minutes_button;
+  GtkWidget *thirty_minutes_button;
+  GtkWidget *one_hour_button;
+  GtkWidget *one_day_button;
+  GtkWidget *two_days_button;
+  GtkWidget *three_days_button;
+  GtkWidget *one_week_button;
 };
 
-
-static void          on_remove_alarm_cb                          (GcalAlarmRow         *alarm_row,
-                                                                  GcalRemindersSection *self);
+static void on_remove_alarm_cb (GcalAlarmRow *alarm_row,
+                                GcalRemindersSection *self);
 
 G_DEFINE_FINAL_TYPE (GcalRemindersSection, gcal_reminders_section, GCAL_TYPE_EVENT_EDITOR_SECTION)
 
@@ -58,29 +57,29 @@ G_DEFINE_FINAL_TYPE (GcalRemindersSection, gcal_reminders_section, GCAL_TYPE_EVE
  * Auxiliary methods
  */
 
-#define OFFSET(x)             (G_STRUCT_OFFSET (GcalRemindersSection, x))
-#define WIDGET_FROM_OFFSET(x) (G_STRUCT_MEMBER (GtkWidget*, self, x))
+#define OFFSET(x) (G_STRUCT_OFFSET (GcalRemindersSection, x))
+#define WIDGET_FROM_OFFSET(x) (G_STRUCT_MEMBER (GtkWidget *, self, x))
 
 struct
 {
   gint minutes;
   gint button_offset;
 } minutes_button[] = {
-    { 0,     OFFSET (event_start_button) },
-    { 5,     OFFSET (five_minutes_button) },
-    { 10,    OFFSET (ten_minutes_button) },
-    { 15,    OFFSET (fifteen_minutes_button) },
-    { 30,    OFFSET (thirty_minutes_button) },
-    { 60,    OFFSET (one_hour_button) },
-    { 1440,  OFFSET (one_day_button) },
-    { 2880,  OFFSET (two_days_button) },
-    { 4320,  OFFSET (three_days_button) },
-    { 10080, OFFSET (one_week_button) }
+  { 0, OFFSET (event_start_button) },
+  { 5, OFFSET (five_minutes_button) },
+  { 10, OFFSET (ten_minutes_button) },
+  { 15, OFFSET (fifteen_minutes_button) },
+  { 30, OFFSET (thirty_minutes_button) },
+  { 60, OFFSET (one_hour_button) },
+  { 1440, OFFSET (one_day_button) },
+  { 2880, OFFSET (two_days_button) },
+  { 4320, OFFSET (three_days_button) },
+  { 10080, OFFSET (one_week_button) }
 };
 
-static GtkWidget*
+static GtkWidget *
 get_row_for_alarm_trigger_minutes (GcalRemindersSection *self,
-                                   gint                  minutes)
+                                   gint minutes)
 {
   guint i;
 
@@ -93,7 +92,7 @@ get_row_for_alarm_trigger_minutes (GcalRemindersSection *self,
   return NULL;
 }
 
-static ECalComponentAlarm*
+static ECalComponentAlarm *
 create_alarm (guint minutes)
 {
 
@@ -153,7 +152,7 @@ clear_alarms (GcalRemindersSection *self)
 
 static GtkWidget *
 create_alarm_row (GcalRemindersSection *self,
-                  ECalComponentAlarm    *alarm)
+                  ECalComponentAlarm *alarm)
 {
   GtkWidget *row;
 
@@ -165,7 +164,7 @@ create_alarm_row (GcalRemindersSection *self,
 
 static void
 setup_alarms (GcalRemindersSection *self,
-              GcalEvent            *event)
+              GcalEvent *event)
 {
   g_autoptr (GList) alarms = NULL;
   GList *l;
@@ -212,7 +211,6 @@ setup_alarms (GcalRemindersSection *self,
   GCAL_EXIT;
 }
 
-
 /*
  * Callbacks
  */
@@ -220,7 +218,7 @@ setup_alarms (GcalRemindersSection *self,
 static gint
 sort_alarms_func (GtkListBoxRow *a,
                   GtkListBoxRow *b,
-                  gpointer       user_data)
+                  gpointer user_data)
 {
   ECalComponentAlarm *alarm_a;
   ECalComponentAlarm *alarm_b;
@@ -247,7 +245,7 @@ sort_alarms_func (GtkListBoxRow *a,
 }
 
 static void
-on_remove_alarm_cb (GcalAlarmRow         *alarm_row,
+on_remove_alarm_cb (GcalAlarmRow *alarm_row,
                     GcalRemindersSection *self)
 {
   ECalComponentAlarm *alarm;
@@ -277,7 +275,7 @@ on_remove_alarm_cb (GcalAlarmRow         *alarm_row,
 }
 
 static void
-on_add_alarm_button_clicked_cb (GtkWidget            *button,
+on_add_alarm_button_clicked_cb (GtkWidget *button,
                                 GcalRemindersSection *self)
 {
   ECalComponentAlarm *alarm;
@@ -314,14 +312,13 @@ on_add_alarm_button_clicked_cb (GtkWidget            *button,
 }
 
 static void
-on_alarms_listbox_row_activated_cb (GtkListBox           *alarms_listbox,
-                                    GtkListBoxRow        *row,
+on_alarms_listbox_row_activated_cb (GtkListBox *alarms_listbox,
+                                    GtkListBoxRow *row,
                                     GcalRemindersSection *self)
 {
   if (row == self->new_alarm_row)
     gtk_popover_popup (GTK_POPOVER (self->alarms_popover));
 }
-
 
 /*
  * GtkWidget overrides
@@ -329,13 +326,12 @@ on_alarms_listbox_row_activated_cb (GtkListBox           *alarms_listbox,
 
 static void
 gcal_reminders_section_event_set_cb (GcalEventEditorSection *section,
-                                     GcalEvent              *event)
+                                     GcalEvent *event)
 {
   GcalRemindersSection *self = GCAL_REMINDERS_SECTION (section);
 
   setup_alarms (self, event);
 }
-
 
 /*
  * GObject overrides
@@ -344,7 +340,7 @@ gcal_reminders_section_event_set_cb (GcalEventEditorSection *section,
 static void
 gcal_reminders_section_dispose (GObject *object)
 {
-  GcalRemindersSection *self = (GcalRemindersSection *)object;
+  GcalRemindersSection *self = (GcalRemindersSection *) object;
 
   g_clear_pointer (&self->alarms_popover, gtk_widget_unparent);
 

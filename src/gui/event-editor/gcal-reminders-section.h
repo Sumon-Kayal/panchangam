@@ -26,7 +26,7 @@
 
 G_BEGIN_DECLS
 
-#define GCAL_TYPE_REMINDERS_SECTION (gcal_reminders_section_get_type())
+#define GCAL_TYPE_REMINDERS_SECTION (gcal_reminders_section_get_type ())
 G_DECLARE_FINAL_TYPE (GcalRemindersSection, gcal_reminders_section, GCAL, REMINDERS_SECTION, GcalEventEditorSection)
 
 G_END_DECLS

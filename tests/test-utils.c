@@ -20,44 +20,44 @@
 
 #include "gcal-utils.h"
 
-#define EVENT_STRING_FOR_DATE(dtstart,dtend) \
-  "BEGIN:VEVENT\n"                           \
-  "SUMMARY:Stub event\n"                     \
-  "UID:example@uid\n"                        \
-  "DTSTAMP:19970114T170000Z\n"               \
-  "DTSTART"dtstart"\n"                       \
-  "DTEND"dtend"\n"                           \
+#define EVENT_STRING_FOR_DATE(dtstart, dtend) \
+  "BEGIN:VEVENT\n"                            \
+  "SUMMARY:Stub event\n"                      \
+  "UID:example@uid\n"                         \
+  "DTSTAMP:19970114T170000Z\n"                \
+  "DTSTART" dtstart "\n"                      \
+  "DTEND" dtend "\n"                          \
   "END:VEVENT\n"
 
-#define STUB_CALENDAR_VTZ(dtstart,dtend)               \
-  "BEGIN:VCALENDAR\n"                                  \
-  "VERSION:2.0\n"                                      \
-  "METHOD:PUBLISH\n"                                   \
-  "BEGIN:VTIMEZONE\n"                                  \
-  "TZID:StubTz\n"                                      \
-  "BEGIN:STANDARD\n"                                   \
-  "DTSTART:16011028T030000\n"                          \
-  "RRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\n"          \
-  "TZOFFSETFROM:+0200\n"                               \
-  "TZOFFSETTO:+0100\n"                                 \
-  "END:STANDARD\n"                                     \
-  "BEGIN:DAYLIGHT\n"                                   \
-  "DTSTART:16010325T020000\n"                          \
-  "RRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\n"           \
-  "TZOFFSETFROM:+0100\n"                               \
-  "TZOFFSETTO:+0200\n"                                 \
-  "END:DAYLIGHT\n"                                     \
-  "END:VTIMEZONE\n"                                    \
-  "BEGIN:VEVENT\n"                                     \
-  "DTSTART;TZID=StubTz"dtstart"\n"                     \
-  "DTEND;TZID=StubTz"dtend"\n"                         \
-  "LOCATION:somewhere\n"                               \
-  "SEQUENCE:0\n"                                       \
-  "UID:389584207457478\n"                              \
-  "DTSTAMP:20240608T184316Z\n"                         \
-  "SUMMARY:Test time zone\n"                           \
-  "CATEGORIES:\n"                                      \
-  "END:VEVENT\n"                                       \
+#define STUB_CALENDAR_VTZ(dtstart, dtend)     \
+  "BEGIN:VCALENDAR\n"                         \
+  "VERSION:2.0\n"                             \
+  "METHOD:PUBLISH\n"                          \
+  "BEGIN:VTIMEZONE\n"                         \
+  "TZID:StubTz\n"                             \
+  "BEGIN:STANDARD\n"                          \
+  "DTSTART:16011028T030000\n"                 \
+  "RRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\n" \
+  "TZOFFSETFROM:+0200\n"                      \
+  "TZOFFSETTO:+0100\n"                        \
+  "END:STANDARD\n"                            \
+  "BEGIN:DAYLIGHT\n"                          \
+  "DTSTART:16010325T020000\n"                 \
+  "RRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\n"  \
+  "TZOFFSETFROM:+0100\n"                      \
+  "TZOFFSETTO:+0200\n"                        \
+  "END:DAYLIGHT\n"                            \
+  "END:VTIMEZONE\n"                           \
+  "BEGIN:VEVENT\n"                            \
+  "DTSTART;TZID=StubTz" dtstart "\n"          \
+  "DTEND;TZID=StubTz" dtend "\n"              \
+  "LOCATION:somewhere\n"                      \
+  "SEQUENCE:0\n"                              \
+  "UID:389584207457478\n"                     \
+  "DTSTAMP:20240608T184316Z\n"                \
+  "SUMMARY:Test time zone\n"                  \
+  "CATEGORIES:\n"                             \
+  "END:VEVENT\n"                              \
   "END:VCALENDAR\n"
 
 /*********************************************************************************************************************/
@@ -66,34 +66,33 @@ static void
 date_time_from_icaltime (void)
 {
   struct
+  {
+    const gchar *string;
+    const gchar *start;
+    const gchar *end;
+  } events[] = {
     {
-      const gchar *string;
-      const gchar *start;
-      const gchar *end;
-    }
-  events[] = {
-    {
-      .string = EVENT_STRING_FOR_DATE (";TZID=America/New_York:20241209T170000",
-                                       ";TZID=America/New_York:20241209T180000"),
-      .start = "2024-12-09T17:00:00-05",
-      .end = "2024-12-09T18:00:00-05",
+        .string = EVENT_STRING_FOR_DATE (";TZID=America/New_York:20241209T170000",
+                                         ";TZID=America/New_York:20241209T180000"),
+        .start = "2024-12-09T17:00:00-05",
+        .end = "2024-12-09T18:00:00-05",
     },
     {
-      .string = EVENT_STRING_FOR_DATE (":20240709T170000Z", ":20240709T180000Z"),
-      .start = "2024-07-09T17:00:00Z",
-      .end = "2024-07-09T18:00:00Z",
+        .string = EVENT_STRING_FOR_DATE (":20240709T170000Z", ":20240709T180000Z"),
+        .start = "2024-07-09T17:00:00Z",
+        .end = "2024-07-09T18:00:00Z",
     },
     {
-      // Virtual time zone in standard time
-      .string = STUB_CALENDAR_VTZ (":20241103T103000", ":20241103T114500"),
-      .start = "2024-11-03T10:30:00+01",
-      .end = "2024-11-03T11:45:00+01",
+        // Virtual time zone in standard time
+        .string = STUB_CALENDAR_VTZ (":20241103T103000", ":20241103T114500"),
+        .start = "2024-11-03T10:30:00+01",
+        .end = "2024-11-03T11:45:00+01",
     },
     {
-      // Virtual time zone with Daylight Saving Time
-      .string = STUB_CALENDAR_VTZ (":20240603T103000", ":20240603T114500"),
-      .start = "2024-06-03T10:30:00+02",
-      .end = "2024-06-03T11:45:00+02",
+        // Virtual time zone with Daylight Saving Time
+        .string = STUB_CALENDAR_VTZ (":20240603T103000", ":20240603T114500"),
+        .start = "2024-06-03T10:30:00+02",
+        .end = "2024-06-03T11:45:00+02",
     },
   };
 
@@ -133,36 +132,35 @@ date_time_from_icaltime (void)
 
 /*********************************************************************************************************************/
 
-#define GOOGLE_SAMPLE_DESCRIPTION \
-"-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\n" \
-"Entrar com o Google Meet: https://meet.google.com/abc-defg-hij\n"                          \
-"\n"                                                                                        \
-"Saiba mais sobre o Meet em: https://support.google.com/a/users/answer/9282720\n"           \
-"\n"                                                                                        \
-"Não edite esta seção.\n"                                                                   \
-"-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-"
+#define GOOGLE_SAMPLE_DESCRIPTION                                                             \
+  "-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\n" \
+  "Entrar com o Google Meet: https://meet.google.com/abc-defg-hij\n"                          \
+  "\n"                                                                                        \
+  "Saiba mais sobre o Meet em: https://support.google.com/a/users/answer/9282720\n"           \
+  "\n"                                                                                        \
+  "Não edite esta seção.\n"                                                                \
+  "-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-"
 
-#define GOOGLE_SAMPLE_DESCRIPTION_WITH_COMMENT \
-"TROLOLO\n"                                                                                 \
-"-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\n" \
-"Entrar com o Google Meet: https://meet.google.com/abc-defg-hij\n"                          \
-"\n"                                                                                        \
-"Saiba mais sobre o Meet em: https://support.google.com/a/users/answer/9282720\n"           \
-"\n"                                                                                        \
-"Não edite esta seção.\n"                                                                   \
-"-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-"
+#define GOOGLE_SAMPLE_DESCRIPTION_WITH_COMMENT                                                \
+  "TROLOLO\n"                                                                                 \
+  "-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\n" \
+  "Entrar com o Google Meet: https://meet.google.com/abc-defg-hij\n"                          \
+  "\n"                                                                                        \
+  "Saiba mais sobre o Meet em: https://support.google.com/a/users/answer/9282720\n"           \
+  "\n"                                                                                        \
+  "Não edite esta seção.\n"                                                                \
+  "-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-"
 
-#define TEAMS_SAMPLE_DESCRIPTION \
-"________________________________________________________________________________\n" \
-"Réunion Microsoft Teams\n" \
-"Joindre : https://teams.microsoft.com/meet/12345678912345?p=0AbCdEfGjKLm1nOjTj\n" \
-"Numéro de réunion : 123 456 789 123 45\n" \
-"Code secret : abcdefgh\n" \
-"________________________________\n" \
-"Besoin d’aide?<https://aka.ms/JoinTeamsMeeting?omkt=fr-CA> | Référence système<https://teams.microsoft.com/l/meetup-join/19%3ameeting_KLMNTABC02UJKL5OC00ZWJhLThhNDgtYmJlYTI2ZTE5YzM0%40abc.v2/0?context=%7b%22Tid%22%3a%3f5f042f-920a-4035-8dc7-477b5dce3c73%22%2c%22Oid%22%3a%aa4dd47c-47a1-4a00-b766-6e5f83e7d367%22%7d>\n" \
-"Pour les organisateurs : Options de réunion<https://teams.microsoft.com/meetingOptions/?organizerId=690add55-d0e3-4605-ac28-a3a08193c212&tenantId=43743467-968a-4ded-8250-afd003a4a407&threadId=19_meeting_Yjk5NTI0M2UtNjA5OC00ZWJhLThhNDgtYmJlYTI2ZTE5YzM0&messageId=100&language=fr-CA>\n" \
-"________________________________________________________________________________"
-
+#define TEAMS_SAMPLE_DESCRIPTION                                                                                                                                                                                                                                                                                                       \
+  "________________________________________________________________________________\n"                                                                                                                                                                                                                                                 \
+  "Réunion Microsoft Teams\n"                                                                                                                                                                                                                                                                                                         \
+  "Joindre : https://teams.microsoft.com/meet/12345678912345?p=0AbCdEfGjKLm1nOjTj\n"                                                                                                                                                                                                                                                   \
+  "Numéro de réunion : 123 456 789 123 45\n"                                                                                                                                                                                                                                                                                         \
+  "Code secret : abcdefgh\n"                                                                                                                                                                                                                                                                                                           \
+  "________________________________\n"                                                                                                                                                                                                                                                                                                 \
+  "Besoin d’aide?<https://aka.ms/JoinTeamsMeeting?omkt=fr-CA> | Référence système<https://teams.microsoft.com/l/meetup-join/19%3ameeting_KLMNTABC02UJKL5OC00ZWJhLThhNDgtYmJlYTI2ZTE5YzM0%40abc.v2/0?context=%7b%22Tid%22%3a%3f5f042f-920a-4035-8dc7-477b5dce3c73%22%2c%22Oid%22%3a%aa4dd47c-47a1-4a00-b766-6e5f83e7d367%22%7d>\n" \
+  "Pour les organisateurs : Options de réunion<https://teams.microsoft.com/meetingOptions/?organizerId=690add55-d0e3-4605-ac28-a3a08193c212&tenantId=43743467-968a-4ded-8250-afd003a4a407&threadId=19_meeting_Yjk5NTI0M2UtNjA5OC00ZWJhLThhNDgtYmJlYTI2ZTE5YzM0&messageId=100&language=fr-CA>\n"                                       \
+  "________________________________________________________________________________"
 
 static void
 extract_meeting_url (void)
@@ -225,9 +223,8 @@ watched_boolean_model (void)
   g_simple_action_set_enabled (second, FALSE);
 }
 
-
 gint
-main (gint   argc,
+main (gint argc,
       gchar *argv[])
 {
   g_setenv ("TZ", "UTC", TRUE);

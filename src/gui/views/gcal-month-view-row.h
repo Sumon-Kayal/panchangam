@@ -24,43 +24,43 @@
 #include <gtk/gtk.h>
 
 #include "gcal-context.h"
-#include "gcal-event.h"
 #include "gcal-event-widget-pool.h"
+#include "gcal-event.h"
 #include "gcal-range.h"
 
 G_BEGIN_DECLS
 
-#define GCAL_TYPE_MONTH_VIEW_ROW (gcal_month_view_row_get_type())
+#define GCAL_TYPE_MONTH_VIEW_ROW (gcal_month_view_row_get_type ())
 G_DECLARE_FINAL_TYPE (GcalMonthViewRow, gcal_month_view_row, GCAL, MONTH_VIEW_ROW, GtkWidget)
 
-GtkWidget *          gcal_month_view_row_new                     (GcalEventWidgetPool *event_widget_pool);
+GtkWidget *gcal_month_view_row_new (GcalEventWidgetPool *event_widget_pool);
 
-GcalRange *          gcal_month_view_row_get_range               (GcalMonthViewRow   *self);
+GcalRange *gcal_month_view_row_get_range (GcalMonthViewRow *self);
 
-void                 gcal_month_view_row_set_range               (GcalMonthViewRow   *self,
-                                                                  GcalRange          *range);
+void gcal_month_view_row_set_range (GcalMonthViewRow *self,
+                                    GcalRange *range);
 
-void                 gcal_month_view_row_set_model               (GcalMonthViewRow   *self,
-                                                                  GListModel         *model);
+void gcal_month_view_row_set_model (GcalMonthViewRow *self,
+                                    GListModel *model);
 
-GList*               gcal_month_view_row_get_children_by_uuid    (GcalMonthViewRow      *self,
-                                                                  GcalRecurrenceModType  mod,
-                                                                  const gchar           *uuid);
+GList *gcal_month_view_row_get_children_by_uuid (GcalMonthViewRow *self,
+                                                 GcalRecurrenceModType mod,
+                                                 const gchar *uuid);
 
-GtkWidget*           gcal_month_view_row_get_cell_at_x           (GcalMonthViewRow   *self,
-                                                                  gdouble             x);
+GtkWidget *gcal_month_view_row_get_cell_at_x (GcalMonthViewRow *self,
+                                              gdouble x);
 
-void                 gcal_month_view_row_update_selection       (GcalMonthViewRow    *self,
-                                                                 GcalRange           *selection_range);
+void gcal_month_view_row_update_selection (GcalMonthViewRow *self,
+                                           GcalRange *selection_range);
 
-gboolean             gcal_month_view_row_focus_underlying_cell  (GcalMonthViewRow    *self,
-                                                                 GtkWidget           *widget);
+gboolean gcal_month_view_row_focus_underlying_cell (GcalMonthViewRow *self,
+                                                    GtkWidget *widget);
 
-gboolean             gcal_month_view_row_focus_overlaying_event (GcalMonthViewRow    *self,
-                                                                 GtkWidget           *widget);
+gboolean gcal_month_view_row_focus_overlaying_event (GcalMonthViewRow *self,
+                                                     GtkWidget *widget);
 
-gboolean             gcal_month_view_row_get_ceiled_height      (GcalMonthViewRow    *self);
+gboolean gcal_month_view_row_get_ceiled_height (GcalMonthViewRow *self);
 
-void                 gcal_month_view_row_set_ceiled_height      (GcalMonthViewRow    *self,
-                                                                 gboolean             ceiled_height);
+void gcal_month_view_row_set_ceiled_height (GcalMonthViewRow *self,
+                                            gboolean ceiled_height);
 G_END_DECLS

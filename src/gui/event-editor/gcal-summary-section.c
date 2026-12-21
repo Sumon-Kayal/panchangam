@@ -20,20 +20,19 @@
 
 #define G_LOG_DOMAIN "GcalSummarySection"
 
-#include "gcal-debug.h"
 #include "gcal-summary-section.h"
+#include "gcal-debug.h"
 #include "gcal-utils.h"
 
 #include <glib/gi18n.h>
 
 struct _GcalSummarySection
 {
-  GcalEventEditorSection  parent;
+  GcalEventEditorSection parent;
 
-  AdwEntryRow            *summary_entry;
-  AdwEntryRow            *location_entry;
+  AdwEntryRow *summary_entry;
+  AdwEntryRow *location_entry;
 };
-
 
 G_DEFINE_FINAL_TYPE (GcalSummarySection, gcal_summary_section, GCAL_TYPE_EVENT_EDITOR_SECTION)
 
@@ -78,14 +77,13 @@ on_location_entry_changed_cb (GcalSummarySection *self)
   gcal_event_set_location (event, text);
 }
 
-
 /*
  * GcalEventEditorSection overrides
  */
 
 static void
 gcal_summary_section_event_set_cb (GcalEventEditorSection *section,
-                                GcalEvent              *event)
+                                   GcalEvent *event)
 {
   GcalSummarySection *self = GCAL_SUMMARY_SECTION (section);
 
@@ -109,7 +107,6 @@ gcal_summary_section_event_set_cb (GcalEventEditorSection *section,
   gtk_widget_remove_css_class (GTK_WIDGET (self->summary_entry), "error");
 }
 
-
 /*
  * GtkWidget overrides
  */
@@ -131,7 +128,6 @@ gcal_summary_section_unmap (GtkWidget *widget)
 
   GTK_WIDGET_CLASS (gcal_summary_section_parent_class)->unmap (widget);
 }
-
 
 /*
  * GObject overrides

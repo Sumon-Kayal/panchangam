@@ -18,11 +18,11 @@
 
 #define G_LOG_DOMAIN "GcalCalendarManagementDialog"
 
-#include "gcal-context.h"
-#include "gcal-debug.h"
 #include "gcal-calendar-management-dialog.h"
 #include "gcal-calendar-management-page.h"
 #include "gcal-calendars-page.h"
+#include "gcal-context.h"
+#include "gcal-debug.h"
 #include "gcal-edit-calendar-page.h"
 #include "gcal-new-calendar-page.h"
 #include "gcal-utils.h"
@@ -53,26 +53,25 @@ typedef enum
 
 struct _GcalCalendarManagementDialog
 {
-  AdwDialog           parent;
+  AdwDialog parent;
 
-  AdwNavigationView  *navigation_view;
+  AdwNavigationView *navigation_view;
 
   /* flags */
-  ESource            *source;
-  ESource            *old_default_source;
-  GBinding           *title_bind;
+  ESource *source;
+  ESource *old_default_source;
+  GBinding *title_bind;
 
   /* auxiliary */
   GcalCalendarManagementPage *pages[N_PAGES];
 };
 
-static void          on_page_switched_cb                         (GcalCalendarManagementPage   *page,
-                                                                  const gchar                  *next_page,
-                                                                  GcalCalendar                 *calendar,
-                                                                  GcalCalendarManagementDialog *self);
+static void on_page_switched_cb (GcalCalendarManagementPage *page,
+                                 const gchar *next_page,
+                                 GcalCalendar *calendar,
+                                 GcalCalendarManagementDialog *self);
 
 G_DEFINE_TYPE (GcalCalendarManagementDialog, gcal_calendar_management_dialog, ADW_TYPE_DIALOG)
-
 
 /*
  * Auxiliary methods
@@ -80,8 +79,8 @@ G_DEFINE_TYPE (GcalCalendarManagementDialog, gcal_calendar_management_dialog, AD
 
 static void
 set_page (GcalCalendarManagementDialog *self,
-          const gchar                  *page_name,
-          GcalCalendar                 *calendar)
+          const gchar *page_name,
+          GcalCalendar *calendar)
 {
   AdwNavigationPage *page;
 
@@ -98,14 +97,13 @@ set_page (GcalCalendarManagementDialog *self,
     adw_navigation_view_push (self->navigation_view, page);
 }
 
-
 /*
  * Callbacks
  */
 
 static void
-on_navigation_view_popped_cb (AdwNavigationView            *navigation_view,
-                              AdwNavigationPage            *popped_page,
+on_navigation_view_popped_cb (AdwNavigationView *navigation_view,
+                              AdwNavigationPage *popped_page,
                               GcalCalendarManagementDialog *self)
 {
   g_assert (GCAL_IS_CALENDAR_MANAGEMENT_PAGE (popped_page));
@@ -114,9 +112,9 @@ on_navigation_view_popped_cb (AdwNavigationView            *navigation_view,
 }
 
 static void
-on_page_switched_cb (GcalCalendarManagementPage   *page,
-                     const gchar                  *next_page,
-                     GcalCalendar                 *calendar,
+on_page_switched_cb (GcalCalendarManagementPage *page,
+                     const gchar *next_page,
+                     GcalCalendar *calendar,
                      GcalCalendarManagementDialog *self)
 {
   GCAL_ENTRY;
@@ -125,7 +123,6 @@ on_page_switched_cb (GcalCalendarManagementPage   *page,
 
   GCAL_EXIT;
 }
-
 
 /*
  * GtkWidget overrides
@@ -140,7 +137,6 @@ gcal_calendar_management_dialog_unmap (GtkWidget *widget)
 
   GTK_WIDGET_CLASS (gcal_calendar_management_dialog_parent_class)->unmap (widget);
 }
-
 
 /*
  * GObject overrides
@@ -165,9 +161,10 @@ gcal_calendar_management_dialog_class_init (GcalCalendarManagementDialogClass *k
 static void
 gcal_calendar_management_dialog_init (GcalCalendarManagementDialog *self)
 {
-  const struct {
+  const struct
+  {
     GcalPageType page_type;
-    GType        gtype;
+    GType gtype;
   } pages[] = {
     { GCAL_PAGE_CALENDARS, GCAL_TYPE_CALENDARS_PAGE },
     { GCAL_PAGE_NEW_CALENDAR, GCAL_TYPE_NEW_CALENDAR_PAGE },
@@ -200,7 +197,7 @@ gcal_calendar_management_dialog_init (GcalCalendarManagementDialog *self)
  * Public API
  */
 
-GcalCalendarManagementDialog*
+GcalCalendarManagementDialog *
 gcal_calendar_management_dialog_new (void)
 {
   return g_object_new (GCAL_TYPE_CALENDAR_MANAGEMENT_DIALOG, NULL);

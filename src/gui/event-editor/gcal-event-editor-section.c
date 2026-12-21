@@ -31,14 +31,15 @@
 
 typedef struct
 {
-  AdwPreferencesGroup  parent_instance;
+  AdwPreferencesGroup parent_instance;
 
-  GtkWidget           *dialog;
+  GtkWidget *dialog;
 } GcalEventEditorSectionPrivate;
 
 G_DEFINE_ABSTRACT_TYPE_WITH_PRIVATE (GcalEventEditorSection, gcal_event_editor_section, ADW_TYPE_PREFERENCES_GROUP)
 
-enum {
+enum
+{
   PROP_0,
   PROP_DIALOG,
   PROP_EVENT,
@@ -46,7 +47,6 @@ enum {
 };
 
 static GParamSpec *properties[N_PROPS];
-
 
 /*
  * Callbacks
@@ -63,7 +63,6 @@ on_event_set_cb (GcalEventEditorSection *self)
 
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_EVENT]);
 }
-
 
 /*
  * GObject overrides
@@ -88,9 +87,9 @@ gcal_event_editor_section_dispose (GObject *object)
 }
 
 static void
-gcal_event_editor_section_get_property (GObject    *object,
-                                        guint       prop_id,
-                                        GValue     *value,
+gcal_event_editor_section_get_property (GObject *object,
+                                        guint prop_id,
+                                        GValue *value,
                                         GParamSpec *pspec)
 {
   GcalEventEditorSection *self = GCAL_EVENT_EDITOR_SECTION (object);
@@ -110,10 +109,10 @@ gcal_event_editor_section_get_property (GObject    *object,
 }
 
 static void
-gcal_event_editor_section_set_property (GObject      *object,
-                                        guint         prop_id,
+gcal_event_editor_section_set_property (GObject *object,
+                                        guint prop_id,
                                         const GValue *value,
-                                        GParamSpec   *pspec)
+                                        GParamSpec *pspec)
 {
   GcalEventEditorSection *self = GCAL_EVENT_EDITOR_SECTION (object);
 
@@ -127,7 +126,6 @@ gcal_event_editor_section_set_property (GObject      *object,
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
     }
 }
-
 
 /*
  * Initialization
@@ -175,7 +173,6 @@ static void
 gcal_event_editor_section_init (GcalEventEditorSection *self)
 {
 }
-
 
 /*
  * Public methods
@@ -235,7 +232,7 @@ gcal_event_editor_section_get_dialog (GcalEventEditorSection *self)
  */
 void
 gcal_event_editor_section_set_dialog (GcalEventEditorSection *self,
-                                      GtkWidget              *dialog)
+                                      GtkWidget *dialog)
 {
   GcalEventEditorSectionPrivate *priv;
 

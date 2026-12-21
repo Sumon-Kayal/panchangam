@@ -30,15 +30,15 @@ G_BEGIN_DECLS
 #define GCAL_TYPE_EVENT_LIST (gcal_event_list_get_type ())
 G_DECLARE_FINAL_TYPE (GcalEventList, gcal_event_list, GCAL, EVENT_LIST, GObject)
 
-GcalEventList *gcal_event_list_new               (void);
-void           gcal_event_list_add_event         (GcalEventList  *self,
-                                                  GcalEvent      *event);
-void           gcal_event_list_add_events        (GcalEventList  *self,
-                                                  GcalEvent     **events);
-void           gcal_event_list_remove_event      (GcalEventList  *self,
-                                                  GcalEvent      *event);
-void           gcal_event_list_remove_events     (GcalEventList  *self,
-                                                  GcalEvent     **events);
-void           gcal_event_list_remove_all_events (GcalEventList  *self);
+GcalEventList *gcal_event_list_new (void);
+void gcal_event_list_add_event (GcalEventList *self,
+                                GcalEvent *event);
+void gcal_event_list_add_events (GcalEventList *self,
+                                 GcalEvent **events);
+void gcal_event_list_remove_event (GcalEventList *self,
+                                   GcalEvent *event);
+void gcal_event_list_remove_events (GcalEventList *self,
+                                    GcalEvent **events);
+void gcal_event_list_remove_all_events (GcalEventList *self);
 
 G_END_DECLS

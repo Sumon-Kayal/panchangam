@@ -20,42 +20,38 @@
 
 #define G_LOG_DOMAIN "GcalSearchModel"
 
+#include "gcal-search-model.h"
 #include "gcal-application.h"
 #include "gcal-context.h"
 #include "gcal-debug.h"
-#include "gcal-timeline-subscriber.h"
-#include "gcal-search-hit.h"
 #include "gcal-search-hit-event.h"
-#include "gcal-search-model.h"
+#include "gcal-search-hit.h"
+#include "gcal-timeline-subscriber.h"
 #include "gcal-utils.h"
 
-#define MIN_RESULTS         5
+#define MIN_RESULTS 5
 #define WAIT_FOR_RESULTS_MS 0.150
 
 struct _GcalSearchModel
 {
-  GObject             parent;
+  GObject parent;
 
-  GCancellable       *cancellable;
-  GDateTime          *range_start;
-  GDateTime          *range_end;
+  GCancellable *cancellable;
+  GDateTime *range_start;
+  GDateTime *range_end;
 
-  GtkMapListModel    *map_model;
-  GtkSortListModel   *sort_model;
+  GtkMapListModel *map_model;
+  GtkSortListModel *sort_model;
 
-  GTimer             *timer;
-  guint               idle_id;
+  GTimer *timer;
+  guint idle_id;
 };
 
-static void          gcal_timeline_subscriber_interface_init     (GcalTimelineSubscriberInterface *iface);
+static void gcal_timeline_subscriber_interface_init (GcalTimelineSubscriberInterface *iface);
 
-static void g_list_model_interface_init                (GListModelInterface              *iface);
+static void g_list_model_interface_init (GListModelInterface *iface);
 
-G_DEFINE_TYPE_WITH_CODE (GcalSearchModel, gcal_search_model, G_TYPE_OBJECT,
-                         G_IMPLEMENT_INTERFACE (GCAL_TYPE_TIMELINE_SUBSCRIBER,
-                                                gcal_timeline_subscriber_interface_init)
-                         G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL,
-                                                g_list_model_interface_init))
+G_DEFINE_TYPE_WITH_CODE (GcalSearchModel, gcal_search_model, G_TYPE_OBJECT, G_IMPLEMENT_INTERFACE (GCAL_TYPE_TIMELINE_SUBSCRIBER, gcal_timeline_subscriber_interface_init) G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, g_list_model_interface_init))
 
 /*
  * Callbacks
@@ -91,7 +87,7 @@ stop_idle:
 static gint
 compare_search_hits_cb (gconstpointer a,
                         gconstpointer b,
-                        gpointer      user_data)
+                        gpointer user_data)
 {
   GcalSearchHit *hit_a, *hit_b;
   gint result;
@@ -110,10 +106,10 @@ compare_search_hits_cb (gconstpointer a,
 }
 
 static void
-on_search_model_items_changed_cb (GListModel      *model,
-                                  guint            position,
-                                  guint            removed,
-                                  guint            added,
+on_search_model_items_changed_cb (GListModel *model,
+                                  guint position,
+                                  guint removed,
+                                  guint added,
                                   GcalSearchModel *self)
 {
   g_list_model_items_changed (G_LIST_MODEL (self), position, removed, added);
@@ -133,12 +129,11 @@ event_to_search_hit_func (gpointer item,
   return g_steal_pointer (&search_hit);
 }
 
-
 /*
  * GcalTimelineSubscriber interface
  */
 
-static GcalRange*
+static GcalRange *
 gcal_search_model_get_range (GcalTimelineSubscriber *subscriber)
 {
   GcalSearchModel *self = GCAL_SEARCH_MODEL (subscriber);
@@ -148,7 +143,7 @@ gcal_search_model_get_range (GcalTimelineSubscriber *subscriber)
 
 static void
 gcal_search_model_set_model (GcalTimelineSubscriber *subscriber,
-                             GListModel             *model)
+                             GListModel *model)
 {
   GcalSearchModel *self = GCAL_SEARCH_MODEL (subscriber);
 
@@ -166,7 +161,6 @@ gcal_timeline_subscriber_interface_init (GcalTimelineSubscriberInterface *iface)
   iface->set_model = gcal_search_model_set_model;
 }
 
-
 /*
  * GListModel interface
  */
@@ -180,17 +174,17 @@ gcal_search_model_get_item_type (GListModel *model)
 static guint
 gcal_search_model_get_n_items (GListModel *model)
 {
-  GcalSearchModel *self = (GcalSearchModel *)model;
-  GListModel *sort_model = (GListModel *)self->sort_model;
+  GcalSearchModel *self = (GcalSearchModel *) model;
+  GListModel *sort_model = (GListModel *) self->sort_model;
   return g_list_model_get_n_items (sort_model);
 }
 
 static gpointer
 gcal_search_model_get_item (GListModel *model,
-                            guint       position)
+                            guint position)
 {
-  GcalSearchModel *self = (GcalSearchModel *)model;
-  GListModel *sort_model = (GListModel *)self->sort_model;
+  GcalSearchModel *self = (GcalSearchModel *) model;
+  GListModel *sort_model = (GListModel *) self->sort_model;
   return g_list_model_get_item (sort_model, position);
 }
 
@@ -202,7 +196,6 @@ g_list_model_interface_init (GListModelInterface *iface)
   iface->get_item = gcal_search_model_get_item;
 }
 
-
 /*
  * GObject overrides
  */
@@ -210,7 +203,7 @@ g_list_model_interface_init (GListModelInterface *iface)
 static void
 gcal_search_model_finalize (GObject *object)
 {
-  GcalSearchModel *self = (GcalSearchModel *)object;
+  GcalSearchModel *self = (GcalSearchModel *) object;
 
   g_assert (self->timer == NULL);
   g_assert (self->idle_id == 0);
@@ -245,8 +238,8 @@ gcal_search_model_init (GcalSearchModel *self)
 
 GcalSearchModel *
 gcal_search_model_new (GCancellable *cancellable,
-                       GDateTime    *range_start,
-                       GDateTime    *range_end)
+                       GDateTime *range_start,
+                       GDateTime *range_end)
 {
   GcalSearchModel *model;
 
@@ -259,10 +252,10 @@ gcal_search_model_new (GCancellable *cancellable,
 }
 
 void
-gcal_search_model_wait_for_hits (GcalSearchModel     *self,
-                                 GCancellable        *cancellable,
-                                 GAsyncReadyCallback  callback,
-                                 gpointer             user_data)
+gcal_search_model_wait_for_hits (GcalSearchModel *self,
+                                 GCancellable *cancellable,
+                                 GAsyncReadyCallback callback,
+                                 gpointer user_data)
 {
   g_autoptr (GTask) task = NULL;
 
@@ -285,9 +278,9 @@ gcal_search_model_wait_for_hits (GcalSearchModel     *self,
 }
 
 gboolean
-gcal_search_model_wait_for_hits_finish (GcalSearchModel  *self,
-                                        GAsyncResult     *result,
-                                        GError          **error)
+gcal_search_model_wait_for_hits_finish (GcalSearchModel *self,
+                                        GAsyncResult *result,
+                                        GError **error)
 {
   g_return_val_if_fail (GCAL_IS_SEARCH_MODEL (self), FALSE);
   g_return_val_if_fail (g_task_is_valid (result, self), FALSE);

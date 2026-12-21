@@ -62,7 +62,7 @@
     return 0;                                                            \
   }                                                                      \
   __pragma (comment (linker, "/include:" _sym_prefix #_func "_wrapper")) \
-      __pragma (section (".CRT$XCU", read)) __declspec(allocate (".CRT$XCU")) int (*_array##_func) (void) = _func##_wrapper;
+      __pragma (section (".CRT$XCU", read)) __declspec (allocate (".CRT$XCU")) int (*_array##_func) (void) = _func##_wrapper;
 
 #define G_MSVC_DTOR(_func, _sym_prefix)                                      \
   static void _func (void);                                                  \
@@ -74,7 +74,7 @@
     return 0;                                                                \
   }                                                                          \
   __pragma (comment (linker, "/include:" _sym_prefix #_func "_constructor")) \
-      __pragma (section (".CRT$XCU", read)) __declspec(allocate (".CRT$XCU")) int (*_array##_func) (void) = _func##_constructor;
+      __pragma (section (".CRT$XCU", read)) __declspec (allocate (".CRT$XCU")) int (*_array##_func) (void) = _func##_constructor;
 
 #elif defined(_MSC_VER)
 
@@ -93,7 +93,7 @@
     _func ();                       \
     return 0;                       \
   }                                 \
-  __declspec(allocate (".CRT$XCU")) static int (*p) (void) = _func##_wrapper;
+  __declspec (allocate (".CRT$XCU")) static int (*p) (void) = _func##_wrapper;
 
 #define G_DEFINE_DESTRUCTOR_PRAGMA_ARGS(_func) \
   section (".CRT$XCU", read)
@@ -104,7 +104,7 @@
     atexit (_func);                     \
     return 0;                           \
   }                                     \
-  __declspec(allocate (".CRT$XCU")) static int (*_array##_func) (void) = _func##_constructor;
+  __declspec (allocate (".CRT$XCU")) static int (*_array##_func) (void) = _func##_constructor;
 
 #elif defined(__SUNPRO_C)
 
